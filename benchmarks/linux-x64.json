@@ -1,7 +1,7 @@
 {
-  "format": 2,
+  "format": 3,
   "platform": "linux-x64",
-  "date": "2026-12-07T20:52:15+00:00",
+  "date": "2026-12-07T21:43:47+00:00",
   "jaic": {
     "release": "v0.45.0",
     "version": "jaic 0.45.0"
@@ -25,39 +25,39 @@
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.062057,
-        "min": 0.061883,
-        "max": 0.067222,
-        "mad": 4.3e-05
+        "median": 0.066952,
+        "min": 0.066928,
+        "max": 0.072225,
+        "mad": 2.4e-05
       },
       "cpu": {
         "n": 5,
-        "median": 0.183619,
-        "min": 0.17844,
-        "max": 0.193264,
-        "mad": 0.005028
+        "median": 0.192007,
+        "min": 0.180402,
+        "max": 0.199374,
+        "mad": 0.007367
       },
       "rss_mib": {
         "n": 5,
-        "median": 231.863281,
-        "min": 227.835938,
-        "max": 239.476562,
-        "mad": 4.027344
+        "median": 237.804688,
+        "min": 227.675781,
+        "max": 243.585938,
+        "mad": 3.867188
       },
       "stages": {
         "front end": {
           "n": 5,
-          "median": 0.054494,
-          "min": 0.053854,
-          "max": 0.059617,
-          "mad": 0.00064
+          "median": 0.05571,
+          "min": 0.053201,
+          "max": 0.059661,
+          "mad": 0.001254
         },
         "compile-time execution": {
           "n": 5,
-          "median": 0.000336,
-          "min": 0.000307,
-          "max": 0.000529,
-          "mad": 2.1e-05
+          "median": 0.000322,
+          "min": 0.000312,
+          "max": 0.000509,
+          "mad": 1e-05
         },
         "codegen": {
           "n": 5,
@@ -75,10 +75,10 @@
         },
         "other": {
           "n": 5,
-          "median": 0.007227,
-          "min": 0.00559,
-          "max": 0.007722,
-          "mad": 0.000286
+          "median": 0.012055,
+          "min": 0.01055,
+          "max": 0.013438,
+          "mad": 0.001149
         }
       },
       "source": {
@@ -89,1079 +89,220 @@
         "bytes": 144
       },
       "lines_per_second": {
-        "front end": 73.4,
-        "total": 64.5
-      }
+        "front end": 71.8,
+        "total": 59.7
+      },
+      "backend": null
     },
-    "hello/build": {
+    "hello/build/llvm": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.118327,
-        "min": 0.107852,
-        "max": 0.221461,
-        "mad": 0.010475
+        "median": 0.127964,
+        "min": 0.122853,
+        "max": 0.128441,
+        "mad": 0.000477
       },
       "cpu": {
         "n": 5,
-        "median": 0.349999,
-        "min": 0.314588,
-        "max": 0.711035,
-        "mad": 0.035411
+        "median": 0.341325,
+        "min": 0.327195,
+        "max": 0.353134,
+        "mad": 0.009628
       },
       "rss_mib": {
         "n": 5,
-        "median": 296.355469,
-        "min": 293.855469,
-        "max": 308.058594,
-        "mad": 2.5
+        "median": 267.316406,
+        "min": 258.910156,
+        "max": 280.019531,
+        "mad": 2.4375
       },
       "stages": {
         "front end": {
           "n": 5,
-          "median": 0.06266,
-          "min": 0.053502,
-          "max": 0.142578,
-          "mad": 0.008055
+          "median": 0.054581,
+          "min": 0.053471,
+          "max": 0.058902,
+          "mad": 0.00111
         },
         "compile-time execution": {
           "n": 5,
-          "median": 0.00039,
-          "min": 0.000313,
-          "max": 0.000553,
-          "mad": 7e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.024687,
-          "min": 0.023838,
-          "max": 0.031555,
-          "mad": 0.000849
-        },
-        "link": {
-          "n": 5,
-          "median": 0.02244,
-          "min": 0.022358,
-          "max": 0.031335,
-          "mad": 8.2e-05
-        },
-        "other": {
-          "n": 5,
-          "median": 0.007987,
-          "min": 0.007203,
-          "max": 0.01556,
-          "mad": 0.000784
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 4,
-        "procs": 1,
-        "structs": 0,
-        "bytes": 144
-      },
-      "lines_per_second": {
-        "front end": 63.8,
-        "codegen": 162.0,
-        "total": 33.8
-      },
-      "executable_bytes": 550808,
-      "ir_instructions": 28369
-    },
-    "gen-2k/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.077216,
-        "min": 0.077067,
-        "max": 0.087598,
-        "mad": 8.8e-05
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.206225,
-        "min": 0.198338,
-        "max": 0.221858,
-        "mad": 0.007887
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 249.996094,
-        "min": 243.8125,
-        "max": 258.035156,
-        "mad": 6.183594
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.068573,
-          "min": 0.066549,
-          "max": 0.077348,
-          "mad": 0.000768
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002598,
-          "min": 0.00253,
-          "max": 0.003779,
-          "mad": 4.7e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "link": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "other": {
-          "n": 5,
-          "median": 0.006318,
-          "min": 0.005345,
-          "max": 0.007981,
-          "mad": 0.000375
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 1889,
-        "procs": 85,
-        "structs": 27,
-        "bytes": 66003
-      },
-      "lines_per_second": {
-        "front end": 27547.3,
-        "total": 24463.8
-      }
-    },
-    "gen-2k/build": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.139054,
-        "min": 0.138422,
-        "max": 0.195588,
-        "mad": 0.000633
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.399249,
-        "min": 0.377055,
-        "max": 0.428214,
-        "mad": 0.019798
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 310.425781,
-        "min": 302.4375,
-        "max": 324.03125,
-        "mad": 3.996094
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.067597,
-          "min": 0.065555,
-          "max": 0.073623,
-          "mad": 0.000748
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002715,
-          "min": 0.002569,
-          "max": 0.003017,
-          "mad": 0.000138
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.035158,
-          "min": 0.032214,
-          "max": 0.037961,
-          "mad": 0.002346
-        },
-        "link": {
-          "n": 5,
-          "median": 0.025489,
-          "min": 0.025143,
-          "max": 0.027572,
-          "mad": 0.000346
-        },
-        "other": {
-          "n": 5,
-          "median": 0.01107,
-          "min": 0.010403,
-          "max": 0.05813,
-          "mad": 0.000666
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 1889,
-        "procs": 85,
-        "structs": 27,
-        "bytes": 66003
-      },
-      "lines_per_second": {
-        "front end": 27945.0,
-        "codegen": 53728.9,
-        "total": 13584.7
-      },
-      "executable_bytes": 895744,
-      "ir_instructions": 52033
-    },
-    "gen-10k/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.097496,
-        "min": 0.092331,
-        "max": 0.097625,
-        "mad": 0.000129
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.217875,
-        "min": 0.21363,
-        "max": 0.221001,
-        "mad": 0.001876
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 252.34375,
-        "min": 237.988281,
-        "max": 266.277344,
-        "mad": 4.277344
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.084989,
-          "min": 0.084378,
-          "max": 0.087321,
-          "mad": 0.000538
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002604,
-          "min": 0.002563,
-          "max": 0.002752,
-          "mad": 4.1e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "link": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "other": {
-          "n": 5,
-          "median": 0.007513,
-          "min": 0.005336,
-          "max": 0.009923,
-          "mad": 0.002176
-        }
-      },
-      "source": {
-        "files": 2,
-        "lines": 9504,
-        "procs": 476,
-        "structs": 205,
-        "bytes": 325397
-      },
-      "lines_per_second": {
-        "front end": 111826.2,
-        "total": 97480.9
-      }
-    },
-    "gen-10k/build": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.18481,
-        "min": 0.184313,
-        "max": 0.189452,
-        "mad": 0.000497
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.527875,
-        "min": 0.520626,
-        "max": 0.541649,
-        "mad": 0.007249
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 350.398438,
-        "min": 345.707031,
-        "max": 366.691406,
-        "mad": 4.691406
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.085012,
-          "min": 0.083216,
-          "max": 0.086623,
-          "mad": 0.000894
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002594,
-          "min": 0.002533,
-          "max": 0.002646,
-          "mad": 3.1e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.054532,
-          "min": 0.052991,
-          "max": 0.05597,
-          "mad": 0.001358
-        },
-        "link": {
-          "n": 5,
-          "median": 0.032863,
-          "min": 0.032725,
-          "max": 0.03403,
-          "mad": 0.000125
-        },
-        "other": {
-          "n": 5,
-          "median": 0.011225,
-          "min": 0.009068,
-          "max": 0.012733,
-          "mad": 0.000524
-        }
-      },
-      "source": {
-        "files": 2,
-        "lines": 9504,
-        "procs": 476,
-        "structs": 205,
-        "bytes": 325397
-      },
-      "lines_per_second": {
-        "front end": 111796.0,
-        "codegen": 174283.0,
-        "total": 51425.8
-      },
-      "executable_bytes": 1719096,
-      "ir_instructions": 115887
-    },
-    "gen-10k/optimized": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.866895,
-        "min": 0.861048,
-        "max": 0.867213,
-        "mad": 0.000318
-      },
-      "cpu": {
-        "n": 5,
-        "median": 2.295695,
-        "min": 2.291746,
-        "max": 2.339299,
-        "mad": 0.003949
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 344.039062,
-        "min": 339.023438,
-        "max": 349.675781,
-        "mad": 4.648438
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.088422,
-          "min": 0.086642,
-          "max": 0.091376,
-          "mad": 0.001013
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002631,
-          "min": 0.00253,
-          "max": 0.002865,
+          "median": 0.000371,
+          "min": 0.000309,
+          "max": 0.000495,
           "mad": 6.2e-05
         },
         "codegen": {
           "n": 5,
-          "median": 0.736405,
-          "min": 0.735606,
-          "max": 0.739264,
-          "mad": 0.000748
+          "median": 0.033617,
+          "min": 0.032988,
+          "max": 0.0349,
+          "mad": 0.000629
         },
         "link": {
           "n": 5,
-          "median": 0.023821,
-          "min": 0.023636,
-          "max": 0.024193,
-          "mad": 0.000185
+          "median": 0.022221,
+          "min": 0.022035,
+          "max": 0.022779,
+          "mad": 0.000186
         },
         "other": {
           "n": 5,
-          "median": 0.011833,
-          "min": 0.010382,
-          "max": 0.015687,
-          "mad": 0.001451
-        }
-      },
-      "source": {
-        "files": 2,
-        "lines": 9504,
-        "procs": 476,
-        "structs": 205,
-        "bytes": 325397
-      },
-      "lines_per_second": {
-        "front end": 107484.6,
-        "codegen": 12905.9,
-        "total": 10963.3
-      },
-      "executable_bytes": 656216,
-      "ir_instructions": 95195
-    },
-    "gen-60k/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.22487,
-        "min": 0.2193,
-        "max": 0.230089,
-        "mad": 0.004811
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.414094,
-        "min": 0.409864,
-        "max": 0.427186,
-        "mad": 0.00423
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 334.503906,
-        "min": 322.484375,
-        "max": 340.359375,
-        "mad": 2.042969
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.21528,
-          "min": 0.210825,
-          "max": 0.217803,
-          "mad": 0.002523
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002994,
-          "min": 0.002958,
-          "max": 0.003965,
-          "mad": 3.6e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "link": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "other": {
-          "n": 5,
-          "median": 0.005481,
-          "min": 0.005171,
-          "max": 0.009309,
-          "mad": 0.00031
-        }
-      },
-      "source": {
-        "files": 12,
-        "lines": 57011,
-        "procs": 2773,
-        "structs": 1108,
-        "bytes": 2005905
-      },
-      "lines_per_second": {
-        "front end": 264822.6,
-        "total": 253528.7
-      }
-    },
-    "gen-60k/build": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.500988,
-        "min": 0.49516,
-        "max": 0.507533,
-        "mad": 0.005657
-      },
-      "cpu": {
-        "n": 5,
-        "median": 1.447258,
-        "min": 1.430571,
-        "max": 1.464156,
-        "mad": 0.014037
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 558.777344,
-        "min": 556.785156,
-        "max": 562.933594,
-        "mad": 1.992188
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.21696,
-          "min": 0.211693,
-          "max": 0.218486,
-          "mad": 0.000691
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.003402,
-          "min": 0.002827,
-          "max": 0.004565,
-          "mad": 0.000575
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.176378,
-          "min": 0.173608,
-          "max": 0.182199,
-          "mad": 0.00104
-        },
-        "link": {
-          "n": 5,
-          "median": 0.086983,
-          "min": 0.085694,
-          "max": 0.087362,
-          "mad": 0.000165
-        },
-        "other": {
-          "n": 5,
-          "median": 0.016839,
-          "min": 0.0161,
-          "max": 0.021091,
-          "mad": 0.000614
-        }
-      },
-      "source": {
-        "files": 12,
-        "lines": 57011,
-        "procs": 2773,
-        "structs": 1108,
-        "bytes": 2005905
-      },
-      "lines_per_second": {
-        "front end": 262771.9,
-        "codegen": 323231.9,
-        "total": 113797.1
-      },
-      "executable_bytes": 7056944,
-      "ir_instructions": 521290
-    },
-    "run-loops/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 1.485966,
-        "min": 1.482837,
-        "max": 1.486449,
-        "mad": 0.000472
-      },
-      "cpu": {
-        "n": 5,
-        "median": 1.600149,
-        "min": 1.59897,
-        "max": 1.606968,
-        "mad": 0.001179
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 229.039062,
-        "min": 222.523438,
-        "max": 236.472656,
-        "mad": 1.929688
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 1.135713,
-          "min": 1.134612,
-          "max": 1.137709,
-          "mad": 0.000804
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.341631,
-          "min": 0.339186,
-          "max": 0.342133,
-          "mad": 0.000502
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "link": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "other": {
-          "n": 5,
-          "median": 0.008603,
-          "min": 0.006626,
-          "max": 0.009039,
-          "mad": 0.000151
+          "median": 0.013778,
+          "min": 0.011948,
+          "max": 0.016639,
+          "mad": 0.001146
         }
       },
       "source": {
         "files": 1,
-        "lines": 29,
-        "procs": 4,
+        "lines": 4,
+        "procs": 1,
         "structs": 0,
-        "bytes": 776
+        "bytes": 144
       },
       "lines_per_second": {
-        "front end": 25.5,
-        "total": 19.5
-      }
+        "front end": 73.3,
+        "codegen": 119.0,
+        "total": 31.3
+      },
+      "executable_bytes": 394648,
+      "ir_instructions": 28369,
+      "backend": "llvm"
     },
-    "run-loops/build": {
+    "hello/build/cranelift": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 1.593427,
-        "min": 1.531094,
-        "max": 1.659964,
-        "mad": 0.056052
+        "median": 0.118274,
+        "min": 0.118022,
+        "max": 0.12343,
+        "mad": 0.000135
       },
       "cpu": {
         "n": 5,
-        "median": 1.811461,
-        "min": 1.741258,
-        "max": 1.886406,
-        "mad": 0.04208
+        "median": 0.358609,
+        "min": 0.338506,
+        "max": 0.361436,
+        "mad": 0.002827
       },
       "rss_mib": {
         "n": 5,
-        "median": 290.40625,
-        "min": 285.890625,
-        "max": 298.539062,
-        "mad": 3.703125
+        "median": 304.28125,
+        "min": 296.511719,
+        "max": 312.289062,
+        "mad": 6.320312
       },
       "stages": {
         "front end": {
           "n": 5,
-          "median": 1.193342,
-          "min": 1.135561,
-          "max": 1.235949,
-          "mad": 0.042607
+          "median": 0.058691,
+          "min": 0.055307,
+          "max": 0.059804,
+          "mad": 0.000471
         },
         "compile-time execution": {
           "n": 5,
-          "median": 0.342837,
-          "min": 0.34102,
-          "max": 0.362621,
-          "mad": 0.001817
+          "median": 0.000358,
+          "min": 0.00033,
+          "max": 0.000462,
+          "mad": 5e-06
         },
         "codegen": {
           "n": 5,
-          "median": 0.025418,
-          "min": 0.024411,
-          "max": 0.027141,
-          "mad": 0.001007
+          "median": 0.025775,
+          "min": 0.0238,
+          "max": 0.028077,
+          "mad": 0.000622
         },
         "link": {
           "n": 5,
-          "median": 0.022289,
-          "min": 0.021916,
-          "max": 0.023044,
-          "mad": 0.000373
+          "median": 0.021984,
+          "min": 0.021873,
+          "max": 0.022164,
+          "mad": 9.9e-05
         },
         "other": {
           "n": 5,
-          "median": 0.00986,
-          "min": 0.007813,
-          "max": 0.011388,
-          "mad": 0.000801
+          "median": 0.012213,
+          "min": 0.010973,
+          "max": 0.016242,
+          "mad": 0.000619
         }
       },
       "source": {
         "files": 1,
-        "lines": 29,
-        "procs": 4,
+        "lines": 4,
+        "procs": 1,
         "structs": 0,
-        "bytes": 776
+        "bytes": 144
       },
       "lines_per_second": {
-        "front end": 24.3,
-        "codegen": 1140.9,
-        "total": 18.2
+        "front end": 68.2,
+        "codegen": 155.2,
+        "total": 33.8
       },
-      "executable_bytes": 556160,
-      "ir_instructions": 28579
+      "executable_bytes": 550808,
+      "ir_instructions": 28369,
+      "backend": "cranelift"
     },
-    "insert-meta/check": {
+    "focus/check": {
+      "status": "failed",
+      "reason": "exit 1: modules/File_Async/io_uring.jai:60:45: error[unknown-identifier]: unknown identifier `User_Data`",
+      "backend": null
+    },
+    "focus/build/llvm": {
+      "status": "failed",
+      "reason": "exit 1: modules/File_Async/io_uring.jai:60:45: error[unknown-identifier]: unknown identifier `User_Data`",
+      "backend": "llvm"
+    },
+    "focus/build/cranelift": {
+      "status": "failed",
+      "reason": "exit 1: modules/File_Async/io_uring.jai:60:45: error[unknown-identifier]: unknown identifier `User_Data`",
+      "backend": "cranelift"
+    },
+    "focus/optimized/llvm": {
+      "status": "failed",
+      "reason": "exit 1: modules/Linux_Display/timers.jai:21:42: error[no-member]: type `s32` has no member `CLOCK_MONOTONIC`",
+      "backend": "llvm"
+    },
+    "forbear/check": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.072325,
-        "min": 0.072067,
-        "max": 0.07723,
-        "mad": 0.000149
+        "median": 0.306785,
+        "min": 0.301837,
+        "max": 0.312177,
+        "mad": 0.004864
       },
       "cpu": {
         "n": 5,
-        "median": 0.188611,
-        "min": 0.187567,
-        "max": 0.195409,
-        "mad": 0.001044
+        "median": 0.609473,
+        "min": 0.599387,
+        "max": 0.638838,
+        "mad": 0.006155
       },
       "rss_mib": {
         "n": 5,
-        "median": 235.980469,
-        "min": 230.035156,
-        "max": 249.859375,
-        "mad": 5.945312
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.064048,
-          "min": 0.062903,
-          "max": 0.068953,
-          "mad": 0.000769
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.000442,
-          "min": 0.000404,
-          "max": 0.000482,
-          "mad": 3.5e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "link": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "other": {
-          "n": 5,
-          "median": 0.007795,
-          "min": 0.007577,
-          "max": 0.009018,
-          "mad": 0.000219
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 20,
-        "procs": 2,
-        "structs": 0,
-        "bytes": 924
-      },
-      "lines_per_second": {
-        "front end": 312.3,
-        "total": 276.5
-      }
-    },
-    "insert-meta/build": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.12338,
-        "min": 0.11853,
-        "max": 0.133642,
-        "mad": 0.00485
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.352465,
-        "min": 0.340085,
-        "max": 0.370641,
-        "mad": 0.010781
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 302.40625,
-        "min": 292.414062,
-        "max": 308.605469,
-        "mad": 3.871094
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.064603,
-          "min": 0.061327,
-          "max": 0.069938,
-          "mad": 0.001748
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.000412,
-          "min": 0.000401,
-          "max": 0.000574,
-          "mad": 1.1e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.027223,
-          "min": 0.025581,
-          "max": 0.028726,
-          "mad": 0.001431
-        },
-        "link": {
-          "n": 5,
-          "median": 0.023466,
-          "min": 0.02331,
-          "max": 0.023768,
-          "mad": 0.000149
-        },
-        "other": {
-          "n": 5,
-          "median": 0.010772,
-          "min": 0.007395,
-          "max": 0.011325,
-          "mad": 0.000553
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 20,
-        "procs": 2,
-        "structs": 0,
-        "bytes": 924
-      },
-      "lines_per_second": {
-        "front end": 309.6,
-        "codegen": 734.7,
-        "total": 162.1
-      },
-      "executable_bytes": 646608,
-      "ir_instructions": 32925
-    },
-    "polymorph-explosion/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.082371,
-        "min": 0.082327,
-        "max": 0.082566,
-        "mad": 4.1e-05
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.201347,
-        "min": 0.195629,
-        "max": 0.203718,
-        "mad": 0.002258
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 249.785156,
-        "min": 243.863281,
-        "max": 249.914062,
-        "mad": 0.128906
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.072786,
-          "min": 0.07143,
-          "max": 0.07457,
-          "mad": 0.001227
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.001873,
-          "min": 0.001844,
-          "max": 0.001946,
-          "mad": 2.9e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "link": {
-          "n": 5,
-          "median": 0.0,
-          "min": 0.0,
-          "max": 0.0,
-          "mad": 0.0
-        },
-        "other": {
-          "n": 5,
-          "median": 0.007655,
-          "min": 0.005928,
-          "max": 0.009131,
-          "mad": 0.000946
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 31,
-        "procs": 6,
-        "structs": 1,
-        "bytes": 946
-      },
-      "lines_per_second": {
-        "front end": 425.9,
-        "total": 376.3
-      }
-    },
-    "polymorph-explosion/build": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.15388,
-        "min": 0.149068,
-        "max": 0.154523,
-        "mad": 0.000643
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.429638,
-        "min": 0.426482,
-        "max": 0.452355,
-        "mad": 0.003156
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 326.195312,
-        "min": 318.222656,
-        "max": 330.617188,
-        "mad": 4.421875
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.074108,
-          "min": 0.072012,
-          "max": 0.078713,
-          "mad": 0.002096
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.001756,
-          "min": 0.001623,
-          "max": 0.001797,
-          "mad": 4.1e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.039837,
-          "min": 0.039117,
-          "max": 0.041048,
-          "mad": 0.00072
-        },
-        "link": {
-          "n": 5,
-          "median": 0.026091,
-          "min": 0.025855,
-          "max": 0.026138,
-          "mad": 4.7e-05
-        },
-        "other": {
-          "n": 5,
-          "median": 0.010532,
-          "min": 0.008728,
-          "max": 0.012607,
-          "mad": 0.001115
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 31,
-        "procs": 6,
-        "structs": 1,
-        "bytes": 946
-      },
-      "lines_per_second": {
-        "front end": 418.3,
-        "codegen": 778.2,
-        "total": 201.5
-      },
-      "executable_bytes": 1068288,
-      "ir_instructions": 54257
-    },
-    "constant-tables/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.077214,
-        "min": 0.077017,
-        "max": 0.077261,
-        "mad": 4.7e-05
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.196824,
-        "min": 0.191125,
-        "max": 0.200847,
-        "mad": 0.003622
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 236.96875,
-        "min": 226.882812,
-        "max": 242.4375,
+        "median": 578.226562,
+        "min": 570.445312,
+        "max": 584.472656,
         "mad": 2.019531
       },
       "stages": {
         "front end": {
           "n": 5,
-          "median": 0.058739,
-          "min": 0.05693,
-          "max": 0.061414,
-          "mad": 0.000802
+          "median": 0.279199,
+          "min": 0.276125,
+          "max": 0.283661,
+          "mad": 0.002595
         },
         "compile-time execution": {
           "n": 5,
-          "median": 0.010762,
-          "min": 0.010377,
-          "max": 0.010898,
-          "mad": 0.000136
+          "median": 0.009904,
+          "min": 0.009689,
+          "max": 0.011097,
+          "mad": 0.000215
         },
         "codegen": {
           "n": 5,
@@ -1179,136 +320,72 @@
         },
         "other": {
           "n": 5,
-          "median": 0.007734,
-          "min": 0.004841,
-          "max": 0.009553,
-          "mad": 0.001035
+          "median": 0.016795,
+          "min": 0.015409,
+          "max": 0.017718,
+          "mad": 0.000888
         }
       },
       "source": {
-        "files": 1,
-        "lines": 30,
-        "procs": 1,
-        "structs": 0,
-        "bytes": 1022
+        "files": 10,
+        "lines": 12366,
+        "procs": 85,
+        "structs": 565,
+        "bytes": 1005683
       },
       "lines_per_second": {
-        "front end": 510.7,
-        "total": 388.5
-      }
+        "front end": 44291.0,
+        "total": 40308.4
+      },
+      "backend": null
     },
-    "constant-tables/build": {
+    "forbear/build/llvm": {
+      "status": "failed",
+      "reason": "exit 1: error: writing apps/playground: linking failed: `/usr/bin/cc` stopped with exit status: 1 | collect2: error: ld returned 1 exit status",
+      "backend": "llvm"
+    },
+    "forbear/build/cranelift": {
+      "status": "failed",
+      "reason": "exit 1: error: writing apps/playground: linking failed: `/usr/bin/cc` stopped with exit status: 1 | collect2: error: ld returned 1 exit status",
+      "backend": "cranelift"
+    },
+    "jails/check": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.12857,
-        "min": 0.127129,
-        "max": 0.128967,
-        "mad": 0.000297
+        "median": 0.153868,
+        "min": 0.148414,
+        "max": 0.158619,
+        "mad": 0.004751
       },
       "cpu": {
         "n": 5,
-        "median": 0.366742,
-        "min": 0.34804,
-        "max": 0.380378,
-        "mad": 0.005988
+        "median": 0.284822,
+        "min": 0.28386,
+        "max": 0.297763,
+        "mad": 0.000951
       },
       "rss_mib": {
         "n": 5,
-        "median": 307.558594,
-        "min": 295.402344,
-        "max": 317.671875,
-        "mad": 4.183594
+        "median": 289.121094,
+        "min": 280.683594,
+        "max": 290.953125,
+        "mad": 1.832031
       },
       "stages": {
         "front end": {
           "n": 5,
-          "median": 0.057588,
-          "min": 0.056629,
-          "max": 0.059632,
-          "mad": 0.0008
+          "median": 0.133608,
+          "min": 0.131748,
+          "max": 0.137707,
+          "mad": 0.00186
         },
         "compile-time execution": {
           "n": 5,
-          "median": 0.01047,
-          "min": 0.010444,
-          "max": 0.010786,
-          "mad": 2.6e-05
-        },
-        "codegen": {
-          "n": 5,
-          "median": 0.027199,
-          "min": 0.026517,
-          "max": 0.029479,
-          "mad": 0.000682
-        },
-        "link": {
-          "n": 5,
-          "median": 0.023524,
-          "min": 0.023371,
-          "max": 0.023578,
-          "mad": 4.2e-05
-        },
-        "other": {
-          "n": 5,
-          "median": 0.008408,
-          "min": 0.007299,
-          "max": 0.010845,
-          "mad": 0.001109
-        }
-      },
-      "source": {
-        "files": 1,
-        "lines": 30,
-        "procs": 1,
-        "structs": 0,
-        "bytes": 1022
-      },
-      "lines_per_second": {
-        "front end": 520.9,
-        "codegen": 1103.0,
-        "total": 233.3
-      },
-      "executable_bytes": 1262496,
-      "ir_instructions": 28625
-    },
-    "stdlib-imports/check": {
-      "status": "ok",
-      "wall": {
-        "n": 5,
-        "median": 0.072216,
-        "min": 0.072076,
-        "max": 0.077252,
-        "mad": 0.00014
-      },
-      "cpu": {
-        "n": 5,
-        "median": 0.201493,
-        "min": 0.198148,
-        "max": 0.204439,
-        "mad": 0.001118
-      },
-      "rss_mib": {
-        "n": 5,
-        "median": 247.9375,
-        "min": 243.636719,
-        "max": 252.386719,
-        "mad": 1.878906
-      },
-      "stages": {
-        "front end": {
-          "n": 5,
-          "median": 0.064262,
-          "min": 0.063983,
-          "max": 0.064781,
-          "mad": 0.000265
-        },
-        "compile-time execution": {
-          "n": 5,
-          "median": 0.002484,
-          "min": 0.002446,
-          "max": 0.002634,
-          "mad": 3.8e-05
+          "median": 0.00638,
+          "min": 0.005567,
+          "max": 0.007241,
+          "mad": 0.000646
         },
         "codegen": {
           "n": 5,
@@ -1326,170 +403,1146 @@
         },
         "other": {
           "n": 5,
-          "median": 0.005738,
-          "min": 0.005414,
-          "max": 0.01012,
-          "mad": 0.000324
+          "median": 0.011178,
+          "min": 0.009391,
+          "max": 0.013722,
+          "mad": 0.001787
         }
       },
       "source": {
-        "files": 1,
-        "lines": 26,
-        "procs": 1,
-        "structs": 0,
-        "bytes": 860
+        "files": 122,
+        "lines": 10659,
+        "procs": 420,
+        "structs": 241,
+        "bytes": 464474
       },
       "lines_per_second": {
-        "front end": 404.6,
-        "total": 360.0
-      }
+        "front end": 79778.2,
+        "total": 69273.7
+      },
+      "backend": null
     },
-    "stdlib-imports/build": {
+    "jails/build/llvm": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.128557,
-        "min": 0.128188,
-        "max": 0.133761,
-        "mad": 0.000369
+        "median": 0.3577,
+        "min": 0.352478,
+        "max": 0.362724,
+        "mad": 0.004868
       },
       "cpu": {
         "n": 5,
-        "median": 0.380025,
-        "min": 0.367666,
-        "max": 0.397221,
-        "mad": 0.010473
+        "median": 1.379215,
+        "min": 1.374181,
+        "max": 1.384913,
+        "mad": 0.003015
       },
       "rss_mib": {
         "n": 5,
-        "median": 328.75,
-        "min": 314.507812,
-        "max": 332.542969,
-        "mad": 3.792969
+        "median": 369.703125,
+        "min": 358.171875,
+        "max": 377.121094,
+        "mad": 7.417969
       },
       "stages": {
         "front end": {
           "n": 5,
-          "median": 0.065265,
-          "min": 0.063793,
-          "max": 0.066192,
-          "mad": 0.000662
+          "median": 0.136575,
+          "min": 0.135065,
+          "max": 0.142298,
+          "mad": 0.00151
         },
         "compile-time execution": {
           "n": 5,
-          "median": 0.002503,
-          "min": 0.002481,
-          "max": 0.002511,
-          "mad": 8e-06
+          "median": 0.006383,
+          "min": 0.005645,
+          "max": 0.006959,
+          "mad": 0.000477
         },
         "codegen": {
           "n": 5,
-          "median": 0.029648,
-          "min": 0.028871,
-          "max": 0.032075,
-          "mad": 0.000777
+          "median": 0.142843,
+          "min": 0.142637,
+          "max": 0.144426,
+          "mad": 0.000206
         },
         "link": {
           "n": 5,
-          "median": 0.023352,
-          "min": 0.023227,
-          "max": 0.023613,
-          "mad": 0.000125
+          "median": 0.050866,
+          "min": 0.050262,
+          "max": 0.05114,
+          "mad": 0.000274
         },
         "other": {
           "n": 5,
-          "median": 0.008221,
-          "min": 0.006508,
-          "max": 0.011353,
-          "mad": 0.000768
+          "median": 0.018704,
+          "min": 0.017321,
+          "max": 0.020046,
+          "mad": 0.001321
         }
       },
       "source": {
-        "files": 1,
-        "lines": 26,
-        "procs": 1,
-        "structs": 0,
-        "bytes": 860
+        "files": 122,
+        "lines": 10659,
+        "procs": 420,
+        "structs": 241,
+        "bytes": 464474
       },
       "lines_per_second": {
-        "front end": 398.4,
-        "codegen": 877.0,
-        "total": 202.2
+        "front end": 78045.0,
+        "codegen": 74620.4,
+        "total": 29798.7
       },
-      "executable_bytes": 697896,
-      "ir_instructions": 36071
+      "executable_bytes": 2658304,
+      "ir_instructions": 187987,
+      "backend": "llvm"
     },
-    "gen-10k/run-build": {
+    "jails/optimized/llvm": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.005616,
-        "min": 0.005569,
-        "max": 0.005725,
-        "mad": 4.4e-05
+        "median": 1.515613,
+        "min": 1.495088,
+        "max": 1.603127,
+        "mad": 0.020447
       },
       "cpu": {
         "n": 5,
-        "median": 0.001236,
-        "min": 0.001198,
-        "max": 0.001326,
-        "mad": 1.2e-05
+        "median": 6.737407,
+        "min": 6.639118,
+        "max": 7.3904,
+        "mad": 0.060892
       },
       "rss_mib": {
         "n": 5,
-        "median": 2.273438,
-        "min": 2.191406,
-        "max": 2.347656,
+        "median": 429.164062,
+        "min": 420.710938,
+        "max": 431.746094,
+        "mad": 2.582031
+      },
+      "stages": {
+        "front end": {
+          "n": 5,
+          "median": 0.135163,
+          "min": 0.13412,
+          "max": 0.143232,
+          "mad": 0.000885
+        },
+        "compile-time execution": {
+          "n": 5,
+          "median": 0.005668,
+          "min": 0.005556,
+          "max": 0.0069,
+          "mad": 0.000112
+        },
+        "codegen": {
+          "n": 5,
+          "median": 1.32496,
+          "min": 1.30091,
+          "max": 1.401631,
+          "mad": 0.023026
+        },
+        "link": {
+          "n": 5,
+          "median": 0.031093,
+          "min": 0.030617,
+          "max": 0.031177,
+          "mad": 8.4e-05
+        },
+        "other": {
+          "n": 5,
+          "median": 0.021894,
+          "min": 0.01856,
+          "max": 0.022759,
+          "mad": 0.000865
+        }
+      },
+      "source": {
+        "files": 122,
+        "lines": 10659,
+        "procs": 420,
+        "structs": 241,
+        "bytes": 464474
+      },
+      "lines_per_second": {
+        "front end": 78860.3,
+        "codegen": 8044.8,
+        "total": 7032.8
+      },
+      "executable_bytes": 1745328,
+      "ir_instructions": 135754,
+      "backend": "llvm"
+    },
+    "jaison-tests/check": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.097758,
+        "min": 0.097473,
+        "max": 0.102726,
+        "mad": 0.000285
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.222598,
+        "min": 0.221158,
+        "max": 0.235844,
+        "mad": 0.00144
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 253.5,
+        "min": 252.339844,
+        "max": 258.308594,
+        "mad": 1.160156
+      },
+      "stages": {
+        "front end": {
+          "n": 5,
+          "median": 0.084663,
+          "min": 0.083336,
+          "max": 0.086783,
+          "mad": 0.001327
+        },
+        "compile-time execution": {
+          "n": 5,
+          "median": 0.00334,
+          "min": 0.00324,
+          "max": 0.003507,
+          "mad": 7.7e-05
+        },
+        "codegen": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mad": 0.0
+        },
+        "link": {
+          "n": 5,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mad": 0.0
+        },
+        "other": {
+          "n": 5,
+          "median": 0.011082,
+          "min": 0.009694,
+          "max": 0.013127,
+          "mad": 0.001312
+        }
+      },
+      "source": {
+        "files": 12,
+        "lines": 1720,
+        "procs": 69,
+        "structs": 20,
+        "bytes": 87841
+      },
+      "lines_per_second": {
+        "front end": 20315.8,
+        "total": 17594.5
+      },
+      "backend": null
+    },
+    "jaison-tests/build/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.204452,
+        "min": 0.199396,
+        "max": 0.204726,
+        "mad": 0.000155
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.692523,
+        "min": 0.678334,
+        "max": 0.698309,
+        "mad": 0.005786
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 309.078125,
+        "min": 303.066406,
+        "max": 318.4375,
+        "mad": 2.53125
+      },
+      "stages": {
+        "front end": {
+          "n": 5,
+          "median": 0.084111,
+          "min": 0.082665,
+          "max": 0.086307,
+          "mad": 0.000943
+        },
+        "compile-time execution": {
+          "n": 5,
+          "median": 0.003248,
+          "min": 0.003158,
+          "max": 0.003405,
+          "mad": 9e-05
+        },
+        "codegen": {
+          "n": 5,
+          "median": 0.06904,
+          "min": 0.065708,
+          "max": 0.071104,
+          "mad": 0.0017
+        },
+        "link": {
+          "n": 5,
+          "median": 0.032059,
+          "min": 0.03162,
+          "max": 0.033332,
+          "mad": 0.000226
+        },
+        "other": {
+          "n": 5,
+          "median": 0.014324,
+          "min": 0.013994,
+          "max": 0.01565,
+          "mad": 0.00033
+        }
+      },
+      "source": {
+        "files": 12,
+        "lines": 1720,
+        "procs": 69,
+        "structs": 20,
+        "bytes": 87841
+      },
+      "lines_per_second": {
+        "front end": 20449.2,
+        "codegen": 24913.1,
+        "total": 8412.7
+      },
+      "executable_bytes": 1218320,
+      "ir_instructions": 77175,
+      "backend": "llvm"
+    },
+    "jaison-tests/build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.179575,
+        "min": 0.179216,
+        "max": 0.184633,
+        "mad": 0.00023
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.487509,
+        "min": 0.482282,
+        "max": 0.498645,
+        "mad": 0.005227
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 355.011719,
+        "min": 342.855469,
+        "max": 360.96875,
+        "mad": 1.375
+      },
+      "stages": {
+        "front end": {
+          "n": 5,
+          "median": 0.084304,
+          "min": 0.083804,
+          "max": 0.084535,
+          "mad": 0.000231
+        },
+        "compile-time execution": {
+          "n": 5,
+          "median": 0.003273,
+          "min": 0.00318,
+          "max": 0.00343,
+          "mad": 4.5e-05
+        },
+        "codegen": {
+          "n": 5,
+          "median": 0.046225,
+          "min": 0.045312,
+          "max": 0.050378,
+          "mad": 0.00062
+        },
+        "link": {
+          "n": 5,
+          "median": 0.031233,
+          "min": 0.031057,
+          "max": 0.03128,
+          "mad": 4.7e-05
+        },
+        "other": {
+          "n": 5,
+          "median": 0.014503,
+          "min": 0.01404,
+          "max": 0.016038,
+          "mad": 0.000463
+        }
+      },
+      "source": {
+        "files": 12,
+        "lines": 1720,
+        "procs": 69,
+        "structs": 20,
+        "bytes": 87841
+      },
+      "lines_per_second": {
+        "front end": 20402.4,
+        "codegen": 37209.3,
+        "total": 9578.2
+      },
+      "executable_bytes": 1614096,
+      "ir_instructions": 77175,
+      "backend": "cranelift"
+    },
+    "jaison-tests/optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 1.121371,
+        "min": 1.110216,
+        "max": 1.134549,
+        "mad": 0.008351
+      },
+      "cpu": {
+        "n": 5,
+        "median": 2.219097,
+        "min": 2.19164,
+        "max": 2.234161,
+        "mad": 0.015064
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 327.71875,
+        "min": 324.0625,
+        "max": 332.417969,
+        "mad": 3.65625
+      },
+      "stages": {
+        "front end": {
+          "n": 5,
+          "median": 0.084264,
+          "min": 0.084013,
+          "max": 0.085551,
+          "mad": 0.000242
+        },
+        "compile-time execution": {
+          "n": 5,
+          "median": 0.003274,
+          "min": 0.003216,
+          "max": 0.003428,
+          "mad": 3.4e-05
+        },
+        "codegen": {
+          "n": 5,
+          "median": 0.995809,
+          "min": 0.981558,
+          "max": 1.006393,
+          "mad": 0.010188
+        },
+        "link": {
+          "n": 5,
+          "median": 0.023765,
+          "min": 0.023674,
+          "max": 0.023965,
+          "mad": 5.3e-05
+        },
+        "other": {
+          "n": 5,
+          "median": 0.01583,
+          "min": 0.014317,
+          "max": 0.018461,
+          "mad": 0.001513
+        }
+      },
+      "source": {
+        "files": 12,
+        "lines": 1720,
+        "procs": 69,
+        "structs": 20,
+        "bytes": 87841
+      },
+      "lines_per_second": {
+        "front end": 20412.0,
+        "codegen": 1727.2,
+        "total": 1533.8
+      },
+      "executable_bytes": 810744,
+      "ir_instructions": 58085,
+      "backend": "llvm"
+    },
+    "ray-tracer/run-build/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 1.785372,
+        "min": 1.765217,
+        "max": 1.811158,
+        "mad": 0.020155
+      },
+      "cpu": {
+        "n": 5,
+        "median": 1.783416,
+        "min": 1.762964,
+        "max": 1.806583,
+        "mad": 0.020452
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 2.0625,
+        "min": 1.875,
+        "max": 2.125,
+        "mad": 0.0625
+      },
+      "stages": {},
+      "source": {
+        "files": 6,
+        "lines": 86,
+        "procs": 5,
+        "structs": 1,
+        "bytes": 4224
+      },
+      "lines_per_second": {
+        "total": 48.2
+      },
+      "executable_bytes": 412976,
+      "backend": "llvm"
+    },
+    "ray-tracer/run-build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 2.068168,
+        "min": 2.050155,
+        "max": 2.115366,
+        "mad": 0.017964
+      },
+      "cpu": {
+        "n": 5,
+        "median": 2.065129,
+        "min": 2.045197,
+        "max": 2.113196,
+        "mad": 0.016636
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 1.917969,
+        "min": 1.875,
+        "max": 2.0625,
+        "mad": 0.042969
+      },
+      "stages": {},
+      "source": {
+        "files": 6,
+        "lines": 86,
+        "procs": 5,
+        "structs": 1,
+        "bytes": 4224
+      },
+      "lines_per_second": {
+        "total": 41.6
+      },
+      "executable_bytes": 576672,
+      "backend": "cranelift"
+    },
+    "ray-tracer/run-optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 1.246362,
+        "min": 1.227437,
+        "max": 1.246519,
+        "mad": 0.000157
+      },
+      "cpu": {
+        "n": 5,
+        "median": 1.241171,
+        "min": 1.224544,
+        "max": 1.243342,
+        "mad": 0.001583
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 1.988281,
+        "min": 1.949219,
+        "max": 2.125,
+        "mad": 0.039062
+      },
+      "stages": {},
+      "source": {
+        "files": 6,
+        "lines": 86,
+        "procs": 5,
+        "structs": 1,
+        "bytes": 4224
+      },
+      "lines_per_second": {
+        "total": 69.0
+      },
+      "executable_bytes": 363904,
+      "backend": "llvm"
+    },
+    "hashlife-tests/run-build/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 4.96899,
+        "min": 4.950604,
+        "max": 5.153199,
+        "mad": 0.013726
+      },
+      "cpu": {
+        "n": 5,
+        "median": 4.965152,
+        "min": 4.944455,
+        "max": 5.141855,
+        "mad": 0.020521
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 34.550781,
+        "min": 34.527344,
+        "max": 34.625,
+        "mad": 0.023438
+      },
+      "stages": {},
+      "source": {
+        "files": 10,
+        "lines": 1664,
+        "procs": 81,
+        "structs": 6,
+        "bytes": 88385
+      },
+      "lines_per_second": {
+        "total": 334.9
+      },
+      "executable_bytes": 723704,
+      "backend": "llvm"
+    },
+    "hashlife-tests/run-build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 6.765592,
+        "min": 6.713197,
+        "max": 6.774424,
+        "mad": 0.008832
+      },
+      "cpu": {
+        "n": 5,
+        "median": 6.762474,
+        "min": 6.704373,
+        "max": 6.763362,
+        "mad": 0.000888
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 34.679688,
+        "min": 34.671875,
+        "max": 34.769531,
+        "mad": 0.007812
+      },
+      "stages": {},
+      "source": {
+        "files": 10,
+        "lines": 1664,
+        "procs": 81,
+        "structs": 6,
+        "bytes": 88385
+      },
+      "lines_per_second": {
+        "total": 246.0
+      },
+      "executable_bytes": 983064,
+      "backend": "cranelift"
+    },
+    "hashlife-tests/run-optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.70252,
+        "min": 0.694671,
+        "max": 0.702675,
+        "mad": 0.000155
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.696824,
+        "min": 0.6922,
+        "max": 0.699922,
+        "mad": 0.002362
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 34.277344,
+        "min": 34.269531,
+        "max": 34.4375,
+        "mad": 0.007812
+      },
+      "stages": {},
+      "source": {
+        "files": 10,
+        "lines": 1664,
+        "procs": 81,
+        "structs": 6,
+        "bytes": 88385
+      },
+      "lines_per_second": {
+        "total": 2368.6
+      },
+      "executable_bytes": 593760,
+      "backend": "llvm"
+    },
+    "hashlife-acorn/run-build/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 3.973091,
+        "min": 3.969322,
+        "max": 4.051637,
+        "mad": 0.003769
+      },
+      "cpu": {
+        "n": 5,
+        "median": 3.139992,
+        "min": 3.132639,
+        "max": 3.210413,
+        "mad": 0.007353
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 55.648438,
+        "min": 55.601562,
+        "max": 55.675781,
+        "mad": 0.027344
+      },
+      "stages": {},
+      "source": {
+        "files": 10,
+        "lines": 1664,
+        "procs": 81,
+        "structs": 6,
+        "bytes": 88385
+      },
+      "lines_per_second": {
+        "total": 418.8
+      },
+      "executable_bytes": 621592,
+      "backend": "llvm"
+    },
+    "hashlife-acorn/run-build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 4.303435,
+        "min": 4.287917,
+        "max": 4.416051,
+        "mad": 0.010946
+      },
+      "cpu": {
+        "n": 5,
+        "median": 3.459248,
+        "min": 3.454715,
+        "max": 3.574514,
+        "mad": 0.004533
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 55.796875,
+        "min": 55.71875,
+        "max": 55.882812,
+        "mad": 0.035156
+      },
+      "stages": {},
+      "source": {
+        "files": 10,
+        "lines": 1664,
+        "procs": 81,
+        "structs": 6,
+        "bytes": 88385
+      },
+      "lines_per_second": {
+        "total": 386.7
+      },
+      "executable_bytes": 848968,
+      "backend": "cranelift"
+    },
+    "hashlife-acorn/run-optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 3.232672,
+        "min": 3.189025,
+        "max": 3.33626,
+        "mad": 0.043496
+      },
+      "cpu": {
+        "n": 5,
+        "median": 2.400272,
+        "min": 2.353594,
+        "max": 2.502501,
+        "mad": 0.043657
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 55.378906,
+        "min": 55.367188,
+        "max": 55.457031,
+        "mad": 0.011719
+      },
+      "stages": {},
+      "source": {
+        "files": 10,
+        "lines": 1664,
+        "procs": 81,
+        "structs": 6,
+        "bytes": 88385
+      },
+      "lines_per_second": {
+        "total": 514.7
+      },
+      "executable_bytes": 485160,
+      "backend": "llvm"
+    },
+    "jai-crypto-run/run-build/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.616057,
+        "min": 0.615741,
+        "max": 0.652084,
+        "mad": 0.000316
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.612032,
+        "min": 0.610317,
+        "max": 0.648009,
+        "mad": 0.001715
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 16.71875,
+        "min": 16.710938,
+        "max": 16.8125,
+        "mad": 0.007812
+      },
+      "stages": {},
+      "source": {
+        "files": 15,
+        "lines": 433,
+        "procs": 31,
+        "structs": 0,
+        "bytes": 22029
+      },
+      "lines_per_second": {
+        "total": 702.9
+      },
+      "executable_bytes": 432920,
+      "backend": "llvm"
+    },
+    "jai-crypto-run/run-build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.946702,
+        "min": 0.915762,
+        "max": 0.956413,
+        "mad": 0.009711
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.945084,
+        "min": 0.910061,
+        "max": 0.953273,
+        "mad": 0.008189
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 16.800781,
+        "min": 16.785156,
+        "max": 16.902344,
+        "mad": 0.011719
+      },
+      "stages": {},
+      "source": {
+        "files": 15,
+        "lines": 433,
+        "procs": 31,
+        "structs": 0,
+        "bytes": 22029
+      },
+      "lines_per_second": {
+        "total": 457.4
+      },
+      "executable_bytes": 607880,
+      "backend": "cranelift"
+    },
+    "jai-crypto-run/run-optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 0.142839,
+        "min": 0.142462,
+        "max": 0.143058,
+        "mad": 0.000219
+      },
+      "cpu": {
+        "n": 5,
+        "median": 0.139209,
+        "min": 0.138829,
+        "max": 0.139989,
+        "mad": 0.000196
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 16.582031,
+        "min": 16.546875,
+        "max": 16.664062,
+        "mad": 0.027344
+      },
+      "stages": {},
+      "source": {
+        "files": 15,
+        "lines": 433,
+        "procs": 31,
+        "structs": 0,
+        "bytes": 22029
+      },
+      "lines_per_second": {
+        "total": 3031.4
+      },
+      "executable_bytes": 375424,
+      "backend": "llvm"
+    },
+    "jai-xml-run/run-build/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 3.688638,
+        "min": 3.673916,
+        "max": 3.724898,
+        "mad": 0.005064
+      },
+      "cpu": {
+        "n": 5,
+        "median": 3.686222,
+        "min": 3.669926,
+        "max": 3.720021,
+        "mad": 0.008915
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 205.699219,
+        "min": 205.65625,
+        "max": 205.769531,
+        "mad": 0.042969
+      },
+      "stages": {},
+      "source": {
+        "files": 25,
+        "lines": 1440,
+        "procs": 87,
+        "structs": 13,
+        "bytes": 59364
+      },
+      "lines_per_second": {
+        "total": 390.4
+      },
+      "executable_bytes": 585664,
+      "backend": "llvm"
+    },
+    "jai-xml-run/run-build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 4.77726,
+        "min": 4.767676,
+        "max": 4.796584,
+        "mad": 0.004507
+      },
+      "cpu": {
+        "n": 5,
+        "median": 4.773414,
+        "min": 4.765016,
+        "max": 4.795239,
+        "mad": 0.005669
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 206.230469,
+        "min": 206.191406,
+        "max": 206.308594,
+        "mad": 0.039062
+      },
+      "stages": {},
+      "source": {
+        "files": 25,
+        "lines": 1440,
+        "procs": 87,
+        "structs": 13,
+        "bytes": 59364
+      },
+      "lines_per_second": {
+        "total": 301.4
+      },
+      "executable_bytes": 810536,
+      "backend": "cranelift"
+    },
+    "jai-xml-run/run-optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 1.381111,
+        "min": 1.378908,
+        "max": 1.386346,
+        "mad": 0.002203
+      },
+      "cpu": {
+        "n": 5,
+        "median": 1.376197,
+        "min": 1.375099,
+        "max": 1.384336,
+        "mad": 0.001098
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 204.894531,
+        "min": 204.832031,
+        "max": 204.945312,
         "mad": 0.046875
       },
       "stages": {},
       "source": {
-        "files": 2,
-        "lines": 9504,
-        "procs": 476,
-        "structs": 205,
-        "bytes": 325397
+        "files": 25,
+        "lines": 1440,
+        "procs": 87,
+        "structs": 13,
+        "bytes": 59364
       },
       "lines_per_second": {
-        "total": 1692307.7
+        "total": 1042.6
       },
-      "executable_bytes": 1719096
+      "executable_bytes": 455928,
+      "backend": "llvm"
     },
-    "gen-10k/run-optimized": {
+    "jaison-run/run-build/llvm": {
       "status": "ok",
       "wall": {
         "n": 5,
-        "median": 0.0056,
-        "min": 0.005514,
-        "max": 0.005722,
-        "mad": 8e-05
+        "median": 3.718278,
+        "min": 3.708041,
+        "max": 3.895154,
+        "mad": 0.010238
       },
       "cpu": {
         "n": 5,
-        "median": 0.000584,
-        "min": 0.000533,
-        "max": 0.000645,
-        "mad": 4.7e-05
+        "median": 3.714889,
+        "min": 3.705992,
+        "max": 3.891451,
+        "mad": 0.008897
       },
       "rss_mib": {
         "n": 5,
-        "median": 1.5,
-        "min": 1.476562,
-        "max": 1.539062,
-        "mad": 0.015625
+        "median": 935.480469,
+        "min": 935.421875,
+        "max": 935.53125,
+        "mad": 0.050781
       },
       "stages": {},
       "source": {
-        "files": 2,
-        "lines": 9504,
-        "procs": 476,
-        "structs": 205,
-        "bytes": 325397
+        "files": 13,
+        "lines": 1751,
+        "procs": 70,
+        "structs": 21,
+        "bytes": 89025
       },
       "lines_per_second": {
-        "total": 1697142.9
+        "total": 470.9
       },
-      "executable_bytes": 656216
+      "executable_bytes": 761464,
+      "backend": "llvm"
+    },
+    "jaison-run/run-build/cranelift": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 5.132821,
+        "min": 5.122273,
+        "max": 5.172765,
+        "mad": 0.005084
+      },
+      "cpu": {
+        "n": 5,
+        "median": 5.126557,
+        "min": 5.118821,
+        "max": 5.171201,
+        "mad": 0.002518
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 935.574219,
+        "min": 935.566406,
+        "max": 935.679688,
+        "mad": 0.007812
+      },
+      "stages": {},
+      "source": {
+        "files": 13,
+        "lines": 1751,
+        "procs": 70,
+        "structs": 21,
+        "bytes": 89025
+      },
+      "lines_per_second": {
+        "total": 341.1
+      },
+      "executable_bytes": 1045048,
+      "backend": "cranelift"
+    },
+    "jaison-run/run-optimized/llvm": {
+      "status": "ok",
+      "wall": {
+        "n": 5,
+        "median": 1.227878,
+        "min": 1.225925,
+        "max": 1.238218,
+        "mad": 0.001953
+      },
+      "cpu": {
+        "n": 5,
+        "median": 1.224671,
+        "min": 1.221663,
+        "max": 1.234689,
+        "mad": 0.003008
+      },
+      "rss_mib": {
+        "n": 5,
+        "median": 935.148438,
+        "min": 935.105469,
+        "max": 935.261719,
+        "mad": 0.039062
+      },
+      "stages": {},
+      "source": {
+        "files": 13,
+        "lines": 1751,
+        "procs": 70,
+        "structs": 21,
+        "bytes": 89025
+      },
+      "lines_per_second": {
+        "total": 1426.0
+      },
+      "executable_bytes": 644232,
+      "backend": "llvm"
     }
+  },
+  "fallbacks": {
+    "jails/build/cranelift": "llvm"
   }
 }
