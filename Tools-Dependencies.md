@@ -1,0 +1,266 @@
+# Dependencies (`jacket dep`)
+
+`jacket dep` manages the modules your project uses as git submodules under `modules/`. Each one is pinned in `jacket.toml`, with version ranges, version schemes and a release-age policy. The submodule's commit (its gitlink) is the lock, so there is no lockfile.
+
+## Using dependencies
+
+Add a dependency with a repository and, optionally, a version:
+
+```sh
+jacket dep add someone/library          # pin the newest stable version
+jacket dep add someone/library@^1.2     # pin the newest version in a range
+jacket dep list                         # what is pinned, and what is newer
+jacket dep update                       # move to the newest version the range allows
+jacket dep sync                         # after a fresh clone: check out every pin
+jacket dep check                        # in CI: confirm everything agrees
+```
+
+Commit the changes to `jacket.toml`, `.gitmodules` and the submodules yourself. `dep` never commits.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `jacket dep add <spec> [--name N] [--module P] [--scheme S] [--tag-prefix T] [--min-release-age AGE]` | Adds a submodule and an entry. `<spec>` is `user/repo`, a host path or a URL, with an optional `@<version-or-range>`, `@<tag>` or `@<rev>`. See below for how the version is chosen. |
+| `jacket dep remove <name>` | Deinits the submodule and removes its folder and entry. |
+| `jacket dep list [--all-tags] [--offline]` | Shows each dependency: name, asked-for version, resolved tag and commit, path, and the newer version the range allows. Then it shows a line per requirement in a dependency's own `[dependencies]`; see [Shared dependencies](#shared-dependencies-dedupe) for how those read with dedupe on. |
+| `jacket dep update [name] [--to <tag>] [--min-release-age AGE]` | Moves the submodule and the entry to the newest version the range and policy allow. |
+| `jacket dep sync` | Checks out every pinned commit, like `git submodule update --init` for the managed submodules. Use it on a fresh clone. |
+| `jacket dep check [--offline]` | For CI. Checks that `jacket.toml` and the gitlinks agree, that every tag still points at its pinned commit (here and on the remote), and that every submodule is initialised. |
+| `jacket dep init [--reseed]` | Adopts existing submodules under the module folders into `[dependencies]`, and writes `[resolver] seed`. |
+
+Details for each command:
+
+- **`add` and the version.** With no version, `add` pins the newest stable one and records `version = "^X.Y.Z"`. Calendar and integer schemes record `tag` instead. A full version (`@1.2.3`) names that version's tag. A partial one (`@1.2`) or one with an operator is a range.
+- **`add --min-release-age AGE`** records that `min-release-age` on the entry. `--min-release-age 0` adds an untagged repository under an active policy.
+- **`list`** asks each remote for its tags to find the newer version. `--offline` skips that. `--all-tags` names the remote tags that are not versions.
+- **`update --to`** names a version. If the policy refuses it, you get an error with the override note, not a skipped update.
+- **`update --min-release-age`** needs a name. The value is recorded on that entry, also when the dependency stays where it is, whether up to date or held back by the policy (`recorded min-release-age = 5d on lib`).
+- **`check`** asks the remote for its tags, never a forge API. `--offline` skips the remote.
+
+A build that finds a managed submodule uninitialised fails with the note `run jacket dep sync`.
+
+### Adopting existing submodules (`dep init`)
+
+`dep init` scans the module folders a compile would search: `<main_dir>/modules` and `[project] import-path`.
+
+- **Submodules** become entries. The pin is the tag that points at the checked-out commit (the highest semver one if several do), else the commit itself.
+- **Vendored copies** (folders with no remote) are listed as "vendored, not managed" and left alone. `jacket dep add <spec> --name <folder>` replaces one with a pinned submodule from a source you name.
+- **The policy applies.** An adopted version that is too new, or whose age can't be checked, is listed with the override note.
+
+## What `dep` guarantees
+
+- **Builds never touch the network.** `dep add`, `update` and `init` fetch, and only when you run them. `dep check` also asks each remote for its tags (to find moved ones) unless you pass `--offline`. Builds use the pinned commits. An uninitialised submodule is an error, never a fetch.
+- **Nothing is committed for you.** `dep` edits `jacket.toml` and the submodules. You commit them.
+- **Nothing is accepted quietly.** A version that fails the policy, or whose age can't be checked, is an error with a note giving the override. This holds even when you named the version.
+- **A dependency's `jacket.toml` is data.** `dep` reads its `[package]` and `[dependencies]` tables and nothing else. A dependency can never change how the program that uses it builds. A dependency's `jacket.toml` that cannot be read or parsed, or that has an unknown key in `[package]`, is an error naming the file. A dependency with no `jacket.toml` adds nothing.
+- **A relative local path is read from one place.** `jacket dep add ../lib` records the absolute path, so every command reaches the same repository.
+
+### Git and authentication
+
+Git does the authentication. `dep` runs the `git` on `PATH`, so SSH keys and credential helpers work as they do for any submodule. Git never prompts on the terminal.
+
+- Before any change, `dep` checks that `git` is installed. If not, it prints the install command for the system's package manager. It also checks that the project is a git repository, and says to run `git init` if not.
+- When a release-age policy applies and the command is not offline, `dep` checks for `curl` first, with the same install note.
+- A remote that cannot be read is reported with its address and a next step, as unreachable or as refused.
+- Git runs with the repository-locating variables (`GIT_DIR` and the like) cleared, so `dep` works from a git hook.
+- Git runs with `ssh -o BatchMode=yes`, unless `GIT_SSH_COMMAND`, `GIT_SSH` or `core.sshCommand` names a command.
+
+### Failed steps are undone
+
+Every command takes a snapshot of `jacket.toml` and the submodule commits first. When a step fails, including sharing and nested checkouts, `dep` removes copies it added, adds back ones it removed, and moves back ones it moved.
+
+- `add` removes the submodule, its clone and its `.gitmodules` entry, and restores `jacket.toml`, when a step after the clone fails. It prints `added` only after the dependencies are shared.
+- `update` asks every remote and picks every version before changing anything. If a later dependency fails, it moves the ones already changed back to their old commits and `jacket.toml` back to its old text.
+- `remove` restores the entry and the checkout if the submodule cannot be removed.
+- When an undo itself fails, the error says what is left and which commands clear it.
+- A copy being replaced with `--name` is removed only after the remote and the release-age policy have been checked.
+
+## jacket.toml
+
+```toml
+[dependencies]
+library  = { git = "github.com/someone/library", version = "^1.2" }   # path: modules/library
+sdl_ext = { git = "https://codeberg.org/x/sdl_ext", rev = "3f9c2a1" }   # no tags: pinned by commit
+utf8    = { git = "github.com/x/utf8", tag = "v0.4.1", min-release-age = "0" }   # policy waived for this one
+
+[resolver]
+min-release-age = "3d"
+release-age-jitter = "2d"
+seed = "k3v9q2xh"        # random, written by `dep init` or the first `dep add`; commit it
+dedupe = true            # default; false nests a private copy in each package. See Shared dependencies
+
+[package]                # this project can be a dependency of others
+name = "my_lib"          # the import name; default: the repo name
+version = "1.2.0"        # optional; `dep add` warns when it differs from the tag
+module = "src/My_Lib"    # the folder holding module.jai; default: the repo root
+jacket-version = ">=0.40"
+platforms = ["macos", "linux", "windows"]
+```
+
+Each entry in `[dependencies]` takes these keys:
+
+- `git`: `user/repo` means GitHub. A host path (`codeberg.org/x/y`) means HTTPS. A full URL or `git@...` is used as written.
+- `version`, `tag` or `rev`: give exactly one per entry. `version` is a range. The submodule's commit is what builds. `jacket.toml` records what was asked for.
+- `path`: defaults to `modules/<name>`. That folder is already searched, so builds need no new setting.
+- `scheme` and `tag-prefix`: see [Versions](#versions).
+- `min-release-age`: see [Release-age policy](#release-age-policy).
+
+Whenever `[dependencies]` has entries, `jacket` adds the folder that holds each dependency to the program's `-import_dir`s. That folder is `modules` next to `jacket.toml`, or the parent of an entry's `path`. A project whose `entry` is in a subfolder (`src/main.jai`) therefore finds them. The compiler alone searches only `modules` beside the main file.
+
+A module that sits below its repository's root (`module = "modules/Inner"`) is imported by its folder's name, so `jacket` adds that folder's parent to the `-import_dir`s too.
+
+## Versions
+
+Tags come from the remote's ref listing (the `git ls-remote --tags` data). This works on every host with no API.
+
+| Scheme | Tags | Notes |
+| --- | --- | --- |
+| `semver` (default) | `1.2.3`, `v1.2.3`, `1.2.3-rc.1` | Prereleases only when the range names one. Two-part tags (`0.8`, `v2.1`) read as `0.8.0`, `2.1.0`. |
+| `calendar` | `2024.05.01`, `2024.5`, `24.05` | Compared field by field. |
+| `integer` | `42`, `r42`, `v42` | One number. |
+
+- `tag-prefix = "alpha-"` strips a fixed prefix first, for forms like `alpha-0.0.1` and `version-1.0`.
+- Version ranges are `^1.2`, `~1.2.3`, `>=1.0, <2.0`, `=1.4.0` and `*`. Calendar and integer schemes take only the comparison forms.
+- With no usable tags, `add` pins the default branch's commit by `rev`, and `update` moves to its newest commit. Most repositories in the project corpus have no usable tags.
+- Tags that don't parse under the scheme are skipped. `dep list --all-tags` shows them.
+
+## Release-age policy
+
+The policy keeps you from taking a release the moment it appears. A version must have been published for some time before `dep` accepts it.
+
+- `min-release-age`: a version must have been published at least this long ago. The default is `2w`. `0` turns the policy off.
+- `release-age-jitter`: adds a per-version offset in `[0, jitter]` to the wait. The default is `3d`. It applies only while `min-release-age` is above `0`. With `0`, from the resolver or the entry, the policy is off and a written jitter is ignored.
+- An entry's `min-release-age` replaces the resolver's. `"0"` on an entry waives the policy and the jitter for it. `add` and `update` write it with `--min-release-age`.
+
+When a range's newest version is too new and an older one is taken, `add` and `update` print a note naming the newer one and its age:
+
+```text
+note: library v1.3.0 is newer but not used: it was published 20 hours ago; min-release-age is 3d
+```
+
+The policy applies to every version, named or not:
+
+```
+$ jacket dep add someone/library@v1.3.0
+error: library v1.3.0 was published 20 hours ago; min-release-age is 3d
+note: to accept it, pass `--min-release-age 0`, which records this on its entry:
+      library = { git = "github.com/someone/library", tag = "v1.3.0", min-release-age = "0" }
+```
+
+On a host without recorded times, the error says the age can't be checked, with the same note. `dep init` and the sharing step have no such flag, so they print the note as an edit to the entry.
+
+A commit (`rev`) has no release, so under an active policy it needs `min-release-age = "0"` on its entry. `dep init` adopts what it finds. For each version that fails the policy, it prints the same error as a warning.
+
+### Where publish times come from
+
+Publish times come only from a forge's records: the releases of GitHub (`github.com`), GitLab (`gitlab.com`) and Codeberg (`codeberg.org`). A tag with no release has no recorded time. Commit and tagger dates are never used, because whoever made the commit wrote them.
+
+- Publish times are cached permanently in jacket's user cache, keyed by host, repo, tag and commit. A moved tag misses the cache.
+- Candidates are checked newest first, stopping at the first old-enough one.
+- Release lists use conditional requests (`ETag`). GitHub's "not modified" answers don't count against its rate limit.
+- On GitHub with `GITHUB_TOKEN` set, `update` asks for the release lists of every dependency that has no cached list in one GraphQL query. Cached lists are revalidated with their `ETag` instead, which costs no rate limit when nothing changed.
+- A list is fetched at most once per run.
+- `GITHUB_TOKEN` and `GITLAB_TOKEN`, when set, go only to that forge's API host. Codeberg and other Gitea or Forgejo hosts are read without a token.
+- A rate-limited answer is an error that names the token to set.
+
+### How the jitter is worked out
+
+The offset is the first 8 bytes of SHA-256 over `seed`, package name and version tag (each followed by a zero byte), modulo the jitter in seconds plus one. The same project, package and version give the same offset on every machine. A different `seed` gives a different offset, so a compromised release reaches projects in stages.
+
+Without a `seed`, the hash uses an empty seed, so every such project gets the same offsets. The first `add` and `jacket dep init` choose the seed before they work out any wait, and write it with their changes. The waits they print are therefore the ones later commands show.
+
+A command that fails changes nothing, with one exception. An `add` refused for a version's age keeps the seed, because the error prints a wait worked out with it and a later command must print the same one. A random seed cannot be recomputed, so it is written. Any other failure leaves no seed.
+
+## Moved tags
+
+A tag can be pushed again to a different commit. `dep check` and `dep update` compare each pinned tag's commit on the remote with the gitlink. They fail when the two differ, naming the tag, both commits and the dependency.
+
+## A dependency's `jacket.toml`
+
+`dep` reads only `[package]` and `[dependencies]` from a dependency. Everything else (`[target]`, `[lint]`, `[fmt]`, `[experimental]`, runners) belongs to whoever builds the program and is never read from a dependency.
+
+**Where the module is.**
+
+- `[package] module` (or `--module`) says which folder holds `module.jai`. Without it, `dep add` uses the repository root, else the only `modules/<Name>/`, else fails and asks for `--module`. A module that isn't at the root is recorded as the entry's `module`.
+- A module is imported by its folder's name. For a root module that is the submodule folder, so when `--name` is absent, `dep add` names the folder after `[package] name`. For a module in a subfolder, `[package] name` must equal that folder's name or `add` fails.
+- `dep add` refuses to replace an existing non-submodule folder unless you give `--name`.
+
+**Checks at `add` and `update`.**
+
+- `version` is compared with the tag. A mismatch is a warning.
+- `platforms` not listing this OS is a warning.
+- `jacket-version` is checked. A failing `add` removes the checkout. A failing `update` moves back to the old commit.
+
+**Requirements.** `[dependencies]` gives the package's requirements as ranges. Without dedupe, `dep list` prints a `<dep> needs <name> <range>: pinned at <tag>` line for each, and says when the nested pin doesn't satisfy it.
+
+**Import paths.** `[package] import-path` applies only to that package's files. A file inside package P resolves `#import` in this order:
+
+1. `modules/` next to the file.
+2. P's own import paths.
+3. The program's roots: `<main_dir>/modules`, its import paths and the stdlib.
+
+So a dependency can't replace `Basic` or any other module for the rest of the program. Its `[package] import-path` and `module` must be folders inside it: an absolute path or one with a `..` part is an error naming its `jacket.toml`. `jacket build`, `check`, `run`, `test` and `lint` pass each dependency's folders as `-package_import_dir <dependency folder>=<folder>`. The language server applies the same ones.
+
+## Shared dependencies (`dedupe`)
+
+Sharing is on by default. Set `[resolver] dedupe = false` to turn it off.
+
+**With dedupe off,** each dependency's own dependencies are fetched recursively as its own submodules. A library's files find their copy through `modules/` next to them, which the module search already tries first. Each copy is a separate module instance, so two copies have distinct types, and errors name each instance.
+
+**With dedupe on,** after `add`, `update` and `remove`, the `[dependencies]` of every checked-out package are solved together with the project's entries. There is one copy per group of compatible versions, as Cargo does. The nested submodules these replace are never checked out, and `dep sync` skips them too.
+
+### Groups and copies
+
+- A group is the major version (`1`), or `0.<minor>` below 1.0.
+- Each requirer joins the group of the newest version it admits. A range that spans groups joins the one other requirers need.
+- Within a group, the copy is the newest version that every member admits and the release-age policy accepts.
+- The project's own entry, if it has one, is the primary group and stays at its pin. Otherwise the group with the most requirers is primary.
+- The primary copy is an entry with `shared = true` at `modules/<name>`. Every other group is an entry `"<name>@<group>"` with `shared = true` and `path = "modules/.versions/<name>@<group>/<name>"`.
+
+### Which copy a file imports
+
+- A package whose range the primary copy doesn't admit is sent to the copy that does, with `-package_import_dir <package folder>=modules/.versions/<name>@<group>`.
+- A package's other files, and the project's, import the primary copy.
+- Two groups are two module instances, so their types differ. A type from `foo 2.x` can't be passed to code built against `foo 1.x`.
+- There is no lockfile. The routing is derived from each entry's recorded `tag` and the ranges in each package's own `[dependencies]`. `jacket`, `jailint` and `jailsp` all derive it the same way, so a file resolves an import the same way in a build and in the editor.
+
+### Keeping and removing shared copies
+
+- Entries you wrote keep their pin. A requirer whose only admitted versions are in the pin's group but not the pin fails, naming the package and the pin.
+- A shared copy stays while it fits its requirers. Plain `dep update` moves each to the newest version its group admits.
+- You can't remove or update a shared entry by name. A copy goes with the last package that needs it.
+- A package that keeps a plain copy of a module in the folder where its submodule would be can't share it. `add` warns.
+
+### Listing and conflicts
+
+- `dep list` marks shared entries `(shared)`. It prints the copy each requirer uses, in the order routing tries them: `logger needs vec_math ^1.0: shared vec_math v1.1.0`, or for another group `app needs vec_math ^2.0: vec_math@2 v2.0.0`.
+- A requirement that no copy meets is printed to stderr as `error: vec_math is at v1.1.0, but logger needs ^2.0`, as `dep check` prints it. `dep list` then exits 1, and `dep check` fails.
+- Requirers whose ranges fall in one group but share no version, or that name different repositories, `scheme` or `tag-prefix`, are a conflict. The error names each requirer. A failing `dep add` removes the package and any copies only it needed.
+
+### What the sharing tests show
+
+`crates/jacket/tests/dep_dedupe.rs` generates packages at several versions and compiles each shape with dedupe on and off:
+
+- **Diamond with a type in a public API.** Off: two copies of the type and a compile error (`argument of type Handle does not match parameter type Handle`). On: one copy and a clean build.
+- **Packages needing `1.x` and `2.x` of one module.** On: a copy per group, and each package builds against its own.
+- **A file in a package's subfolder importing a nested module.** Off: `module not found`, because there is no `modules/` next to it. On: it finds the shared copy.
+- **Different `#module_parameters` per requirer.** One copy of the files, two module instances, and the same type error on and off.
+- **A chain, a deep chain with a diamond, and a cycle of packages.** One copy per name, settled in a few rounds.
+- **Disagreeing schemes, a pinned entry the requirer rejects, and a moved shared tag.** Each is an error naming the packages.
+- **A fresh clone.** `dep sync` checks out the shared copies and leaves the nested ones empty.
+
+## Settings and environment variables
+
+- `[dependencies]`, `[resolver]` and `[package]` in `jacket.toml`, described above.
+- `GITHUB_TOKEN`, `GITLAB_TOKEN`: sent only to their own forge's API host.
+- `JACKET_FORGE_API`: replaces the forge API base URL, for tests.
+- The release-time cache is `dep-release-times.json` under `jacket/` in the user cache folder (`XDG_CACHE_HOME`, `~/Library/Caches` or `LOCALAPPDATA`).
+
+## What it needs
+
+`git` on `PATH`. `curl` on `PATH` for the forge APIs. Related: [jacket](Tools-jacket), [module search order](https://github.com/matteopolak/jacket/blob/main/docs/compiler/project.md#module-search-order), [toolchain discovery](https://github.com/matteopolak/jacket/blob/main/docs/native/toolchain-discovery.md).
+
+---
+
+Generated from [`docs/tools/dependencies.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/dependencies.md). Fix the source, not this page.

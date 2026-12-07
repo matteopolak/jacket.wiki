@@ -1,0 +1,86 @@
+What the Jai language and its compiler do, one page per topic. Every paragraph ends with the public sources it comes from.
+
+## Sections
+
+- [Lexical structure](Language-Lexical-structure): Tokens, literals, comments, identifiers, keywords and statement terminators.
+- [Variable declarations](Language-Variable-declarations): Variable declarations, compound declarations, order and globals.
+- [Constants](Language-Constants): Constant declarations, compile-time constants and `#is_constant`.
+- [Initialization](Language-Initialization): Default initialization, initializers, `---` and zero values.
+- [Scopes and identifiers](Language-Scopes-and-identifiers): Scopes, file and global scope, identifier lookup, shadowing and export.
+- [Scope export and visibility](Language-Scope-export-and-visibility): Exporting declarations from a scope and what is visible where.
+- [Types](Language-Types): Built-in and user-defined types: integers, floats, bool, `any`, optional, aliases and `size_of`.
+- [Pointers](Language-Pointers): Pointers, dereferencing, relative pointers and null.
+- [Arrays and slices](Language-Arrays-and-slices): Fixed, resizable and dynamic arrays, slices, bucket arrays and bounds checking.
+- [Strings](Language-Strings): The `string` type: data, comparison and conversion.
+- [Casts and conversions](Language-Casts-and-conversions): Explicit casts, `xx`, implicit conversions and numeric conversions.
+- [Type inference](Language-Type-inference): How the compiler infers the type of a declaration or expression.
+- [Type information and reflection](Language-Type-information-and-reflection): `Type_Info`, `type_of`, runtime type information and reflection.
+- [Operators and expressions](Language-Operators-and-expressions): Operators, precedence and the conditional expression `ifx`.
+- [Comparison and assignment](Language-Comparison-and-assignment): Comparison, equality and assignment operators.
+- [Bitwise operators and shifts](Language-Bitwise-operators-and-shifts): Bitwise operators, shifts and swizzling.
+- [Operator overloading](Language-Operator-overloading): Defining operators for your own types.
+- [Structs](Language-Structs): Struct declarations, members, nesting, pointers to structs and comparison.
+- [Struct members and access](Language-Struct-members-and-access): Members, fields, member access and dereferencing struct pointers.
+- [Struct literals and initialization](Language-Struct-literals-and-initialization): Struct and array literals, initializers and default values.
+- [Struct layout and data layout](Language-Struct-layout-and-data-layout): Alignment, padding, packing, size, placement, SOA and bitfields.
+- [Enums](Language-Enums): Enum declarations, values, flags and `is_set`.
+- [Unions and tagged unions](Language-Unions-and-tagged-unions): Union and tagged-union declarations and use.
+- [Constructors and destructors](Language-Constructors-and-destructors): Struct constructors and destructors and when they run.
+- [Procedures](Language-Procedures): Procedure declarations, types, calls, inlining and notes.
+- [Procedure calls](Language-Procedure-calls): Calling procedures: call syntax, resolution and evaluation.
+- [Procedure declarations and bodies](Language-Procedure-declarations-and-bodies): Declaring procedures: headers, bodies, signatures and notes.
+- [Compile-time procedures](Language-Compile-time-procedures): Procedures that run at compile time and compiler-provided procedures.
+- [Procedure types and values](Language-Procedure-types-and-values): Procedure types, pointers and values.
+- [The program entry point](Language-The-program-entry-point): `main` and how the compiler picks the entry point.
+- [Inlining](Language-Inlining): `inline` procedures and calls.
+- [Variadic arguments](Language-Variadic-arguments): Variadic parameters, spreading arrays into arguments and `..`.
+- [Default, named and optional arguments](Language-Default-named-and-optional-arguments): Default values, named arguments and optional arguments.
+- [Parameters and arguments](Language-Parameters-and-arguments): Parameters, default and named arguments, varargs and how arguments are passed.
+- [Return values](Language-Return-values): Return values, multiple returns, named returns and `#must`.
+- [Lambdas and nested procedures](Language-Lambdas-and-nested-procedures): Anonymous procedures, quick lambdas, nested and local procedures and captures.
+- [Foreign procedures and C calls](Language-Foreign-procedures-and-C-calls): `#foreign` procedures, `#c_call` and calling conventions.
+- [Polymorphic types and variables](Language-Polymorphic-types-and-variables): Polymorphic type parameters, `$` variables, autopoly and size polymorphism.
+- [Polymorphic parameters](Language-Polymorphic-parameters): `$` parameters, polymorphic arguments and return types of polymorphic procedures.
+- [Polymorphic functions](Language-Polymorphic-functions): Declaring and calling polymorphic functions and routines.
+- [Polymorphic procedures](Language-Polymorphic-procedures): Polymorphic procedures: `$` parameters, polymorphic types and values, return types.
+- [Polymorphic structs](Language-Polymorphic-structs): Structs with `$` parameters and how they are instantiated.
+- [How polymorphic calls are matched](Language-How-polymorphic-calls-are-matched): How a polymorphic call is matched, instantiated, shared and reused.
+- [#modify](Language-modify): The `#modify` directive on procedures and structs.
+- [Baking arguments](Language-Baking-arguments): `#bake_arguments`, `#bake_values` and baked constants.
+- [Procedure overloading](Language-Procedure-overloading): Overloaded procedures, overload sets and how a call picks one.
+- [Macros](Language-Macros): Macros and `#expand`: declarations, parameters, arguments and return.
+- [Macro declarations, parameters and calls](Language-Macro-declarations-parameters-and-calls): Declaring a macro, its parameters and arguments, calls and return.
+- [Macro expansion and scope](Language-Macro-expansion-and-scope): How a macro call is expanded, where its names resolve and what it can see or export.
+- [Scope values and #scope_* directives](Language-Scope-values-and-scope_-directives): The `Scope` type, `#scope_caller`, `#scope_bind`, `#scope_make`, `#insert,scope` and member lookup on a scope value.
+- [Backticks](Language-Backticks): The backtick in macros, which names or acts in the caller's scope.
+- [Code values and #code](Language-Code-values-and-code): `#code` values, code parameters, `code_of` and inserting code into a macro.
+- [or_else and or_return](Language-or_else-and-or_return): The `or_else` and `or_return` macros for handling failure values.
+- [Control flow](Language-Control-flow): `if`, `ifx`, `switch`, `while`, `goto`, `break`, `continue` and `assert`.
+- [for loops and for_expansion](Language-for-loops-and-for_expansion): The `for` statement over ranges, arrays and custom iterators, and the `for_expansion` macros that define how a type is iterated.
+- [for_expansion and iterator macros](Language-for_expansion-and-iterator-macros): `for_expansion` macros, iterator names and loop controls.
+- [defer](Language-defer): The `defer` statement and when deferred code runs.
+- [using](Language-using): The `using` keyword on declarations, parameters, struct members and imports.
+- [Errors and diagnostics](Language-Errors-and-diagnostics): What the compiler reports as an error, how programs report errors, and the error-return idiom.
+- [The context](Language-The-context): The implicit `context`, `push_context` and `#add_context`.
+- [Allocators and temporary storage](Language-Allocators-and-temporary-storage): Allocators, `new`, `alloc`, heap and temporary storage.
+- [Directives and notes](Language-Directives-and-notes): Other `#` directives and `@` notes.
+- [#run](Language-run): The `#run` directive and `#run_and_insert`.
+- [#insert and body text](Language-insert-and-body-text): `#insert`, `#body_text` and here strings.
+- [Static if](Language-Static-if): Compile-time `#if`.
+- [Imports, loads and file scopes](Language-Imports-loads-and-file-scopes): `#import`, `#load`, module lookup and the file, module and export scopes.
+- [Compile-time execution](Language-Compile-time-execution): Running code at compile time: what can run, what it can touch and what it returns.
+- [The metaprogram](Language-The-metaprogram): Metaprograms, plugins, the `Compiler` module interface and test runners.
+- [Compilation model and the default metaprogram](Language-Compilation-model-and-the-default-metaprogram): Compilation order, units, phases and the default metaprogram.
+- [The Compiler module interface](Language-The-Compiler-module-interface): Procedures and types of the `Compiler` module available to a metaprogram.
+- [Plugins and test runners](Language-Plugins-and-test-runners): Metaprogram plugins and test runners.
+- [The compiler message loop](Language-The-compiler-message-loop): `compiler_wait_for_message`, message kinds and intercepting a build.
+- [Workspaces](Language-Workspaces): Creating, configuring and compiling workspaces.
+- [Syntax trees and code nodes](Language-Syntax-trees-and-code-nodes): The `Code_*` node types, getting nodes and modifying syntax trees.
+- [Intrinsics, atomics and assembly](Language-Intrinsics-atomics-and-assembly): Compiler intrinsics, atomic operations, SIMD and inline `#asm`.
+- [Linking and libraries](Language-Linking-and-libraries): Linking, static and dynamic libraries and the C runtime.
+- [The build system](Language-The-build-system): Build options, targets, cross-compilation, linking, output files and compiler command-line options.
+- [Targets and platforms](Language-Targets-and-platforms): Targets, cross-compilation and platform selection.
+
+---
+
+Generated from [`docs/language/index.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/index.md). Fix the source, not this page.

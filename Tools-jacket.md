@@ -1,0 +1,209 @@
+`jacket` is the front door to the toolchain. It runs `jaic`, `jailint`, `jaifmt` and `jailsp`, and it reads `jacket.toml`, the one project config file they share.
+
+## A drop-in for the tools
+
+`jacket build <args>` runs `jaic <args>`. Arguments are forwarded byte for byte, single-dash Jai flags included.
+
+```sh
+jacket new app                  # create a project
+jacket build main.jai -o        # jaic main.jai -o
+jacket build --release          # jaic <entry> -O2 -no_runtime_checks (the release profile)
+jacket check                    # jaic -check <entry>
+jacket run -- --port 8080       # build <entry>, then run it with --port 8080
+jacket test                     # jacket test (see jacket-test.md)
+jacket lint --fix src           # jailint --fix src
+jacket fmt --check              # jaifmt --check on the project's files
+jacket doc                      # API reference site (see jacket-doc.md)
+jacket explain type-mismatch    # what a diagnostic code means
+jacket clean --dry-run          # what the output folder holds (see output-folder.md)
+jacket migrate                  # rewrite old Jai code (prints the diff; --apply writes)
+jacket debugger                 # how to load the debugger visualizers (see debugger-visualizers.md)
+jacket upgrade                  # install the latest release
+```
+
+Inside a project, `jacket` adds the project's settings to the command:
+
+- With no `.jai` file named, it passes the entry file first. The entry is `[project] entry`, else the first of `build.jai`, `first.jai`, `main.jai`, `src/main.jai`, `module.jai`.
+- `[project] import_path` becomes `-import_dir`, before your own flags.
+- `[experimental]` settings become the matching jaic flags, unless you passed them yourself.
+- The [build profile](Tools-Build-profiles) becomes jaic flags. Choose it with `--profile NAME` or `--release`; the default is `debug`. Each setting applies unless you passed a flag that chooses it. `--print-profile` prints the profile instead of building.
+- `jacket fmt` with no path formats the whole project.
+- `build` and `run` write into the [output folder](Tools-Output-folder). The executable goes to `target/out/<platform>/<profile>/` and object files go to `target/cache/build/<key>/`. Arguments that place the output (`-output_path`, `-exe dir/name`) keep it where they say.
+
+`run` is `jaic <args>` followed by starting the executable. Arguments after `--` go to the program. With `-interp`, `jaic` runs the program itself.
+
+Tools are found next to the `jacket` executable (symlinks followed), else on `PATH`.
+
+## Commands
+
+- `build`, `check`, `run`, `lint`, `fmt` and `lsp` run the tool of the same name.
+- `test`, `bench`, `doc` and `migrate` are [jacket test](Tools-jacket-test), [jacket bench](Tools-jacket-bench), [jacket doc](Tools-jacket-doc) and [jacket migrate](Tools-jacket-migrate).
+- `dep` manages [git dependencies](Tools-Dependencies).
+- `new`, `init`, `config`, `toolchain`, `clean` ([output folder](Tools-Output-folder#jacket-clean)), `explain`, `version` and `upgrade` belong to `jacket` and use `--long` flags.
+- `jacket jaic|jailint|jailsp|jaifmt <args>` runs that tool verbatim.
+- Any other command runs `jacket-<command>` from `PATH`.
+
+Every flag is in the [tools reference](Tools-Command-line-reference).
+
+`jacket explain` prints what a diagnostic code means; see [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/compiler/diagnostics.md). `build`, `check` and `run` show jaic's [build status](Tools-jaic-command-line#output). `jacket run` adds a `Toolchain` line before compiling and a `Running` line after.
+
+`jacket run` and `jacket test` start the executable that jaic reports writing through `JAIC_REPORT_EXE`. A metaprogram can rename that executable. A build that reports none fails with `jaic did not report the executable it wrote`.
+
+### Targets
+
+`jacket build|check|run --target NAME` (also `-target NAME`) builds for a named target. `NAME` is a `[target.NAME]` table of `jacket.toml` or a built-in board. An LLVM triple still goes to jaic unchanged.
+
+```toml
+[target.pico]
+triple = "thumbv6m-none-eabi"
+runner = "flash {exe}"          # `{exe}` is the built program; `jacket run` starts this instead
+
+[target.dev]
+board = "Qemu_Virt_Aarch64"     # builds with Extensions/Embedded/Boards/<board> as a plugin
+```
+
+To see what is available, run `jacket toolchain`. It lists every name with its triple, its board, and the linker, libraries and runner this machine has for it. `jacket toolchain check [--tool NAME]... [TARGET]...` exits non-zero and says how to get what is missing. An unknown name fails and suggests the nearest one (`unknown target `pic`; did you mean `pico`?`).
+
+A board adds `+Extensions/Embedded/Boards/<board>` to jaic's command line, so the board's `configure` sets the OS, CPU, triple and linker script. Each board module states its triple and runner as the string constants `triple` and `runner`.
+
+Built-in boards carry a runner (QEMU for `Qemu_Virt_Aarch64`). A table of the same name replaces it.
+
+- `jacket run --target NAME` builds, then starts the runner. It refuses program arguments.
+- `jacket test --target NAME` builds the tests for the target and runs each through the runner. On a board it adds the plugin option `tests`, which exports the reset function that runs the tests ([tests on a board](Tools-jacket-test#tests-on-a-board)).
+
+In a runner, two placeholders are available:
+
+- `{exe}` is the program. When it is absent, the program is put after the runner's words.
+- `{args}` is the test arguments as one word, for an emulator that takes them through an option (`-append {args}`). Without `{args}`, the arguments follow the program.
+
+## Output style
+
+Status goes to standard error. Each line starts with a verb right-aligned in 12 columns and coloured by what the line says. `error:` is bold red, `warning:` is bold yellow, and `help:` and `note:` are green and cyan.
+
+| Kind | Colour | Verbs |
+| --- | --- | --- |
+| `Verb::Progress` | bold green | `Creating`, `Created`, `Compiling`, `Checking`, `Finished`, `Saved` |
+| `Verb::Info` | bold cyan | `Toolchain`, `Backend`, `Linker`, `Sysroot` |
+| `Verb::Run` | bold magenta | `Running` |
+| `Verb::Hint` | cyan | `Next` (the verb only; the text stays plain) |
+
+`jacket build` and `jacket run` print a `Toolchain` line before compiling. It shows jaic's version, the profile and the target. jaic prints a `Backend` line once it has chosen the code generator. `--quiet` hides both.
+
+```text
+   Toolchain jaic 0.42.0, debug profile, aarch64-apple-darwin
+   Compiling demo (build.jai)
+     Backend cranelift 0.134.4
+    Finished debug [unoptimized] in 0.21s
+```
+
+A build that Cranelift cannot write goes to LLVM, shown as `Backend llvm 23.1.6 (fallback: Cranelift does not support ...)`. See [Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/native/cranelift-backend.md).
+
+```text
+    Creating program `hello`
+     Created jacket.toml, build.jai, main.jai
+        Next cd hello && jacket run
+```
+
+Colour is on for a terminal and off for `NO_COLOR`, `TERM=dumb` and pipes. `FORCE_COLOR` forces it on. The text is the same either way. Data stays on standard output, uncoloured: `--format json`, `--print-*`, `jacket version` and `jacket upgrade --check`.
+
+## Upgrading
+
+`jacket upgrade` installs the latest GitHub release over the installation that holds the running `jacket`. That is the whole folder, `stdlib/` and `native-libs/` included.
+
+```sh
+jacket upgrade                  # latest release; asks first on a terminal
+jacket upgrade --check          # only report whether an update exists
+jacket upgrade --version 0.20.0 # a specific release, newer or older
+jacket upgrade --yes            # no prompt
+```
+
+- The install must hold `jaic` and `stdlib/`, so a `cargo build` binary is refused. Homebrew, Nix and the VS Code extension's download folder are refused too, with the command that does own the update.
+- The archive is downloaded with `curl` and unpacked with `tar`, so `HTTPS_PROXY` and system certificates work. It is checked against `SHA256SUMS` and staged in `<install>.jacket-new/`. Any failure leaves the install untouched and exits with code 2.
+- The swap renames folders on Unix. On Windows it moves entries, because a running `.exe` can't be renamed. The next upgrade removes leftovers. The install folder keeps its name, so `~/.local/bin` symlinks stay valid.
+- `GITHUB_TOKEN`, if set, is sent to the API only, to lift the rate limit.
+- Other commands tell you when a newer release exists. They read a cache that a background lookup keeps ([update notice](Tools-Update-notice)). `JACKET_NO_UPDATE_CHECK=1` turns the notice off.
+
+## jacket.toml
+
+The project is the nearest directory above the working directory that holds a `jacket.toml`. For `jailsp` it is the nearest one above the open file. Every key is optional. Editors apply config changes on save ([saved configuration](https://github.com/matteopolak/jacket/blob/main/docs/compiler/saved-configuration.md)).
+
+In VS Code, Even Better TOML gives completion and validation through `editors/vscode/schemas/jacket.schema.json`. Other editors can point Taplo at it.
+
+```toml
+[project]
+entry = ["src/main.jai"]        # string or array; relative to this file
+import-path = ["vendor"]       # more module folders (-import_dir)
+
+[toolchain]
+version = "0.19.1"              # another jacket release refuses to build this project
+
+[lint]
+exclude = ["tests/negative/**"]
+max-nesting = 5
+
+[lint.rules]
+unused_variable = "deny"        # allow | warn | deny
+
+[[lint.overrides]]              # levels for some paths; a later entry wins
+paths = ["tests/**"]
+rules = { unused_variable = "warn", cast-shift-precedence = "allow" }   # compiler warnings too: a code or `compiler`
+
+[format]                        # every jaifmt key, see jaifmt.md
+indent-width = 4
+ignore = ["gen/**"]
+
+[test]                          # see jacket-test.md
+paths = ["libs/parser"]         # folders with a tests/ directory
+timeout = 120                   # seconds per test
+
+[test.profile.ci]               # jacket test --profile ci
+retries = 2
+
+[profile.release]               # jacket build --release; see build-profiles.md
+debug-info = false              # unset keys keep the built-in release values
+
+[target.pico]                   # jacket build --target pico; see Targets above
+triple = "thumbv6m-none-eabi"
+runner = "flash {exe}"
+
+[doc]                           # jacket doc's site, see jacket-doc.md
+path = "src/my_lib"
+repo = "https://github.com/me/my_lib"
+
+[dependencies]                  # jacket dep add/update/sync; see dependencies.md
+library = { git = "someone/library", version = "^1.2" }
+
+[resolver]                      # how jacket dep picks versions
+min-release-age = "3d"
+seed = "k3v9q2xh"
+
+[package]                       # what this repository says when others depend on it
+name = "my_lib"
+jacket-version = ">=0.40"
+
+[postgres]                      # read by Extensions/Postgres
+managed = true
+
+[experimental]                  # may change between releases; each is a jaic flag
+parse-threads = 4
+codegen-units = 4
+```
+
+Settings apply in this order: command-line flags, then `jacket.toml`, then defaults. `jacket config show` prints the effective settings and where each came from.
+
+An unknown key is an error in every tool, as an unknown `jailint` rule is. The error names the file, the line and the nearest known key:
+
+```text
+unknown setting `lint.max-nestng` in jacket.toml (line 2)
+help: did you mean `lint.max-nesting`?
+```
+
+A file that is not valid TOML, or has a wrongly typed value, is an error naming the file and line.
+
+## Requirements
+
+`upgrade` needs `curl` and `tar` on `PATH`. The tools `jacket` fronts are separate programs. Environment variables are in the [reference](Tools-Command-line-reference#environment-variables).
+
+---
+
+Generated from [`docs/tools/jacket.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket.md). Fix the source, not this page.

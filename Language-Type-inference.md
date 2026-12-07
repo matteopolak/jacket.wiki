@@ -1,0 +1,50 @@
+How the compiler infers the type of a declaration or expression.
+
+## Declarations
+
+A declaration that gives no explicit type has its type inferred by the compiler. If the type of a declaration cannot be inferred, the compiler reports an error. <sup>[1](https://www.youtube.com/watch?v=V5M9tVMfOUE&t=949s "valigo-2026-06-16-power-simplicity-jai, 0:15:49") [2](https://www.youtube.com/watch?v=-fqhg2wb8QE&t=5670s "jblow-stream-2020-01-08-programming-compiler-stuff, 1:34:30")</sup>
+
+### Variables and constants
+
+The statement `foo := 5` declares a variable and gives it an integer type that the compiler infers. The example below shows a variable declaration whose type is inferred as integer. <sup>[1](https://www.reddit.com/r/Jai/comments/gbp7bv/jai_faq/ "reddit-2020-05-01-jai-faq-gbp7bv")</sup>
+
+```jai
+foo := 5      // is inferred as an integer
+```
+
+Writing `foo :: 5` creates a constant, and the compiler infers that constant's type as integer. The example below shows a constant declaration whose type is inferred as integer. <sup>[1](https://www.reddit.com/r/Jai/comments/gbp7bv/jai_faq/ "reddit-2020-05-01-jai-faq-gbp7bv")</sup>
+
+```jai
+foo :: 5      // is a constant inferred as an integer
+```
+
+A variable, parameter or member inferred from an untyped float constant is a `float32` (`x := 1.0;`, `opacity := 1.0` in a parameter list). A constant (`X :: 1.0;`) stays untyped, keeps `float64` precision and takes the type its context asks for. See [untyped float constants](https://github.com/matteopolak/jacket/blob/main/docs/extensions/float-locals.md).
+
+```jai
+x := 1.0      // float32
+X :: 1.0      // untyped constant
+```
+
+### Comma-separated declarations
+
+A comma-separated declaration without explicit types is split into separate declarations at the syntax level. Each variable receives its own inferred type, taken from the return value that corresponds to it. <sup>[1](https://www.youtube.com/watch?v=CttIYXCUeVY&t=2415s "jblow-2015-03-10-arguments-return-values, 0:40:15")</sup>
+
+## Inference phase
+
+The inference phase type-checks code, triggers specialization of polymorphic procedures, and resolves overloads. If an expression's type depends on an identifier that is still being resolved, inference of that expression pauses until the identifier is resolved and then continues. <sup>[1](https://www.youtube.com/watch?v=qxFXX4prrYk&t=67s "jblow-2017-02-04-livestream-compiler-debugging, 0:01:07") [2](https://www.youtube.com/watch?v=ZpgjnCgsGwk&t=718s "jblow-2017-01-22-pre-stream-q-before-demo-renamers, 0:11:58")</sup>
+
+## Integer and numeric values
+
+An integer value that has no further type constraints is eventually cast to the default integer type, which is a signed 64-bit integer. The type of a numeric constant is inferred from the type that a call argument expects. <sup>[1](https://www.youtube.com/watch?v=4h-0Sc2jK88&t=4892s "jblow-2015-08-05-demo-bounds-check-here-strings-overloading, 1:21:32") [2](https://www.youtube.com/watch?v=z-BShQ92aiw&t=8381s "jblow-2018-02-05-super-stream-sunday-more-compiler-debugging, 2:19:41")</sup>
+
+## Expressions
+
+Downward inference applies to struct array literals but not to binary OR expressions. A value on one branch of a hierarchy, such as `mask`, imposes no cast on the expression `1 << bit`. <sup>[1](https://www.youtube.com/watch?v=rq_jQ8FwmZE&t=10118s "jblow-stream-2023-02-18-compiler-q-people, 2:48:38") [2](https://www.reddit.com/r/Jai/comments/10yion6/transcript_of_the_december_2022_qa/ "reddit-2023-02-10-transcript-december-2022-qa-10yion6-l1, 96")</sup>
+
+## Procedures
+
+Procedure return types are not inferred from procedure bodies. Inference of procedure types follows from procedure substitution and is not applied in every direction. <sup>[1](https://www.youtube.com/watch?v=-SWtkNCsm4A&t=7413s "jblow-stream-2020-07-23-compiler-lets-fixing-bugs-found-by, 2:03:33") [2](https://www.youtube.com/watch?v=7C2X9KH-alM&t=2901s "jblow-stream-2019-01-29-robustness-weird-polymorphism-cases, 0:48:21")</sup>
+
+---
+
+Generated from [`docs/language/type-inference.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/type-inference.md). Fix the source, not this page.

@@ -1,0 +1,50 @@
+Opening a folder in an editor must not run that folder's code. Jai runs code at compile time (`#run`, build metaprograms, computed `#insert`, `#modify`), and the language server compiles the open project. So `jailsp` has two modes: trusted (the default) and untrusted, which never starts compile-time execution.
+
+## Setting it in your editor
+
+| Client | Starts untrusted | Switches later |
+| --- | --- | --- |
+| any | `jailsp --untrusted`, or `initializationOptions: {"trusted": false}` | notification `jai/setTrusted` with `{"trusted": true}`, or `workspace/didChangeConfiguration` with `settings.jai.trusted` |
+| VS Code | automatic: `trusted: vscode.workspace.isTrusted` | `onDidGrantWorkspaceTrust` restarts the client |
+| Neovim | `trusted = false` in `setup()` or `vim.g.jai` | `require('jai').setup({ trusted = true })` |
+
+`--untrusted` is a floor: `initializationOptions.trusted = true` can't lift it.
+
+**VS Code.** In an untrusted workspace:
+
+- The settings that name a program or what it runs are ignored when the workspace sets them: `jai.server.path`, `jai.compiler.path`, `jai.formatter.path`, `jai.stdlib.path`, `jai.toolchain.autoDownload` and `jai.run.arguments`.
+- Run, Build and Check File refuse.
+- The test explorer does nothing.
+- `autoDownload: always` acts as `prompt`.
+- Formatting keeps working.
+
+**Neovim.** `trusted` also makes `:Jai run`, `build` and `check` refuse.
+
+## What untrusted mode does
+
+In untrusted mode the server refuses every compile-time execution. It treats the result of a refused `#run` as unknown, not as an error.
+
+Still works as before:
+
+- parsing
+- type checking that doesn't depend on compile-time results
+- hover, go to definition and references
+- completion
+- formatting
+- lints
+- constant folding that doesn't need the interpreter (`#if` on literals, `size_of`)
+
+What changes:
+
+- A `#run` result is unknown, never an error.
+- A file with a refused `#run` and an `#insert` gets no "unknown identifier" errors, since the inserted code could declare any name.
+- A statement that needed a refused value keeps its names declared with a stand-in type, so later statements don't cascade. Hover on such a name shows `?`.
+- A file that a build metaprogram compiles is normally checked through the program the metaprogram builds. Untrusted, it is compiled as its own root instead, so names only the metaprogram defines are reported unknown.
+
+Switching modes clears the compile cache and republishes diagnostics, so open files re-analyse at once.
+
+**Trusted mode still has a budget.** Trusted compile-time code runs in the editor's `SandboxHost` with a block budget per analysis and no real file or process access. Trust removes the refusal, not the sandbox. It adds read-only `getenv`, and lets [compile-time services](https://github.com/matteopolak/jacket/blob/main/docs/extensions/service.md) answer from separate `jaic -interp` workers.
+
+---
+
+Generated from [`docs/tools/workspace-trust.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/workspace-trust.md). Fix the source, not this page.

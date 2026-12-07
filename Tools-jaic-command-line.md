@@ -1,0 +1,109 @@
+# The `jaic` command line
+
+`jaic` is the compiler. It has no subcommands. Give it a `.jai` file and it builds a native executable next to it.
+
+```sh
+jaic main.jai                  # build ./main (main.exe on Windows)
+jaic main.jai -check           # only type-check; write nothing
+jaic main.jai -interp          # run main in the interpreter, no executable
+jaic main.jai -interp -- a b   # ...passing arguments to the program
+jaic main.jai -o               # optimized build
+jaic main.jai -os windows -cpu arm64
+```
+
+Options go before or after the file. `jaic -help` lists every option, and the [command-line reference](Tools-Command-line-reference#compiling) has the full table. [`jacket`](Tools-jacket) runs `jaic` with your arguments plus the project's entry file and settings. Other source files come in through `#load` and `#import`.
+
+## Options
+
+Every option is in the [reference](Tools-Command-line-reference#compiling). These behaviours are not in the table:
+
+- `-check` and `-interp` can't be combined. With either one, build-only options (`-exe`, `-o`, `-sanitize`, ...) are accepted and ignored, so one command line can build, check or interpret.
+- `-deps` and `-deps_file` list the source files a compile read. CI uses `-deps` to pick jobs ([CI job selection](https://github.com/matteopolak/jacket/blob/main/docs/tools/ci-job-selection.md)). `jacket test` records the lists its own compiles read with `-deps_file` ([jacket test](Tools-jacket-test#dependency-store)). `-deps_file` writes the file whole or not at all, so a failed compile writes none.
+- `-emit_references <file>` (with `-check`) lists the standard library declarations the program's own files use, from what the compile resolved: one JSON line per use with `module`, `name` (`Owner.member` for a field or enum value), `kind`, `declared` (`file` relative to the library, `line`) and `used` (`file`, `line`, `column`). An overloaded call names the overload it chose, and an operator (binary, unary or index) names the overload it ran. A direct call of a procedure also has `passed`, the parameters it gave an argument for; the rest took their defaults. Like `-deps_file`, the file is written whole or not at all. Example: `{"module":"Basic","name":"print","kind":"procedure","declared":{"file":"Basic/module.jai","line":120},"used":{"file":"/src/main.jai","line":4,"column":5}}`.
+- `-profile`, `-profile_ops` and `-coverage` (with `-interp`) count what the interpreter runs ([coverage](https://github.com/matteopolak/jacket/blob/main/docs/tools/coverage.md)).
+- `-dev_*` flags study the compiler itself and may change at any time.
+- A build flavor (`-od`, `-o`, `-very_debug`) overrides a build metaprogram's optimization level. Don't combine it with `-O0` to `-O3`.
+- Cranelift writes unoptimized builds and hands LLVM what it cannot build. `-backend llvm` uses LLVM for unoptimized builds too ([Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/native/cranelift-backend.md)). `-backend tpde` has TPDE write an unoptimized Linux build and fails on anything it cannot write ([TPDE backend](https://github.com/matteopolak/jacket/blob/main/docs/native/tpde-backend.md)).
+
+### Where the executable goes
+
+- The executable is named after the source file and sits next to it. On Windows it gets `.exe`, also for a name with a dot, as in `21.3_check.exe`.
+- `-exe app` changes the name. An extension written there is kept: `-exe bin/app.out`.
+- `-exe build/app` is relative to where you ran `jaic`.
+- `-output_path out/` sets the directory a relative `-exe` goes in.
+- Object files go beside the executable. An unoptimized macOS build keeps them in `.build/` there. `-intermediate_path DIR` names another folder for them.
+
+These settings affect only the main workspace. `jacket build` sets both folders to the project's [output folder](Tools-Output-folder).
+
+### Arguments for plugins, metaprograms and programs
+
+```sh
+jaic build.jai +Check - release -- arg1 arg2
+#              ^^^^^^ ^^^^^^^^^ ^^^^^^^^^^^^
+#              plugin   meta-     program
+#                      program   (with -interp)
+```
+
+- `+Name` loads the plugin `Name`. What follows, up to the next `+Name`, `-` or `--`, is its options. Module parameters go in the name: `'+Check(CHECK_BINDINGS=false)'`.
+- A lone `-` starts the metaprogram's arguments (`compiler_get_command_line`).
+- `--` starts the program's arguments. Only `-interp` runs the program, so `--` without `-interp` is an error.
+
+## Output
+
+On a terminal, `jaic` prints three kinds of line:
+
+- A `Compiling` line.
+- A live status line that appears after 150 ms. It shows `Parsing`, `Checking`, `Running #run`, `Generating`, `Optimizing` or `Linking`.
+- A `Finished` line.
+
+The verbs use the colours of jacket's [output style](Tools-jacket#output-style): green for work, cyan for the `Backend` and `Linker` lines, and magenta for `Running`. Diagnostics and program output erase the status line first.
+
+When to print:
+
+- When stderr is not a terminal, or with `-quiet`, nothing is printed. `-verbose` still prints its `Backend` and `Linker` lines in any mode.
+- `NO_COLOR`, `-no_color`, `-msvc_format`, `TERM=dumb` or `CI` give plain lines, which don't redraw.
+- `JAIC_PROGRESS=off|plain|live` forces a mode.
+- Plain lines are coloured when diagnostics would be: on a terminal under `CI`, or anywhere with `FORCE_COLOR` or `CLICOLOR_FORCE` set, unless `NO_COLOR` or `-no_color` is set.
+
+`-msvc_format` prints one `path(line,col): error: message` per diagnostic for IDEs. `-timings` prints `jaic-timing: <phase> <seconds> <calls>` per phase, and for a build that writes native code `jaic-codegen-input: <functions> <instructions>`, the size of the IR handed to the code generator, and one `jaic-codegen-stage: <stage> <span> <summed> <calls>` line per stage of code generation: `lower` builds the backend's IR (an LLVM module, or Cranelift functions), `optimize` runs LLVM's passes, `emit` is the backend's own step to an object (LLVM's code generator, TPDE, or Cranelift's compiler and object writer), and `unit` is the rest of each unit (module setup and teardown, verifying, writing files). Units run in parallel, so `span` is the seconds from the first unit entering the stage to the last leaving it, and `summed` adds up every unit's time in it. It also prints `jaic-alloc:` lines for Rust allocations: one per phase, and `bodies` for what lowering procedure bodies took of the front end. A build with the Cranelift backend (the default without `-O`) adds up to five `jaic-slow-function: <seconds> <instructions> <name>` lines: the functions that took longest to compile. One huge generated function, whose register allocation grows faster than its size, shows up there.
+
+### Exit status
+
+| Status | Meaning |
+| --- | --- |
+| 0 | success |
+| 1 | the program didn't compile, a file couldn't be read, or a runtime error stopped it |
+| 2 | a mistake on the command line |
+| 3 | a build found no `main` |
+| 101 | an internal compiler error (please report it) |
+| 120 | `JAIC_MEMORY_LIMIT` reached |
+| 121 | native code crashed under the interpreter |
+
+With `-interp`, a program that runs to the end exits with its own status. See [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/compiler/diagnostics.md#exit-status).
+
+## Environment variables and completions
+
+Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Language-Workspaces), [build options](Language-The-build-system) and the [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/compiler/diagnostics.md) renderer.
+
+## Adding an option
+
+The colour rule is `color_with` in `crates/jaic-syntax/src/render.rs`, which `jacket toolchain add` uses too. The progress code is `crates/jaic/src/progress.rs`.
+
+Options are the fields of `Cli` (`crates/jaic-cli-args/src/cli.rs`, and `Tuning` in `tuning.rs`), declared with [`argdef`](Tools-argdef). The doc comment on a field is its `-help` line, so the struct drives parsing, "did you mean" suggestions, `-name=value` splitting, help and shell completions. To add one:
+
+1. Add a field with an attribute. The section it is listed under is the nearest `section = ...` above it.
+
+   ```rust
+   /// generate code as one module instead of several
+   #[arg(name = "-no_split")]
+   pub no_split: bool,
+   ```
+
+   A value option has a type that is not `bool` (`Option<PathBuf>`, `Vec<String>`) and says what it needs: `#[arg(name = "-exe", value = "name", needs = "an executable name")]`. A field without a doc comment is accepted but not listed. `hidden` does the same on purpose. `alias = "..."` adds spellings that are never suggested.
+2. Checks involving several options go in `Cli::finish`.
+
+Tests are in `crates/jaic-cli/tests/` (`cli.rs`, `diagnostics.rs`, `native.rs`).
+
+---
+
+Generated from [`docs/tools/cli.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/cli.md). Fix the source, not this page.

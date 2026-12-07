@@ -1,0 +1,596 @@
+# Formatting
+
+What `jaifmt` (and `jacket fmt`) changes, with the code before and after. The formatter moves line breaks, indentation and spaces, and never changes what a program means: output whose tokens differ from the input is refused. Lines are never re-wrapped. [jaifmt](Tools-jaifmt) says how to run it and where settings live.
+
+What every run does is on this page. The settings change the details; they go in the `[format]` table of the nearest `jacket.toml`:
+
+```toml
+[format]
+indent-width = 2
+blank-line-before-return = true
+```
+
+## Indentation
+
+Each line is indented by how deeply it is nested in `{ }`, `( )` and `[ ]`. Continuation lines keep their offset from the line they continue.
+
+*Before*
+
+```jai
+main :: () {
+for i: 0..2 {
+if i == 1 {
+          print("%\n", i);
+}
+}
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    for i: 0..2 {
+        if i == 1 {
+            print("%\n", i);
+        }
+    }
+}
+```
+
+## Bodies on their own lines
+
+A non-empty `{ }` body is split onto its own lines. Literals (`.{ }`, `.[ ]`) stay as written.
+
+*Before*
+
+```jai
+main :: () {
+    if ready { start(); }
+    point := Vector2.{ 1, 2 };
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    if ready {
+        start();
+    }
+    point := Vector2.{ 1, 2 };
+}
+```
+
+## One statement per line
+
+Statements on one line separated by `;` go on lines of their own.
+
+*Before*
+
+```jai
+main :: () {
+    x := 1; y := 2; z := x + y;
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    x := 1;
+    y := 2;
+    z := x + y;
+}
+```
+
+## Spacing
+
+Between two tokens there is either no space or one, following the standard library's style. Nothing is aligned with runs of spaces.
+
+*Before*
+
+```jai
+main :: () {
+    x:=add(1 ,2)*3;
+    name   :   string = "jai";
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    x := add(1, 2) * 3;
+    name: string = "jai";
+}
+```
+
+## Braces
+
+A `{` alone on a line joins its header, and `else` joins the `}` before it. `brace-style` turns this off.
+
+*Before*
+
+```jai
+main :: () {
+    if ok
+    {
+        go();
+    }
+    else
+    {
+        stop();
+    }
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    if ok {
+        go();
+    } else {
+        stop();
+    }
+}
+```
+
+## Blank lines
+
+Trailing spaces go, a run of blank lines is cut to `max-blank-lines`, and a file ends with one newline. Blank lines between statements are kept, never removed.
+
+*Before*
+
+```jai
+main :: () {
+    a();   
+
+
+
+
+    b();
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    a();
+
+
+    b();
+}
+```
+
+## Comments and strings
+
+Comments keep their place and text. Strings, here-strings, `#asm` bodies and everything between `// jaifmt: off` and `// jaifmt: on` are left exactly as written, except that blanks ending a here-string's header lines are dropped (they are outside the literal). The one exception is the Jai in fenced blocks inside `//` comments, which is formatted too (see [format_doc_examples](#format-doc-examples)).
+
+*Before*
+
+```jai
+main :: () {
+    // jaifmt: off
+    table := int.[1,0,
+                   0,1];
+    // jaifmt: on
+    x:=1;   // kept
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    // jaifmt: off
+    table := int.[1,0,
+                   0,1];
+    // jaifmt: on
+    x := 1; // kept
+}
+```
+
+## Settings
+
+Each key of `[format]`, with an example of what it does.
+
+### indent-width
+
+Spaces per level of nesting, 1 to 16. Default 4.
+
+*Before*
+
+```jai
+main :: () {
+    if ok {
+        go();
+    }
+}
+```
+
+*After*
+
+```jai
+main :: () {
+  if ok {
+    go();
+  }
+}
+```
+
+### case-indent
+
+How far `case` lines sit inside `if x == {`, 0 to 16. Default: `indent-width`.
+
+*Before*
+
+```jai
+main :: () {
+    if x == {
+        case 1; one();
+        case; other();
+    }
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    if x == {
+    case 1; one();
+    case; other();
+    }
+}
+```
+
+### case-body-indent
+
+How far statements under a `case` sit, 0 to 16. Default: `indent-width`.
+
+*Before*
+
+```jai
+main :: () {
+    if x == {
+        case 1;
+            one();
+            more();
+    }
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    if x == {
+        case 1;
+          one();
+          more();
+    }
+}
+```
+
+### max-blank-lines
+
+The longest run of blank lines kept, 0 to 100. Default 2.
+
+*Before*
+
+```jai
+main :: () {
+    a();
+
+
+    b();
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    a();
+
+    b();
+}
+```
+
+### brace-style
+
+`"same_line"` (the default) joins a lone `{` to its header and `else` to the `}` before it. `"preserve"` leaves them where they are.
+
+*Before*
+
+```jai
+main :: () {
+    if ok
+    {
+        go();
+    }
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    if ok
+    {
+        go();
+    }
+}
+```
+
+### blank-lines-between-items
+
+A blank line around file-level items that span several lines, and around groups of imports. On by default; `false` turns it off.
+
+*Before*
+
+```jai
+#import "Basic";
+main :: () {
+    go();
+}
+go :: () {
+    print("go\n");
+}
+```
+
+*After*
+
+```jai
+#import "Basic";
+
+main :: () {
+    go();
+}
+
+go :: () {
+    print("go\n");
+}
+```
+
+### blank-line-after-declarations
+
+In code, a blank line after a run of declarations. Off by default.
+
+*Before*
+
+```jai
+main :: () {
+    width := 640;
+    height := 480;
+    open_window(width, height);
+    clear_screen();
+    present();
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    width := 640;
+    height := 480;
+
+    open_window(width, height);
+    clear_screen();
+    present();
+}
+```
+
+### blank-lines-around-blocks
+
+In code, a blank line before and after a statement with a block body. Off by default.
+
+*Before*
+
+```jai
+main :: () {
+    start();
+    for 0..2 {
+        step(it);
+    }
+    stop();
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    start();
+
+    for 0..2 {
+        step(it);
+    }
+
+    stop();
+}
+```
+
+### blank-line-between-cases
+
+In an `if x == {` switch, a blank line before a `case` that follows a multi-line arm. Off by default.
+
+*Before*
+
+```jai
+main :: () {
+    if x == {
+        case 1;
+            one();
+            more();
+        case 2;
+            two();
+    }
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    if x == {
+        case 1;
+            one();
+            more();
+
+        case 2;
+            two();
+    }
+}
+```
+
+### blank-line-before-comments
+
+In code, a blank line above a comment that follows code. Off by default.
+
+*Before*
+
+```jai
+main :: () {
+    start();
+    // Now the work.
+    work();
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    start();
+
+    // Now the work.
+    work();
+}
+```
+
+### blank-line-after-guards
+
+In code, a blank line after a one-line `if`, `for` or `while`. Off by default.
+
+*Before*
+
+```jai
+load :: (path: string) -> bool {
+    if !path return false;
+    if !exists(path) return false;
+    data := read(path);
+    parse(data);
+    return true;
+}
+```
+
+*After*
+
+```jai
+load :: (path: string) -> bool {
+    if !path return false;
+    if !exists(path) return false;
+
+    data := read(path);
+    parse(data);
+    return true;
+}
+```
+
+### blank-line-before-return
+
+In code, a blank line above a `return`. Off by default.
+
+*Before*
+
+```jai
+save :: (path: string) -> bool {
+    file := open(path);
+    write(file, header);
+    write(file, body);
+    close(file);
+    return true;
+}
+```
+
+*After*
+
+```jai
+save :: (path: string) -> bool {
+    file := open(path);
+    write(file, header);
+    write(file, body);
+    close(file);
+
+    return true;
+}
+```
+
+### format-doc-examples
+
+Formats the code in `jai` fenced blocks inside `//` comments, such as the examples in doc comments. On by default.
+
+A block is formatted with the file's settings, and its comment prefix and indentation stay. A `[doc.format]` table overrides any of them for the examples only (see below). A block with a `main` is formatted as a file; any other block as the body of a procedure, the way `jacket test` runs it. The fence line and its options (`no_run`, `only(linux)`) are never touched.
+
+A block is left exactly as written when its fence has `ignore` or `compile_fail`, when it contains `// jaifmt: off`, when it lies in a `// jaifmt: off` region, when it does not parse, or when formatting it twice would not give the same text.
+
+*Before*
+
+```jai
+// Adds two numbers.
+//
+// ```jai
+// total:=add(1,2);
+// if total>2{
+// print("big\n");
+// }
+// ```
+add :: (a: int, b: int) -> int {
+    return a + b;
+}
+```
+
+*After*
+
+```jai
+// Adds two numbers.
+//
+// ```jai
+// total := add(1, 2);
+// if total > 2 {
+//     print("big\n");
+// }
+// ```
+add :: (a: int, b: int) -> int {
+    return a + b;
+}
+```
+
+With `format-doc-examples = false` the comments stay as written.
+
+Short examples can look airy under the blank-line options. `[doc.format]` takes the same keys as `[format]` except `ignore` and `format-doc-examples`, and each one set there wins over `[format]` inside doc examples; the keys left out are inherited.
+
+```toml
+[format]
+blank-line-after-declarations = true
+
+[doc.format]
+blank-line-after-declarations = false
+```
+
+### max-width
+
+The line length `jaifmt --verbose` reports lines over. Default 100. Lines are never re-wrapped, so it changes no output.
+
+### ignore
+
+Globs, relative to the `jacket.toml`, of files `jaifmt` skips: `ignore = ["generated/**"]`.
+
+---
+
+Generated from [`docs/tools/jaifmt-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jaifmt-rules.md). Fix the source, not this page.

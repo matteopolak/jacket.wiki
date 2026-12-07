@@ -1,0 +1,315 @@
+> Edit and run the programs of this chapter on [the docs site](https://jacket.matteopolak.com/learn/other-targets).
+
+Jacket builds for 32-bit WebAssembly, 32-bit x86 and ARM Linux, big-endian Linux, and microcontrollers with no operating system, down to the 8-bit AVR with 16-bit pointers.
+> [!WARNING]
+> These targets and their APIs are experimental and may change in any release.
+
+## What you can build for
+
+| Target | `--target` | Pointers | Run it with |
+| --- | --- | --- | --- |
+| WebAssembly (WASI) | `wasm32-wasi` | 4 bytes | `wasmtime`, node |
+| x86 Linux | `i686-unknown-linux-gnu` | 4 bytes | the machine itself, or `qemu-i386` |
+| 32-bit ARM Linux (Raspberry Pi and friends) | `armv7-unknown-linux-gnueabihf` | 4 bytes | the machine itself, or `qemu-arm` |
+| IBM Z Linux, big-endian | `s390x-unknown-linux-gnu` | 8 bytes | `qemu-s390x` |
+| POWER Linux, big-endian | `powerpc64-unknown-linux-gnu` | 8 bytes | `qemu-ppc64` |
+| Arduino Uno (AVR, 8-bit) | `Arduino_Uno` | 2 bytes | `qemu-system-avr` |
+| Cortex-M4F board | `Mps2_An386` | 4 bytes | `qemu-system-arm` |
+| Cortex-M33 board | `Mps2_An505` | 4 bytes | `qemu-system-arm` |
+| AArch64 bare metal | `Qemu_Virt_Aarch64` | 8 bytes | `qemu-system-aarch64` |
+
+The Windows `jaic` can't build for AVR, s390x or PowerPC64, because the LLVM it links has no backend for them ([backends](https://github.com/matteopolak/jacket/blob/main/docs/tools/llvm-setup.md#backends)).
+
+## A 32-bit program in WebAssembly
+
+WebAssembly needs no cross toolchain, only a runtime. Install [wasmtime](https://wasmtime.dev), then:
+
+```jai
+#import "Basic";
+
+main :: () {
+    print("Pointers are % bits\n", size_of(*void) * 8);
+}
+```
+
+Your machine can't start a WebAssembly file itself, so `jacket run` needs a runner for it. Set the target and its runner in `jacket.toml`:
+
+```toml
+[target.wasi]
+triple = "wasm32-wasi"
+runner = "wasmtime {exe}"
+```
+
+```console
+$ jacket run hello.jai --target wasi
+   Compiling hello (hello.jai)
+      Linker /opt/homebrew/opt/lld/bin/wasm-ld 23.1.6
+    Finished debug [unoptimized] in 0.21s
+     Running `hello.wasm`
+Pointers are 32 bits
+```
+
+`print`, strings, arrays and allocators follow the target's pointer size.
+
+`jacket run --target wasm32-wasi`, with a triple and no table, builds the program and stops with a note showing the table to add.
+
+## 32-bit Linux
+
+Linux targets link against the target's C library, so you need its cross compiler and headers. On Debian or Ubuntu, for ARM:
+
+```sh
+sudo apt install gcc-arm-linux-gnueabihf libc6-dev-armhf-cross qemu-user
+```
+
+On macOS and Windows there is no such package, so fetch the C library into jacket's cache instead. `clang` and `ld.lld` link it ([Toolchains](#toolchains)):
+
+```console
+$ jacket toolchain add armv7-unknown-linux-gnueabihf
+     Sysroot ~/Library/Caches/jacket/toolchains/armv7-unknown-linux-gnueabihf/sysroot (cached)
+```
+
+Then build, and run the program on a Raspberry Pi or under QEMU (`qemu-arm -L /usr/arm-linux-gnueabihf ./hello` on Linux):
+
+```console
+$ jacket build hello.jai --target armv7-unknown-linux-gnueabihf
+   Compiling hello (hello.jai)
+      Linker /usr/bin/cc 21.0.0
+     Sysroot ~/Library/Caches/jacket/toolchains/armv7-unknown-linux-gnueabihf/sysroot (jacket toolchain)
+    Finished debug [unoptimized] in 0.17s
+```
+
+For x86 on 64-bit x86 Linux, install `gcc-multilib`, build with `--target i686-unknown-linux-gnu`, and run the program directly.
+
+Not all of the standard library works on these targets. The modules that pass their tests are listed per target in `tools/dev/` (`i686-roots.txt`, `armv7-roots.txt` and so on).
+
+## Bare metal: a program with no operating system
+
+A board module gives a program what an OS normally would: startup code, a memory map, a console and a heap. You write `main` as usual, plus one small function the board calls on reset.
+
+You need:
+
+- `ld.lld` (Homebrew `lld`, or Debian `lld`).
+- QEMU (`qemu-system-arm` for the Cortex-M boards).
+- The compiler-rt builtins for the chip, which cover things like 64-bit division and `float64` math on a 32-bit core. A GNU embedded toolchain's `libgcc.a` (`arm-none-eabi-gcc`) is used when installed. Otherwise `jacket toolchain add` compiles them in a minute or two with LLVM's `clang` and `llvm-ar` (`brew install llvm`, or `apt install clang llvm`).
+
+```console
+$ jacket toolchain add thumbv7em-none-eabihf
+    Builtins compiler-rt 21.1.8 (cached)
+```
+
+Then the program:
+
+```jai
+#import "Basic";
+Board :: #import "Extensions/Embedded/Boards/Mps2_An386";
+
+main :: () {
+    print("Hello, world!\n");
+}
+
+#program_export "jai_start"
+reset :: () #c_call #no_context { Board.start(main); }
+```
+
+```console
+$ jacket run hello.jai --target Mps2_An386
+   Compiling blink (hello.jai)
+      Linker /opt/homebrew/opt/lld/bin/ld.lld 23.1.6
+    Builtins compiler-rt 21.1.8 (cached)
+      Script hello.ld
+    Finished debug [unoptimized] in 0.17s
+     Running `hello`
+Hello, world!
+```
+
+`jacket run` builds with the board, then starts it in QEMU. `print` goes out through the emulator's console, and when `main` returns the board exits with status 0. A failed assert exits with 1.
+
+To give the target a short name, or to run on real hardware, add it to `jacket.toml`:
+
+```toml
+[target.dev]
+board = "Mps2_An386"
+
+[target.pico]
+triple = "thumbv6m-none-eabi"
+runner = "flash {exe}"     # whatever puts the program on your board
+```
+
+`jacket toolchain` lists every name `--target` accepts and whether this machine has what each needs; see [Toolchains](#toolchains).
+
+## Tests on the target
+
+`jacket test` takes the same `--target`, and runs each test through that target's runner:
+
+```sh
+jacket test --target Mps2_An386 --path tests/firmware
+```
+
+On a board, only unit tests run, and everything they import has to build without an OS. Keep them in a folder of their own.
+
+## Writing code that works on every target
+
+- If you need the pointer size, read `size_of(*void)`. Don't assume 8.
+- Put OS-only code behind `#if OS != .NONE`. Calling it on a board is then a compile error, not a crash.
+- Turn on the lint rules made for this, in `jacket.toml`:
+
+  ```toml
+  [lint.rules]
+  narrow_pointers = "warn"   # pointer tricks that break below 64 bits
+  freestanding = "warn"      # heap use, OS-only imports and deep stacks on a board
+  ```
+
+## Toolchains
+
+To build for another OS or a microcontroller, `jaic` needs more than itself: a linker for the target, the target's C library for Linux targets, and the compiler builtins for targets with no OS. Jacket finds these on your machine with no configuration.
+
+
+### What jacket looks for
+
+| Target | Linker | Libraries |
+| --- | --- | --- |
+| Your own machine | `cc` on macOS and Linux, `link.exe` on Windows | the system's |
+| Linux on another CPU | `clang` with `ld.lld`, or a GNU cross compiler such as `arm-linux-gnueabihf-gcc` | the system's cross packages, else a sysroot from `jacket toolchain add` |
+| Windows from macOS or Linux | `lld-link`, or the MinGW compiler | MinGW's import libraries |
+| WebAssembly | `wasm-ld` | none |
+| Boards and bare metal | `ld.lld` | compiler builtins and the board's linker script |
+
+Each tool is asked what it can build for (`ld.lld --version`, `cc -dumpmachine`), so it is found whatever its install path. Jacket ships no linker and never installs system packages.
+
+The compiler builtins cover operations a small chip has no instruction for, such as 64-bit division or `float64` math on a 32-bit core. Jacket uses LLVM's builtins when your LLVM has them for the target, else `libgcc.a` from an installed `arm-none-eabi-gcc` or `avr-gcc`, else ones that `jacket toolchain add` built.
+
+### See what was found
+
+Cross and bare-metal builds print where each tool came from. Here the [bare-metal program](#bare-metal-a-program-with-no-operating-system) from above, built for a Cortex-M4F board:
+
+```console
+$ jacket build hello.jai --target Mps2_An386
+   Compiling blink (hello.jai)
+      Linker /opt/homebrew/opt/lld/bin/ld.lld 23.1.6
+    Builtins compiler-rt 21.1.8 (cached)
+      Script hello.ld
+    Finished debug [unoptimized] in 0.16s
+```
+
+Builds for your own machine print these lines only with `-v`.
+
+`jacket toolchain` lists every target you can build for, with what each needs and whether this machine has it:
+
+```console
+$ jacket toolchain
+TARGET             FROM      TRIPLE                     LINKER                                   LIBRARIES                    RUNNER
+host               -         aarch64-apple-darwin       /usr/bin/cc 21.0.0                       -                            -
+Arduino_Uno        built in  avr-none-elf               /opt/homebrew/opt/lld/bin/ld.lld 23.1.6  missing                      /opt/homebrew/bin/qemu-system-avr 11.1.3
+Qemu_Virt_Aarch64  built in  aarch64-none-elf           /opt/homebrew/opt/lld/bin/ld.lld 23.1.6  missing                      /opt/homebrew/bin/qemu-system-aarch64 11.1.3
+Mps2_An386         built in  thumbv7em-none-eabihf      /opt/homebrew/opt/lld/bin/ld.lld 23.1.6  compiler-rt 21.1.8 (cached)  /opt/homebrew/bin/qemu-system-arm 11.1.3
+Mps2_An505         built in  thumbv8m.main-none-eabihf  /opt/homebrew/opt/lld/bin/ld.lld 23.1.6  missing                      /opt/homebrew/bin/qemu-system-arm 11.1.3
+
+Arduino_Uno: no builtins for avr-none-elf
+note: run `jacket toolchain add avr-none-elf` to build its builtins, or install the AVR GNU toolchain with `brew install osx-cross/avr/avr-gcc`
+
+Qemu_Virt_Aarch64: no builtins for aarch64-none-elf
+note: run `jacket toolchain add aarch64-none-elf` to build its builtins
+
+Mps2_An505: no builtins for thumbv8m.main-none-eabihf
+note: run `jacket toolchain add thumbv8m.main-none-eabihf` to build its builtins, or install the GNU Arm embedded toolchain with `brew install --cask gcc-arm-embedded`
+```
+
+### When something is missing
+
+The build stops with a note that says how to get it, for the package manager it finds (`brew`, `apt`, `dnf`, `pacman` or `winget`). Run the command, then build again.
+
+Two things have no package on most systems: a Linux C library for another CPU (on macOS and Windows), and compiler builtins for a chip. For those the note gives a `jacket toolchain add` command:
+
+```console
+$ jacket build hello.jai --target aarch64-unknown-linux-gnu
+   Compiling hello (hello.jai)
+error[cli-failure]: no Linux C library for aarch64-unknown-linux-gnu
+note: run `jacket toolchain add aarch64-unknown-linux-gnu` to fetch its C library
+```
+
+`jacket toolchain check` reports the same for any target without building, here an Arduino Uno with no AVR builtins installed:
+
+```console
+$ jacket toolchain check Arduino_Uno
+TARGET       FROM      TRIPLE        LINKER                                   LIBRARIES  RUNNER
+Arduino_Uno  built in  avr-none-elf  /opt/homebrew/opt/lld/bin/ld.lld 23.1.6  missing    /opt/homebrew/bin/qemu-system-avr 11.1.3
+
+Arduino_Uno: no builtins for avr-none-elf
+note: run `jacket toolchain add avr-none-elf` to build its builtins, or install the AVR GNU toolchain with `brew install osx-cross/avr/avr-gcc`
+```
+
+### `jacket toolchain add`
+
+```console
+$ jacket toolchain add armv7-unknown-linux-gnueabihf thumbv7em-none-eabihf
+     Sysroot ~/Library/Caches/jacket/toolchains/armv7-unknown-linux-gnueabihf/sysroot (cached)
+    Builtins compiler-rt 21.1.8 (cached)
+```
+
+- **A Linux target** gets a sysroot: a fixed set of Debian packages (the C library, its headers and the kernel headers) downloaded and unpacked into jacket's cache.
+- **A target with no OS** gets the compiler builtins, compiled from a fixed LLVM release with your installed `clang` and `llvm-ar` (`brew install llvm`, or `apt install clang llvm`). It takes a minute or two; later runs say `(cached)`.
+
+An `add` for something the cache already holds says `(cached)` and downloads nothing. This is the only jacket command that downloads anything. Builds never do. Every download is a pinned version checked against its SHA-256.
+
+```console
+$ jacket toolchain list
+~/Library/Caches/jacket/toolchains
+TARGET                         SYSROOT   BUILTINS
+armv7-unknown-linux-gnueabihf  yes       -
+i686-unknown-linux-gnu         yes       -
+thumbv7em-none-eabihf          -         compiler-rt 21.1.8
+```
+
+`jacket toolchain remove TARGET` deletes one target's entry, and `--all` empties the cache.
+
+The cache is `jacket/toolchains` in your user cache folder (`~/Library/Caches` on macOS, `$XDG_CACHE_HOME` or `~/.cache` on Linux, `%LOCALAPPDATA%` on Windows).
+
+### In CI
+
+`jacket toolchain check` exits with a failure, and the same notes, when something a target needs is missing. `--tool` adds a program such as an emulator:
+
+```console
+$ jacket toolchain check thumbv7em-none-eabihf --tool qemu-system-arm
+TARGET                 FROM      TRIPLE                 LINKER                                   LIBRARIES                    RUNNER
+thumbv7em-none-eabihf  built in  thumbv7em-none-eabihf  /opt/homebrew/opt/lld/bin/ld.lld 23.1.6  compiler-rt 21.1.8 (cached)  -
+qemu-system-arm: /opt/homebrew/bin/qemu-system-arm
+```
+
+### `jacket.toml` stays portable
+
+`jacket.toml` lists targets, never a machine's tools. Anyone can build the same project with the tools they have:
+
+```toml
+[target.pi]
+triple = "armv7-unknown-linux-gnueabihf"
+runner = "qemu-arm -L {sysroot} {exe}"
+stack-size = 8192
+gc-sections = true
+```
+
+- `stack-size`, `entry` and `gc-sections` are written once, and jacket passes them in the form the chosen linker expects.
+- `{sysroot}` in a runner is the sysroot jacket found, so the same line works with the system's cross packages or a cached sysroot.
+
+To use a specific tool for one build, use a flag or environment variable instead. These belong in scripts and CI, not in `jacket.toml`:
+
+| Flag | Variable | Picks |
+| --- | --- | --- |
+| `-linker` | `JAIC_LINKER` | the linker or compiler driver |
+| `-sysroot` | `JAIC_SYSROOT` | the sysroot folder for a Linux target |
+| `-compiler_rt` | `JAIC_COMPILER_RT` | the builtins archive for a target with no OS |
+
+A path that doesn't exist is an error, never a reason to look elsewhere.
+
+## Where to go next
+
+- [Extensions/Embedded](https://github.com/matteopolak/jacket/blob/main/docs/extensions/embedded.md): the runtime, memory maps, `volatile_load` and `volatile_store`, interrupts, flash images (`.bin`, `.hex`, `.uf2`) and how to add your own board.
+- [Embedded and freestanding targets](https://github.com/matteopolak/jacket/blob/main/docs/native/embedded.md): how linking works with no OS, and every setting.
+- [WebAssembly](https://github.com/matteopolak/jacket/blob/main/docs/native/wasm-target.md): imports, exports and running in a browser.
+- [Targets](https://github.com/matteopolak/jacket/blob/main/docs/compiler/targets.md): the exact layout and calling convention of each target.
+- [Tests on a board](Tools-jacket-test#tests-on-a-board).
+- [Toolchain discovery](https://github.com/matteopolak/jacket/blob/main/docs/native/toolchain-discovery.md): the full lookup order, how the downloads are pinned, and how to change it.
+- [Tools](Tools-Command-line-reference#compiling): the `jacket toolchain` flags.
+
+---
+
+Generated from [`docs/book/other-targets.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/other-targets.md). Fix the source, not this page.

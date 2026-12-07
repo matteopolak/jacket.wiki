@@ -1,0 +1,102 @@
+# VS Code extension
+
+The Visual Studio Code extension (ID `matteopolak.jacket`) gives VS Code Jai support. It has a TextMate grammar, snippets, a client for [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md) (which also carries [jailint](Tools-jailint) findings and fixes), [`jaifmt`](Tools-jaifmt) as the formatter, a test explorer, *Run/Build/Check File* commands, and a downloader for the compiler release named in its checksum manifest. The extension and compiler versions are independent. It ships as a `.vsix` on GitHub releases and on the Marketplace and Open VSX. Its source is in `editors/vscode/`.
+
+## What the extension does
+
+- **Highlighting.** The TextMate grammar is refined by `jailsp` semantic tokens.
+  - A here-string whose terminator names a language (`#string WGSL ... WGSL`, also GLSL, SQL, JSON, HTML, ...) is highlighted as that language if its grammar is installed.
+  - A here-string's name may sit on a later line, after comments. TextMate reads one line at a time and cannot see it, so only `#string` and its flags are scoped there, and the body shows as code. Neovim's syntax file follows the later line.
+  - Code in a comment's ```` ```jai ```` block is highlighted as Jai by both the grammar (`jai-doc-comments.tmLanguage.json`) and `jailsp`, which marks those tokens with the `documentation` modifier. The extension's default settings show them in italics so they read as part of the comment. Your own `editor.tokenColorCustomizations` or `editor.semanticTokenColorCustomizations` replaces those defaults.
+- **Schemas.** `schemas/jacket.schema.json` is contributed through `tomlValidation`. Completion and validation need Even Better TOML (`tamasfe.even-better-toml`).
+- **Language client.** The extension starts `jailsp` over stdio.
+  - `JAIC_STDLIB` comes from `jai.stdlib.path` and `JAIC_PRELUDE` from `jai.stdlib.prelude`.
+  - Entry files, module folders and lint levels come from the nearest `jacket.toml`. Its edits apply on save.
+  - The document selector includes `**/jacket.toml`, so the client sends it and `jailsp` answers with its [problems, completion, hover and dependency hints](Tools-jacket.toml-in-the-editor).
+  - Changing a tool-path or prelude setting restarts the server. Other settings update it in place.
+- **Formatting.** Format Document, Format Selection and format on save all go to `jailsp`'s formatting providers, which run `jaifmt` (see [the language server](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md)). The extension only finds `jaifmt` and sends the path as the server's `formatter.path` setting. A format that fails is logged in the *Jai Language Server* output, not shown as a popup.
+- **Test explorer.** It lists tests with `jacket test --list --format json` (files, tests, `@cases` cases) and relists on save. It runs tests with `jacket test --format json --exact NAME...` and maps events as they stream. A failed check becomes a message at its file and line. It needs a trusted workspace. `jailsp` also puts *Run test* and *Debug test* lenses over each `@test`. *Debug* only shows a message, since there is no Jai debug configuration.
+- **Notes' places.** `jailsp` publishes each place a diagnostic's note points to as a hint with `data.related` ([the language server](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md#diagnostics-notes)). VS Code draws hints as faint dots, so `relatedNotesUi.ts` underlines those hints with a wavy line in the `jai.relatedDiagnostic` theme colour (green by default; `workbench.colorCustomizations` changes it). `jai.diagnostics.underlineRelated` turns it off. Hovering a note's place shows the note, then the whole diagnostic, with links to its place and its other notes; hovering the diagnostic links to each note.
+- **Commands.** *Run/Build/Check File* run `jaic <file> [-interp|-check] <jai.run.arguments>` as a task. `source.fixAll.jailint` works with `editor.codeActionsOnSave`.
+
+### Finding the tools
+
+The extension looks for `jailsp` in this order: `jai.server.path`, `PATH`, next to `jaic`, then the downloaded toolchain. `jaic` and `jaifmt` are found the same way, with `jai.compiler.path` and `jai.formatter.path`.
+
+- A configured path that doesn't exist is an error that names the setting.
+- With `jai.toolchain.preferDownloaded`, the download comes before `PATH`.
+- If the `jailsp` on `PATH` is older than the extension's, the extension warns once per `path@version`.
+
+### Downloading the toolchain
+
+When the extension finds nothing, `jai.toolchain.autoDownload` decides what happens. The extension checks the archive (`RELEASE_ASSETS`) against `toolchain-manifest.json` ([releases](https://github.com/matteopolak/jacket/blob/main/docs/tools/releases.md#toolchain-manifest)) and unpacks it with system `tar`. It installs it under `<globalStorage>/toolchain/<version>/` and deletes old versions after the new one lands.
+
+### Update notices
+
+When a newer release exists, the extension shows a notice once per release:
+
+- For a toolchain from `PATH` or a configured path, it shows the `jacket upgrade` command, with Copy Command.
+- For the downloaded toolchain, it says to update the extension ([update notice](Tools-Update-notice#in-editors)).
+
+This is separate from the stale-`PATH` warning above, which is about the toolchain version the extension expects.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `jai.server.path`, `jai.compiler.path`, `jai.formatter.path`, `jai.jacket.path` | `""` | tool locations (accept `~`, `${env:NAME}`) |
+| `jai.stdlib.path`, `jai.stdlib.prelude` | `""` | `JAIC_STDLIB`, `JAIC_PRELUDE` |
+| `jai.toolchain.autoDownload` | `prompt` | `prompt`, `always`, `never` |
+| `jai.toolchain.preferDownloaded` | `false` | use the download before `PATH` |
+| `jai.completion.autoImport` | `true` | complete unimported names and add the import |
+| `jai.completion.callSnippets` | `addParentheses` | `addParentheses`, `fillArguments`, `none` |
+| `jai.diagnostics.underlineRelated` | `true` | wavy underline under each place a diagnostic's note points to |
+| `jai.inlayHints.closingBraceMinLines` | `25` | name closing braces of blocks this long (`0` off) |
+| `jai.compileTime.evaluationBudget` | `100000000` | steps one compile-time evaluation may run (`0` no limit); machine-scoped |
+| `jai.compileTime.checkTimeLimit` | `10` | seconds a check may run compile-time code (`0` no limit); machine-scoped |
+| `jai.compileTime.costLensSteps` | `1000000` | evaluations this costly show their cost |
+| `jai.run.arguments` | `[]` | extra arguments for Run/Build/Check File |
+| `jai.tests.codeLens` | `true` | Run/Debug Test lenses |
+| `jai.tests.arguments` | `[]` | extra `jacket test` arguments (`--interp`, `--`, `-O2`) |
+| `jai.trace.server` | `off` | `messages`/`verbose` log LSP traffic |
+
+In an untrusted workspace:
+
+- The path, download and argument settings are ignored when the workspace sets them.
+- `jailsp` runs without `#run` or build metaprograms.
+- Run, Build and Check refuse.
+- The test explorer does nothing.
+
+See [workspace trust](Tools-Workspace-trust).
+
+## Requirements
+
+VS Code 1.91+, `vscode-languageclient` (bundled), system `tar`, and the toolchain (`jailsp`, `jaic`, `jaifmt`, `jacket`).
+
+## Building and testing
+
+```sh
+cd editors/vscode
+corepack enable && pnpm install
+pnpm run build           # grammar, schemas, dist/extension.cjs
+pnpm run lint            # oxlint, tsc, generated files up to date
+pnpm test                # unit and grammar tests
+JAILSP=../../target/debug/jailsp [JAIFMT=...] pnpm run test:e2e
+pnpm run package         # jacket-vscode-<version>.vsix
+```
+
+Packaging writes `THIRD_PARTY_NPM.txt`, the license texts of the npm packages the bundle contains (`scripts/notices.ts`, from `pnpm ls --prod`), and puts it in the `.vsix` beside `LICENSE`. It fails when a bundled package has no license.
+
+To try a change by hand, run `just vscode-try [FOLDER]`. It builds the tools and the extension and opens VS Code in a throwaway profile that points at the built binaries and sets `JAIC_STDLIB` to this checkout. Open a new terminal after switching profiles. The setup is `vscode_settings` and `cmd_vscode_try` in `tools/dev/dev.py`. Keep its PATH, editor paths and package list in step when you add a tool. Debug builds ship source maps, and startup failures log a stack to the Jai output channel.
+
+CI runs the `vscode-extension` job: dependency ages, lint, tests, and integration tests under `xvfb-run` with a stand-in formatter. In `release.yml` the `vscode` job packages the VSIX, attaches it to the release and publishes to both stores with `--skip-duplicate`, using `VSCE_PAT` and `OVSX_PAT`. Its steps skip without them. To publish by hand:
+
+```sh
+gh release download <tag> -p 'jacket-vscode-*.vsix'
+pnpm exec vsce publish --packagePath ...
+pnpm exec ovsx publish ... -p "$OVSX_PAT"
+```
+
+---
+
+Generated from [`docs/tools/vscode-extension.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/vscode-extension.md). Fix the source, not this page.
