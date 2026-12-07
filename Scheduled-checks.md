@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-07 20:16 UTC (commit `c41e5758a`). This page is rewritten by the `scheduled report` workflow; do not edit it.
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-07 21:41 UTC (commit `905e957fc`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,9 +11,9 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-07
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-07](https://github.com/matteopolak/jacket/actions/runs/47832721731) | corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 4/4), corpus (macos-15, shard 2/4) and 3 more |
-| compiler checks | cancelled | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47670254512) |  |
 | mutants | cancelled | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47518058167) |  |
-| determinism | passed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47687548461) |  |
+| compiler checks | running | [2026-12-07](https://github.com/matteopolak/jacket/actions/runs/47909802984) |  |
+| determinism | passed | [2026-12-07](https://github.com/matteopolak/jacket/actions/runs/47916646292) |  |
 | websocket interop | passed | [2026-12-07](https://github.com/matteopolak/jacket/actions/runs/47838612995) |  |
 
 ## Tool pins
