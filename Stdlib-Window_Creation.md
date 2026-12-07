@@ -56,4 +56,4 @@ while true {
 
 ---
 
-Generated from [`stdlib/Window_Creation/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Window_Creation/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Window_Creation/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Window_Creation/module.jai) and its doc comments.

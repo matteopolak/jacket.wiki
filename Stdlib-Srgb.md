@@ -32,4 +32,4 @@ assert(abs(back.x - 0.5) < 0.00001);
 
 ---
 
-Generated from [`stdlib/Srgb/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Srgb/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Srgb/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Srgb/module.jai) and its doc comments.

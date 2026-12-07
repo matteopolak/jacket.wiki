@@ -41,4 +41,4 @@ The docs site also lists 452 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/Metal/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Metal/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Metal/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Metal/module.jai) and its doc comments.

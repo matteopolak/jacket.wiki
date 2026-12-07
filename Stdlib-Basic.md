@@ -260,4 +260,4 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 
 ---
 
-Generated from [`stdlib/Basic/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Basic/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Basic/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Basic/module.jai) and its doc comments.

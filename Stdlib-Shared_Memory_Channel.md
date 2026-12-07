@@ -65,4 +65,4 @@ assert(reader_release_channel(*reader));
 
 ---
 
-Generated from [`stdlib/Shared_Memory_Channel/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Shared_Memory_Channel/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Shared_Memory_Channel/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Shared_Memory_Channel/module.jai) and its doc comments.

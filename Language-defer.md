@@ -81,4 +81,4 @@ A `defer` may appear only in the top-level statement list of a macro, and the co
 
 ---
 
-Generated from [`docs/language/defer.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/defer.md). Fix the source, not this page.
+Generated from [`docs/language/defer.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/defer.md).

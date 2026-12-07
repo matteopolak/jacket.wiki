@@ -30,4 +30,4 @@ assert(!has_environment_variable("JAI_DOC_SURELY_UNSET_VARIABLE"));
 
 ---
 
-Generated from [`stdlib/Extensions/Environment/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Environment/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Environment/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Environment/module.jai) and its doc comments.

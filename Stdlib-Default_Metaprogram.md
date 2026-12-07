@@ -33,4 +33,4 @@ Invalid options exit with status 1. The plugins receive every compiler message u
 
 ---
 
-Generated from [`stdlib/Default_Metaprogram/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Default_Metaprogram/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Default_Metaprogram/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Default_Metaprogram/module.jai) and its doc comments.

@@ -25,4 +25,4 @@ with `load_subtitles_from_file`.
 
 ---
 
-Generated from [`stdlib/Subtitles/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Subtitles/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Subtitles/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Subtitles/module.jai) and its doc comments.

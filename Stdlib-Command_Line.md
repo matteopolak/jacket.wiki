@@ -44,4 +44,4 @@ wrong with the command line. This module only says whether parsing worked.
 
 ---
 
-Generated from [`stdlib/Command_Line/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Command_Line/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Command_Line/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Command_Line/module.jai) and its doc comments.

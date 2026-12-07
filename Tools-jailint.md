@@ -721,4 +721,4 @@ Diagnostics carry the rule as `code` and link to its `### <rule>` section above.
 
 ---
 
-Generated from [`docs/tools/jailint.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jailint.md). Fix the source, not this page.
+Generated from [`docs/tools/jailint.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jailint.md).

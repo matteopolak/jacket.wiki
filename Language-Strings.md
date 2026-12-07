@@ -57,4 +57,4 @@ When called from metaprogram code, the build-string operation inserts its code i
 
 ---
 
-Generated from [`docs/language/strings.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/strings.md). Fix the source, not this page.
+Generated from [`docs/language/strings.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/strings.md).

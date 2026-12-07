@@ -51,4 +51,4 @@ Results are allocated with `context.allocator` and owned by the caller. Errors a
 
 ---
 
-Generated from [`stdlib/Extensions/Deflate/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Deflate/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Deflate/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Deflate/module.jai) and its doc comments.

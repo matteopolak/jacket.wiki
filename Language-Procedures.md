@@ -68,4 +68,4 @@ A metaprogram can read procedure notes at compile time. By default, a metaprogra
 
 ---
 
-Generated from [`docs/language/procedures.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedures.md). Fix the source, not this page.
+Generated from [`docs/language/procedures.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedures.md).

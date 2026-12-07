@@ -30,4 +30,4 @@ A custom link step can place binary data into a chosen section, after which the 
 
 ---
 
-Generated from [`docs/language/linking.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/linking.md). Fix the source, not this page.
+Generated from [`docs/language/linking.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/linking.md).

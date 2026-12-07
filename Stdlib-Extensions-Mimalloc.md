@@ -43,4 +43,4 @@ array_free(numbers);
 
 ---
 
-Generated from [`stdlib/Extensions/Mimalloc/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Mimalloc/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Mimalloc/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Mimalloc/module.jai) and its doc comments.

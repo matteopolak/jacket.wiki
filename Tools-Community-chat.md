@@ -28,4 +28,4 @@ After editing a release's notes, run the same workflow with `channel` set to `an
 
 ---
 
-Generated from [`docs/tools/community-chat.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/community-chat.md). Fix the source, not this page.
+Generated from [`docs/tools/community-chat.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/community-chat.md).

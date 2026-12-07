@@ -110,4 +110,4 @@ Inside an enum body, `if` statements are allowed, whereas macros are not. Enums 
 
 ---
 
-Generated from [`docs/language/enums.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/enums.md). Fix the source, not this page.
+Generated from [`docs/language/enums.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/enums.md).

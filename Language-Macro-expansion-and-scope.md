@@ -72,4 +72,4 @@ A declaration such as `it_index` stays exported when it is declared several scop
 
 ---
 
-Generated from [`docs/language/macro-scope.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/macro-scope.md). Fix the source, not this page.
+Generated from [`docs/language/macro-scope.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/macro-scope.md).

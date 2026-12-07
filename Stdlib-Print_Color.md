@@ -39,4 +39,4 @@ with_console_color(.RED, #code print("%\n", "something failed"));
 
 ---
 
-Generated from [`stdlib/Print_Color/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Print_Color/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Print_Color/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Print_Color/module.jai) and its doc comments.

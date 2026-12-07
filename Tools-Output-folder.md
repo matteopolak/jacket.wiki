@@ -165,4 +165,4 @@ On an M-series Mac (APFS, internal SSD), a claim takes 0.1–0.3 ms. The total o
 
 ---
 
-Generated from [`docs/tools/output-folder.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/output-folder.md). Fix the source, not this page.
+Generated from [`docs/tools/output-folder.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/output-folder.md).

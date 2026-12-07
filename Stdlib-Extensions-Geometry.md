@@ -215,4 +215,4 @@ or along a ray among thousands. `Extensions/Linear` builds the cameras and trans
 
 ---
 
-Generated from [`stdlib/Extensions/Geometry/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Geometry/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Geometry/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Geometry/module.jai) and its doc comments.

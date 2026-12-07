@@ -38,4 +38,4 @@ The docs site also lists 30 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/xxHash/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/xxHash/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/xxHash/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/xxHash/module.jai) and its doc comments.

@@ -31,4 +31,4 @@ Byte-copying helpers. `copy` is the one to use.
 
 ---
 
-Generated from [`stdlib/Memory/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Memory/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Memory/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Memory/module.jai) and its doc comments.

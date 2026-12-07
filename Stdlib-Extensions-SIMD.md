@@ -128,4 +128,4 @@ Comparisons give a Mask, which selects lanes, reduces to a bool, or becomes a bi
 
 ---
 
-Generated from [`stdlib/Extensions/SIMD/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/SIMD/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/SIMD/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/SIMD/module.jai) and its doc comments.

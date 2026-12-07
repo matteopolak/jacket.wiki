@@ -33,4 +33,4 @@ Prints expressions with their source text, value and type: `print_vars(x, y + 1)
 
 ---
 
-Generated from [`stdlib/Print_Vars/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Print_Vars/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Print_Vars/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Print_Vars/module.jai) and its doc comments.

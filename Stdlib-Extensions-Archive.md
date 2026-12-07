@@ -65,4 +65,4 @@ assert(a.entries.count == 1 && a.entries[0].name == "a.txt");
 
 ---
 
-Generated from [`stdlib/Extensions/Archive/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Archive/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Archive/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Archive/module.jai) and its doc comments.

@@ -36,4 +36,4 @@ The language has no built-in struct-of-arrays or array-of-structs layout, becaus
 
 ---
 
-Generated from [`docs/language/struct-layout.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/struct-layout.md). Fix the source, not this page.
+Generated from [`docs/language/struct-layout.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/struct-layout.md).

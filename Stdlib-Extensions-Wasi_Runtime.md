@@ -29,4 +29,4 @@ sandbox host answers those `#foreign` calls itself.
 
 ---
 
-Generated from [`stdlib/Extensions/Wasi_Runtime/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Wasi_Runtime/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Wasi_Runtime/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Wasi_Runtime/module.jai) and its doc comments.

@@ -57,4 +57,4 @@ CI runs the generator with `--check` (`tools/generators/check_generated.py`), so
 
 ---
 
-Generated from [`docs/tools/environment.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/environment.md). Fix the source, not this page.
+Generated from [`docs/tools/environment.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/environment.md).

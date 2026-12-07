@@ -44,4 +44,4 @@ x.serial is inline get next serial
 
 ---
 
-Generated from [`docs/language/lambdas.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/lambdas.md). Fix the source, not this page.
+Generated from [`docs/language/lambdas.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/lambdas.md).

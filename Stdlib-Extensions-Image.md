@@ -82,4 +82,4 @@ assert(ok && decoded.width == 2 && decoded.pixels[0] == 255);
 
 ---
 
-Generated from [`stdlib/Extensions/Image/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Image/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Image/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Image/module.jai) and its doc comments.

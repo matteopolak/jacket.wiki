@@ -36,4 +36,4 @@ Jacket never runs the command in the note, and it never falls back to a differen
 
 ---
 
-Generated from [`docs/tools/prerequisites.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/prerequisites.md). Fix the source, not this page.
+Generated from [`docs/tools/prerequisites.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/prerequisites.md).

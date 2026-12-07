@@ -30,4 +30,4 @@ An inline procedure cannot use variables from the scope of the procedure that en
 
 ---
 
-Generated from [`docs/language/inlining.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/inlining.md). Fix the source, not this page.
+Generated from [`docs/language/inlining.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/inlining.md).

@@ -30,4 +30,4 @@ checked up front and how TLS is used.
 
 ---
 
-Generated from [`stdlib/Mail/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Mail/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Mail/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Mail/module.jai) and its doc comments.

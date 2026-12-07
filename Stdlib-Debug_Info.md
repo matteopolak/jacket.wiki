@@ -112,4 +112,4 @@ assert(get_line_number(line) == 7);
 
 ---
 
-Generated from [`stdlib/Debug_Info/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Debug_Info/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Debug_Info/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Debug_Info/module.jai) and its doc comments.

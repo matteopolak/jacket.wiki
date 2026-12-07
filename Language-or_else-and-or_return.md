@@ -53,4 +53,4 @@ A procedure that returns `void` cannot contain `or_return`, and doing so is a co
 
 ---
 
-Generated from [`docs/language/or-operators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/or-operators.md). Fix the source, not this page.
+Generated from [`docs/language/or-operators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/or-operators.md).

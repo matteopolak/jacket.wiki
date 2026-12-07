@@ -203,4 +203,4 @@ web-platform-tests carry their licenses in `tests/`.
 
 ---
 
-Generated from [`stdlib/Extensions/Color/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Color/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Color/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Color/module.jai) and its doc comments.

@@ -112,4 +112,4 @@ A reference to a function that has no definition produces a link error. If a dyn
 
 ---
 
-Generated from [`docs/language/errors.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/errors.md). Fix the source, not this page.
+Generated from [`docs/language/errors.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/errors.md).

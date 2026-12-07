@@ -42,4 +42,4 @@ array_free(lines);
 
 ---
 
-Generated from [`stdlib/Text_File_Handler/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Text_File_Handler/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Text_File_Handler/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Text_File_Handler/module.jai) and its doc comments.

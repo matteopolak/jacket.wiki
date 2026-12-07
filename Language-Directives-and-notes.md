@@ -112,4 +112,4 @@ wave_dir: Vector3; @NoSerialize
 
 ---
 
-Generated from [`docs/language/directives.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/directives.md). Fix the source, not this page.
+Generated from [`docs/language/directives.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/directives.md).

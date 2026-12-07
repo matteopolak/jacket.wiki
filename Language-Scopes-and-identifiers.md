@@ -69,4 +69,4 @@ A `#run` directive inside a data scope is queued and runs separately from other 
 
 ---
 
-Generated from [`docs/language/scopes.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scopes.md). Fix the source, not this page.
+Generated from [`docs/language/scopes.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scopes.md).

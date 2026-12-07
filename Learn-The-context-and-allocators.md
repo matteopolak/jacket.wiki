@@ -211,4 +211,4 @@ Reference: [context](Language-The-context), the [default allocator](https://gith
 
 ---
 
-Generated from [`docs/book/memory.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/memory.md). Fix the source, not this page.
+Generated from [`docs/book/memory.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/memory.md).

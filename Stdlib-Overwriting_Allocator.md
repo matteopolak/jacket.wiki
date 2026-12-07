@@ -36,4 +36,4 @@ allocator := get_overwriting_allocator();
 
 ---
 
-Generated from [`stdlib/Overwriting_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Overwriting_Allocator/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Overwriting_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Overwriting_Allocator/module.jai) and its doc comments.

@@ -107,4 +107,4 @@ destroy(*shared.mutex);
 
 ---
 
-Generated from [`stdlib/Thread/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Thread/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Thread/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Thread/module.jai) and its doc comments.

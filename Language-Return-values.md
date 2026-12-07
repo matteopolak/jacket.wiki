@@ -84,4 +84,4 @@ A compound declaration that takes two values from a procedure is an error once t
 
 ---
 
-Generated from [`docs/language/returns.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/returns.md). Fix the source, not this page.
+Generated from [`docs/language/returns.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/returns.md).

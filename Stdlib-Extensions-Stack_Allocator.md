@@ -62,4 +62,4 @@ rewind(*stack, scope); // scratch is gone
 
 ---
 
-Generated from [`stdlib/Extensions/Stack_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Stack_Allocator/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Stack_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Stack_Allocator/module.jai) and its doc comments.

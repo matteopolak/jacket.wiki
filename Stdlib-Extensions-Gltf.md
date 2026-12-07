@@ -115,4 +115,4 @@ assert(asset.document.asset.version == "2.0");
 
 ---
 
-Generated from [`stdlib/Extensions/Gltf/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Gltf/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Gltf/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Gltf/module.jai) and its doc comments.

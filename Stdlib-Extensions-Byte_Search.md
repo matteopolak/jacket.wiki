@@ -51,4 +51,4 @@ linear in the text, including substring search with a needle built to defeat it.
 
 ---
 
-Generated from [`stdlib/Extensions/Byte_Search/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Byte_Search/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Byte_Search/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Byte_Search/module.jai) and its doc comments.

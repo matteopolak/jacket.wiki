@@ -36,4 +36,4 @@ and `find_windows_kit_root` and `find_visual_studio_in_a_ridiculous_garbage_way`
 
 ---
 
-Generated from [`stdlib/Windows_Resources/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Windows_Resources/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Windows_Resources/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Windows_Resources/module.jai) and its doc comments.

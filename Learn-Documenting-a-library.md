@@ -232,4 +232,4 @@ The output is static files. Upload `target/out/doc` to any host, for example Git
 
 ---
 
-Generated from [`docs/book/documenting.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/documenting.md). Fix the source, not this page.
+Generated from [`docs/book/documenting.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/documenting.md).

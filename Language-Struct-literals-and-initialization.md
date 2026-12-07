@@ -86,4 +86,4 @@ An initializer consists of static values, so evaluating it needs no runtime code
 
 ---
 
-Generated from [`docs/language/struct-initialization.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/struct-initialization.md). Fix the source, not this page.
+Generated from [`docs/language/struct-initialization.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/struct-initialization.md).

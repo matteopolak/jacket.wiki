@@ -73,4 +73,4 @@ The compiler compiles code that redeclares a name. Handling of redeclarations is
 
 ---
 
-Generated from [`docs/language/declarations.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/declarations.md). Fix the source, not this page.
+Generated from [`docs/language/declarations.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/declarations.md).

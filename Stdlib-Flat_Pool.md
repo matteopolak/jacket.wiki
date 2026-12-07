@@ -45,4 +45,4 @@ assert(list[99] == 1);
 
 ---
 
-Generated from [`stdlib/Flat_Pool/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Flat_Pool/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Flat_Pool/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Flat_Pool/module.jai) and its doc comments.

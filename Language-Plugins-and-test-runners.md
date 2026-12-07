@@ -22,4 +22,4 @@ The test runner produces a master executable that invokes the test executables, 
 
 ---
 
-Generated from [`docs/language/plugins.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/plugins.md). Fix the source, not this page.
+Generated from [`docs/language/plugins.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/plugins.md).

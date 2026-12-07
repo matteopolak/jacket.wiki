@@ -190,4 +190,4 @@ The reference pages have the exact rules: [declarations and constants](Language-
 
 ---
 
-Generated from [`docs/book/first-look.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/first-look.md). Fix the source, not this page.
+Generated from [`docs/book/first-look.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/first-look.md).

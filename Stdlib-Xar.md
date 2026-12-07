@@ -35,4 +35,4 @@ xar_reset(*array);
 
 ---
 
-Generated from [`stdlib/Xar/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Xar/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Xar/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Xar/module.jai) and its doc comments.

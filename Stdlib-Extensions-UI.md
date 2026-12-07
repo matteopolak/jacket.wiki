@@ -238,4 +238,4 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 
 ---
 
-Generated from [`stdlib/Extensions/UI/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/UI/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/UI/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/UI/module.jai) and its doc comments.

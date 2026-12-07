@@ -48,4 +48,4 @@ the target's pointer size) is part of the protocol; `VIS_PROTOCOL_VERSION` chang
 
 ---
 
-Generated from [`stdlib/Protocol_For_Memory_Visualization/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Protocol_For_Memory_Visualization/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Protocol_For_Memory_Visualization/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Protocol_For_Memory_Visualization/module.jai) and its doc comments.

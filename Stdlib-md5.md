@@ -24,4 +24,4 @@ assert(digest == "900150983cd24fb0d6963f7d28e17f72");
 
 ---
 
-Generated from [`stdlib/md5/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/md5/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/md5/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/md5/module.jai) and its doc comments.

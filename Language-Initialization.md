@@ -26,4 +26,4 @@ Initialization logic can be written in line. The default initial values of a sta
 
 ---
 
-Generated from [`docs/language/initialization.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/initialization.md). Fix the source, not this page.
+Generated from [`docs/language/initialization.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/initialization.md).

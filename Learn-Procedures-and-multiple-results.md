@@ -185,4 +185,4 @@ The [procedures reference](Language-Procedures) covers overload ranking, `#calle
 
 ---
 
-Generated from [`docs/book/procedures.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/procedures.md). Fix the source, not this page.
+Generated from [`docs/book/procedures.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/procedures.md).

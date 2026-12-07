@@ -40,4 +40,4 @@ assert(before == 0 && counter == 5);
 
 ---
 
-Generated from [`stdlib/Atomics/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Atomics/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Atomics/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Atomics/module.jai) and its doc comments.

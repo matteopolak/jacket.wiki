@@ -562,4 +562,4 @@ Flags win over the profile, and the profile over `[test]`. The same `--profile` 
 
 ---
 
-Generated from [`docs/book/testing.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/testing.md). Fix the source, not this page.
+Generated from [`docs/book/testing.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/testing.md).

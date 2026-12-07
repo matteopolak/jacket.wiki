@@ -133,4 +133,4 @@ Every command `jacket` has, and every key of `jacket.toml`, is in the [jacket re
 
 ---
 
-Generated from [`docs/book/projects.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/projects.md). Fix the source, not this page.
+Generated from [`docs/book/projects.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/projects.md).

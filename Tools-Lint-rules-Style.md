@@ -754,4 +754,4 @@ Only `cast(*T) 0` (also `0x0`) without cast modifiers.
 
 ---
 
-Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md). Fix the source, not this page.
+Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md).

@@ -28,4 +28,4 @@ A reader owns its file and scratch block; it never loads the whole recording.
 
 ---
 
-Generated from [`stdlib/Extensions/Audio_Stream/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Audio_Stream/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Audio_Stream/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Audio_Stream/module.jai) and its doc comments.

@@ -92,4 +92,4 @@ return "return 0;";
 
 ---
 
-Generated from [`docs/language/directives-insert.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/directives-insert.md). Fix the source, not this page.
+Generated from [`docs/language/directives-insert.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/directives-insert.md).

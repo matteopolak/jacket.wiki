@@ -211,4 +211,4 @@ The executable above landed in the project folder, not under `target/out/` with 
 
 ---
 
-Generated from [`docs/book/metaprograms.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/metaprograms.md). Fix the source, not this page.
+Generated from [`docs/book/metaprograms.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/metaprograms.md).

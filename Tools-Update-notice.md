@@ -59,4 +59,4 @@ This keeps one source, the cache `jailsp` reads, and puts the wording where the 
 
 ---
 
-Generated from [`docs/tools/update-notice.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/update-notice.md). Fix the source, not this page.
+Generated from [`docs/tools/update-notice.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/update-notice.md).

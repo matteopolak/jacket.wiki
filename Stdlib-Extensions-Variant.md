@@ -69,4 +69,4 @@ A type list names each case after its type: `HttpRequest` and `Http_Request` bec
 
 ---
 
-Generated from [`stdlib/Extensions/Variant/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Variant/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Variant/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Variant/module.jai) and its doc comments.

@@ -954,4 +954,4 @@ A constant takes the other operand's type, so the first divides `-41` by `h`.
 
 ---
 
-Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md). Fix the source, not this page.
+Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md).

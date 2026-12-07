@@ -14,4 +14,4 @@ Exporting the values of the current scope changes how assignments resolve. A pla
 
 ---
 
-Generated from [`docs/language/scope-export.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scope-export.md). Fix the source, not this page.
+Generated from [`docs/language/scope-export.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scope-export.md).

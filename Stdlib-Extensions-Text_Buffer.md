@@ -72,4 +72,4 @@ assert(line_text(*buffer, 0) == "hello, there");
 
 ---
 
-Generated from [`stdlib/Extensions/Text_Buffer/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Text_Buffer/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Text_Buffer/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Text_Buffer/module.jai) and its doc comments.

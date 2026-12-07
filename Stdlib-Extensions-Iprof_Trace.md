@@ -33,4 +33,4 @@ Existing Iprof reports are unchanged. Import Iprof separately in manual or plugi
 
 ---
 
-Generated from [`stdlib/Extensions/Iprof_Trace/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Iprof_Trace/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Iprof_Trace/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Iprof_Trace/module.jai) and its doc comments.

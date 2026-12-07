@@ -593,4 +593,4 @@ Globs, relative to the `jacket.toml`, of files `jaifmt` skips: `ignore = ["gener
 
 ---
 
-Generated from [`docs/tools/jaifmt-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jaifmt-rules.md). Fix the source, not this page.
+Generated from [`docs/tools/jaifmt-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jaifmt-rules.md).

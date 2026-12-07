@@ -193,4 +193,4 @@ assert(transform_point(m, xyz(1, 2, 3)) == xyz(11, 2, 3));
 
 ---
 
-Generated from [`stdlib/Math/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Math/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Math/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Math/module.jai) and its doc comments.

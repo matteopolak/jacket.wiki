@@ -52,4 +52,4 @@ assert(to_string(*out) == "<h1>A &amp; B</h1>");
 
 ---
 
-Generated from [`stdlib/Extensions/Web/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Web/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Web/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Web/module.jai) and its doc comments.

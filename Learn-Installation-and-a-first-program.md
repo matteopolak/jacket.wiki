@@ -126,4 +126,4 @@ Every command and flag is in the [tools reference](Tools-Command-line-reference)
 
 ---
 
-Generated from [`docs/book/getting-started.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/getting-started.md). Fix the source, not this page.
+Generated from [`docs/book/getting-started.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/getting-started.md).

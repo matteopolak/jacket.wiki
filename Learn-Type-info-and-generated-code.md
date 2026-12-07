@@ -139,4 +139,4 @@ The [reflection reference](Language-Type-information-and-reflection) lists every
 
 ---
 
-Generated from [`docs/book/type-info.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/type-info.md). Fix the source, not this page.
+Generated from [`docs/book/type-info.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/type-info.md).

@@ -42,4 +42,4 @@ A pointer literal obtained from compile-time execution may not be associated wit
 
 ---
 
-Generated from [`docs/language/lexical.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/lexical.md). Fix the source, not this page.
+Generated from [`docs/language/lexical.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/lexical.md).

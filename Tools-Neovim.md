@@ -30,4 +30,4 @@ Neovim 0.11+, `curl` and `tar` for `:Jai install`, `sha256sum`, `shasum` or `ope
 
 ---
 
-Generated from [`docs/tools/neovim-plugin.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/neovim-plugin.md). Fix the source, not this page.
+Generated from [`docs/tools/neovim-plugin.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/neovim-plugin.md).

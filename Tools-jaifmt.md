@@ -123,4 +123,4 @@ formatted, ok, error := format_source(source, config);   // free `formatted`; on
 
 ---
 
-Generated from [`docs/tools/jaifmt.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jaifmt.md). Fix the source, not this page.
+Generated from [`docs/tools/jaifmt.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jaifmt.md).

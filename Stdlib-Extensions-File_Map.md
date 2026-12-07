@@ -37,4 +37,4 @@ assert(info.data.count == 0);
 
 ---
 
-Generated from [`stdlib/Extensions/File_Map/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/File_Map/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/File_Map/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/File_Map/module.jai) and its doc comments.

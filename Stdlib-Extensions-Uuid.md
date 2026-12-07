@@ -57,4 +57,4 @@ The docs site also lists 2 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/Extensions/Uuid/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Uuid/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Uuid/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Uuid/module.jai) and its doc comments.

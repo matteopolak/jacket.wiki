@@ -18,4 +18,4 @@ Generated functions are placed at application scope, which behaves like global s
 
 ---
 
-Generated from [`docs/language/compile-time-procedures.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compile-time-procedures.md). Fix the source, not this page.
+Generated from [`docs/language/compile-time-procedures.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compile-time-procedures.md).

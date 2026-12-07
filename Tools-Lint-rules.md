@@ -14,4 +14,4 @@ A rule's category sets its default level. Name a category wherever a rule name w
 
 ---
 
-Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md). Fix the source, not this page.
+Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md).

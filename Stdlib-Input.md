@@ -65,4 +65,4 @@ while true {
 
 ---
 
-Generated from [`stdlib/Input/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Input/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Input/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Input/module.jai) and its doc comments.

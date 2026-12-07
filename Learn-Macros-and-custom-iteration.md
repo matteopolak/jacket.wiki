@@ -188,4 +188,4 @@ The [macros reference](Language-Macros) lists the remaining rules, such as the o
 
 ---
 
-Generated from [`docs/book/macros.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/macros.md). Fix the source, not this page.
+Generated from [`docs/book/macros.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/macros.md).

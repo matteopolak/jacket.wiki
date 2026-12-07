@@ -163,4 +163,4 @@ while true {
 
 ---
 
-Generated from [`stdlib/Sound_Player/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Sound_Player/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Sound_Player/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Sound_Player/module.jai) and its doc comments.

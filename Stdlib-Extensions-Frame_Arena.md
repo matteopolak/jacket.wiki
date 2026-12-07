@@ -69,4 +69,4 @@ for frame: 0..2 {
 
 ---
 
-Generated from [`stdlib/Extensions/Frame_Arena/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Frame_Arena/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Frame_Arena/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Frame_Arena/module.jai) and its doc comments.

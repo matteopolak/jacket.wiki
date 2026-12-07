@@ -50,4 +50,4 @@ assert(peek_next_token(*lexer).type == .PLUS_EQUALS);
 
 ---
 
-Generated from [`stdlib/Jai_Lexer/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Jai_Lexer/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Jai_Lexer/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Jai_Lexer/module.jai) and its doc comments.

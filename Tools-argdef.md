@@ -83,4 +83,4 @@ jacket completions <shell> --tool jaic       # jaic's
 
 ---
 
-Generated from [`docs/tools/argdef.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/argdef.md). Fix the source, not this page.
+Generated from [`docs/tools/argdef.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/argdef.md).

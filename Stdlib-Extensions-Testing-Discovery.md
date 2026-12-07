@@ -35,4 +35,4 @@ Only procedures of the main program are collected, and only those at file level 
 
 ---
 
-Generated from [`stdlib/Extensions/Testing/Discovery/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Testing/Discovery/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Testing/Discovery/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Testing/Discovery/module.jai) and its doc comments.

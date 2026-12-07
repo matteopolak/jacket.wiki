@@ -41,4 +41,4 @@ A type cannot be decided at compile time from a value that is only available at 
 
 ---
 
-Generated from [`docs/language/polymorphic-functions.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-functions.md). Fix the source, not this page.
+Generated from [`docs/language/polymorphic-functions.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-functions.md).

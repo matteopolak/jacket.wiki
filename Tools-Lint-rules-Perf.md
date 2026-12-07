@@ -173,4 +173,4 @@ A resizable array allocates and has to be freed. A handful of elements known up 
 
 ---
 
-Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md). Fix the source, not this page.
+Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md).

@@ -159,4 +159,4 @@ The parser has grown repetitive. After nearly every call it checks for a null no
 
 ---
 
-Generated from [`docs/book/compile-time.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/compile-time.md). Fix the source, not this page.
+Generated from [`docs/book/compile-time.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/compile-time.md).

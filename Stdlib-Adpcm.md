@@ -37,4 +37,4 @@ little-endian 16-bit samples.
 
 ---
 
-Generated from [`stdlib/Adpcm/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Adpcm/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Adpcm/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Adpcm/module.jai) and its doc comments.

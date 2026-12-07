@@ -30,4 +30,4 @@ A macro call cannot appear inside an `if` statement, because the parser performs
 
 ---
 
-Generated from [`docs/language/macro-calls.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/macro-calls.md). Fix the source, not this page.
+Generated from [`docs/language/macro-calls.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/macro-calls.md).

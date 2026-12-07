@@ -25,4 +25,4 @@ assert(max_of_type(u8) == 255);
 
 ---
 
-Generated from [`stdlib/Sloppy_Math/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Sloppy_Math/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Sloppy_Math/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Sloppy_Math/module.jai) and its doc comments.

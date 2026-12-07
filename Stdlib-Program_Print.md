@@ -43,4 +43,4 @@ assert(builder_to_string(*builder) == "(-13 + 29)");
 
 ---
 
-Generated from [`stdlib/Program_Print/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Program_Print/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Program_Print/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Program_Print/module.jai) and its doc comments.

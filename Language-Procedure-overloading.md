@@ -72,4 +72,4 @@ A constructor directive may name an overloaded procedure, and the entity pointer
 
 ---
 
-Generated from [`docs/language/overloading.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/overloading.md). Fix the source, not this page.
+Generated from [`docs/language/overloading.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/overloading.md).

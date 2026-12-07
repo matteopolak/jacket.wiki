@@ -143,4 +143,4 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 
 ---
 
-Generated from [`stdlib/Extensions/Json/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Json/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Json/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Json/module.jai) and its doc comments.

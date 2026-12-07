@@ -42,4 +42,4 @@ past U+10FFFF and truncated sequences are all invalid.
 
 ---
 
-Generated from [`stdlib/Extensions/Utf8/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Utf8/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Utf8/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Utf8/module.jai) and its doc comments.

@@ -80,4 +80,4 @@ A struct's type information also lists its constant members. The `type info stru
 
 ---
 
-Generated from [`docs/language/structs.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/structs.md). Fix the source, not this page.
+Generated from [`docs/language/structs.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/structs.md).

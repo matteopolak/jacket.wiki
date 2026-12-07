@@ -46,4 +46,4 @@ Applying `#type_info_procedures_are void_pointers` to a struct of procedures mak
 
 ---
 
-Generated from [`docs/language/procedure-types.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedure-types.md). Fix the source, not this page.
+Generated from [`docs/language/procedure-types.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedure-types.md).

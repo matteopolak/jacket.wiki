@@ -254,4 +254,4 @@ More in the reference: [pointers and arrays](Language-Arrays-and-slices), [strin
 
 ---
 
-Generated from [`docs/book/arrays-and-strings.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/arrays-and-strings.md). Fix the source, not this page.
+Generated from [`docs/book/arrays-and-strings.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/arrays-and-strings.md).

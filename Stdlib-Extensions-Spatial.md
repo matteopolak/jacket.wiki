@@ -130,4 +130,4 @@ To cull by the camera, build `frustum_zo(Frustum, projection * view)` and call `
 
 ---
 
-Generated from [`stdlib/Extensions/Spatial/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Spatial/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Spatial/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Spatial/module.jai) and its doc comments.

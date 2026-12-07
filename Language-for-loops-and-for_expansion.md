@@ -71,4 +71,4 @@ The header takes no arbitrary clauses of the kind a C `for` header has, and it h
 
 ---
 
-Generated from [`docs/language/for-loops.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/for-loops.md). Fix the source, not this page.
+Generated from [`docs/language/for-loops.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/for-loops.md).

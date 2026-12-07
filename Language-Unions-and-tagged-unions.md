@@ -34,4 +34,4 @@ A union returned by compile-time code that holds a pointer forces the compiler t
 
 ---
 
-Generated from [`docs/language/unions.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/unions.md). Fix the source, not this page.
+Generated from [`docs/language/unions.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/unions.md).

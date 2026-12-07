@@ -46,4 +46,4 @@ assert(plugin.message != null);
 
 ---
 
-Generated from [`stdlib/Check/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Check/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Check/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Check/module.jai) and its doc comments.

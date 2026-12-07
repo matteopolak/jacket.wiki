@@ -39,4 +39,4 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 
 ---
 
-Generated from [`stdlib/Extensions/Desktop/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Desktop/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Desktop/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Desktop/module.jai) and its doc comments.

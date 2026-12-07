@@ -495,4 +495,4 @@ Never deploy a development branch over production to check.
 
 ---
 
-Generated from [`docs/tools/jacket-doc.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-doc.md). Fix the source, not this page.
+Generated from [`docs/tools/jacket-doc.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-doc.md).

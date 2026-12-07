@@ -86,4 +86,4 @@ x.y
 
 ---
 
-Generated from [`docs/language/operators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/operators.md). Fix the source, not this page.
+Generated from [`docs/language/operators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/operators.md).

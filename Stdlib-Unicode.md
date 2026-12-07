@@ -47,4 +47,4 @@ assert(status == .CONVERSION_OK && code == 0xe9 && size == 2);
 
 ---
 
-Generated from [`stdlib/Unicode/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Unicode/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Unicode/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Unicode/module.jai) and its doc comments.

@@ -22,4 +22,4 @@ other hosts. They do not sign or notarize the bundle.
 
 ---
 
-Generated from [`stdlib/MacOS_Bundler/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/MacOS_Bundler/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/MacOS_Bundler/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/MacOS_Bundler/module.jai) and its doc comments.

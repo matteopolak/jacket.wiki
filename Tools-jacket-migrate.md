@@ -95,4 +95,4 @@ If the code is in a git repository but `git` isn't installed, the command fails 
 
 ---
 
-Generated from [`docs/tools/jacket-migrate.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-migrate.md). Fix the source, not this page.
+Generated from [`docs/tools/jacket-migrate.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-migrate.md).

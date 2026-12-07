@@ -37,4 +37,4 @@ Hints need `git` and `curl`. The `dependency-hints` feature of `jai-language-ser
 
 ---
 
-Generated from [`docs/tools/jacket-toml-in-the-editor.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-toml-in-the-editor.md). Fix the source, not this page.
+Generated from [`docs/tools/jacket-toml-in-the-editor.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-toml-in-the-editor.md).

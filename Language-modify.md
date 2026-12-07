@@ -32,4 +32,4 @@ A modify block constrains a polymorphic procedure or struct by inspecting its ty
 
 ---
 
-Generated from [`docs/language/modify.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/modify.md). Fix the source, not this page.
+Generated from [`docs/language/modify.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/modify.md).

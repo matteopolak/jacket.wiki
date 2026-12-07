@@ -22,4 +22,4 @@ Compilation fails when the source has no entry point, even if its compile-time c
 
 ---
 
-Generated from [`docs/language/entry-point.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/entry-point.md). Fix the source, not this page.
+Generated from [`docs/language/entry-point.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/entry-point.md).

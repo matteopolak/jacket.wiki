@@ -103,4 +103,4 @@ A profile chooses compiler flags. A program that needs more control over its own
 
 ---
 
-Generated from [`docs/book/build-profiles.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/build-profiles.md). Fix the source, not this page.
+Generated from [`docs/book/build-profiles.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/build-profiles.md).

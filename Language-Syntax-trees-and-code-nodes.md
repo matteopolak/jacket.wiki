@@ -32,4 +32,4 @@ Changing the syntax tree inside a metaprogram makes compilation slower. The comp
 
 ---
 
-Generated from [`docs/language/syntax-trees.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/syntax-trees.md). Fix the source, not this page.
+Generated from [`docs/language/syntax-trees.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/syntax-trees.md).

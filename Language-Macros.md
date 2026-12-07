@@ -83,4 +83,4 @@ Imperative scopes do not accept macros, whereas declarative scopes, including th
 
 ---
 
-Generated from [`docs/language/macros.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/macros.md). Fix the source, not this page.
+Generated from [`docs/language/macros.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/macros.md).

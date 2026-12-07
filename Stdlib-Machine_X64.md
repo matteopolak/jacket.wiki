@@ -48,4 +48,4 @@ there.
 
 ---
 
-Generated from [`stdlib/Machine_X64/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Machine_X64/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Machine_X64/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Machine_X64/module.jai) and its doc comments.

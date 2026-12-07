@@ -61,4 +61,4 @@ qemu-system-avr -M uno -bios app.elf -nographic -serial stdio -monitor none
 
 ---
 
-Generated from [`stdlib/Extensions/Embedded/Boards/Arduino_Uno/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/Boards/Arduino_Uno/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Embedded/Boards/Arduino_Uno/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/Boards/Arduino_Uno/module.jai) and its doc comments.

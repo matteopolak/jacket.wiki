@@ -83,4 +83,4 @@ The context behaves as thread-local without using operating-system thread-local 
 
 ---
 
-Generated from [`docs/language/context.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/context.md). Fix the source, not this page.
+Generated from [`docs/language/context.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/context.md).

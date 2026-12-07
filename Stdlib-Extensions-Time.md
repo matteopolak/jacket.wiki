@@ -162,4 +162,4 @@ jiff commit cc6b064d0e412a4553030d4ac324d392e1f3b283, are `LICENSE-jiff-MIT` and
 
 ---
 
-Generated from [`stdlib/Extensions/Time/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Time/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Time/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Time/module.jai) and its doc comments.

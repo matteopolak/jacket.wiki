@@ -39,4 +39,4 @@ assert(path.count > 0);
 
 ---
 
-Generated from [`stdlib/System/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/System/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/System/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/System/module.jai) and its doc comments.

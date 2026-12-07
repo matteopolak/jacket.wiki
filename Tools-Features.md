@@ -28,4 +28,4 @@ Anything unsupported fails with a compile error. It is never silently accepted.
 
 ---
 
-Generated from [`docs/features.md`](https://github.com/matteopolak/jacket/blob/main/docs/features.md). Fix the source, not this page.
+Generated from [`docs/features.md`](https://github.com/matteopolak/jacket/blob/main/docs/features.md).

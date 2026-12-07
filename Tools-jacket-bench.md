@@ -42,4 +42,4 @@ The measuring flags (`--samples`, `--warmup`, `--measure-ms`, `--resamples`, `--
 
 ---
 
-Generated from [`docs/tools/jacket-bench.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-bench.md). Fix the source, not this page.
+Generated from [`docs/tools/jacket-bench.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-bench.md).

@@ -169,4 +169,4 @@ The [control flow reference](Language-Control-flow) lists every loop and case ru
 
 ---
 
-Generated from [`docs/book/control-flow.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/control-flow.md). Fix the source, not this page.
+Generated from [`docs/book/control-flow.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/control-flow.md).

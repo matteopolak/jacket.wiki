@@ -70,4 +70,4 @@ x === c;
 
 ---
 
-Generated from [`docs/language/comparison.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/comparison.md). Fix the source, not this page.
+Generated from [`docs/language/comparison.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/comparison.md).

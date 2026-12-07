@@ -20,4 +20,4 @@ The project builds by running `build_cmd` with `build_args`; the debugger settin
 
 ---
 
-Generated from [`stdlib/Project_Generator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Project_Generator/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Project_Generator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Project_Generator/module.jai) and its doc comments.

@@ -36,4 +36,4 @@ whatever the file size, and decodes to interleaved `s16` frames.
 
 ---
 
-Generated from [`stdlib/Wav_File/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Wav_File/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Wav_File/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Wav_File/module.jai) and its doc comments.

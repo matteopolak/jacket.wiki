@@ -48,4 +48,4 @@ Applying `using` to a substruct member lets that substruct's fields be referred 
 
 ---
 
-Generated from [`docs/language/struct-members.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/struct-members.md). Fix the source, not this page.
+Generated from [`docs/language/struct-members.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/struct-members.md).

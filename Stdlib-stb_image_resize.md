@@ -42,4 +42,4 @@ The docs site also lists 12 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/stb_image_resize/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/stb_image_resize/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/stb_image_resize/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/stb_image_resize/module.jai) and its doc comments.

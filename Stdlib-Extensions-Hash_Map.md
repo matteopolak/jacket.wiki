@@ -52,4 +52,4 @@ Iteration order is whatever the layout gives, and changes whenever the map grows
 
 ---
 
-Generated from [`stdlib/Extensions/Hash_Map/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Hash_Map/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Hash_Map/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Hash_Map/module.jai) and its doc comments.

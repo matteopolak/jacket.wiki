@@ -40,4 +40,4 @@ The default metaprogram checks for a call to `format` that passes too few argume
 
 ---
 
-Generated from [`docs/language/compilation-model.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compilation-model.md). Fix the source, not this page.
+Generated from [`docs/language/compilation-model.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compilation-model.md).

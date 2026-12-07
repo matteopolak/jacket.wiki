@@ -79,4 +79,4 @@ When multiple `using` declarations bring fields sharing one name, or conflicting
 
 ---
 
-Generated from [`docs/language/using.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/using.md). Fix the source, not this page.
+Generated from [`docs/language/using.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/using.md).

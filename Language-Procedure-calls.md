@@ -48,4 +48,4 @@ A call that leaves out a required argument is an error. The compiler can report 
 
 ---
 
-Generated from [`docs/language/procedure-calls.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedure-calls.md). Fix the source, not this page.
+Generated from [`docs/language/procedure-calls.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedure-calls.md).

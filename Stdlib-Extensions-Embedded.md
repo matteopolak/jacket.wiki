@@ -109,4 +109,4 @@ output-format procedures run in the metaprogram, on the host.
 
 ---
 
-Generated from [`stdlib/Extensions/Embedded/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Embedded/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/module.jai) and its doc comments.

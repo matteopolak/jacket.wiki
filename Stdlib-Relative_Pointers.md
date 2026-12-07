@@ -31,4 +31,4 @@ assert(decode(*nodes[0].next) == null);
 
 ---
 
-Generated from [`stdlib/Relative_Pointers/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Relative_Pointers/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Relative_Pointers/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Relative_Pointers/module.jai) and its doc comments.

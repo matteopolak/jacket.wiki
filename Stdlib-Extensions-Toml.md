@@ -61,4 +61,4 @@ free_toml(*doc);
 
 ---
 
-Generated from [`stdlib/Extensions/Toml/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Toml/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Toml/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Toml/module.jai) and its doc comments.

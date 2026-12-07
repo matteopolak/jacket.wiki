@@ -66,4 +66,4 @@ array_free(numbers);
 
 ---
 
-Generated from [`stdlib/Extensions/Tlsf/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Tlsf/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Tlsf/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Tlsf/module.jai) and its doc comments.

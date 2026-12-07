@@ -14,4 +14,4 @@ The compiler can be used as a library while code runs at compile time, but it is
 
 ---
 
-Generated from [`docs/language/compiler-interface.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compiler-interface.md). Fix the source, not this page.
+Generated from [`docs/language/compiler-interface.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compiler-interface.md).

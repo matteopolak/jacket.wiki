@@ -43,4 +43,4 @@ Most chapters are made of small programs you can edit and run on the page. The o
 
 ---
 
-Generated from [`docs/book/README.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/README.md). Fix the source, not this page.
+Generated from [`docs/book/README.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/README.md).

@@ -79,4 +79,4 @@ If a call to `iterator_next` matches none of the available overloads, the compil
 
 ---
 
-Generated from [`docs/language/for-expansion.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/for-expansion.md). Fix the source, not this page.
+Generated from [`docs/language/for-expansion.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/for-expansion.md).

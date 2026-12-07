@@ -22,4 +22,4 @@ A `Scope` value can be given as an argument to another macro whose parameter has
 
 ---
 
-Generated from [`docs/language/scope-values.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scope-values.md). Fix the source, not this page.
+Generated from [`docs/language/scope-values.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scope-values.md).

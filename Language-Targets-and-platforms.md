@@ -36,4 +36,4 @@ Nothing in the compiler blocks an iOS build, but modules are not necessarily pre
 
 ---
 
-Generated from [`docs/language/targets.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/targets.md). Fix the source, not this page.
+Generated from [`docs/language/targets.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/targets.md).

@@ -69,4 +69,4 @@ for trace print("%\n", it);
 
 ---
 
-Generated from [`stdlib/Debug/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Debug/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Debug/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Debug/module.jai) and its doc comments.

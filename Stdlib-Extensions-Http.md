@@ -271,4 +271,4 @@ assert(parser.head.target == "/users?id=7");
 
 ---
 
-Generated from [`stdlib/Extensions/Http/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Http/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Http/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Http/module.jai) and its doc comments.

@@ -72,4 +72,4 @@ returning `main` is 0, a panic or a fault is 1).
 
 ---
 
-Generated from [`stdlib/Extensions/Embedded/Boards/Mps2_An386/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/Boards/Mps2_An386/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Embedded/Boards/Mps2_An386/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/Boards/Mps2_An386/module.jai) and its doc comments.

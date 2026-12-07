@@ -46,4 +46,4 @@ assert(all.count == 3);
 
 ---
 
-Generated from [`stdlib/Code_Visit/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Code_Visit/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Code_Visit/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Code_Visit/module.jai) and its doc comments.

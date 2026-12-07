@@ -36,4 +36,4 @@ assert(get_hash(1) != get_hash(2));
 
 ---
 
-Generated from [`stdlib/Hash/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Hash/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Hash/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Hash/module.jai) and its doc comments.

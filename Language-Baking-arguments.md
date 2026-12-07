@@ -53,4 +53,4 @@ muller :: #bake_values multiplier(b = "hello")
 
 ---
 
-Generated from [`docs/language/baking.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/baking.md). Fix the source, not this page.
+Generated from [`docs/language/baking.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/baking.md).

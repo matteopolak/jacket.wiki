@@ -78,4 +78,4 @@ returning `main` is 0, a panic is 1).
 
 ---
 
-Generated from [`stdlib/Extensions/Embedded/Boards/Qemu_Virt_Aarch64/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/Boards/Qemu_Virt_Aarch64/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Embedded/Boards/Qemu_Virt_Aarch64/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Embedded/Boards/Qemu_Virt_Aarch64/module.jai) and its doc comments.

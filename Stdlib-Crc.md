@@ -22,4 +22,4 @@ assert(crc64("jacket") == crc64("jacket"));
 
 ---
 
-Generated from [`stdlib/Crc/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Crc/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Crc/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Crc/module.jai) and its doc comments.

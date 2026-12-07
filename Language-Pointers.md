@@ -88,4 +88,4 @@ s: string = holder.names[2];
 
 ---
 
-Generated from [`docs/language/pointers.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/pointers.md). Fix the source, not this page.
+Generated from [`docs/language/pointers.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/pointers.md).

@@ -17,4 +17,4 @@ The docs site also lists 77 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/Objective_C/AppKit/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Objective_C/AppKit/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Objective_C/AppKit/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Objective_C/AppKit/module.jai) and its doc comments.

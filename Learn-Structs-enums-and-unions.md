@@ -247,4 +247,4 @@ The references have every detail: [structs](Language-Structs), [using](Language-
 
 ---
 
-Generated from [`docs/book/structs-and-enums.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/structs-and-enums.md). Fix the source, not this page.
+Generated from [`docs/book/structs-and-enums.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/structs-and-enums.md).

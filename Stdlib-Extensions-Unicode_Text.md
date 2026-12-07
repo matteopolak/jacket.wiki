@@ -54,4 +54,4 @@ which appends to the caller's builder. Inputs and outputs are bounded by
 
 ---
 
-Generated from [`stdlib/Extensions/Unicode_Text/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Unicode_Text/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Unicode_Text/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Unicode_Text/module.jai) and its doc comments.

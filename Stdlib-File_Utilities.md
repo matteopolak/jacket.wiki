@@ -63,4 +63,4 @@ assert(file_exists(path));
 
 ---
 
-Generated from [`stdlib/File_Utilities/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/File_Utilities/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/File_Utilities/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/File_Utilities/module.jai) and its doc comments.

@@ -36,4 +36,4 @@ Code inside a static if must parse, but it need not type-check, and a procedure 
 
 ---
 
-Generated from [`docs/language/static-if.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/static-if.md). Fix the source, not this page.
+Generated from [`docs/language/static-if.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/static-if.md).

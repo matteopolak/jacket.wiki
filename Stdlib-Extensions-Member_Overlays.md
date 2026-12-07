@@ -34,4 +34,4 @@ clear_member_overlays();
 
 ---
 
-Generated from [`stdlib/Extensions/Member_Overlays/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Member_Overlays/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Member_Overlays/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Member_Overlays/module.jai) and its doc comments.

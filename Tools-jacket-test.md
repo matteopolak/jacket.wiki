@@ -445,4 +445,4 @@ The entry holds the tests and cases and a SHA-256 of every source file the compi
 
 ---
 
-Generated from [`docs/tools/jacket-test.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-test.md). Fix the source, not this page.
+Generated from [`docs/tools/jacket-test.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket-test.md).

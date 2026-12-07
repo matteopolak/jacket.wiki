@@ -94,4 +94,4 @@ SIMD intrinsic implementations must reside inside the compiler. A metaprogram ca
 
 ---
 
-Generated from [`docs/language/intrinsics.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/intrinsics.md). Fix the source, not this page.
+Generated from [`docs/language/intrinsics.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/intrinsics.md).

@@ -206,4 +206,4 @@ A file that is not valid TOML, or has a wrongly typed value, is an error naming 
 
 ---
 
-Generated from [`docs/tools/jacket.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket.md). Fix the source, not this page.
+Generated from [`docs/tools/jacket.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/jacket.md).

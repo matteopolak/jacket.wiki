@@ -28,4 +28,4 @@ free_package(*pack);
 
 ---
 
-Generated from [`stdlib/Extensions/Simple_Package/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Simple_Package/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Simple_Package/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Simple_Package/module.jai) and its doc comments.

@@ -66,4 +66,4 @@ Using `this` inside a procedure header is illegal, because it makes the header's
 
 ---
 
-Generated from [`docs/language/procedure-declarations.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedure-declarations.md). Fix the source, not this page.
+Generated from [`docs/language/procedure-declarations.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/procedure-declarations.md).

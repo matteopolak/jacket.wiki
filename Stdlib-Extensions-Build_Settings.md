@@ -33,4 +33,4 @@ needs.
 
 ---
 
-Generated from [`stdlib/Extensions/Build_Settings/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Build_Settings/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Build_Settings/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Build_Settings/module.jai) and its doc comments.

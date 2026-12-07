@@ -44,4 +44,4 @@ Compile-time protobuf schema graphs, or call protobuf_generate to obtain Jai sou
 
 ---
 
-Generated from [`stdlib/Extensions/Protobuf/Schema/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Protobuf/Schema/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Protobuf/Schema/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Protobuf/Schema/module.jai) and its doc comments.

@@ -56,4 +56,4 @@ input, and on any difference `format_source` fails instead of returning text.
 
 ---
 
-Generated from [`stdlib/Extensions/Jai_Format/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Jai_Format/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Jai_Format/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Jai_Format/module.jai) and its doc comments.

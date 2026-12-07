@@ -79,4 +79,4 @@ A build program that compiles the program in a workspace of its own:
 
 ---
 
-Generated from [`stdlib/Extensions/Build_Profile/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Build_Profile/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Build_Profile/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Build_Profile/module.jai) and its doc comments.

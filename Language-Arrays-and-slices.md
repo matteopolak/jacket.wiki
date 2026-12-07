@@ -92,4 +92,4 @@ The `noArrayBoundsCheck` directive switches off array bounds checking. Its scope
 
 ---
 
-Generated from [`docs/language/arrays.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/arrays.md). Fix the source, not this page.
+Generated from [`docs/language/arrays.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/arrays.md).

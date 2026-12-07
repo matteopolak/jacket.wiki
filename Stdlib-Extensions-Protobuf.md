@@ -171,4 +171,4 @@ allocations (or use a no-op-free arena for the whole message).
 
 ---
 
-Generated from [`stdlib/Extensions/Protobuf/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Protobuf/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Protobuf/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Protobuf/module.jai) and its doc comments.

@@ -23,4 +23,4 @@ RegGetValueA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersio
 
 ---
 
-Generated from [`stdlib/Windows_Registry/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Windows_Registry/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Windows_Registry/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Windows_Registry/module.jai) and its doc comments.

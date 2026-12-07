@@ -94,4 +94,4 @@ Inside a function body, a compile-time assertion may verify a property of a stru
 
 ---
 
-Generated from [`docs/language/control-flow.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/control-flow.md). Fix the source, not this page.
+Generated from [`docs/language/control-flow.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/control-flow.md).

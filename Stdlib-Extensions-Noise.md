@@ -146,4 +146,4 @@ permutation. `cellular` is Worley noise (Steven Worley, 1996).
 
 ---
 
-Generated from [`stdlib/Extensions/Noise/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Noise/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Noise/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Noise/module.jai) and its doc comments.

@@ -68,4 +68,4 @@ Syntax trees and other memory of a workspace are kept valid by the compiler. Mem
 
 ---
 
-Generated from [`docs/language/workspaces.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/workspaces.md). Fix the source, not this page.
+Generated from [`docs/language/workspaces.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/workspaces.md).

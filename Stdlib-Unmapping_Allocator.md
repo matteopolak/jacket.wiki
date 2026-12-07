@@ -39,4 +39,4 @@ deinit_unmapping_allocator(allocator);
 
 ---
 
-Generated from [`stdlib/Unmapping_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Unmapping_Allocator/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Unmapping_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Unmapping_Allocator/module.jai) and its doc comments.

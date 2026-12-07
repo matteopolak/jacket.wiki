@@ -37,4 +37,4 @@ p2: Has_One_Default_One_Param;
 
 ---
 
-Generated from [`docs/language/default-arguments.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/default-arguments.md). Fix the source, not this page.
+Generated from [`docs/language/default-arguments.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/default-arguments.md).

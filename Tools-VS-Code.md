@@ -99,4 +99,4 @@ pnpm exec ovsx publish ... -p "$OVSX_PAT"
 
 ---
 
-Generated from [`docs/tools/vscode-extension.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/vscode-extension.md). Fix the source, not this page.
+Generated from [`docs/tools/vscode-extension.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/vscode-extension.md).

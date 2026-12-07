@@ -146,4 +146,4 @@ The operand of `size_of` must be a type. Element types have a size fixed at comp
 
 ---
 
-Generated from [`docs/language/types.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/types.md). Fix the source, not this page.
+Generated from [`docs/language/types.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/types.md).

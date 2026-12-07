@@ -109,4 +109,4 @@ A struct body cannot contain an import directive at present. While an import is 
 
 ---
 
-Generated from [`docs/language/imports.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/imports.md). Fix the source, not this page.
+Generated from [`docs/language/imports.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/imports.md).

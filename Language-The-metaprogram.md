@@ -81,4 +81,4 @@ Debugging a metaprogram is harder than debugging ordinary code. Metaprograms cur
 
 ---
 
-Generated from [`docs/language/metaprogram.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/metaprogram.md). Fix the source, not this page.
+Generated from [`docs/language/metaprogram.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/metaprogram.md).

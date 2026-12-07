@@ -124,4 +124,4 @@ jai main.jai -output_path out
 
 ---
 
-Generated from [`docs/language/build-system.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/build-system.md). Fix the source, not this page.
+Generated from [`docs/language/build-system.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/build-system.md).

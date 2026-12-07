@@ -58,4 +58,4 @@ Every constant declaration requires a value that is itself constant; when the ex
 
 ---
 
-Generated from [`docs/language/constants.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/constants.md). Fix the source, not this page.
+Generated from [`docs/language/constants.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/constants.md).

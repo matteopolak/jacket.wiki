@@ -218,4 +218,4 @@ That completes the calculator: a module-sized evaluator that checks its own answ
 
 ---
 
-Generated from [`docs/book/build-programs.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/build-programs.md). Fix the source, not this page.
+Generated from [`docs/book/build-programs.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/build-programs.md).

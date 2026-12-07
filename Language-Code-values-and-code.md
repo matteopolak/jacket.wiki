@@ -86,4 +86,4 @@ Code produced by generation is parsed and typechecked ahead of insertion, and pr
 
 ---
 
-Generated from [`docs/language/code-values.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/code-values.md). Fix the source, not this page.
+Generated from [`docs/language/code-values.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/code-values.md).

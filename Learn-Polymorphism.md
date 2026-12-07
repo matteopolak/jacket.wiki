@@ -250,4 +250,4 @@ The [polymorphism reference](Language-Polymorphic-procedures) covers the details
 
 ---
 
-Generated from [`docs/book/polymorphism.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/polymorphism.md). Fix the source, not this page.
+Generated from [`docs/book/polymorphism.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/polymorphism.md).

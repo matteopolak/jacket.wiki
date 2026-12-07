@@ -64,4 +64,4 @@ they point into temporary storage. Most malformed-input failures log an error an
 
 ---
 
-Generated from [`stdlib/Android/Toolchain/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Android/Toolchain/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Android/Toolchain/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Android/Toolchain/module.jai) and its doc comments.

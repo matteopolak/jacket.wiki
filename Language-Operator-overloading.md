@@ -33,4 +33,4 @@ Overloads of `==` do not call constructors or destructors. Overloading `==` on s
 
 ---
 
-Generated from [`docs/language/operator-overloading.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/operator-overloading.md). Fix the source, not this page.
+Generated from [`docs/language/operator-overloading.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/operator-overloading.md).

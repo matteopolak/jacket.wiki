@@ -29,4 +29,4 @@ Reads `+Plugin` command-line arguments and starts the plugins they name.
 
 ---
 
-Generated from [`stdlib/Metaprogram_Plugins/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Metaprogram_Plugins/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Metaprogram_Plugins/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Metaprogram_Plugins/module.jai) and its doc comments.

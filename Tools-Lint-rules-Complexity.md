@@ -828,4 +828,4 @@ Fires on a call of a procedure noted `@FormatsToString` (the library's `tprint` 
 
 ---
 
-Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md). Fix the source, not this page.
+Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md).

@@ -263,4 +263,4 @@ Sharing is on by default. Set `[resolver] dedupe = false` to turn it off.
 
 ---
 
-Generated from [`docs/tools/dependencies.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/dependencies.md). Fix the source, not this page.
+Generated from [`docs/tools/dependencies.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/dependencies.md).

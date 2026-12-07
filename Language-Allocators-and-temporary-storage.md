@@ -52,4 +52,4 @@ Allocations made during compilation last for the whole compilation and are relea
 
 ---
 
-Generated from [`docs/language/allocators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/allocators.md). Fix the source, not this page.
+Generated from [`docs/language/allocators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/allocators.md).

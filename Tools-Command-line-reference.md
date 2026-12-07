@@ -816,4 +816,4 @@ jacket upgrade [OPTIONS]
 
 ---
 
-Generated from [`docs/reference/tools.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/tools.md). Fix the source, not this page.
+Generated from [`docs/reference/tools.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/tools.md).

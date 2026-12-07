@@ -32,4 +32,4 @@ Place members of a vector type can group components, so that `XY` and `YZ` are t
 
 ---
 
-Generated from [`docs/language/bit-operators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/bit-operators.md). Fix the source, not this page.
+Generated from [`docs/language/bit-operators.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/bit-operators.md).

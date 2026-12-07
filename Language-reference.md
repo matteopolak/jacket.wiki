@@ -83,4 +83,4 @@ What the Jai language and its compiler do, one page per topic. Every paragraph e
 
 ---
 
-Generated from [`docs/language/index.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/index.md). Fix the source, not this page.
+Generated from [`docs/language/index.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/index.md).

@@ -12,4 +12,4 @@ C numeric conversion support for the compiler's WASI command runtime.
 
 ---
 
-Generated from [`stdlib/Wasi_Numeric_Runtime/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Wasi_Numeric_Runtime/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Wasi_Numeric_Runtime/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Wasi_Numeric_Runtime/module.jai) and its doc comments.

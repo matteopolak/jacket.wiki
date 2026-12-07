@@ -22,4 +22,4 @@ is `LICENSE-meow_hash` in this folder, taken from commit aeb07a2e6341d5e81fbaa53
 
 ---
 
-Generated from [`stdlib/Extensions/Meow_Portable/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Meow_Portable/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Meow_Portable/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Meow_Portable/module.jai) and its doc comments.

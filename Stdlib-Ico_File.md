@@ -22,4 +22,4 @@ Makes Windows ICO files from pictures: `create_ico_file` from pixels, or
 
 ---
 
-Generated from [`stdlib/Ico_File/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Ico_File/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Ico_File/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Ico_File/module.jai) and its doc comments.

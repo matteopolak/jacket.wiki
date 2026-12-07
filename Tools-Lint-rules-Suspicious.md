@@ -1407,4 +1407,4 @@ A name in a `// jailint: allow(...)`, `allow-file(...)` or `@jailint_allow(...)`
 
 ---
 
-Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md). Fix the source, not this page.
+Generated from [`docs/reference/lint-rules.md`](https://github.com/matteopolak/jacket/blob/main/docs/reference/lint-rules.md).

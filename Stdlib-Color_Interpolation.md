@@ -25,4 +25,4 @@ assert(rgb_to_hsv(xyz(1, 0, 0)) == xyz(0, 1, 1));
 
 ---
 
-Generated from [`stdlib/Color_Interpolation/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Color_Interpolation/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Color_Interpolation/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Color_Interpolation/module.jai) and its doc comments.

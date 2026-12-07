@@ -22,4 +22,4 @@ The docs site also lists 1518 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/d3d12/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/d3d12/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/d3d12/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/d3d12/module.jai) and its doc comments.

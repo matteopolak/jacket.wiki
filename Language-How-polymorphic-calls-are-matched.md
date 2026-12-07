@@ -64,4 +64,4 @@ The compiler can report that polymorph matching failed for the left operand of a
 
 ---
 
-Generated from [`docs/language/polymorph-solving.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorph-solving.md). Fix the source, not this page.
+Generated from [`docs/language/polymorph-solving.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorph-solving.md).

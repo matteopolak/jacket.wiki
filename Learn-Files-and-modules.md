@@ -203,4 +203,4 @@ The calculator is the module `Calc` in `docs/examples/modules/calc/modules/Calc/
 
 ---
 
-Generated from [`docs/book/modules.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/modules.md). Fix the source, not this page.
+Generated from [`docs/book/modules.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/modules.md).

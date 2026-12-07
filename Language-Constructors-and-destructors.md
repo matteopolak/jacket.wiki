@@ -6,4 +6,4 @@ Destructors run when a scope ends. The compiler includes a mechanism for generat
 
 ---
 
-Generated from [`docs/language/constructors.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/constructors.md). Fix the source, not this page.
+Generated from [`docs/language/constructors.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/constructors.md).

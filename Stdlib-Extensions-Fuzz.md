@@ -65,4 +65,4 @@ case_end(*r);
 
 ---
 
-Generated from [`stdlib/Extensions/Fuzz/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Fuzz/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Fuzz/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Fuzz/module.jai) and its doc comments.

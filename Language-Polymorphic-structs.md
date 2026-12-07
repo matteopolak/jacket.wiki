@@ -54,4 +54,4 @@ When a struct parameter expects a constant type and receives something else, the
 
 ---
 
-Generated from [`docs/language/polymorphic-structs.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-structs.md). Fix the source, not this page.
+Generated from [`docs/language/polymorphic-structs.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-structs.md).

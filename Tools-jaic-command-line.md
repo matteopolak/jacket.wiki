@@ -106,4 +106,4 @@ Tests are in `crates/jaic-cli/tests/` (`cli.rs`, `diagnostics.rs`, `native.rs`).
 
 ---
 
-Generated from [`docs/tools/cli.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/cli.md). Fix the source, not this page.
+Generated from [`docs/tools/cli.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/cli.md).

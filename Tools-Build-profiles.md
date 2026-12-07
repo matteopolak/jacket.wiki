@@ -163,4 +163,4 @@ Profiles need jaic's `-build_settings` flag ([tools reference](Tools-Command-lin
 
 ---
 
-Generated from [`docs/tools/build-profiles.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/build-profiles.md). Fix the source, not this page.
+Generated from [`docs/tools/build-profiles.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/build-profiles.md).

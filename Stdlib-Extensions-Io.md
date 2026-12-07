@@ -179,4 +179,4 @@ WebAssembly cannot switch stacks, so importing this module for wasm is a compile
 
 ---
 
-Generated from [`stdlib/Extensions/Io/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Io/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Io/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Io/module.jai) and its doc comments.

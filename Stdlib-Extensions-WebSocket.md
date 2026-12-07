@@ -63,4 +63,4 @@ assert(event.data.count == 2);
 
 ---
 
-Generated from [`stdlib/Extensions/WebSocket/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/WebSocket/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/WebSocket/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/WebSocket/module.jai) and its doc comments.

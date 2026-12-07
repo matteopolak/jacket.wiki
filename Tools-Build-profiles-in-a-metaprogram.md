@@ -97,4 +97,4 @@ The OS the procedures look at is `options.os_target`, so a cross build gets the 
 
 ---
 
-Generated from [`docs/extensions/build-profile.md`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/build-profile.md). Fix the source, not this page.
+Generated from [`docs/extensions/build-profile.md`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/build-profile.md).

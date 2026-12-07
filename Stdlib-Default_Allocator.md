@@ -54,4 +54,4 @@ allocator_proc(.FREE, 0, 16, memory, null);
 
 ---
 
-Generated from [`stdlib/Default_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Default_Allocator/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Default_Allocator/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Default_Allocator/module.jai) and its doc comments.

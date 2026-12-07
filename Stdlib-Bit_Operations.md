@@ -27,4 +27,4 @@ assert(byte_swap(cast(u16) 0x0102) == 0x0201);
 
 ---
 
-Generated from [`stdlib/Bit_Operations/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Bit_Operations/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Bit_Operations/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Bit_Operations/module.jai) and its doc comments.

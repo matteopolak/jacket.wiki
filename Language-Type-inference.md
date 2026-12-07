@@ -47,4 +47,4 @@ Procedure return types are not inferred from procedure bodies. Inference of proc
 
 ---
 
-Generated from [`docs/language/type-inference.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/type-inference.md). Fix the source, not this page.
+Generated from [`docs/language/type-inference.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/type-inference.md).

@@ -26,4 +26,4 @@ A procedure can have at most one variadic parameter, and it must be the last par
 
 ---
 
-Generated from [`docs/language/varargs.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/varargs.md). Fix the source, not this page.
+Generated from [`docs/language/varargs.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/varargs.md).

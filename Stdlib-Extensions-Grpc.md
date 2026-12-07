@@ -104,4 +104,4 @@ defer free_status(*final);
 
 ---
 
-Generated from [`stdlib/Extensions/Grpc/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Grpc/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Extensions/Grpc/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Grpc/module.jai) and its doc comments.

@@ -36,4 +36,4 @@ A `Keymap_Set` holds named `Keymap`s. Register procedures with `add_proc`, bind 
 
 ---
 
-Generated from [`stdlib/Keymap/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Keymap/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Keymap/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Keymap/module.jai) and its doc comments.

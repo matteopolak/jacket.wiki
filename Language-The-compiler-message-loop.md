@@ -57,4 +57,4 @@ compiler.compiler_end_intercept(p.tests_workspace);
 
 ---
 
-Generated from [`docs/language/messages.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/messages.md). Fix the source, not this page.
+Generated from [`docs/language/messages.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/messages.md).

@@ -55,4 +55,4 @@ An auto cast does not currently convert between two structs passed by value, alt
 
 ---
 
-Generated from [`docs/language/casts.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/casts.md). Fix the source, not this page.
+Generated from [`docs/language/casts.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/casts.md).

@@ -52,4 +52,4 @@ The compiler supports compile-time calls to non-`#foreign` `#c_call` functions t
 
 ---
 
-Generated from [`docs/language/foreign.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/foreign.md). Fix the source, not this page.
+Generated from [`docs/language/foreign.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/foreign.md).

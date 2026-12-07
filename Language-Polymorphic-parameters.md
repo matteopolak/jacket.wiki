@@ -44,4 +44,4 @@ If a literal is given to a polymorphic variable and is checked before the `#modi
 
 ---
 
-Generated from [`docs/language/polymorphic-parameters.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-parameters.md). Fix the source, not this page.
+Generated from [`docs/language/polymorphic-parameters.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-parameters.md).

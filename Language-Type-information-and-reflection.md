@@ -99,4 +99,4 @@ Applying `members` to type info that does not describe a struct is a compile-tim
 
 ---
 
-Generated from [`docs/language/type-info.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/type-info.md). Fix the source, not this page.
+Generated from [`docs/language/type-info.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/type-info.md).

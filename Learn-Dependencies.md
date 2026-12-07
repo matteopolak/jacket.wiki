@@ -170,4 +170,4 @@ Your library's own dependencies are shared: `jacket dep` keeps one copy of each 
 
 ---
 
-Generated from [`docs/book/dependencies.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/dependencies.md). Fix the source, not this page.
+Generated from [`docs/book/dependencies.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/dependencies.md).

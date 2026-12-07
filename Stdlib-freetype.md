@@ -269,4 +269,4 @@ The docs site also lists 155 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/freetype/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/freetype/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/freetype/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/freetype/module.jai) and its doc comments.

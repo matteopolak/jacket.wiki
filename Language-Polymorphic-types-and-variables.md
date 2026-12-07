@@ -38,4 +38,4 @@ Referring to a polymorph variable outside a procedure is an error. Illegal polym
 
 ---
 
-Generated from [`docs/language/polymorphic-types.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-types.md). Fix the source, not this page.
+Generated from [`docs/language/polymorphic-types.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphic-types.md).

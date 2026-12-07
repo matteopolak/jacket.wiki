@@ -60,4 +60,4 @@ bounds, null and overflow checks call, and unbuffered output for code that can't
 
 ---
 
-Generated from [`stdlib/Runtime_Support/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Runtime_Support/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Runtime_Support/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Runtime_Support/module.jai) and its doc comments.

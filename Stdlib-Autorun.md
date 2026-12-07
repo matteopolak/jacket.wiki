@@ -23,4 +23,4 @@ Failures to start the program, and nonzero exits, are logged as errors rather th
 
 ---
 
-Generated from [`stdlib/Autorun/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Autorun/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Autorun/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Autorun/module.jai) and its doc comments.

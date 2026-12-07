@@ -29,4 +29,4 @@ assert(points.y[0] == 2);
 
 ---
 
-Generated from [`stdlib/Soa/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Soa/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Soa/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Soa/module.jai) and its doc comments.

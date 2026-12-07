@@ -41,4 +41,4 @@ assert(!init(*watcher, on_change, merge_window_seconds = -1)); // refused, nothi
 
 ---
 
-Generated from [`stdlib/File_Watcher/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/File_Watcher/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/File_Watcher/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/File_Watcher/module.jai) and its doc comments.

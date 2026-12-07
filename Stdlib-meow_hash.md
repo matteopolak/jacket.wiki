@@ -32,4 +32,4 @@ CPUs with AES-NI have it.
 
 ---
 
-Generated from [`stdlib/meow_hash/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/meow_hash/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/meow_hash/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/meow_hash/module.jai) and its doc comments.

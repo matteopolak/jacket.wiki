@@ -117,4 +117,4 @@ A module can make use of a program parameter that the main program sets, and imp
 
 ---
 
-Generated from [`docs/language/arguments.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/arguments.md). Fix the source, not this page.
+Generated from [`docs/language/arguments.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/arguments.md).

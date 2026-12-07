@@ -62,4 +62,4 @@ If the compiler crashes during compile-time execution, it can show a trace of th
 
 ---
 
-Generated from [`docs/language/compile-time-execution.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compile-time-execution.md). Fix the source, not this page.
+Generated from [`docs/language/compile-time-execution.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/compile-time-execution.md).

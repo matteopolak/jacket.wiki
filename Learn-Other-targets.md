@@ -312,4 +312,4 @@ A path that doesn't exist is an error, never a reason to look elsewhere.
 
 ---
 
-Generated from [`docs/book/other-targets.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/other-targets.md). Fix the source, not this page.
+Generated from [`docs/book/other-targets.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/other-targets.md).

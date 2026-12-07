@@ -231,4 +231,4 @@ Selection and build flags are those of [jacket test](Learn-Testing#running-tests
 
 ---
 
-Generated from [`docs/book/benchmarking.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/benchmarking.md). Fix the source, not this page.
+Generated from [`docs/book/benchmarking.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/benchmarking.md).

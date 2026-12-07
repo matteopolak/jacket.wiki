@@ -196,4 +196,4 @@ The linter stays quiet when it can't tell: a pointer passed through a procedure 
 
 ---
 
-Generated from [`docs/book/memory-safety.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/memory-safety.md). Fix the source, not this page.
+Generated from [`docs/book/memory-safety.md`](https://github.com/matteopolak/jacket/blob/main/docs/book/memory-safety.md).

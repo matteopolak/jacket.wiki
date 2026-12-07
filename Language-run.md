@@ -114,4 +114,4 @@ A procedure is compiled before its execution, so a compile error in that procedu
 
 ---
 
-Generated from [`docs/language/directives-run.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/directives-run.md). Fix the source, not this page.
+Generated from [`docs/language/directives-run.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/directives-run.md).

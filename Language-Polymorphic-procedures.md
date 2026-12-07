@@ -118,4 +118,4 @@ Matching a polymorphic array dimension against an array that is not fixed-size i
 
 ---
 
-Generated from [`docs/language/polymorphism.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphism.md). Fix the source, not this page.
+Generated from [`docs/language/polymorphism.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/polymorphism.md).

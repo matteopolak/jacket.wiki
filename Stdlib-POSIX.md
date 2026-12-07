@@ -4141,4 +4141,4 @@ The docs site also lists 20213 declarations that have no description.
 
 ---
 
-Generated from [`stdlib/POSIX/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/POSIX/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/POSIX/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/POSIX/module.jai) and its doc comments.

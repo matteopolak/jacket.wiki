@@ -54,4 +54,4 @@ The backtick is being deprecated. <sup>[1](https://github.com/kevinw/peel/commit
 
 ---
 
-Generated from [`docs/language/backticks.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/backticks.md). Fix the source, not this page.
+Generated from [`docs/language/backticks.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/backticks.md).

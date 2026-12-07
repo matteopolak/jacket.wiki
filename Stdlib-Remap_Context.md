@@ -26,4 +26,4 @@ it, `Remap_Context()` installs it for the rest of the scope.
 
 ---
 
-Generated from [`stdlib/Remap_Context/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Remap_Context/module.jai) and its doc comments. Fix the source, not this page.
+Generated from [`stdlib/Remap_Context/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Remap_Context/module.jai) and its doc comments.

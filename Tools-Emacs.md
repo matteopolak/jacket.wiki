@@ -48,4 +48,4 @@ Turn on `lsp-semantic-tokens-enable` to draw `jailsp`'s semantic tokens with lsp
 
 ---
 
-Generated from [`docs/tools/emacs.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/emacs.md). Fix the source, not this page.
+Generated from [`docs/tools/emacs.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/emacs.md).
