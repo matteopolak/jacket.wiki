@@ -10,7 +10,7 @@ cast(DestinationType, expression)
 
 ## Cast modifiers
 
-The `no_check` modifier can be applied to a cast, as in `cast, no_check`. It disables overflow checking, so a value that is out of range for the destination produces no error. The type checker checks combinations of cast modifier flags, because metaprograms can build casts with invalid combinations in the syntax tree. Setting a cast modifier flag redundantly is an error. <sup>[1](https://www.youtube.com/watch?v=4MBXWFfGYpo&t=6203s "jblow-stream-2022-07-31-value-go-brrrrrrr, 1:43:23") [2](https://www.youtube.com/watch?v=Hc54pB7IXak&t=1496s "jblow-stream-2021-05-15-bugsnax-from-mailbag, 0:24:56") [3](https://www.youtube.com/watch?v=Hc54pB7IXak&t=1454s "jblow-stream-2021-05-15-bugsnax-from-mailbag, 0:24:14")</sup>
+The `no_check` modifier can be applied to a cast, as in `cast,no_check`. It disables overflow checking, so a value that is out of range for the destination produces no error. The type checker checks combinations of cast modifier flags, because metaprograms can build casts with invalid combinations in the syntax tree. Setting a cast modifier flag redundantly is an error. <sup>[1](https://www.youtube.com/watch?v=4MBXWFfGYpo&t=6203s "jblow-stream-2022-07-31-value-go-brrrrrrr, 1:43:23") [2](https://www.youtube.com/watch?v=Hc54pB7IXak&t=1496s "jblow-stream-2021-05-15-bugsnax-from-mailbag, 0:24:56") [3](https://www.youtube.com/watch?v=Hc54pB7IXak&t=1454s "jblow-stream-2021-05-15-bugsnax-from-mailbag, 0:24:14")</sup>
 
 ## Implicit conversions
 

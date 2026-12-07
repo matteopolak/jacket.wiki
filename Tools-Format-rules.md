@@ -86,7 +86,7 @@ main :: () {
 
 ## Spacing
 
-Between two tokens there is either no space or one, following the standard library's style. Nothing is aligned with runs of spaces.
+Between two tokens there is either no space or one, following the standard library's style. Nothing is aligned with runs of spaces. A flag on a keyword is written against it: `cast,no_check(u8)`, `xx,force`, `defer,scope(caller)`.
 
 *Before*
 
@@ -94,6 +94,7 @@ Between two tokens there is either no space or one, following the standard libra
 main :: () {
     x:=add(1 ,2)*3;
     name   :   string = "jai";
+    b := cast, no_check (u8) x;
 }
 ```
 
@@ -103,6 +104,7 @@ main :: () {
 main :: () {
     x := add(1, 2) * 3;
     name: string = "jai";
+    b := cast,no_check(u8) x;
 }
 ```
 
