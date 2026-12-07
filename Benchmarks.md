@@ -1,17 +1,13 @@
 # Benchmarks
 
-How fast `jaic` compiles, measured on the machines of the people who build it. Each platform has its own
-result file in `benchmarks/`; this page is generated from them and is not edited by hand.
+How fast `jaic` compiles on each platform, measured with the published release named in each section.
 
 Each row compiles one program with `jaic`, `check` (parse, type check, run compile-time code, write nothing),
 `build` (an unoptimized executable) or `optimized` (`-o`). The numbers are medians over several timed runs
-after a warm-up run, taken from a release build, with the compiler's own `-timings` report split into stages.
+after a warm-up run, with the compiler's own `-timings` report split into stages.
 Wall time is the whole process, CPU time is user plus system time of the compiler and what it started,
 and peak memory is the largest resident size. Lines per second counts the program's own non-blank, non-comment
 source lines. Numbers from different machines are not comparable beyond their order of magnitude.
-
-To add or refresh a platform, run `python3 tools/bench/wiki.py record` on it and publish the file with
-`wiki.py publish` (see `docs/tools/wiki-benchmarks.md` in the repository).
 
 ## Hardware
 
@@ -44,27 +40,27 @@ Median wall time and peak memory of one compile.
 
 | Workload | Mode | linux-x64 wall | linux-x64 memory | windows-x64 wall | windows-x64 memory |
 |---|---|---:|---:|---:|---:|
-| `hello` | check | 61.9 ms | 226 MiB | 203 ms | 113 MiB |
-| `hello` | build | 113 ms | 296 MiB | 498 ms | 129 MiB |
-| `gen-2k` | check | 77.2 ms | 248 MiB | 219 ms | 118 MiB |
-| `gen-2k` | build | 139 ms | 313 MiB | 509 ms | 141 MiB |
-| `gen-10k` | check | 97.7 ms | 256 MiB | 234 ms | 131 MiB |
-| `gen-10k` | build | 189 ms | 351 MiB | 547 ms | 165 MiB |
-| `gen-10k` | optimized | 852 ms | 340 MiB | 959 ms | 258 MiB |
-| `gen-60k` | check | 225 ms | 330 MiB | 378 ms | 203 MiB |
-| `gen-60k` | build | 500 ms | 555 MiB | 805 ms | 287 MiB |
-| `run-loops` | check | 1.48 s | 236 MiB | 1.36 s | 112 MiB |
-| `run-loops` | build | 1.54 s | 291 MiB | 1.67 s | 126 MiB |
-| `insert-meta` | check | 72.2 ms | 236 MiB | 231 ms | 113 MiB |
-| `insert-meta` | build | 123 ms | 300 MiB | 534 ms | 132 MiB |
-| `polymorph-explosion` | check | 82.3 ms | 246 MiB | 243 ms | 120 MiB |
-| `polymorph-explosion` | build | 154 ms | 330 MiB | 578 ms | 145 MiB |
-| `constant-tables` | check | 77.0 ms | 235 MiB | 240 ms | 116 MiB |
-| `constant-tables` | build | 128 ms | 301 MiB | 529 ms | 134 MiB |
-| `stdlib-imports` | check | 72.1 ms | 250 MiB | 222 ms | 121 MiB |
-| `stdlib-imports` | build | 129 ms | 325 MiB | 520 ms | 137 MiB |
-| `gen-10k` | run-build | 5.7 ms | 210 MiB | 305 ms | 6.9 MiB |
-| `gen-10k` | run-optimized | 5.7 ms | 210 MiB | 155 ms | 6.4 MiB |
+| `hello` | check | 62.1 ms | 232 MiB | 203 ms | 113 MiB |
+| `hello` | build | 118 ms | 296 MiB | 498 ms | 129 MiB |
+| `gen-2k` | check | 77.2 ms | 250 MiB | 219 ms | 118 MiB |
+| `gen-2k` | build | 139 ms | 310 MiB | 509 ms | 141 MiB |
+| `gen-10k` | check | 97.5 ms | 252 MiB | 234 ms | 131 MiB |
+| `gen-10k` | build | 185 ms | 350 MiB | 547 ms | 165 MiB |
+| `gen-10k` | optimized | 867 ms | 344 MiB | 959 ms | 258 MiB |
+| `gen-60k` | check | 225 ms | 335 MiB | 378 ms | 203 MiB |
+| `gen-60k` | build | 501 ms | 559 MiB | 805 ms | 287 MiB |
+| `run-loops` | check | 1.49 s | 229 MiB | 1.36 s | 112 MiB |
+| `run-loops` | build | 1.59 s | 290 MiB | 1.67 s | 126 MiB |
+| `insert-meta` | check | 72.3 ms | 236 MiB | 231 ms | 113 MiB |
+| `insert-meta` | build | 123 ms | 302 MiB | 534 ms | 132 MiB |
+| `polymorph-explosion` | check | 82.4 ms | 250 MiB | 243 ms | 120 MiB |
+| `polymorph-explosion` | build | 154 ms | 326 MiB | 578 ms | 145 MiB |
+| `constant-tables` | check | 77.2 ms | 237 MiB | 240 ms | 116 MiB |
+| `constant-tables` | build | 129 ms | 308 MiB | 529 ms | 134 MiB |
+| `stdlib-imports` | check | 72.2 ms | 248 MiB | 222 ms | 121 MiB |
+| `stdlib-imports` | build | 129 ms | 329 MiB | 520 ms | 137 MiB |
+| `gen-10k` | run-build | 5.6 ms | 2.3 MiB | 305 ms | 6.9 MiB |
+| `gen-10k` | run-optimized | 5.6 ms | 1.5 MiB | 155 ms | 6.4 MiB |
 
 ## linux-x64
 
@@ -74,27 +70,27 @@ Run on 2026-12-07 with release v0.45.0, 5 timed runs per row after 1 warm-up.
 
 | Workload | Mode | Wall | Range | CPU | Peak memory | Executable |
 |---|---|---:|---:|---:|---:|---:|
-| `hello` | check | 61.9 ms | 56.7-62.0 ms | 178 ms | 226 MiB | - |
-| `hello` | build | 113 ms | 108-118 ms | 348 ms | 296 MiB | 538 KiB |
-| `gen-2k` | check | 77.2 ms | 77.2-82.5 ms | 206 ms | 248 MiB | - |
-| `gen-2k` | build | 139 ms | 138-144 ms | 406 ms | 313 MiB | 875 KiB |
-| `gen-10k` | check | 97.7 ms | 92.5-97.9 ms | 224 ms | 256 MiB | - |
-| `gen-10k` | build | 189 ms | 185-195 ms | 538 ms | 351 MiB | 1.6 MiB |
-| `gen-10k` | optimized | 852 ms | 842-852 ms | 2.26 s | 340 MiB | 641 KiB |
-| `gen-60k` | check | 225 ms | 220-225 ms | 417 ms | 330 MiB | - |
-| `gen-60k` | build | 500 ms | 498-501 ms | 1.44 s | 555 MiB | 6.7 MiB |
-| `run-loops` | check | 1.48 s | 1.48-1.49 s | 1.60 s | 236 MiB | - |
-| `run-loops` | build | 1.54 s | 1.53-1.54 s | 1.76 s | 291 MiB | 543 KiB |
-| `insert-meta` | check | 72.2 ms | 72.0-77.3 ms | 192 ms | 236 MiB | - |
-| `insert-meta` | build | 123 ms | 118-129 ms | 343 ms | 300 MiB | 631 KiB |
-| `polymorph-explosion` | check | 82.3 ms | 82.2-82.4 ms | 204 ms | 246 MiB | - |
-| `polymorph-explosion` | build | 154 ms | 149-154 ms | 439 ms | 330 MiB | 1.0 MiB |
-| `constant-tables` | check | 77.0 ms | 71.9-77.3 ms | 192 ms | 235 MiB | - |
-| `constant-tables` | build | 128 ms | 123-128 ms | 361 ms | 301 MiB | 1.2 MiB |
-| `stdlib-imports` | check | 72.1 ms | 72.0-77.2 ms | 205 ms | 250 MiB | - |
-| `stdlib-imports` | build | 129 ms | 128-134 ms | 383 ms | 325 MiB | 682 KiB |
-| `gen-10k` | run-build | 5.7 ms | 5.6-5.7 ms | 1.4 ms | 210 MiB | 1.6 MiB |
-| `gen-10k` | run-optimized | 5.7 ms | 5.5-5.8 ms | 730 us | 210 MiB | 641 KiB |
+| `hello` | check | 62.1 ms | 61.9-67.2 ms | 184 ms | 232 MiB | - |
+| `hello` | build | 118 ms | 108-221 ms | 350 ms | 296 MiB | 538 KiB |
+| `gen-2k` | check | 77.2 ms | 77.1-87.6 ms | 206 ms | 250 MiB | - |
+| `gen-2k` | build | 139 ms | 138-196 ms | 399 ms | 310 MiB | 875 KiB |
+| `gen-10k` | check | 97.5 ms | 92.3-97.6 ms | 218 ms | 252 MiB | - |
+| `gen-10k` | build | 185 ms | 184-189 ms | 528 ms | 350 MiB | 1.6 MiB |
+| `gen-10k` | optimized | 867 ms | 861-867 ms | 2.30 s | 344 MiB | 641 KiB |
+| `gen-60k` | check | 225 ms | 219-230 ms | 414 ms | 335 MiB | - |
+| `gen-60k` | build | 501 ms | 495-508 ms | 1.45 s | 559 MiB | 6.7 MiB |
+| `run-loops` | check | 1.49 s | 1.48-1.49 s | 1.60 s | 229 MiB | - |
+| `run-loops` | build | 1.59 s | 1.53-1.66 s | 1.81 s | 290 MiB | 543 KiB |
+| `insert-meta` | check | 72.3 ms | 72.1-77.2 ms | 189 ms | 236 MiB | - |
+| `insert-meta` | build | 123 ms | 119-134 ms | 352 ms | 302 MiB | 631 KiB |
+| `polymorph-explosion` | check | 82.4 ms | 82.3-82.6 ms | 201 ms | 250 MiB | - |
+| `polymorph-explosion` | build | 154 ms | 149-155 ms | 430 ms | 326 MiB | 1.0 MiB |
+| `constant-tables` | check | 77.2 ms | 77.0-77.3 ms | 197 ms | 237 MiB | - |
+| `constant-tables` | build | 129 ms | 127-129 ms | 367 ms | 308 MiB | 1.2 MiB |
+| `stdlib-imports` | check | 72.2 ms | 72.1-77.3 ms | 201 ms | 248 MiB | - |
+| `stdlib-imports` | build | 129 ms | 128-134 ms | 380 ms | 329 MiB | 682 KiB |
+| `gen-10k` | run-build | 5.6 ms | 5.6-5.7 ms | 1.2 ms | 2.3 MiB | 1.6 MiB |
+| `gen-10k` | run-optimized | 5.6 ms | 5.5-5.7 ms | 584 us | 1.5 MiB | 641 KiB |
 
 ### Compile stages
 
@@ -102,25 +98,25 @@ Median seconds per stage of `jaic -timings`. Compile-time execution can overlap 
 
 | Workload | Mode | Front end | Compile-time execution | Codegen | Link | Other |
 |---|---|---:|---:|---:|---:|---:|
-| `hello` | check | 52.9 ms | 317 us | 0 us | 0 us | 8.5 ms |
-| `hello` | build | 55.6 ms | 318 us | 25.8 ms | 22.2 ms | 9.3 ms |
-| `gen-2k` | check | 68.1 ms | 2.7 ms | 0 us | 0 us | 7.1 ms |
-| `gen-2k` | build | 67.7 ms | 2.6 ms | 34.5 ms | 25.5 ms | 7.7 ms |
-| `gen-10k` | check | 85.7 ms | 2.6 ms | 0 us | 0 us | 7.3 ms |
-| `gen-10k` | build | 85.6 ms | 2.6 ms | 55.3 ms | 32.9 ms | 12.3 ms |
-| `gen-10k` | optimized | 88.1 ms | 2.7 ms | 724 ms | 23.7 ms | 12.4 ms |
-| `gen-60k` | check | 214 ms | 3.0 ms | 0 us | 0 us | 6.5 ms |
-| `gen-60k` | build | 218 ms | 3.1 ms | 174 ms | 86.5 ms | 17.5 ms |
-| `run-loops` | check | 1.13 s | 341 ms | 0 us | 0 us | 6.9 ms |
-| `run-loops` | build | 1.14 s | 342 ms | 25.1 ms | 22.1 ms | 9.2 ms |
-| `insert-meta` | check | 64.5 ms | 436 us | 0 us | 0 us | 8.1 ms |
-| `insert-meta` | build | 65.3 ms | 425 us | 25.6 ms | 23.3 ms | 6.3 ms |
-| `polymorph-explosion` | check | 72.8 ms | 1.8 ms | 0 us | 0 us | 7.7 ms |
-| `polymorph-explosion` | build | 75.0 ms | 1.6 ms | 39.6 ms | 25.8 ms | 10.3 ms |
-| `constant-tables` | check | 57.9 ms | 10.6 ms | 0 us | 0 us | 7.3 ms |
-| `constant-tables` | build | 58.9 ms | 10.5 ms | 26.8 ms | 23.4 ms | 7.8 ms |
-| `stdlib-imports` | check | 65.1 ms | 2.5 ms | 0 us | 0 us | 4.9 ms |
-| `stdlib-imports` | build | 65.4 ms | 2.5 ms | 30.9 ms | 23.5 ms | 10.1 ms |
+| `hello` | check | 54.5 ms | 336 us | 0 us | 0 us | 7.2 ms |
+| `hello` | build | 62.7 ms | 390 us | 24.7 ms | 22.4 ms | 8.0 ms |
+| `gen-2k` | check | 68.6 ms | 2.6 ms | 0 us | 0 us | 6.3 ms |
+| `gen-2k` | build | 67.6 ms | 2.7 ms | 35.2 ms | 25.5 ms | 11.1 ms |
+| `gen-10k` | check | 85.0 ms | 2.6 ms | 0 us | 0 us | 7.5 ms |
+| `gen-10k` | build | 85.0 ms | 2.6 ms | 54.5 ms | 32.9 ms | 11.2 ms |
+| `gen-10k` | optimized | 88.4 ms | 2.6 ms | 736 ms | 23.8 ms | 11.8 ms |
+| `gen-60k` | check | 215 ms | 3.0 ms | 0 us | 0 us | 5.5 ms |
+| `gen-60k` | build | 217 ms | 3.4 ms | 176 ms | 87.0 ms | 16.8 ms |
+| `run-loops` | check | 1.14 s | 342 ms | 0 us | 0 us | 8.6 ms |
+| `run-loops` | build | 1.19 s | 343 ms | 25.4 ms | 22.3 ms | 9.9 ms |
+| `insert-meta` | check | 64.0 ms | 442 us | 0 us | 0 us | 7.8 ms |
+| `insert-meta` | build | 64.6 ms | 412 us | 27.2 ms | 23.5 ms | 10.8 ms |
+| `polymorph-explosion` | check | 72.8 ms | 1.9 ms | 0 us | 0 us | 7.7 ms |
+| `polymorph-explosion` | build | 74.1 ms | 1.8 ms | 39.8 ms | 26.1 ms | 10.5 ms |
+| `constant-tables` | check | 58.7 ms | 10.8 ms | 0 us | 0 us | 7.7 ms |
+| `constant-tables` | build | 57.6 ms | 10.5 ms | 27.2 ms | 23.5 ms | 8.4 ms |
+| `stdlib-imports` | check | 64.3 ms | 2.5 ms | 0 us | 0 us | 5.7 ms |
+| `stdlib-imports` | build | 65.3 ms | 2.5 ms | 29.6 ms | 23.4 ms | 8.2 ms |
 | `gen-10k` | run-build | - | - | - | - | - |
 | `gen-10k` | run-optimized | - | - | - | - | - |
 
@@ -130,25 +126,25 @@ Source lines per second through each stage and through the whole compile, and th
 
 | Workload | Mode | Front end lines/s | Codegen lines/s | Overall lines/s | IR instructions |
 |---|---|---:|---:|---:|---:|
-| `hello` | check | 76 | - | 65 | - |
-| `hello` | build | 72 | 155 | 35 | 28.4k |
-| `gen-2k` | check | 27.7k | - | 24.5k | - |
-| `gen-2k` | build | 27.9k | 54.7k | 13.6k | 52.0k |
-| `gen-10k` | check | 111k | - | 97.3k | - |
-| `gen-10k` | build | 111k | 172k | 50.2k | 116k |
-| `gen-10k` | optimized | 108k | 13.1k | 11.2k | 95.2k |
-| `gen-60k` | check | 266k | - | 254k | - |
-| `gen-60k` | build | 261k | 327k | 114k | 521k |
+| `hello` | check | 73 | - | 64 | - |
+| `hello` | build | 64 | 162 | 34 | 28.4k |
+| `gen-2k` | check | 27.5k | - | 24.5k | - |
+| `gen-2k` | build | 27.9k | 53.7k | 13.6k | 52.0k |
+| `gen-10k` | check | 112k | - | 97.5k | - |
+| `gen-10k` | build | 112k | 174k | 51.4k | 116k |
+| `gen-10k` | optimized | 107k | 12.9k | 11.0k | 95.2k |
+| `gen-60k` | check | 265k | - | 254k | - |
+| `gen-60k` | build | 263k | 323k | 114k | 521k |
 | `run-loops` | check | 26 | - | 20 | - |
-| `run-loops` | build | 26 | 1.2k | 19 | 28.6k |
-| `insert-meta` | check | 310 | - | 277 | - |
-| `insert-meta` | build | 306 | 783 | 163 | 32.9k |
-| `polymorph-explosion` | check | 426 | - | 377 | - |
-| `polymorph-explosion` | build | 413 | 783 | 201 | 54.3k |
-| `constant-tables` | check | 518 | - | 390 | - |
-| `constant-tables` | build | 510 | 1.1k | 234 | 28.6k |
-| `stdlib-imports` | check | 399 | - | 360 | - |
-| `stdlib-imports` | build | 398 | 842 | 202 | 36.1k |
+| `run-loops` | build | 24 | 1.1k | 18 | 28.6k |
+| `insert-meta` | check | 312 | - | 276 | - |
+| `insert-meta` | build | 310 | 735 | 162 | 32.9k |
+| `polymorph-explosion` | check | 426 | - | 376 | - |
+| `polymorph-explosion` | build | 418 | 778 | 202 | 54.3k |
+| `constant-tables` | check | 511 | - | 388 | - |
+| `constant-tables` | build | 521 | 1.1k | 233 | 28.6k |
+| `stdlib-imports` | check | 405 | - | 360 | - |
+| `stdlib-imports` | build | 398 | 877 | 202 | 36.1k |
 | `gen-10k` | run-build | - | - | 1.7M | - |
 | `gen-10k` | run-optimized | - | - | 1.7M | - |
 
