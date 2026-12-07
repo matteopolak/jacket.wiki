@@ -1,13 +1,18 @@
 # Benchmarks
 
-How fast `jaic` compiles on each platform, measured with the published release named in each section.
+How fast `jaic` compiles real Jai projects and how fast the programs it builds run, on each platform a maintainer has
+recorded. Every number is the median of several timed runs after a warm-up run, measured with the published release
+named in the hardware table. The programs come from public Jai projects.
 
-Each row compiles one program with `jaic`, `check` (parse, type check, run compile-time code, write nothing),
-`build` (an unoptimized executable) or `optimized` (`-o`). The numbers are medians over several timed runs
-after a warm-up run, with the compiler's own `-timings` report split into stages.
-Wall time is the whole process, CPU time is user plus system time of the compiler and what it started,
-and peak memory is the largest resident size. Lines per second counts the program's own non-blank, non-comment
-source lines. Numbers from different machines are not comparable beyond their order of magnitude.
+A compile row builds a project with `jaic`: `check` parses, type checks and runs compile-time code and writes
+nothing; `build` writes an unoptimized executable; `optimized` is `build` with `-o`. A run row runs an executable
+that `jaic` built once; its mode says which build. Builds and runs are timed once for each code generator the
+release has (`-backend`); a check generates no code, so its backend is `none`.
+
+Wall time is the whole process. CPU time is user plus system time of the process and what it started. Memory is the
+largest resident size. Every table has a row per program, mode and backend and a column per platform, and the best
+value of a row is bold when more than one platform has one: the lowest time, memory or size, the highest
+throughput. Platforms differ in hardware, so a column compares machines as much as compilers.
 
 ## Hardware
 
@@ -19,217 +24,466 @@ source lines. Numbers from different machines are not comparable beyond their or
 | Cores / threads | 4 / 8 | 8 / 16 |
 | Memory | 31.3 GiB | 32 GiB |
 | Disk | NVMe | NVMe |
+| jaic release | v0.45.0 | v0.45.0 |
+| Recorded | 2026-12-07 | 2026-12-07 |
+| Timed runs | 5 after 1 warm-up | 5 after 1 warm-up |
 
-## Workloads
+## Programs
 
-| Workload | What it is | Lines | Procedures | Types |
-|---|---|---:|---:|---:|
-| `hello` | one print statement: process start-up and the fixed cost of a build | 4 | 1 | 0 |
-| `gen-2k` | generated program, about 2 thousand lines | 1.9k | 85 | 27 |
-| `gen-10k` | generated program, about 10 thousand lines | 9.5k | 476 | 205 |
-| `gen-60k` | generated program, about 60 thousand lines | 57.0k | 2.8k | 1.1k |
-| `run-loops` | compile-time code that runs long loops | 29 | 4 | 0 |
-| `insert-meta` | compile-time code that inserts generated code | 20 | 2 | 0 |
-| `polymorph-explosion` | one polymorphic procedure instantiated many times | 31 | 6 | 1 |
-| `constant-tables` | large constant tables built at compile time | 30 | 1 | 0 |
-| `stdlib-imports` | imports of most of the standard library | 26 | 1 | 0 |
+| Program | Kind | What it is | Source | Lines | Procedures | Types |
+|---|---|---|---|---:|---:|---:|
+| `hello` | start-up | one print statement: process start-up and the fixed cost of a build | - | 4 | 1 | 0 |
+| `focus` | compile | a code editor with its own UI and renderer | [focus-editor/focus](https://github.com/focus-editor/focus) | 95.7k | 4.2k | 1.9k |
+| `forbear` | compile | a UI library and its playground app | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | - | - | - |
+| `jails` | compile | a language server for Jai | [SogoCZE/Jails](https://github.com/SogoCZE/Jails) | 10.5k | 420 | 241 |
+| `jaison-tests` | compile | the test suite of a JSON library | [rluba/jaison](https://github.com/rluba/jaison) | 1.7k | 69 | 20 |
+| `ray-tracer` | run | a ray tracer that prints a 1080-pixel-wide image as text | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 77 | 5 | 1 |
+| `hashlife-tests` | run | the self-checks of a Game of Life engine (random soups, pattern files) | [danieltan1517/game_of_life_hashlife](https://github.com/danieltan1517/game_of_life_hashlife) | 1.6k | 81 | 6 |
+| `hashlife-acorn` | run | the same engine stepping the Acorn pattern for 600 frames | [danieltan1517/game_of_life_hashlife](https://github.com/danieltan1517/game_of_life_hashlife) | 1.6k | 81 | 6 |
+| `jai-crypto-run` | run | SHA-2 and MD5 over a generated buffer | [smari/jai-crypto](https://github.com/smari/jai-crypto) | 412 | 31 | 0 |
+| `jai-xml-run` | run | parsing and writing a generated XML document | [smari/jai-xml](https://github.com/smari/jai-xml) | 1.4k | 87 | 13 |
+| `jaison-run` | run | parsing and writing a generated JSON document | [rluba/jaison](https://github.com/rluba/jaison) | 1.7k | 70 | 21 |
 
-## Overview
+## Compiling
 
-Median wall time and peak memory of one compile.
+Compile-time execution can overlap code generation, so the stages of a build can add up to more than its wall time.
 
-| Workload | Mode | linux-x64 wall | linux-x64 memory | windows-x64 wall | windows-x64 memory |
-|---|---|---:|---:|---:|---:|
-| `hello` | check | 62.1 ms | 232 MiB | 203 ms | 113 MiB |
-| `hello` | build | 118 ms | 296 MiB | 498 ms | 129 MiB |
-| `gen-2k` | check | 77.2 ms | 250 MiB | 219 ms | 118 MiB |
-| `gen-2k` | build | 139 ms | 310 MiB | 509 ms | 141 MiB |
-| `gen-10k` | check | 97.5 ms | 252 MiB | 234 ms | 131 MiB |
-| `gen-10k` | build | 185 ms | 350 MiB | 547 ms | 165 MiB |
-| `gen-10k` | optimized | 867 ms | 344 MiB | 959 ms | 258 MiB |
-| `gen-60k` | check | 225 ms | 335 MiB | 378 ms | 203 MiB |
-| `gen-60k` | build | 501 ms | 559 MiB | 805 ms | 287 MiB |
-| `run-loops` | check | 1.49 s | 229 MiB | 1.36 s | 112 MiB |
-| `run-loops` | build | 1.59 s | 290 MiB | 1.67 s | 126 MiB |
-| `insert-meta` | check | 72.3 ms | 236 MiB | 231 ms | 113 MiB |
-| `insert-meta` | build | 123 ms | 302 MiB | 534 ms | 132 MiB |
-| `polymorph-explosion` | check | 82.4 ms | 250 MiB | 243 ms | 120 MiB |
-| `polymorph-explosion` | build | 154 ms | 326 MiB | 578 ms | 145 MiB |
-| `constant-tables` | check | 77.2 ms | 237 MiB | 240 ms | 116 MiB |
-| `constant-tables` | build | 129 ms | 308 MiB | 529 ms | 134 MiB |
-| `stdlib-imports` | check | 72.2 ms | 248 MiB | 222 ms | 121 MiB |
-| `stdlib-imports` | build | 129 ms | 329 MiB | 520 ms | 137 MiB |
-| `gen-10k` | run-build | 5.6 ms | 2.3 MiB | 305 ms | 6.9 MiB |
-| `gen-10k` | run-optimized | 5.6 ms | 1.5 MiB | 155 ms | 6.4 MiB |
+### Wall time
 
-## linux-x64
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **62.1 ms** | 255 ms |
+| `hello` | build | none | 118 ms | - |
+| `hello` | build | llvm | - | 786 ms |
+| `hello` | build | cranelift | - | 770 ms |
+| `focus` | check | none | - | 3.84 s |
+| `jails` | check | none | - | 366 ms |
+| `jails` | build | llvm | - | 1.07 s |
+| `jails` | optimized | llvm | - | 1.85 s |
+| `jaison-tests` | check | none | - | 289 ms |
+| `jaison-tests` | build | llvm | - | 918 ms |
+| `jaison-tests` | build | cranelift | - | 889 ms |
+| `jaison-tests` | optimized | llvm | - | 1.69 s |
+| `constant-tables` | build | none | 129 ms | - |
+| `constant-tables` | check | none | 77.2 ms | - |
+| `gen-10k` | build | none | 185 ms | - |
+| `gen-10k` | check | none | 97.5 ms | - |
+| `gen-10k` | optimized | none | 867 ms | - |
+| `gen-2k` | build | none | 139 ms | - |
+| `gen-2k` | check | none | 77.2 ms | - |
+| `gen-60k` | build | none | 501 ms | - |
+| `gen-60k` | check | none | 225 ms | - |
+| `insert-meta` | build | none | 123 ms | - |
+| `insert-meta` | check | none | 72.3 ms | - |
+| `polymorph-explosion` | build | none | 154 ms | - |
+| `polymorph-explosion` | check | none | 82.4 ms | - |
+| `run-loops` | build | none | 1.59 s | - |
+| `run-loops` | check | none | 1.49 s | - |
+| `stdlib-imports` | build | none | 129 ms | - |
+| `stdlib-imports` | check | none | 72.2 ms | - |
 
-Run on 2026-12-07 with release v0.45.0, 5 timed runs per row after 1 warm-up.
+### CPU time
 
-### Time and memory
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **184 ms** | 234 ms |
+| `hello` | build | none | 350 ms | - |
+| `hello` | build | llvm | - | 1.03 s |
+| `hello` | build | cranelift | - | 1.02 s |
+| `focus` | check | none | - | 4.08 s |
+| `jails` | check | none | - | 375 ms |
+| `jails` | build | llvm | - | 2.36 s |
+| `jails` | optimized | llvm | - | 6.22 s |
+| `jaison-tests` | check | none | - | 266 ms |
+| `jaison-tests` | build | llvm | - | 1.47 s |
+| `jaison-tests` | build | cranelift | - | 1.03 s |
+| `jaison-tests` | optimized | llvm | - | 2.53 s |
+| `constant-tables` | build | none | 367 ms | - |
+| `constant-tables` | check | none | 197 ms | - |
+| `gen-10k` | build | none | 528 ms | - |
+| `gen-10k` | check | none | 218 ms | - |
+| `gen-10k` | optimized | none | 2.30 s | - |
+| `gen-2k` | build | none | 399 ms | - |
+| `gen-2k` | check | none | 206 ms | - |
+| `gen-60k` | build | none | 1.45 s | - |
+| `gen-60k` | check | none | 414 ms | - |
+| `insert-meta` | build | none | 352 ms | - |
+| `insert-meta` | check | none | 189 ms | - |
+| `polymorph-explosion` | build | none | 430 ms | - |
+| `polymorph-explosion` | check | none | 201 ms | - |
+| `run-loops` | build | none | 1.81 s | - |
+| `run-loops` | check | none | 1.60 s | - |
+| `stdlib-imports` | build | none | 380 ms | - |
+| `stdlib-imports` | check | none | 201 ms | - |
 
-| Workload | Mode | Wall | Range | CPU | Peak memory | Executable |
-|---|---|---:|---:|---:|---:|---:|
-| `hello` | check | 62.1 ms | 61.9-67.2 ms | 184 ms | 232 MiB | - |
-| `hello` | build | 118 ms | 108-221 ms | 350 ms | 296 MiB | 538 KiB |
-| `gen-2k` | check | 77.2 ms | 77.1-87.6 ms | 206 ms | 250 MiB | - |
-| `gen-2k` | build | 139 ms | 138-196 ms | 399 ms | 310 MiB | 875 KiB |
-| `gen-10k` | check | 97.5 ms | 92.3-97.6 ms | 218 ms | 252 MiB | - |
-| `gen-10k` | build | 185 ms | 184-189 ms | 528 ms | 350 MiB | 1.6 MiB |
-| `gen-10k` | optimized | 867 ms | 861-867 ms | 2.30 s | 344 MiB | 641 KiB |
-| `gen-60k` | check | 225 ms | 219-230 ms | 414 ms | 335 MiB | - |
-| `gen-60k` | build | 501 ms | 495-508 ms | 1.45 s | 559 MiB | 6.7 MiB |
-| `run-loops` | check | 1.49 s | 1.48-1.49 s | 1.60 s | 229 MiB | - |
-| `run-loops` | build | 1.59 s | 1.53-1.66 s | 1.81 s | 290 MiB | 543 KiB |
-| `insert-meta` | check | 72.3 ms | 72.1-77.2 ms | 189 ms | 236 MiB | - |
-| `insert-meta` | build | 123 ms | 119-134 ms | 352 ms | 302 MiB | 631 KiB |
-| `polymorph-explosion` | check | 82.4 ms | 82.3-82.6 ms | 201 ms | 250 MiB | - |
-| `polymorph-explosion` | build | 154 ms | 149-155 ms | 430 ms | 326 MiB | 1.0 MiB |
-| `constant-tables` | check | 77.2 ms | 77.0-77.3 ms | 197 ms | 237 MiB | - |
-| `constant-tables` | build | 129 ms | 127-129 ms | 367 ms | 308 MiB | 1.2 MiB |
-| `stdlib-imports` | check | 72.2 ms | 72.1-77.3 ms | 201 ms | 248 MiB | - |
-| `stdlib-imports` | build | 129 ms | 128-134 ms | 380 ms | 329 MiB | 682 KiB |
-| `gen-10k` | run-build | 5.6 ms | 5.6-5.7 ms | 1.2 ms | 2.3 MiB | 1.6 MiB |
-| `gen-10k` | run-optimized | 5.6 ms | 5.5-5.7 ms | 584 us | 1.5 MiB | 641 KiB |
+### Peak memory
 
-### Compile stages
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | 232 MiB | **111 MiB** |
+| `hello` | build | none | 296 MiB | - |
+| `hello` | build | llvm | - | 158 MiB |
+| `hello` | build | cranelift | - | 126 MiB |
+| `focus` | check | none | - | 681 MiB |
+| `jails` | check | none | - | 151 MiB |
+| `jails` | build | llvm | - | 307 MiB |
+| `jails` | optimized | llvm | - | 367 MiB |
+| `jaison-tests` | check | none | - | 124 MiB |
+| `jaison-tests` | build | llvm | - | 225 MiB |
+| `jaison-tests` | build | cranelift | - | 147 MiB |
+| `jaison-tests` | optimized | llvm | - | 217 MiB |
+| `constant-tables` | build | none | 308 MiB | - |
+| `constant-tables` | check | none | 237 MiB | - |
+| `gen-10k` | build | none | 350 MiB | - |
+| `gen-10k` | check | none | 252 MiB | - |
+| `gen-10k` | optimized | none | 344 MiB | - |
+| `gen-2k` | build | none | 310 MiB | - |
+| `gen-2k` | check | none | 250 MiB | - |
+| `gen-60k` | build | none | 559 MiB | - |
+| `gen-60k` | check | none | 335 MiB | - |
+| `insert-meta` | build | none | 302 MiB | - |
+| `insert-meta` | check | none | 236 MiB | - |
+| `polymorph-explosion` | build | none | 326 MiB | - |
+| `polymorph-explosion` | check | none | 250 MiB | - |
+| `run-loops` | build | none | 290 MiB | - |
+| `run-loops` | check | none | 229 MiB | - |
+| `stdlib-imports` | build | none | 329 MiB | - |
+| `stdlib-imports` | check | none | 248 MiB | - |
 
-Median seconds per stage of `jaic -timings`. Compile-time execution can overlap code generation of programs that build other programs, so stages may add up to more than the wall time.
+### Front end
 
-| Workload | Mode | Front end | Compile-time execution | Codegen | Link | Other |
-|---|---|---:|---:|---:|---:|---:|
-| `hello` | check | 54.5 ms | 336 us | 0 us | 0 us | 7.2 ms |
-| `hello` | build | 62.7 ms | 390 us | 24.7 ms | 22.4 ms | 8.0 ms |
-| `gen-2k` | check | 68.6 ms | 2.6 ms | 0 us | 0 us | 6.3 ms |
-| `gen-2k` | build | 67.6 ms | 2.7 ms | 35.2 ms | 25.5 ms | 11.1 ms |
-| `gen-10k` | check | 85.0 ms | 2.6 ms | 0 us | 0 us | 7.5 ms |
-| `gen-10k` | build | 85.0 ms | 2.6 ms | 54.5 ms | 32.9 ms | 11.2 ms |
-| `gen-10k` | optimized | 88.4 ms | 2.6 ms | 736 ms | 23.8 ms | 11.8 ms |
-| `gen-60k` | check | 215 ms | 3.0 ms | 0 us | 0 us | 5.5 ms |
-| `gen-60k` | build | 217 ms | 3.4 ms | 176 ms | 87.0 ms | 16.8 ms |
-| `run-loops` | check | 1.14 s | 342 ms | 0 us | 0 us | 8.6 ms |
-| `run-loops` | build | 1.19 s | 343 ms | 25.4 ms | 22.3 ms | 9.9 ms |
-| `insert-meta` | check | 64.0 ms | 442 us | 0 us | 0 us | 7.8 ms |
-| `insert-meta` | build | 64.6 ms | 412 us | 27.2 ms | 23.5 ms | 10.8 ms |
-| `polymorph-explosion` | check | 72.8 ms | 1.9 ms | 0 us | 0 us | 7.7 ms |
-| `polymorph-explosion` | build | 74.1 ms | 1.8 ms | 39.8 ms | 26.1 ms | 10.5 ms |
-| `constant-tables` | check | 58.7 ms | 10.8 ms | 0 us | 0 us | 7.7 ms |
-| `constant-tables` | build | 57.6 ms | 10.5 ms | 27.2 ms | 23.5 ms | 8.4 ms |
-| `stdlib-imports` | check | 64.3 ms | 2.5 ms | 0 us | 0 us | 5.7 ms |
-| `stdlib-imports` | build | 65.3 ms | 2.5 ms | 29.6 ms | 23.4 ms | 8.2 ms |
-| `gen-10k` | run-build | - | - | - | - | - |
-| `gen-10k` | run-optimized | - | - | - | - | - |
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **54.5 ms** | 117 ms |
+| `hello` | build | none | 62.7 ms | - |
+| `hello` | build | llvm | - | 121 ms |
+| `hello` | build | cranelift | - | 121 ms |
+| `focus` | check | none | - | 3.50 s |
+| `jails` | check | none | - | 221 ms |
+| `jails` | build | llvm | - | 234 ms |
+| `jails` | optimized | llvm | - | 238 ms |
+| `jaison-tests` | check | none | - | 150 ms |
+| `jaison-tests` | build | llvm | - | 155 ms |
+| `jaison-tests` | build | cranelift | - | 155 ms |
+| `jaison-tests` | optimized | llvm | - | 159 ms |
+| `constant-tables` | build | none | 57.6 ms | - |
+| `constant-tables` | check | none | 58.7 ms | - |
+| `gen-10k` | build | none | 85.0 ms | - |
+| `gen-10k` | check | none | 85.0 ms | - |
+| `gen-10k` | optimized | none | 88.4 ms | - |
+| `gen-2k` | build | none | 67.6 ms | - |
+| `gen-2k` | check | none | 68.6 ms | - |
+| `gen-60k` | build | none | 217 ms | - |
+| `gen-60k` | check | none | 215 ms | - |
+| `insert-meta` | build | none | 64.6 ms | - |
+| `insert-meta` | check | none | 64.0 ms | - |
+| `polymorph-explosion` | build | none | 74.1 ms | - |
+| `polymorph-explosion` | check | none | 72.8 ms | - |
+| `run-loops` | build | none | 1.19 s | - |
+| `run-loops` | check | none | 1.14 s | - |
+| `stdlib-imports` | build | none | 65.3 ms | - |
+| `stdlib-imports` | check | none | 64.3 ms | - |
 
-### Throughput
+### Compile-time execution
 
-Source lines per second through each stage and through the whole compile, and the IR instructions handed to code generation.
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | 336 us | **304 us** |
+| `hello` | build | none | 390 us | - |
+| `hello` | build | llvm | - | 306 us |
+| `hello` | build | cranelift | - | 311 us |
+| `focus` | check | none | - | 148 ms |
+| `jails` | check | none | - | 4.9 ms |
+| `jails` | build | llvm | - | 5.1 ms |
+| `jails` | optimized | llvm | - | 6.1 ms |
+| `jaison-tests` | check | none | - | 2.9 ms |
+| `jaison-tests` | build | llvm | - | 3.0 ms |
+| `jaison-tests` | build | cranelift | - | 3.0 ms |
+| `jaison-tests` | optimized | llvm | - | 3.9 ms |
+| `constant-tables` | build | none | 10.5 ms | - |
+| `constant-tables` | check | none | 10.8 ms | - |
+| `gen-10k` | build | none | 2.6 ms | - |
+| `gen-10k` | check | none | 2.6 ms | - |
+| `gen-10k` | optimized | none | 2.6 ms | - |
+| `gen-2k` | build | none | 2.7 ms | - |
+| `gen-2k` | check | none | 2.6 ms | - |
+| `gen-60k` | build | none | 3.4 ms | - |
+| `gen-60k` | check | none | 3.0 ms | - |
+| `insert-meta` | build | none | 412 us | - |
+| `insert-meta` | check | none | 442 us | - |
+| `polymorph-explosion` | build | none | 1.8 ms | - |
+| `polymorph-explosion` | check | none | 1.9 ms | - |
+| `run-loops` | build | none | 343 ms | - |
+| `run-loops` | check | none | 342 ms | - |
+| `stdlib-imports` | build | none | 2.5 ms | - |
+| `stdlib-imports` | check | none | 2.5 ms | - |
 
-| Workload | Mode | Front end lines/s | Codegen lines/s | Overall lines/s | IR instructions |
-|---|---|---:|---:|---:|---:|
-| `hello` | check | 73 | - | 64 | - |
-| `hello` | build | 64 | 162 | 34 | 28.4k |
-| `gen-2k` | check | 27.5k | - | 24.5k | - |
-| `gen-2k` | build | 27.9k | 53.7k | 13.6k | 52.0k |
-| `gen-10k` | check | 112k | - | 97.5k | - |
-| `gen-10k` | build | 112k | 174k | 51.4k | 116k |
-| `gen-10k` | optimized | 107k | 12.9k | 11.0k | 95.2k |
-| `gen-60k` | check | 265k | - | 254k | - |
-| `gen-60k` | build | 263k | 323k | 114k | 521k |
-| `run-loops` | check | 26 | - | 20 | - |
-| `run-loops` | build | 24 | 1.1k | 18 | 28.6k |
-| `insert-meta` | check | 312 | - | 276 | - |
-| `insert-meta` | build | 310 | 735 | 162 | 32.9k |
-| `polymorph-explosion` | check | 426 | - | 376 | - |
-| `polymorph-explosion` | build | 418 | 778 | 202 | 54.3k |
-| `constant-tables` | check | 511 | - | 388 | - |
-| `constant-tables` | build | 521 | 1.1k | 233 | 28.6k |
-| `stdlib-imports` | check | 405 | - | 360 | - |
-| `stdlib-imports` | build | 398 | 877 | 202 | 36.1k |
-| `gen-10k` | run-build | - | - | 1.7M | - |
-| `gen-10k` | run-optimized | - | - | 1.7M | - |
+### Code generation
 
-## windows-x64
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **0 us** | **0 us** |
+| `hello` | build | none | 24.7 ms | - |
+| `hello` | build | llvm | - | 28.5 ms |
+| `hello` | build | cranelift | - | 10.2 ms |
+| `focus` | check | none | - | 0 us |
+| `jails` | check | none | - | 0 us |
+| `jails` | build | llvm | - | 127 ms |
+| `jails` | optimized | llvm | - | 972 ms |
+| `jaison-tests` | check | none | - | 0 us |
+| `jaison-tests` | build | llvm | - | 46.0 ms |
+| `jaison-tests` | build | cranelift | - | 22.7 ms |
+| `jaison-tests` | optimized | llvm | - | 877 ms |
+| `constant-tables` | build | none | 27.2 ms | - |
+| `constant-tables` | check | none | 0 us | - |
+| `gen-10k` | build | none | 54.5 ms | - |
+| `gen-10k` | check | none | 0 us | - |
+| `gen-10k` | optimized | none | 736 ms | - |
+| `gen-2k` | build | none | 35.2 ms | - |
+| `gen-2k` | check | none | 0 us | - |
+| `gen-60k` | build | none | 176 ms | - |
+| `gen-60k` | check | none | 0 us | - |
+| `insert-meta` | build | none | 27.2 ms | - |
+| `insert-meta` | check | none | 0 us | - |
+| `polymorph-explosion` | build | none | 39.8 ms | - |
+| `polymorph-explosion` | check | none | 0 us | - |
+| `run-loops` | build | none | 25.4 ms | - |
+| `run-loops` | check | none | 0 us | - |
+| `stdlib-imports` | build | none | 29.6 ms | - |
+| `stdlib-imports` | check | none | 0 us | - |
 
-Run on 2026-12-07 with release v0.45.0, 5 timed runs per row after 1 warm-up.
+### Link
 
-### Time and memory
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **0 us** | **0 us** |
+| `hello` | build | none | 22.4 ms | - |
+| `hello` | build | llvm | - | 483 ms |
+| `hello` | build | cranelift | - | 492 ms |
+| `focus` | check | none | - | 0 us |
+| `jails` | check | none | - | 0 us |
+| `jails` | build | llvm | - | 546 ms |
+| `jails` | optimized | llvm | - | 485 ms |
+| `jaison-tests` | check | none | - | 0 us |
+| `jaison-tests` | build | llvm | - | 554 ms |
+| `jaison-tests` | build | cranelift | - | 562 ms |
+| `jaison-tests` | optimized | llvm | - | 497 ms |
+| `constant-tables` | build | none | 23.5 ms | - |
+| `constant-tables` | check | none | 0 us | - |
+| `gen-10k` | build | none | 32.9 ms | - |
+| `gen-10k` | check | none | 0 us | - |
+| `gen-10k` | optimized | none | 23.8 ms | - |
+| `gen-2k` | build | none | 25.5 ms | - |
+| `gen-2k` | check | none | 0 us | - |
+| `gen-60k` | build | none | 87.0 ms | - |
+| `gen-60k` | check | none | 0 us | - |
+| `insert-meta` | build | none | 23.5 ms | - |
+| `insert-meta` | check | none | 0 us | - |
+| `polymorph-explosion` | build | none | 26.1 ms | - |
+| `polymorph-explosion` | check | none | 0 us | - |
+| `run-loops` | build | none | 22.3 ms | - |
+| `run-loops` | check | none | 0 us | - |
+| `stdlib-imports` | build | none | 23.4 ms | - |
+| `stdlib-imports` | check | none | 0 us | - |
 
-| Workload | Mode | Wall | Range | CPU | Peak memory | Executable |
-|---|---|---:|---:|---:|---:|---:|
-| `hello` | check | 203 ms | 200-207 ms | 203 ms | 113 MiB | - |
-| `hello` | build | 498 ms | 495-508 ms | 625 ms | 129 MiB | 336 KiB |
-| `gen-2k` | check | 219 ms | 212-229 ms | 234 ms | 118 MiB | - |
-| `gen-2k` | build | 509 ms | 508-523 ms | 688 ms | 141 MiB | 550 KiB |
-| `gen-10k` | check | 234 ms | 233-245 ms | 250 ms | 131 MiB | - |
-| `gen-10k` | build | 547 ms | 541-552 ms | 828 ms | 165 MiB | 1.1 MiB |
-| `gen-10k` | optimized | 959 ms | 955 ms-1.02 s | 2.41 s | 258 MiB | 180 KiB |
-| `gen-60k` | check | 378 ms | 376-385 ms | 453 ms | 203 MiB | - |
-| `gen-60k` | build | 805 ms | 800-818 ms | 1.56 s | 287 MiB | 4.5 MiB |
-| `run-loops` | check | 1.36 s | 1.31-1.44 s | 1.36 s | 112 MiB | - |
-| `run-loops` | build | 1.67 s | 1.65-1.90 s | 1.86 s | 126 MiB | 338 KiB |
-| `insert-meta` | check | 231 ms | 223-236 ms | 266 ms | 113 MiB | - |
-| `insert-meta` | build | 534 ms | 530-538 ms | 656 ms | 132 MiB | 398 KiB |
-| `polymorph-explosion` | check | 243 ms | 234-246 ms | 266 ms | 120 MiB | - |
-| `polymorph-explosion` | build | 578 ms | 567-582 ms | 844 ms | 145 MiB | 652 KiB |
-| `constant-tables` | check | 240 ms | 230-243 ms | 250 ms | 116 MiB | - |
-| `constant-tables` | build | 529 ms | 516 ms-1.46 s | 641 ms | 134 MiB | 1.0 MiB |
-| `stdlib-imports` | check | 222 ms | 216-233 ms | 266 ms | 121 MiB | - |
-| `stdlib-imports` | build | 520 ms | 505-536 ms | 688 ms | 137 MiB | 422 KiB |
-| `gen-10k` | run-build | 305 ms | 301-321 ms | 15.6 ms | 6.9 MiB | 1.1 MiB |
-| `gen-10k` | run-optimized | 155 ms | 148-157 ms | 15.6 ms | 6.4 MiB | 180 KiB |
+### Source lines per second
 
-### Compile stages
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **64** | 16 |
+| `hello` | build | none | 34 | - |
+| `hello` | build | llvm | - | 5 |
+| `hello` | build | cranelift | - | 5 |
+| `focus` | check | none | - | 24.9k |
+| `jails` | check | none | - | 28.6k |
+| `jails` | build | llvm | - | 9.8k |
+| `jails` | optimized | llvm | - | 5.7k |
+| `jaison-tests` | check | none | - | 5.9k |
+| `jaison-tests` | build | llvm | - | 1.9k |
+| `jaison-tests` | build | cranelift | - | 1.9k |
+| `jaison-tests` | optimized | llvm | - | 1.0k |
+| `constant-tables` | build | none | 233 | - |
+| `constant-tables` | check | none | 388 | - |
+| `gen-10k` | build | none | 51.4k | - |
+| `gen-10k` | check | none | 97.5k | - |
+| `gen-10k` | optimized | none | 11.0k | - |
+| `gen-2k` | build | none | 13.6k | - |
+| `gen-2k` | check | none | 24.5k | - |
+| `gen-60k` | build | none | 114k | - |
+| `gen-60k` | check | none | 254k | - |
+| `insert-meta` | build | none | 162 | - |
+| `insert-meta` | check | none | 276 | - |
+| `polymorph-explosion` | build | none | 202 | - |
+| `polymorph-explosion` | check | none | 376 | - |
+| `run-loops` | build | none | 18 | - |
+| `run-loops` | check | none | 20 | - |
+| `stdlib-imports` | build | none | 202 | - |
+| `stdlib-imports` | check | none | 360 | - |
 
-Median seconds per stage of `jaic -timings`. Compile-time execution can overlap code generation of programs that build other programs, so stages may add up to more than the wall time.
+### Front end lines per second
 
-| Workload | Mode | Front end | Compile-time execution | Codegen | Link | Other |
-|---|---|---:|---:|---:|---:|---:|
-| `hello` | check | 113 ms | 324 us | 0 us | 0 us | 89.8 ms |
-| `hello` | build | 114 ms | 315 us | 10.0 ms | 278 ms | 96.5 ms |
-| `gen-2k` | check | 125 ms | 2.4 ms | 0 us | 0 us | 91.3 ms |
-| `gen-2k` | build | 120 ms | 2.3 ms | 16.0 ms | 275 ms | 96.9 ms |
-| `gen-10k` | check | 142 ms | 2.3 ms | 0 us | 0 us | 89.6 ms |
-| `gen-10k` | build | 142 ms | 2.3 ms | 28.6 ms | 276 ms | 98.0 ms |
-| `gen-10k` | optimized | 146 ms | 3.2 ms | 429 ms | 276 ms | 108 ms |
-| `gen-60k` | check | 280 ms | 2.7 ms | 0 us | 0 us | 95.0 ms |
-| `gen-60k` | build | 284 ms | 2.7 ms | 114 ms | 296 ms | 111 ms |
-| `run-loops` | check | 1.02 s | 252 ms | 0 us | 0 us | 87.1 ms |
-| `run-loops` | build | 1.04 s | 246 ms | 11.0 ms | 273 ms | 95.9 ms |
-| `insert-meta` | check | 135 ms | 428 us | 0 us | 0 us | 95.5 ms |
-| `insert-meta` | build | 132 ms | 428 us | 12.2 ms | 289 ms | 100 ms |
-| `polymorph-explosion` | check | 145 ms | 1.7 ms | 0 us | 0 us | 95.4 ms |
-| `polymorph-explosion` | build | 147 ms | 1.6 ms | 22.2 ms | 295 ms | 106 ms |
-| `constant-tables` | check | 127 ms | 11.5 ms | 0 us | 0 us | 98.5 ms |
-| `constant-tables` | build | 118 ms | 11.1 ms | 10.3 ms | 283 ms | 102 ms |
-| `stdlib-imports` | check | 130 ms | 2.3 ms | 0 us | 0 us | 88.9 ms |
-| `stdlib-imports` | build | 125 ms | 2.3 ms | 13.4 ms | 280 ms | 96.2 ms |
-| `gen-10k` | run-build | - | - | - | - | - |
-| `gen-10k` | run-optimized | - | - | - | - | - |
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | check | none | **73** | 34 |
+| `hello` | build | none | 64 | - |
+| `hello` | build | llvm | - | 33 |
+| `hello` | build | cranelift | - | 33 |
+| `focus` | check | none | - | 27.4k |
+| `jails` | check | none | - | 47.4k |
+| `jails` | build | llvm | - | 44.7k |
+| `jails` | optimized | llvm | - | 43.9k |
+| `jaison-tests` | check | none | - | 11.3k |
+| `jaison-tests` | build | llvm | - | 11.0k |
+| `jaison-tests` | build | cranelift | - | 11.0k |
+| `jaison-tests` | optimized | llvm | - | 10.7k |
+| `constant-tables` | build | none | 521 | - |
+| `constant-tables` | check | none | 511 | - |
+| `gen-10k` | build | none | 112k | - |
+| `gen-10k` | check | none | 112k | - |
+| `gen-10k` | optimized | none | 107k | - |
+| `gen-2k` | build | none | 27.9k | - |
+| `gen-2k` | check | none | 27.5k | - |
+| `gen-60k` | build | none | 263k | - |
+| `gen-60k` | check | none | 265k | - |
+| `insert-meta` | build | none | 310 | - |
+| `insert-meta` | check | none | 312 | - |
+| `polymorph-explosion` | build | none | 418 | - |
+| `polymorph-explosion` | check | none | 426 | - |
+| `run-loops` | build | none | 24 | - |
+| `run-loops` | check | none | 26 | - |
+| `stdlib-imports` | build | none | 398 | - |
+| `stdlib-imports` | check | none | 405 | - |
 
-### Throughput
+### Executable size
 
-Source lines per second through each stage and through the whole compile, and the IR instructions handed to code generation.
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `hello` | build | none | 538 KiB | - |
+| `hello` | build | llvm | - | 233 KiB |
+| `hello` | build | cranelift | - | 336 KiB |
+| `jails` | build | llvm | - | 1.4 MiB |
+| `jails` | optimized | llvm | - | 540 KiB |
+| `jaison-tests` | build | llvm | - | 662 KiB |
+| `jaison-tests` | build | cranelift | - | 930 KiB |
+| `jaison-tests` | optimized | llvm | - | 293 KiB |
+| `constant-tables` | build | none | 1.2 MiB | - |
+| `gen-10k` | build | none | 1.6 MiB | - |
+| `gen-10k` | optimized | none | 641 KiB | - |
+| `gen-2k` | build | none | 875 KiB | - |
+| `gen-60k` | build | none | 6.7 MiB | - |
+| `insert-meta` | build | none | 631 KiB | - |
+| `polymorph-explosion` | build | none | 1.0 MiB | - |
+| `run-loops` | build | none | 543 KiB | - |
+| `stdlib-imports` | build | none | 682 KiB | - |
 
-| Workload | Mode | Front end lines/s | Codegen lines/s | Overall lines/s | IR instructions |
-|---|---|---:|---:|---:|---:|
-| `hello` | check | 35 | - | 20 | - |
-| `hello` | build | 35 | 400 | 8 | 29.4k |
-| `gen-2k` | check | 15.1k | - | 8.6k | - |
-| `gen-2k` | build | 15.8k | 118k | 3.7k | 53.1k |
-| `gen-10k` | check | 66.9k | - | 40.5k | - |
-| `gen-10k` | build | 67.0k | 332k | 17.4k | 117k |
-| `gen-10k` | optimized | 65.2k | 22.2k | 9.9k | 96.2k |
-| `gen-60k` | check | 203k | - | 151k | - |
-| `gen-60k` | build | 201k | 501k | 70.8k | 522k |
-| `run-loops` | check | 28 | - | 21 | - |
-| `run-loops` | build | 28 | 2.6k | 17 | 29.7k |
-| `insert-meta` | check | 148 | - | 86 | - |
-| `insert-meta` | build | 151 | 1.6k | 38 | 34.0k |
-| `polymorph-explosion` | check | 214 | - | 128 | - |
-| `polymorph-explosion` | build | 211 | 1.4k | 54 | 55.3k |
-| `constant-tables` | check | 236 | - | 125 | - |
-| `constant-tables` | build | 254 | 2.9k | 57 | 29.7k |
-| `stdlib-imports` | check | 199 | - | 117 | - |
-| `stdlib-imports` | build | 208 | 1.9k | 50 | 37.1k |
-| `gen-10k` | run-build | - | - | 31.2k | - |
-| `gen-10k` | run-optimized | - | - | 61.5k | - |
+## Running
+
+### Run time
+
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `ray-tracer` | build | llvm | - | 2.80 s |
+| `ray-tracer` | build | cranelift | - | 2.87 s |
+| `ray-tracer` | optimized | llvm | - | 2.19 s |
+| `hashlife-tests` | build | llvm | - | 5.54 s |
+| `hashlife-tests` | build | cranelift | - | 5.60 s |
+| `hashlife-tests` | optimized | llvm | - | 581 ms |
+| `hashlife-acorn` | build | llvm | - | 5.89 s |
+| `hashlife-acorn` | build | cranelift | - | 5.78 s |
+| `hashlife-acorn` | optimized | llvm | - | 5.01 s |
+| `jai-crypto-run` | build | llvm | - | 686 ms |
+| `jai-crypto-run` | build | cranelift | - | 791 ms |
+| `jai-crypto-run` | optimized | llvm | - | 194 ms |
+| `jai-xml-run` | build | llvm | - | 4.68 s |
+| `jai-xml-run` | build | cranelift | - | 4.24 s |
+| `jai-xml-run` | optimized | llvm | - | 1.64 s |
+| `jaison-run` | build | llvm | - | 4.14 s |
+| `jaison-run` | build | cranelift | - | 4.18 s |
+| `jaison-run` | optimized | llvm | - | 1.19 s |
+| `gen-10k` | build | none | 5.6 ms | - |
+| `gen-10k` | optimized | none | 5.6 ms | - |
+
+### CPU time
+
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `ray-tracer` | build | llvm | - | 2.72 s |
+| `ray-tracer` | build | cranelift | - | 2.80 s |
+| `ray-tracer` | optimized | llvm | - | 2.12 s |
+| `hashlife-tests` | build | llvm | - | 5.39 s |
+| `hashlife-tests` | build | cranelift | - | 5.50 s |
+| `hashlife-tests` | optimized | llvm | - | 469 ms |
+| `hashlife-acorn` | build | llvm | - | 4.92 s |
+| `hashlife-acorn` | build | cranelift | - | 4.88 s |
+| `hashlife-acorn` | optimized | llvm | - | 4.02 s |
+| `jai-crypto-run` | build | llvm | - | 609 ms |
+| `jai-crypto-run` | build | cranelift | - | 719 ms |
+| `jai-crypto-run` | optimized | llvm | - | 125 ms |
+| `jai-xml-run` | build | llvm | - | 4.55 s |
+| `jai-xml-run` | build | cranelift | - | 4.16 s |
+| `jai-xml-run` | optimized | llvm | - | 1.56 s |
+| `jaison-run` | build | llvm | - | 4.08 s |
+| `jaison-run` | build | cranelift | - | 4.09 s |
+| `jaison-run` | optimized | llvm | - | 1.11 s |
+| `gen-10k` | build | none | 1.2 ms | - |
+| `gen-10k` | optimized | none | 584 us | - |
+
+### Peak memory
+
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `ray-tracer` | build | llvm | - | 6.7 MiB |
+| `ray-tracer` | build | cranelift | - | 6.7 MiB |
+| `ray-tracer` | optimized | llvm | - | 6.7 MiB |
+| `hashlife-tests` | build | llvm | - | 33 MiB |
+| `hashlife-tests` | build | cranelift | - | 33 MiB |
+| `hashlife-tests` | optimized | llvm | - | 32 MiB |
+| `hashlife-acorn` | build | llvm | - | 60 MiB |
+| `hashlife-acorn` | build | cranelift | - | 60 MiB |
+| `hashlife-acorn` | optimized | llvm | - | 59 MiB |
+| `jai-crypto-run` | build | llvm | - | 22 MiB |
+| `jai-crypto-run` | build | cranelift | - | 22 MiB |
+| `jai-crypto-run` | optimized | llvm | - | 21 MiB |
+| `jai-xml-run` | build | llvm | - | 208 MiB |
+| `jai-xml-run` | build | cranelift | - | 208 MiB |
+| `jai-xml-run` | optimized | llvm | - | 207 MiB |
+| `jaison-run` | build | llvm | - | 956 MiB |
+| `jaison-run` | build | cranelift | - | 956 MiB |
+| `jaison-run` | optimized | llvm | - | 955 MiB |
+| `gen-10k` | build | none | 2.3 MiB | - |
+| `gen-10k` | optimized | none | 1.5 MiB | - |
+
+### Executable size
+
+| Program | Mode | Backend | linux-x64 | windows-x64 |
+|---|---|---|---:|---:|
+| `ray-tracer` | build | llvm | - | 242 KiB |
+| `ray-tracer` | build | cranelift | - | 354 KiB |
+| `ray-tracer` | optimized | llvm | - | 114 KiB |
+| `hashlife-tests` | build | llvm | - | 420 KiB |
+| `hashlife-tests` | build | cranelift | - | 612 KiB |
+| `hashlife-tests` | optimized | llvm | - | 184 KiB |
+| `hashlife-acorn` | build | llvm | - | 358 KiB |
+| `hashlife-acorn` | build | cranelift | - | 519 KiB |
+| `hashlife-acorn` | optimized | llvm | - | 140 KiB |
+| `jai-crypto-run` | build | llvm | - | 257 KiB |
+| `jai-crypto-run` | build | cranelift | - | 372 KiB |
+| `jai-crypto-run` | optimized | llvm | - | 118 KiB |
+| `jai-xml-run` | build | llvm | - | 331 KiB |
+| `jai-xml-run` | build | cranelift | - | 496 KiB |
+| `jai-xml-run` | optimized | llvm | - | 139 KiB |
+| `jaison-run` | build | llvm | - | 440 KiB |
+| `jaison-run` | build | cranelift | - | 644 KiB |
+| `jaison-run` | optimized | llvm | - | 214 KiB |
+| `gen-10k` | build | none | 1.6 MiB | - |
+| `gen-10k` | optimized | none | 641 KiB | - |
+
+## Not recorded
+
+- windows-x64, `focus/build/llvm`: failed, exit 1: <path>\bench-compile-m53qius8\sources\focus-editor--focus\first.jai:389:13: error[metaprogram-report]: Error: Link s | compiler_report(tprint("Error: Link step failed! (Exit code: %)", result.exit_code));
+- windows-x64, `focus/build/cranelift`: failed, exit 1: <path>\bench-compile-m53qius8\sources\focus-editor--focus\first.jai:389:13: error[metaprogram-report]: Error: Link s | compiler_report(tprint("Error: Link step failed! (Exit code: %)", result.exit_code));
+- windows-x64, `focus/optimized/llvm`: failed, exit 1: <path>\bench-compile-oo4fbvwo\sources\focus-editor--focus\first.jai:389:13: error[metaprogram-report]: Error: Link s | compiler_report(tprint("Error: Link step failed! (Exit code: %)", result.exit_code));
+- windows-x64, `forbear/check`: skipped, setup needs ar, clang, sh, which are not installed
+- windows-x64, `forbear/build/llvm`: skipped, setup needs ar, clang, sh, which are not installed
+- windows-x64, `forbear/build/cranelift`: skipped, setup needs ar, clang, sh, which are not installed
+- windows-x64, `jails/build/cranelift`: written by llvm, not by the code generator asked for
