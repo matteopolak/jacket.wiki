@@ -459,11 +459,12 @@
 </details>
 
 <details>
-<summary>Graphics and windows (6)</summary>
+<summary>Graphics and windows (7)</summary>
 
 - [Extensions/Desktop](Stdlib-Extensions-Desktop)
 - [Extensions/Gltf](Stdlib-Extensions-Gltf)
 - [Extensions/Image](Stdlib-Extensions-Image)
+- [Extensions/Raylib](Stdlib-Extensions-Raylib)
 - [Extensions/SDL3](Stdlib-Extensions-SDL3)
 - [Extensions/UI](Stdlib-Extensions-UI)
 - [Extensions/WebGPU](Stdlib-Extensions-WebGPU)
