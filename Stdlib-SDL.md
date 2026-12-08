@@ -86,6 +86,7 @@ finish with `SDL_Quit`.
 | `SDL_HitTest` | Callback used for hit-testing. |
 | `SDL_HitTestResult` | Possible return values from the SDL_HitTest callback. |
 | `SDL_iconv_t` | SDL_iconv_* are now always real symbols/types, not macros or inlined. |
+| `SDL_InitFlags` | name SDL_INIT_* |
 | `SDL_JoyAxisEvent` | Joystick axis motion event structure (event.jaxis.*) |
 | `SDL_JoyBallEvent` | Joystick trackball motion event structure (event.jball.*) |
 | `SDL_JoyBatteryEvent` | Joysick battery level change event structure (event.jbattery.*) |
@@ -203,117 +204,20 @@ finish with `SDL_Quit`.
 | `AUDIO_U16SYS` |  |
 | `AUDIO_U8` |  |
 | `HAVE_DLOPEN` | C library functions |
-| `KMOD_RESERVED` | This is for source-level compatibility with SDL 2.0.0. |
 | `RW_SEEK_CUR` |  |
 | `RW_SEEK_END` |  |
 | `RW_SEEK_SET` |  |
 | `SDL_ALPHA_OPAQUE` | name Transparency definitions |
-| `SDL_APP_DIDENTERBACKGROUND` | Called on iOS in applicationDidEnterBackground() Called on Android in onPause() |
-| `SDL_APP_DIDENTERFOREGROUND` | Called on iOS in applicationDidBecomeActive() Called on Android in onResume() |
-| `SDL_APP_LOWMEMORY` | Called on iOS in applicationDidReceiveMemoryWarning() Called on Android in onLowMemory() |
-| `SDL_APP_TERMINATING` | Called on iOS in applicationWillTerminate() Called on Android in onDestroy() |
-| `SDL_APP_WILLENTERBACKGROUND` | Called on iOS in applicationWillResignActive() Called on Android in onPause() |
-| `SDL_APP_WILLENTERFOREGROUND` | Called on iOS in applicationWillEnterForeground() Called on Android in onResume() |
-| `SDL_ASSERTION_ABORT` |  |
-| `SDL_ASSERTION_ALWAYS_IGNORE` |  |
-| `SDL_ASSERTION_BREAK` |  |
-| `SDL_ASSERTION_IGNORE` |  |
-| `SDL_ASSERTION_RETRY` |  |
 | `SDL_AUDIO_ALLOW_FREQUENCY_CHANGE` | name Allow change flags |
 | `SDL_AUDIO_DRIVER_COREAUDIO` | Enable various audio drivers |
 | `SDL_AUDIO_MASK_BITSIZE` | name Audio flags |
 | `SDL_AUDIOCVT_MAX_FILTERS` | Upper limit of filters in SDL_AudioCVT |
-| `SDL_AUDIODEVICEADDED` |  |
-| `SDL_AUDIODEVICEREMOVED` |  |
-| `SDL_BLENDFACTOR_DST_ALPHA` |  |
-| `SDL_BLENDFACTOR_DST_COLOR` |  |
-| `SDL_BLENDFACTOR_ONE` |  |
-| `SDL_BLENDFACTOR_ONE_MINUS_DST_ALPHA` |  |
-| `SDL_BLENDFACTOR_ONE_MINUS_DST_COLOR` |  |
-| `SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA` |  |
-| `SDL_BLENDFACTOR_ONE_MINUS_SRC_COLOR` |  |
-| `SDL_BLENDFACTOR_SRC_ALPHA` |  |
-| `SDL_BLENDFACTOR_SRC_COLOR` |  |
-| `SDL_BLENDFACTOR_ZERO` |  |
-| `SDL_BLENDMODE_ADD` | dstRGB = (srcRGB * srcA) + dstRGB dstA = dstA |
-| `SDL_BLENDMODE_BLEND` | dstRGB = (srcRGB * srcA) + (dstRGB * (1-srcA)) dstA = srcA + (dstA * (1-srcA)) |
-| `SDL_BLENDMODE_MOD` | dstRGB = srcRGB * dstRGB dstA = dstA |
-| `SDL_BLENDMODE_MUL` | dstRGB = (srcRGB * dstRGB) + (dstRGB * (1-srcA)) dstA = dstA |
-| `SDL_BLENDMODE_NONE` | dstRGBA = srcRGBA |
-| `SDL_BLENDOPERATION_ADD` |  |
-| `SDL_BLENDOPERATION_MAXIMUM` |  |
-| `SDL_BLENDOPERATION_MINIMUM` |  |
-| `SDL_BLENDOPERATION_REV_SUBTRACT` |  |
-| `SDL_BLENDOPERATION_SUBTRACT` |  |
 | `SDL_BYTEORDER` | name The two types of endianness |
 | `SDL_CACHELINE_SIZE` | This is a guess for the cacheline size used for padding. |
-| `SDL_CLIPBOARDUPDATE` |  |
 | `SDL_COMPILEDVERSION` | This is the version number macro for the current SDL version. |
-| `SDL_CONTROLLER_BUTTON_MISC1` | Xbox Series X share button, PS5 microphone button, Nintendo Switch Pro capture button, Amazon Luna microphone button |
-| `SDL_CONTROLLER_BUTTON_PADDLE1` | Xbox Elite paddle P1 (upper left, facing the back) |
-| `SDL_CONTROLLER_BUTTON_PADDLE2` | Xbox Elite paddle P3 (upper right, facing the back) |
-| `SDL_CONTROLLER_BUTTON_PADDLE3` | Xbox Elite paddle P2 (lower left, facing the back) |
-| `SDL_CONTROLLER_BUTTON_PADDLE4` | Xbox Elite paddle P4 (lower right, facing the back) |
-| `SDL_CONTROLLER_BUTTON_TOUCHPAD` | PS4/PS5 touchpad button |
-| `SDL_CONTROLLERAXISMOTION` |  |
-| `SDL_CONTROLLERBUTTONDOWN` |  |
-| `SDL_CONTROLLERBUTTONUP` |  |
-| `SDL_CONTROLLERDEVICEADDED` |  |
-| `SDL_CONTROLLERDEVICEREMAPPED` |  |
-| `SDL_CONTROLLERDEVICEREMOVED` |  |
-| `SDL_CONTROLLERSENSORUPDATE` |  |
-| `SDL_CONTROLLERSTEAMHANDLEUPDATED` |  |
-| `SDL_CONTROLLERTOUCHPADDOWN` |  |
-| `SDL_CONTROLLERTOUCHPADMOTION` |  |
-| `SDL_CONTROLLERTOUCHPADUP` |  |
-| `SDL_DISPLAYEVENT` |  |
-| `SDL_DISPLAYEVENT_CONNECTED` |  |
-| `SDL_DISPLAYEVENT_DISCONNECTED` |  |
-| `SDL_DISPLAYEVENT_MOVED` |  |
-| `SDL_DISPLAYEVENT_NONE` |  |
-| `SDL_DISPLAYEVENT_ORIENTATION` |  |
-| `SDL_DOLLARGESTURE` | Gesture events |
 | `SDL_DONTFREE` |  |
-| `SDL_DROPBEGIN` |  |
-| `SDL_DROPCOMPLETE` |  |
-| `SDL_DROPFILE` |  |
-| `SDL_DROPTEXT` |  |
 | `SDL_FILESYSTEM_COCOA` | enable filesystem support |
-| `SDL_FINGERDOWN` | Touch events |
-| `SDL_FIRSTEVENT` |  |
-| `SDL_FLASH_BRIEFLY` |  |
-| `SDL_FLASH_CANCEL` |  |
-| `SDL_FLASH_UNTIL_FOCUSED` |  |
-| `SDL_FLIP_HORIZONTAL` |  |
-| `SDL_FLIP_NONE` |  |
-| `SDL_FLIP_VERTICAL` |  |
 | `SDL_FLOATWORDORDER` | By default, assume that floats words follow the memory system mode. |
-| `SDL_GL_ACCELERATED_VISUAL` |  |
-| `SDL_GL_ACCUM_ALPHA_SIZE` |  |
-| `SDL_GL_ACCUM_BLUE_SIZE` |  |
-| `SDL_GL_ACCUM_GREEN_SIZE` |  |
-| `SDL_GL_ACCUM_RED_SIZE` |  |
-| `SDL_GL_ALPHA_SIZE` |  |
-| `SDL_GL_BLUE_SIZE` |  |
-| `SDL_GL_BUFFER_SIZE` |  |
-| `SDL_GL_CONTEXT_EGL` |  |
-| `SDL_GL_CONTEXT_FLAGS` |  |
-| `SDL_GL_CONTEXT_MAJOR_VERSION` |  |
-| `SDL_GL_CONTEXT_MINOR_VERSION` |  |
-| `SDL_GL_CONTEXT_PROFILE_ES` |  |
-| `SDL_GL_CONTEXT_PROFILE_MASK` |  |
-| `SDL_GL_CONTEXT_RELEASE_BEHAVIOR` |  |
-| `SDL_GL_DEPTH_SIZE` |  |
-| `SDL_GL_DOUBLEBUFFER` |  |
-| `SDL_GL_FRAMEBUFFER_SRGB_CAPABLE` |  |
-| `SDL_GL_GREEN_SIZE` |  |
-| `SDL_GL_MULTISAMPLEBUFFERS` |  |
-| `SDL_GL_MULTISAMPLESAMPLES` |  |
-| `SDL_GL_RED_SIZE` |  |
-| `SDL_GL_RETAINED_BACKING` |  |
-| `SDL_GL_SHARE_WITH_CURRENT_CONTEXT` |  |
-| `SDL_GL_STENCIL_SIZE` |  |
-| `SDL_GL_STEREO` |  |
 | `SDL_HAPTIC_AUTOCENTER` | Device can set autocenter. |
 | `SDL_HAPTIC_CARTESIAN` | Uses cartesian coordinates for the direction. |
 | `SDL_HAPTIC_CONSTANT` | Constant effect supported. |
@@ -539,8 +443,6 @@ finish with `SDL_Quit`.
 | `SDL_HINT_X11_WINDOW_TYPE` | A variable that forces X11 windows to create as a custom type. |
 | `SDL_HINT_XINPUT_ENABLED` | A variable that lets you disable the detection and use of Xinput gamepad devices |
 | `SDL_HINT_XINPUT_USE_OLD_JOYSTICK_MAPPING` | A variable that causes SDL to use the old axis and button mapping for XInput devices. |
-| `SDL_HITTEST_DRAGGABLE` |  |
-| `SDL_HITTEST_NORMAL` |  |
 | `SDL_ICONV_ERROR` | The SDL implementation of iconv() returns these error codes |
 | `SDL_INIT_GAMECONTROLLER` |  |
 | `SDL_INIT_JOYSTICK` |  |
@@ -548,29 +450,10 @@ finish with `SDL_Quit`.
 | `SDL_INIT_TIMER` | name SDL_INIT_* |
 | `SDL_INIT_VIDEO` |  |
 | `SDL_IPHONE_MAX_GFORCE` | Set max recognized G-force from accelerometer See src/joystick/uikit/SDL_sysjoystick.m for notes on why this is needed |
-| `SDL_JOYAXISMOTION` |  |
-| `SDL_JOYBALLMOTION` |  |
-| `SDL_JOYBATTERYUPDATED` |  |
-| `SDL_JOYBUTTONDOWN` |  |
-| `SDL_JOYBUTTONUP` |  |
-| `SDL_JOYDEVICEADDED` |  |
-| `SDL_JOYDEVICEREMOVED` |  |
-| `SDL_JOYHATMOTION` |  |
 | `SDL_JOYSTICK_AXIS_MAX` | Limits for joystick axes... |
 | `SDL_JOYSTICK_HIDAPI` | Enable various input drivers |
-| `SDL_JOYSTICK_POWER_EMPTY` |  |
-| `SDL_JOYSTICK_POWER_FULL` |  |
-| `SDL_JOYSTICK_POWER_LOW` |  |
-| `SDL_JOYSTICK_POWER_MEDIUM` |  |
-| `SDL_KEYDOWN` |  |
-| `SDL_KEYMAPCHANGED` | input language or keyboard layout change. |
-| `SDL_KEYUP` |  |
-| `SDL_LASTEVENT` | This last event is only for bounding internal arrays |
 | `SDL_LIL_ENDIAN` | name The two types of endianness |
 | `SDL_LOADSO_DLOPEN` | Enable various shared object loading systems |
-| `SDL_LOCALECHANGED` |  |
-| `SDL_LOG_CATEGORY_CUSTOM` | Beyond this point is reserved for application use, e.g. enum { MYAPP_CATEGORY_AWESOME1 = SDL_LOG_CATEGORY_CUSTOM, MYAPP_CATEGORY_AWESOME2, MYAPP_CATEGORY_AWESOME3, ... }; |
-| `SDL_LOG_CATEGORY_RESERVED1` | Reserved for future SDL library use |
 | `SDL_MAJOR_VERSION` | Printable format: "%d.%d.%d", MAJOR, MINOR, PATCHLEVEL |
 | `SDL_MAX_LOG_MESSAGE` | The maximum size of a log message prior to SDL 2.0.24 |
 | `SDL_MAX_SINT16` | 32767 |
@@ -581,13 +464,6 @@ finish with `SDL_Quit`.
 | `SDL_MAX_UINT32` | 4294967295 |
 | `SDL_MAX_UINT64` | 18446744073709551615 |
 | `SDL_MAX_UINT8` | 255 |
-| `SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT` |  |
-| `SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT` |  |
-| `SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT` |  |
-| `SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT` |  |
-| `SDL_MESSAGEBOX_ERROR` |  |
-| `SDL_MESSAGEBOX_INFORMATION` |  |
-| `SDL_MESSAGEBOX_WARNING` |  |
 | `SDL_MIN_SINT16` | -32768 |
 | `SDL_MIN_SINT32` | -2147483648 |
 | `SDL_MIN_SINT64` | -9223372036854775808 |
@@ -598,47 +474,13 @@ finish with `SDL_Quit`.
 | `SDL_MIN_UINT8` | 0 |
 | `SDL_MIX_MAXVOLUME` | Maximum volume allowed in calls to SDL_MixAudio and SDL_MixAudioFormat. |
 | `SDL_MOUSE_TOUCHID` | Used as the SDL_TouchID for touch events simulated with mouse input |
-| `SDL_MOUSEBUTTONDOWN` |  |
-| `SDL_MOUSEBUTTONUP` |  |
-| `SDL_MOUSEMOTION` |  |
-| `SDL_MOUSEWHEEL` |  |
-| `SDL_MOUSEWHEEL_FLIPPED` |  |
-| `SDL_MOUSEWHEEL_NORMAL` |  |
 | `SDL_MUTEX_MAXWAIT` | This is the timeout value which corresponds to never time out. |
 | `SDL_MUTEX_TIMEDOUT` | Synchronization functions which can time out return this value if they time out. |
 | `SDL_NONSHAPEABLE_WINDOW` | file SDL_shape.h |
-| `SDL_NUM_SCANCODES` | for array bounds |
-| `SDL_ORIENTATION_LANDSCAPE` |  |
-| `SDL_ORIENTATION_LANDSCAPE_FLIPPED` |  |
-| `SDL_ORIENTATION_PORTRAIT` |  |
-| `SDL_ORIENTATION_PORTRAIT_FLIPPED` |  |
-| `SDL_ORIENTATION_UNKNOWN` |  |
-| `SDL_PIXELFORMAT_EXTERNAL_OES` |  |
-| `SDL_PIXELFORMAT_IYUV` |  |
-| `SDL_PIXELFORMAT_NV12` |  |
-| `SDL_PIXELFORMAT_NV21` |  |
-| `SDL_PIXELFORMAT_UYVY` |  |
-| `SDL_PIXELFORMAT_YUY2` |  |
-| `SDL_PIXELFORMAT_YV12` |  |
-| `SDL_PIXELFORMAT_YVYU` |  |
-| `SDL_PIXELTYPE_INDEX2` | This must be at the end of the list to avoid breaking the existing ABI |
-| `SDL_POLLSENTINEL` |  |
 | `SDL_POWER_MACOSX` | Enable system power support |
-| `SDL_POWERSTATE_CHARGED` |  |
-| `SDL_POWERSTATE_CHARGING` |  |
-| `SDL_POWERSTATE_NO_BATTERY` |  |
-| `SDL_POWERSTATE_ON_BATTERY` |  |
-| `SDL_POWERSTATE_UNKNOWN` |  |
 | `SDL_PREALLOC` |  |
 | `SDL_QUERY` | { |
-| `SDL_QUIT` |  |
 | `SDL_RELEASED` | General keyboard/mouse state definitions |
-| `SDL_RENDER_DEVICE_RESET` |  |
-| `SDL_RENDER_TARGETS_RESET` |  |
-| `SDL_RENDERER_ACCELERATED` | acceleration |
-| `SDL_RENDERER_PRESENTVSYNC` | with the refresh rate |
-| `SDL_RENDERER_SOFTWARE` |  |
-| `SDL_RENDERER_TARGETTEXTURE` | rendering to texture |
 | `SDL_RLEACCEL` |  |
 | `SDL_RWOPS_JNIFILE` |  |
 | `SDL_RWOPS_MEMORY` |  |
@@ -646,165 +488,19 @@ finish with `SDL_Quit`.
 | `SDL_RWOPS_STDFILE` |  |
 | `SDL_RWOPS_UNKNOWN` |  |
 | `SDL_RWOPS_WINFILE` |  |
-| `SDL_ScaleModeBest` |  |
-| `SDL_ScaleModeLinear` |  |
-| `SDL_ScaleModeNearest` |  |
-| `SDL_SCANCODE_A` | name Usage page 0x07 |
-| `SDL_SCANCODE_AC_BACK` |  |
-| `SDL_SCANCODE_AC_BOOKMARKS` |  |
-| `SDL_SCANCODE_AC_FORWARD` |  |
-| `SDL_SCANCODE_AC_HOME` |  |
-| `SDL_SCANCODE_AC_REFRESH` |  |
-| `SDL_SCANCODE_AC_SEARCH` |  |
-| `SDL_SCANCODE_AC_STOP` |  |
-| `SDL_SCANCODE_AGAIN` |  |
-| `SDL_SCANCODE_ALTERASE` |  |
-| `SDL_SCANCODE_APPLICATION` |  |
-| `SDL_SCANCODE_AUDIONEXT` | name Usage page 0x0C |
-| `SDL_SCANCODE_AUDIOREWIND` | name Usage page 0x0C (additional media keys) |
-| `SDL_SCANCODE_BACKSLASH` | row on ANSI keyboards. |
-| `SDL_SCANCODE_BRIGHTNESSDOWN` | name Walther keys |
-| `SDL_SCANCODE_CALCULATOR` |  |
-| `SDL_SCANCODE_CALL` |  |
-| `SDL_SCANCODE_CANCEL` |  |
-| `SDL_SCANCODE_COPY` |  |
-| `SDL_SCANCODE_CUT` |  |
-| `SDL_SCANCODE_DISPLAYSWITCH` | switch, video mode switch |
-| `SDL_SCANCODE_ENDCALL` |  |
-| `SDL_SCANCODE_FIND` |  |
-| `SDL_SCANCODE_GRAVE` | TILDE in a US Windows layout and in US and UK Mac layouts on ANSI keyboards, GRAVE ACCENT and NOT SIGN in a UK Windows layout, SECTION SIGN and PLUS-MINUS SIGN in US and UK Mac layouts on ISO... |
-| `SDL_SCANCODE_HELP` |  |
-| `SDL_SCANCODE_INSERT` | does send code 73, not 117) |
-| `SDL_SCANCODE_INTERNATIONAL1` | footnotes in USB doc |
-| `SDL_SCANCODE_INTERNATIONAL3` |  |
-| `SDL_SCANCODE_KP_COMMA` | not sure whether there's a reason to enable these SDL_SCANCODE_LOCKINGCAPSLOCK = 130, SDL_SCANCODE_LOCKINGNUMLOCK = 131, SDL_SCANCODE_LOCKINGSCROLLLOCK = 132, |
-| `SDL_SCANCODE_LALT` |  |
-| `SDL_SCANCODE_LANG1` |  |
-| `SDL_SCANCODE_LANG2` |  |
-| `SDL_SCANCODE_LANG3` |  |
-| `SDL_SCANCODE_LANG4` |  |
-| `SDL_SCANCODE_LANG5` |  |
-| `SDL_SCANCODE_LANG6` |  |
-| `SDL_SCANCODE_LANG7` |  |
-| `SDL_SCANCODE_LANG8` |  |
-| `SDL_SCANCODE_LANG9` |  |
-| `SDL_SCANCODE_LGUI` |  |
-| `SDL_SCANCODE_MENU` |  |
-| `SDL_SCANCODE_MODE` | KMOD_MODE for it I'm adding it here |
-| `SDL_SCANCODE_NONUSBACKSLASH` | and Y. |
-| `SDL_SCANCODE_NONUSHASH` | treat the two codes identically. |
-| `SDL_SCANCODE_NUMLOCKCLEAR` |  |
-| `SDL_SCANCODE_PASTE` |  |
-| `SDL_SCANCODE_POWER` | have a power key. |
-| `SDL_SCANCODE_RALT` |  |
-| `SDL_SCANCODE_RGUI` |  |
-| `SDL_SCANCODE_SLEEP` |  |
-| `SDL_SCANCODE_SOFTLEFT` | used as a multi-function feature key for selecting a software defined function shown on the bottom left of the display. |
-| `SDL_SCANCODE_SOFTRIGHT` | used as a multi-function feature key for selecting a software defined function shown on the bottom right of the display. |
-| `SDL_SCANCODE_STOP` |  |
-| `SDL_SCANCODE_UNDO` |  |
-| `SDL_SCANCODE_WWW` |  |
-| `SDL_SENSOR_ACCEL` |  |
-| `SDL_SENSOR_ACCEL_L` |  |
-| `SDL_SENSOR_ACCEL_R` |  |
 | `SDL_SENSOR_DUMMY` | Enable the dummy sensor driver |
-| `SDL_SENSOR_GYRO` |  |
-| `SDL_SENSOR_GYRO_L` |  |
-| `SDL_SENSOR_GYRO_R` |  |
-| `SDL_SENSOR_INVALID` |  |
-| `SDL_SENSOR_UNKNOWN` |  |
-| `SDL_SENSORUPDATE` |  |
 | `SDL_SIMD_ALIGNED` |  |
 | `SDL_STANDARD_GRAVITY` | A constant to represent standard gravity for accelerometer sensors. |
 | `SDL_SWSURFACE` |  |
-| `SDL_SYSTEM_CURSOR_ARROW` |  |
-| `SDL_SYSTEM_CURSOR_CROSSHAIR` |  |
-| `SDL_SYSTEM_CURSOR_HAND` |  |
-| `SDL_SYSTEM_CURSOR_IBEAM` |  |
-| `SDL_SYSTEM_CURSOR_NO` |  |
-| `SDL_SYSTEM_CURSOR_SIZEALL` |  |
-| `SDL_SYSTEM_CURSOR_SIZENESW` |  |
-| `SDL_SYSTEM_CURSOR_SIZENS` |  |
-| `SDL_SYSTEM_CURSOR_SIZENWSE` |  |
-| `SDL_SYSTEM_CURSOR_SIZEWE` |  |
-| `SDL_SYSTEM_CURSOR_WAIT` |  |
-| `SDL_SYSTEM_CURSOR_WAITARROW` |  |
-| `SDL_SYSWM_MIR` | no longer available, left for API/ABI compatibility. |
-| `SDL_SYSWMEVENT` |  |
-| `SDL_TEXTEDITING` |  |
-| `SDL_TEXTEDITING_EXT` |  |
-| `SDL_TEXTINPUT` |  |
 | `SDL_TEXTINPUTEVENT_TEXT_SIZE` | The maximum bytes of text that can be supplied in an SDL_TextInputEvent. |
-| `SDL_TEXTUREACCESS_STATIC` |  |
-| `SDL_TEXTUREACCESS_STREAMING` |  |
-| `SDL_TEXTUREACCESS_TARGET` |  |
-| `SDL_TEXTUREMODULATE_ALPHA` |  |
-| `SDL_TEXTUREMODULATE_COLOR` |  |
-| `SDL_TEXTUREMODULATE_NONE` |  |
 | `SDL_THREAD_PTHREAD` | Enable various threading systems |
 | `SDL_TIMER_UNIX` | Enable various timer systems |
-| `SDL_TOUCH_DEVICE_DIRECT` | touch screen with window-relative coordinates |
-| `SDL_TOUCH_DEVICE_INDIRECT_ABSOLUTE` | trackpad with absolute device coordinates |
-| `SDL_TOUCH_DEVICE_INDIRECT_RELATIVE` | trackpad with screen cursor-relative coordinates |
 | `SDL_TOUCH_MOUSEID` | Used as the device ID for mouse events simulated with touch input |
-| `SDL_USEREVENT` | Events SDL_USEREVENT through SDL_LASTEVENT are for your use, and should be allocated with SDL_RegisterEvents() |
 | `SDL_VIDEO_DRIVER_COCOA` | Enable various video drivers |
 | `SDL_VIDEO_DRIVER_X11_XINPUT2` | No matter the versions targeted, this is the 10.8 or later SDK, so you have to use the external Xquartz, which is a more modern Xlib. |
 | `SDL_VIRTUAL_JOYSTICK_DESC_VERSION` | The current version of the SDL_VirtualJoystickDesc structure |
-| `SDL_WINDOW_ALLOW_HIGHDPI` | On macOS NSHighResolutionCapable must be set true in the application's Info.plist for this to have any effect. |
-| `SDL_WINDOW_ALWAYS_ON_TOP` |  |
-| `SDL_WINDOW_BORDERLESS` |  |
-| `SDL_WINDOW_FOREIGN` |  |
-| `SDL_WINDOW_FULLSCREEN` |  |
-| `SDL_WINDOW_HIDDEN` |  |
-| `SDL_WINDOW_INPUT_FOCUS` |  |
-| `SDL_WINDOW_INPUT_GRABBED` |  |
-| `SDL_WINDOW_KEYBOARD_GRABBED` |  |
-| `SDL_WINDOW_MAXIMIZED` |  |
-| `SDL_WINDOW_METAL` |  |
-| `SDL_WINDOW_MINIMIZED` |  |
-| `SDL_WINDOW_MOUSE_CAPTURE` |  |
-| `SDL_WINDOW_MOUSE_FOCUS` |  |
-| `SDL_WINDOW_MOUSE_GRABBED` |  |
-| `SDL_WINDOW_OPENGL` |  |
-| `SDL_WINDOW_POPUP_MENU` |  |
-| `SDL_WINDOW_RESIZABLE` |  |
-| `SDL_WINDOW_SHOWN` |  |
-| `SDL_WINDOW_SKIP_TASKBAR` |  |
-| `SDL_WINDOW_TOOLTIP` |  |
-| `SDL_WINDOW_UTILITY` |  |
-| `SDL_WINDOW_VULKAN` |  |
-| `SDL_WINDOWEVENT` |  |
-| `SDL_WINDOWEVENT_CLOSE` |  |
-| `SDL_WINDOWEVENT_DISPLAY_CHANGED` |  |
-| `SDL_WINDOWEVENT_ENTER` |  |
-| `SDL_WINDOWEVENT_EXPOSED` | redrawn |
-| `SDL_WINDOWEVENT_FOCUS_GAINED` |  |
-| `SDL_WINDOWEVENT_FOCUS_LOST` |  |
-| `SDL_WINDOWEVENT_HIDDEN` |  |
-| `SDL_WINDOWEVENT_HIT_TEST` |  |
-| `SDL_WINDOWEVENT_ICCPROF_CHANGED` |  |
-| `SDL_WINDOWEVENT_LEAVE` |  |
-| `SDL_WINDOWEVENT_MAXIMIZED` |  |
-| `SDL_WINDOWEVENT_MINIMIZED` |  |
-| `SDL_WINDOWEVENT_MOVED` |  |
-| `SDL_WINDOWEVENT_NONE` |  |
-| `SDL_WINDOWEVENT_RESIZED` |  |
-| `SDL_WINDOWEVENT_RESTORED` | and position |
-| `SDL_WINDOWEVENT_SHOWN` |  |
-| `SDL_WINDOWEVENT_SIZE_CHANGED` | a result of an API call or through the system or user changing the window size. |
-| `SDL_WINDOWEVENT_TAKE_FOCUS` |  |
 | `SDL_WINDOWPOS_CENTERED_MASK` | Used to indicate that the window position should be centered. |
 | `SDL_WINDOWPOS_UNDEFINED_MASK` | Used to indicate that you don't care what the window position is. |
-| `SDL_YUV_CONVERSION_AUTOMATIC` |  |
-| `SDL_YUV_CONVERSION_BT601` |  |
-| `SDL_YUV_CONVERSION_BT709` |  |
-| `SDL_YUV_CONVERSION_JPEG` |  |
-| `SDLK_LEFTBRACKET` |  |
-| `ShapeModeBinarizeAlpha` | A binarized alpha cutoff with a given integer value. |
-| `ShapeModeColorKey` | A color key is applied. |
-| `ShapeModeDefault` | The default mode, a binarized alpha cutoff of 1. |
-| `ShapeModeReverseBinarizeAlpha` | A binarized alpha cutoff with a given integer value, but with the opposite comparison. |
 | `STDC_HEADERS` | Useful headers |
 
 ## Procedures
@@ -1516,7 +1212,7 @@ finish with `SDL_Quit`.
 | `SDL_WriteLE64` | Use this function to write 64 bits in native format to a SDL_RWops as little-endian data. |
 | `SDL_WriteU8` | Use this function to write a byte to an SDL_RWops. |
 
-The docs site also lists 1027 declarations that have no description.
+The docs site also lists 1332 declarations that have no description.
 
 ---
 
