@@ -110,6 +110,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `gmonparam` | The profiling data structures are housed in this structure. |
 | `hsearch_data` | Data type for reentrant functions. |
 | `icmp` | Structure of an icmp header. |
+| `ICMP` | For IPv6 transition related ICMP errors. |
 | `icmp6_filter` | icmp6 filter structures. |
 | `icmp6_namelookup` | icmp6 namelookup |
 | `icmp6_nodeinfo` | icmp6 node information |
@@ -4137,7 +4138,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `writev` | [writev(2)](http://man7.org/linux/man-pages/man2/writev.2.html) writes to an fd from the `__count` buffers described by `__iov`. |
 | `wscanf` | Read formatted input from stdin. |
 
-The docs site also lists 20213 declarations that have no description.
+The docs site also lists 20212 declarations that have no description.
 
 ---
 
