@@ -25,7 +25,7 @@ throughput. Platforms differ in hardware, so a column compares machines as much 
 | Cores / threads | 4 / 8 | 8 / 16 |
 | Memory | 31.3 GiB | 32 GiB |
 | Disk | NVMe | NVMe |
-| jaic | [main@2ff309984](https://github.com/matteopolak/jacket/commit/2ff309984c68846a080ab9629433d06e61c58429) | [main@2ff309984](https://github.com/matteopolak/jacket/commit/2ff309984c68846a080ab9629433d06e61c58429) |
+| jaic | [main@b3fdbe472](https://github.com/matteopolak/jacket/commit/b3fdbe472d2a0a5809e74488e90c884a04dbe556) | [main@2ff309984](https://github.com/matteopolak/jacket/commit/2ff309984c68846a080ab9629433d06e61c58429) |
 | Recorded | 2026-12-08 | 2026-12-08 |
 | Timed runs | 5 after 1 warm-up | 5 after 1 warm-up |
 
@@ -53,199 +53,199 @@ Compile-time execution can overlap code generation, so the stages of a build can
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | **72.0 ms** | 199 ms |
+| `hello` | check | none | **66.9 ms** | 199 ms |
 | `hello` | build | llvm | **128 ms** | 667 ms |
 | `hello` | build | cranelift | **118 ms** | 648 ms |
 | `focus` | check | none | failed | 3.34 s |
 | `focus` | build | llvm | failed | 4.79 s |
 | `focus` | optimized | llvm | failed | 10.9 s |
 | `forbear` | check | none | 307 ms | skipped |
-| `forbear` | build | llvm | 470 ms | skipped |
-| `forbear` | build | cranelift | 445 ms | skipped |
-| `jails` | check | none | **154 ms** | 312 ms |
-| `jails` | build | llvm | **353 ms** | 984 ms |
-| `jails` | build | cranelift | failed | 891 ms |
-| `jails` | optimized | llvm | **1.53 s** | 1.73 s |
-| `jaison-tests` | check | none | **103 ms** | 236 ms |
+| `forbear` | build | llvm | 465 ms | skipped |
+| `forbear` | build | cranelift | 440 ms | skipped |
+| `jails` | check | none | **149 ms** | 312 ms |
+| `jails` | build | llvm | **352 ms** | 984 ms |
+| `jails` | build | cranelift | **297 ms** | 891 ms |
+| `jails` | optimized | llvm | **1.46 s** | 1.73 s |
+| `jaison-tests` | check | none | **97.6 ms** | 236 ms |
 | `jaison-tests` | build | llvm | **205 ms** | 834 ms |
-| `jaison-tests` | build | cranelift | **185 ms** | 798 ms |
-| `jaison-tests` | optimized | llvm | **1.17 s** | 1.54 s |
+| `jaison-tests` | build | cranelift | **183 ms** | 798 ms |
+| `jaison-tests` | optimized | llvm | **1.12 s** | 1.54 s |
 
 ### CPU time
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | **195 ms** | 203 ms |
+| `hello` | check | none | **188 ms** | 203 ms |
 | `hello` | build | llvm | **351 ms** | 906 ms |
-| `hello` | build | cranelift | **361 ms** | 906 ms |
+| `hello` | build | cranelift | **348 ms** | 906 ms |
 | `focus` | check | none | failed | 3.62 s |
 | `focus` | build | llvm | failed | 10.2 s |
 | `focus` | optimized | llvm | failed | 28.5 s |
-| `forbear` | check | none | 617 ms | skipped |
-| `forbear` | build | llvm | 1.08 s | skipped |
-| `forbear` | build | cranelift | 902 ms | skipped |
-| `jails` | check | none | **288 ms** | 391 ms |
-| `jails` | build | llvm | **1.38 s** | 2.42 s |
-| `jails` | build | cranelift | failed | 1.39 s |
-| `jails` | optimized | llvm | 6.80 s | **5.97 s** |
-| `jaison-tests` | check | none | **233 ms** | 250 ms |
-| `jaison-tests` | build | llvm | **696 ms** | 1.44 s |
-| `jaison-tests` | build | cranelift | **499 ms** | 1.36 s |
-| `jaison-tests` | optimized | llvm | **2.31 s** | 2.50 s |
+| `forbear` | check | none | 624 ms | skipped |
+| `forbear` | build | llvm | 1.07 s | skipped |
+| `forbear` | build | cranelift | 895 ms | skipped |
+| `jails` | check | none | **291 ms** | 391 ms |
+| `jails` | build | llvm | **1.37 s** | 2.42 s |
+| `jails` | build | cranelift | **773 ms** | 1.39 s |
+| `jails` | optimized | llvm | 6.90 s | **5.97 s** |
+| `jaison-tests` | check | none | **226 ms** | 250 ms |
+| `jaison-tests` | build | llvm | **691 ms** | 1.44 s |
+| `jaison-tests` | build | cranelift | **500 ms** | 1.36 s |
+| `jaison-tests` | optimized | llvm | **2.21 s** | 2.50 s |
 
 ### Peak memory
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | 229 MiB | **112 MiB** |
-| `hello` | build | llvm | 263 MiB | **156 MiB** |
-| `hello` | build | cranelift | 296 MiB | **124 MiB** |
+| `hello` | check | none | 235 MiB | **112 MiB** |
+| `hello` | build | llvm | 269 MiB | **156 MiB** |
+| `hello` | build | cranelift | 298 MiB | **124 MiB** |
 | `focus` | check | none | failed | 679 MiB |
 | `focus` | build | llvm | failed | 1.10 GiB |
 | `focus` | optimized | llvm | failed | 1.23 GiB |
-| `forbear` | check | none | 568 MiB | skipped |
-| `forbear` | build | llvm | 640 MiB | skipped |
-| `forbear` | build | cranelift | 663 MiB | skipped |
-| `jails` | check | none | 286 MiB | **152 MiB** |
-| `jails` | build | llvm | 365 MiB | **306 MiB** |
-| `jails` | build | cranelift | failed | 190 MiB |
+| `forbear` | check | none | 576 MiB | skipped |
+| `forbear` | build | llvm | 639 MiB | skipped |
+| `forbear` | build | cranelift | 653 MiB | skipped |
+| `jails` | check | none | 291 MiB | **152 MiB** |
+| `jails` | build | llvm | 362 MiB | **306 MiB** |
+| `jails` | build | cranelift | 417 MiB | **190 MiB** |
 | `jails` | optimized | llvm | 425 MiB | **366 MiB** |
-| `jaison-tests` | check | none | 258 MiB | **123 MiB** |
-| `jaison-tests` | build | llvm | 313 MiB | **225 MiB** |
-| `jaison-tests` | build | cranelift | 350 MiB | **147 MiB** |
-| `jaison-tests` | optimized | llvm | 330 MiB | **219 MiB** |
+| `jaison-tests` | check | none | 256 MiB | **123 MiB** |
+| `jaison-tests` | build | llvm | 316 MiB | **225 MiB** |
+| `jaison-tests` | build | cranelift | 349 MiB | **147 MiB** |
+| `jaison-tests` | optimized | llvm | 327 MiB | **219 MiB** |
 
 ### Front end
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | **57.5 ms** | 113 ms |
-| `hello` | build | llvm | **56.1 ms** | 113 ms |
-| `hello` | build | cranelift | **55.2 ms** | 116 ms |
+| `hello` | check | none | **54.3 ms** | 113 ms |
+| `hello` | build | llvm | **55.4 ms** | 113 ms |
+| `hello` | build | cranelift | **55.1 ms** | 116 ms |
 | `focus` | check | none | failed | 3.07 s |
 | `focus` | build | llvm | failed | 4.50 s |
 | `focus` | optimized | llvm | failed | 10.6 s |
-| `forbear` | check | none | 280 ms | skipped |
-| `forbear` | build | llvm | 437 ms | skipped |
-| `forbear` | build | cranelift | 412 ms | skipped |
-| `jails` | check | none | **134 ms** | 218 ms |
-| `jails` | build | llvm | **136 ms** | 223 ms |
-| `jails` | build | cranelift | failed | 232 ms |
-| `jails` | optimized | llvm | **135 ms** | 231 ms |
-| `jaison-tests` | check | none | **85.8 ms** | 145 ms |
-| `jaison-tests` | build | llvm | **84.8 ms** | 148 ms |
-| `jaison-tests` | build | cranelift | **85.3 ms** | 148 ms |
-| `jaison-tests` | optimized | llvm | **93.1 ms** | 152 ms |
+| `forbear` | check | none | 282 ms | skipped |
+| `forbear` | build | llvm | 433 ms | skipped |
+| `forbear` | build | cranelift | 406 ms | skipped |
+| `jails` | check | none | **133 ms** | 218 ms |
+| `jails` | build | llvm | **133 ms** | 223 ms |
+| `jails` | build | cranelift | **133 ms** | 232 ms |
+| `jails` | optimized | llvm | **137 ms** | 231 ms |
+| `jaison-tests` | check | none | **84.2 ms** | 145 ms |
+| `jaison-tests` | build | llvm | **83.8 ms** | 148 ms |
+| `jaison-tests` | build | cranelift | **84.8 ms** | 148 ms |
+| `jaison-tests` | optimized | llvm | **85.5 ms** | 152 ms |
 
 ### Compile-time execution
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | 351 us | **304 us** |
-| `hello` | build | llvm | 331 us | **296 us** |
-| `hello` | build | cranelift | 338 us | **307 us** |
+| `hello` | check | none | 321 us | **304 us** |
+| `hello` | build | llvm | 317 us | **296 us** |
+| `hello` | build | cranelift | 311 us | **307 us** |
 | `focus` | check | none | failed | 132 ms |
 | `focus` | build | llvm | failed | 133 ms |
 | `focus` | optimized | llvm | failed | 69.9 ms |
-| `forbear` | check | none | 10.3 ms | skipped |
-| `forbear` | build | llvm | 10.1 ms | skipped |
-| `forbear` | build | cranelift | 10.3 ms | skipped |
-| `jails` | check | none | 5.9 ms | **4.7 ms** |
-| `jails` | build | llvm | 5.8 ms | **4.8 ms** |
-| `jails` | build | cranelift | failed | 4.9 ms |
-| `jails` | optimized | llvm | 5.8 ms | **5.4 ms** |
+| `forbear` | check | none | 10.2 ms | skipped |
+| `forbear` | build | llvm | 10.0 ms | skipped |
+| `forbear` | build | cranelift | 10.9 ms | skipped |
+| `jails` | check | none | 5.8 ms | **4.7 ms** |
+| `jails` | build | llvm | 5.6 ms | **4.8 ms** |
+| `jails` | build | cranelift | 5.7 ms | **4.9 ms** |
+| `jails` | optimized | llvm | 5.9 ms | **5.4 ms** |
 | `jaison-tests` | check | none | 3.3 ms | **2.7 ms** |
 | `jaison-tests` | build | llvm | 3.4 ms | **2.8 ms** |
-| `jaison-tests` | build | cranelift | 3.4 ms | **2.8 ms** |
-| `jaison-tests` | optimized | llvm | **3.7 ms** | 4.0 ms |
+| `jaison-tests` | build | cranelift | 3.3 ms | **2.8 ms** |
+| `jaison-tests` | optimized | llvm | **3.4 ms** | 4.0 ms |
 
 ### Code generation
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
 | `hello` | check | none | **0 us** | **0 us** |
-| `hello` | build | llvm | 34.0 ms | **28.2 ms** |
-| `hello` | build | cranelift | 26.8 ms | **10.1 ms** |
+| `hello` | build | llvm | 34.9 ms | **28.2 ms** |
+| `hello` | build | cranelift | 24.8 ms | **10.1 ms** |
 | `focus` | check | none | failed | 0 us |
 | `focus` | build | llvm | failed | 539 ms |
 | `focus` | optimized | llvm | failed | 7.02 s |
 | `forbear` | check | none | 0 us | skipped |
-| `forbear` | build | llvm | 66.3 ms | skipped |
-| `forbear` | build | cranelift | 41.1 ms | skipped |
+| `forbear` | build | llvm | 59.5 ms | skipped |
+| `forbear` | build | cranelift | 38.6 ms | skipped |
 | `jails` | check | none | **0 us** | **0 us** |
 | `jails` | build | llvm | 144 ms | **122 ms** |
-| `jails` | build | cranelift | failed | 52.0 ms |
-| `jails` | optimized | llvm | 1.33 s | **919 ms** |
+| `jails` | build | cranelift | 88.0 ms | **52.0 ms** |
+| `jails` | optimized | llvm | 1.27 s | **919 ms** |
 | `jaison-tests` | check | none | **0 us** | **0 us** |
-| `jaison-tests` | build | llvm | 69.2 ms | **44.3 ms** |
-| `jaison-tests` | build | cranelift | 48.0 ms | **22.4 ms** |
-| `jaison-tests` | optimized | llvm | 1.02 s | **828 ms** |
+| `jaison-tests` | build | llvm | 68.5 ms | **44.3 ms** |
+| `jaison-tests` | build | cranelift | 47.6 ms | **22.4 ms** |
+| `jaison-tests` | optimized | llvm | 992 ms | **828 ms** |
 
 ### Link
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
 | `hello` | check | none | **0 us** | **0 us** |
-| `hello` | build | llvm | **22.1 ms** | 427 ms |
-| `hello` | build | cranelift | **22.3 ms** | 430 ms |
+| `hello` | build | llvm | **22.2 ms** | 427 ms |
+| `hello` | build | cranelift | **22.5 ms** | 430 ms |
 | `focus` | check | none | failed | 0 us |
 | `focus` | build | llvm | failed | 0 us |
 | `focus` | optimized | llvm | failed | 0 us |
 | `forbear` | check | none | 0 us | skipped |
-| `forbear` | build | llvm | 85.3 ms | skipped |
-| `forbear` | build | cranelift | 81.4 ms | skipped |
+| `forbear` | build | llvm | 86.3 ms | skipped |
+| `forbear` | build | cranelift | 80.4 ms | skipped |
 | `jails` | check | none | **0 us** | **0 us** |
-| `jails` | build | llvm | **50.6 ms** | 510 ms |
-| `jails` | build | cranelift | failed | 500 ms |
-| `jails` | optimized | llvm | **30.8 ms** | 450 ms |
+| `jails` | build | llvm | **50.4 ms** | 510 ms |
+| `jails` | build | cranelift | **50.7 ms** | 500 ms |
+| `jails` | optimized | llvm | **30.9 ms** | 450 ms |
 | `jaison-tests` | check | none | **0 us** | **0 us** |
-| `jaison-tests` | build | llvm | **31.8 ms** | 536 ms |
-| `jaison-tests` | build | cranelift | **31.3 ms** | 527 ms |
-| `jaison-tests` | optimized | llvm | **23.8 ms** | 453 ms |
+| `jaison-tests` | build | llvm | **32.0 ms** | 536 ms |
+| `jaison-tests` | build | cranelift | **31.2 ms** | 527 ms |
+| `jaison-tests` | optimized | llvm | **23.9 ms** | 453 ms |
 
 ### Source lines per second
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | **56** | 20 |
+| `hello` | check | none | **60** | 20 |
 | `hello` | build | llvm | **31** | 6 |
 | `hello` | build | cranelift | **34** | 6 |
 | `focus` | check | none | failed | 28.6k |
 | `focus` | build | llvm | failed | 20.0k |
 | `focus` | optimized | llvm | failed | 8.8k |
 | `forbear` | check | none | 40.2k | skipped |
-| `forbear` | build | llvm | 26.3k | skipped |
-| `forbear` | build | cranelift | 27.8k | skipped |
-| `jails` | check | none | **68.2k** | 33.5k |
+| `forbear` | build | llvm | 26.6k | skipped |
+| `forbear` | build | cranelift | 28.1k | skipped |
+| `jails` | check | none | **70.5k** | 33.5k |
 | `jails` | build | llvm | **29.7k** | 10.6k |
-| `jails` | build | cranelift | failed | 11.8k |
-| `jails` | optimized | llvm | **6.8k** | 6.1k |
-| `jaison-tests` | check | none | **16.6k** | 7.2k |
+| `jails` | build | cranelift | **35.3k** | 11.8k |
+| `jails` | optimized | llvm | **7.2k** | 6.1k |
+| `jaison-tests` | check | none | **17.4k** | 7.2k |
 | `jaison-tests` | build | llvm | **8.3k** | 2.0k |
-| `jaison-tests` | build | cranelift | **9.2k** | 2.1k |
-| `jaison-tests` | optimized | llvm | **1.4k** | 1.1k |
+| `jaison-tests` | build | cranelift | **9.3k** | 2.1k |
+| `jaison-tests` | optimized | llvm | **1.5k** | 1.1k |
 
 ### Front end lines per second
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `hello` | check | none | **70** | 35 |
-| `hello` | build | llvm | **71** | 35 |
-| `hello` | build | cranelift | **72** | 35 |
+| `hello` | check | none | **74** | 35 |
+| `hello` | build | llvm | **72** | 35 |
+| `hello` | build | cranelift | **73** | 35 |
 | `focus` | check | none | failed | 31.2k |
 | `focus` | build | llvm | failed | 21.3k |
 | `focus` | optimized | llvm | failed | 9.0k |
-| `forbear` | check | none | 44.1k | skipped |
-| `forbear` | build | llvm | 28.3k | skipped |
-| `forbear` | build | cranelift | 30.0k | skipped |
-| `jails` | check | none | **78.4k** | 48.0k |
-| `jails` | build | llvm | **77.3k** | 46.9k |
-| `jails` | build | cranelift | failed | 45.2k |
-| `jails` | optimized | llvm | **77.6k** | 45.4k |
-| `jaison-tests` | check | none | **19.8k** | 11.7k |
-| `jaison-tests` | build | llvm | **20.1k** | 11.5k |
-| `jaison-tests` | build | cranelift | **20.0k** | 11.5k |
-| `jaison-tests` | optimized | llvm | **18.3k** | 11.2k |
+| `forbear` | check | none | 43.8k | skipped |
+| `forbear` | build | llvm | 28.5k | skipped |
+| `forbear` | build | cranelift | 30.4k | skipped |
+| `jails` | check | none | **78.6k** | 48.0k |
+| `jails` | build | llvm | **79.0k** | 46.9k |
+| `jails` | build | cranelift | **78.5k** | 45.2k |
+| `jails` | optimized | llvm | **76.6k** | 45.4k |
+| `jaison-tests` | check | none | **20.2k** | 11.7k |
+| `jaison-tests` | build | llvm | **20.3k** | 11.5k |
+| `jaison-tests` | build | cranelift | **20.1k** | 11.5k |
+| `jaison-tests` | optimized | llvm | **19.9k** | 11.2k |
 
 ### Executable size
 
@@ -254,7 +254,7 @@ Compile-time execution can overlap code generation, so the stages of a build can
 | `hello` | build | llvm | 381 KiB | **227 KiB** |
 | `hello` | build | cranelift | 534 KiB | **332 KiB** |
 | `jails` | build | llvm | 2.5 MiB | **1.4 MiB** |
-| `jails` | build | cranelift | failed | 2.1 MiB |
+| `jails` | build | cranelift | 3.4 MiB | **2.1 MiB** |
 | `jails` | optimized | llvm | 1.7 MiB | **532 KiB** |
 | `jaison-tests` | build | llvm | 1.1 MiB | **648 KiB** |
 | `jaison-tests` | build | cranelift | 1.5 MiB | **922 KiB** |
@@ -266,22 +266,22 @@ Compile-time execution can overlap code generation, so the stages of a build can
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `ray-tracer` | build | llvm | **1.77 s** | 2.77 s |
+| `ray-tracer` | build | llvm | **1.78 s** | 2.77 s |
 | `ray-tracer` | build | cranelift | **2.05 s** | 2.82 s |
 | `ray-tracer` | optimized | llvm | **1.24 s** | 2.16 s |
-| `hashlife-tests` | build | llvm | **4.95 s** | 5.34 s |
-| `hashlife-tests` | build | cranelift | 6.78 s | **5.42 s** |
+| `hashlife-tests` | build | llvm | **4.94 s** | 5.34 s |
+| `hashlife-tests` | build | cranelift | 6.79 s | **5.42 s** |
 | `hashlife-tests` | optimized | llvm | 708 ms | **529 ms** |
-| `hashlife-acorn` | build | llvm | **4.00 s** | 5.68 s |
-| `hashlife-acorn` | build | cranelift | **4.32 s** | 5.66 s |
+| `hashlife-acorn` | build | llvm | **3.99 s** | 5.68 s |
+| `hashlife-acorn` | build | cranelift | **4.30 s** | 5.66 s |
 | `hashlife-acorn` | optimized | llvm | **3.21 s** | 4.80 s |
 | `jai-crypto-run` | build | llvm | **616 ms** | 618 ms |
-| `jai-crypto-run` | build | cranelift | 906 ms | **717 ms** |
+| `jai-crypto-run` | build | cranelift | 911 ms | **717 ms** |
 | `jai-crypto-run` | optimized | llvm | 143 ms | **141 ms** |
 | `jai-xml-run` | build | llvm | **3.68 s** | 4.45 s |
-| `jai-xml-run` | build | cranelift | 4.77 s | **4.12 s** |
-| `jai-xml-run` | optimized | llvm | **1.38 s** | 1.56 s |
-| `jaison-run` | build | llvm | **3.69 s** | 4.13 s |
+| `jai-xml-run` | build | cranelift | 4.71 s | **4.12 s** |
+| `jai-xml-run` | optimized | llvm | **1.43 s** | 1.56 s |
+| `jaison-run` | build | llvm | **3.71 s** | 4.13 s |
 | `jaison-run` | build | cranelift | 5.13 s | **4.03 s** |
 | `jaison-run` | optimized | llvm | 1.23 s | **1.10 s** |
 
@@ -289,24 +289,24 @@ Compile-time execution can overlap code generation, so the stages of a build can
 
 | Program | Mode | Backend | linux-x64 | windows-x64 |
 |---|---|---|---:|---:|
-| `ray-tracer` | build | llvm | **1.76 s** | 2.75 s |
+| `ray-tracer` | build | llvm | **1.77 s** | 2.75 s |
 | `ray-tracer` | build | cranelift | **2.04 s** | 2.80 s |
 | `ray-tracer` | optimized | llvm | **1.23 s** | 2.14 s |
 | `hashlife-tests` | build | llvm | **4.93 s** | 5.30 s |
-| `hashlife-tests` | build | cranelift | 6.76 s | **5.36 s** |
+| `hashlife-tests` | build | cranelift | 6.78 s | **5.36 s** |
 | `hashlife-tests` | optimized | llvm | 697 ms | **484 ms** |
-| `hashlife-acorn` | build | llvm | **3.17 s** | 4.84 s |
-| `hashlife-acorn` | build | cranelift | **3.48 s** | 4.80 s |
+| `hashlife-acorn` | build | llvm | **3.15 s** | 4.84 s |
+| `hashlife-acorn` | build | cranelift | **3.47 s** | 4.80 s |
 | `hashlife-acorn` | optimized | llvm | **2.37 s** | 3.98 s |
-| `jai-crypto-run` | build | llvm | 610 ms | **594 ms** |
-| `jai-crypto-run` | build | cranelift | 901 ms | **703 ms** |
-| `jai-crypto-run` | optimized | llvm | 139 ms | **125 ms** |
-| `jai-xml-run` | build | llvm | **3.68 s** | 4.42 s |
-| `jai-xml-run` | build | cranelift | 4.77 s | **4.08 s** |
-| `jai-xml-run` | optimized | llvm | **1.37 s** | 1.55 s |
-| `jaison-run` | build | llvm | **3.69 s** | 4.09 s |
-| `jaison-run` | build | cranelift | 5.12 s | **4.00 s** |
-| `jaison-run` | optimized | llvm | 1.23 s | **1.08 s** |
+| `jai-crypto-run` | build | llvm | 615 ms | **594 ms** |
+| `jai-crypto-run` | build | cranelift | 907 ms | **703 ms** |
+| `jai-crypto-run` | optimized | llvm | 140 ms | **125 ms** |
+| `jai-xml-run` | build | llvm | **3.67 s** | 4.42 s |
+| `jai-xml-run` | build | cranelift | 4.70 s | **4.08 s** |
+| `jai-xml-run` | optimized | llvm | **1.43 s** | 1.55 s |
+| `jaison-run` | build | llvm | **3.70 s** | 4.09 s |
+| `jaison-run` | build | cranelift | 5.13 s | **4.00 s** |
+| `jaison-run` | optimized | llvm | 1.22 s | **1.08 s** |
 
 ### Peak memory
 
@@ -356,11 +356,10 @@ Compile-time execution can overlap code generation, so the stages of a build can
 
 ## Not recorded
 
-- linux-x64, `focus/check`: failed, exit 1: modules/Linux_Display/ld_xcb.jai:1094:52: error[call-mismatch]: in call to `New`: no parameter named `initialize`
-- linux-x64, `focus/build/llvm`: failed, exit 1: modules/Linux_Display/ld_xcb.jai:1094:52: error[call-mismatch]: in call to `New`: no parameter named `initialize`
-- linux-x64, `focus/build/cranelift`: failed, exit 1: modules/Linux_Display/ld_xcb.jai:1094:52: error[call-mismatch]: in call to `New`: no parameter named `initialize`
-- linux-x64, `focus/optimized/llvm`: failed, exit 1: modules/Linux_Display/ld_xcb.jai:1094:52: error[call-mismatch]: in call to `New`: no parameter named `initialize`
-- linux-x64, `jails/build/cranelift`: failed, exit 101: error[internal-error]: internal compiler error: i128 args/return values not supported unless LLVM ABI extensions are enabled
+- linux-x64, `focus/check`: failed, exit 1: modules/Linux_Display/GL.jai:31:51: error[no-member]: enum `Procedure_Flags` has no member `IS_ELSEWHERE`
+- linux-x64, `focus/build/llvm`: failed, exit 1: modules/Linux_Display/GL.jai:31:51: error[no-member]: enum `Procedure_Flags` has no member `IS_ELSEWHERE`
+- linux-x64, `focus/build/cranelift`: failed, exit 1: modules/Linux_Display/GL.jai:31:51: error[no-member]: enum `Procedure_Flags` has no member `IS_ELSEWHERE`
+- linux-x64, `focus/optimized/llvm`: failed, exit 1: modules/Linux_Display/GL.jai:31:51: error[no-member]: enum `Procedure_Flags` has no member `IS_ELSEWHERE`
 - windows-x64, `forbear/check`: skipped, setup needs ar, which is not installed
 - windows-x64, `forbear/build/llvm`: skipped, setup needs ar, which is not installed
 - windows-x64, `forbear/build/cranelift`: skipped, setup needs ar, which is not installed
