@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-09 17:13 UTC (commit `d33370747`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-09 17:21 UTC (commit `d33370747`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-09
 | mutants | cancelled | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47518058167) |  |
 | upstream corpus | running | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48354645719) |  |
 | determinism | passed | [2026-12-08](https://github.com/matteopolak/jacket/actions/runs/48144383246) |  |
-| websocket interop | passed | [2026-12-08](https://github.com/matteopolak/jacket/actions/runs/48086456291) |  |
+| websocket interop | passed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48360048039) |  |
 
 ## Tool pins
 
