@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-09 18:48 UTC (commit `d33370747`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-09 19:28 UTC (commit `d33370747`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,9 +11,9 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-09
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | mutants | cancelled | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47518058167) |  |
-| differential | running | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48374473560) |  |
 | upstream corpus | running | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48354645719) |  |
 | determinism | passed | [2026-12-08](https://github.com/matteopolak/jacket/actions/runs/48144383246) |  |
+| differential | passed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48374473560) |  |
 | websocket interop | passed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48360048039) |  |
 
 ## Tool pins
