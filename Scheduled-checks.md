@@ -1,19 +1,19 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-10 18:56 UTC (commit `d33370747`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-10 20:43 UTC (commit `d33370747`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48413921148) | scripting interpreter (LLVM-free WebAssembly), dependency hygiene, VS Code extension, replay fuzz regressions, Tools scripts and 23 more |
 | fuzzing | failed | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48616253364) | fuzz lsp, fuzz windows_imports, fuzz lsp_typing, fuzz coverage, fuzz lsp_workspace and 8 more |
 | fuzzing (weekly) | failed | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47530485821) | fuzz interp (AddressSanitizer), fuzz check (AddressSanitizer), corpus coverage of lsp_edits, corpus coverage of lsp, corpus coverage of lsp_typing and 1 more |
-| lsp-compare | failed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48374106680) | compare shard 1/4, compare shard 3/4 |
+| lsp-compare | failed | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48637854578) | compare shard 3/4, compare shard 1/4 |
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | mutants | cancelled | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47518058167) |  |
+| differential | running | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48638293228) |  |
 | upstream corpus | running | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48615669743) |  |
 | determinism | passed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48421973046) |  |
-| differential | passed | [2026-12-09](https://github.com/matteopolak/jacket/actions/runs/48374473560) |  |
 | websocket interop | passed | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48621597019) |  |
 
 ## Tool pins
