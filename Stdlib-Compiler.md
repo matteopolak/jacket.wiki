@@ -55,7 +55,7 @@ main :: () {}
 | `Code_Declaration` | A name declaration or an `a: T = value` declaration, as a variable, a constant or a parameter. |
 | `Code_Defer` | A `defer` of `block`. |
 | `Code_Directive_Add_Context` | An `#add_context` directive; `expression` is the declaration added to the context. |
-| `Code_Directive_Bake` | A `#bake_arguments` or `#bake_constants` applied to `procedure_call`. |
+| `Code_Directive_Bake` | A `#bake_arguments`, `#bake_constants` or `#dynamic_specialize` applied to `procedure_call`. |
 | `Code_Directive_Bytes` | A `#bytes` directive whose bytes come from `expression`. |
 | `Code_Directive_Code` | A `#code` directive: `expression` is the code it quotes and `code_flags` say how it was written. |
 | `Code_Directive_Context_Type` | A directive that names the type of the context. |

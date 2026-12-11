@@ -18,6 +18,7 @@ little-endian 16-bit samples.
 
 | Name | Summary |
 | --- | --- |
+| `Adpcm_Channel` | The decoder state of one channel (the last sample and the step-table index), which `IMA_ADPCM_nibble` reads and updates. |
 | `Adpcm_Info` | Describes the layout of IMA ADPCM data: the shape of one block. |
 
 ## Constants
