@@ -1161,8 +1161,8 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `FNM_PATHNAME` | fnmatch() flag to ensure that slashes must be matched by slashes. |
 | `FNM_PERIOD` | fnmatch() flag to ensure that periods must be matched by periods. |
 | `FP_ILOGBNAN` | The largest `s32`, 2147483647. |
-| `FP_QNAN` | Taxonomy of floating point data types * |
-| `FP_SNAN` | Taxonomy of floating point data types * |
+| `FP_QNAN` | Taxonomy of floating point data types |
+| `FP_SNAN` | Taxonomy of floating point data types |
 | `FP_SUPERNORMAL` | legacy PowerPC support; this is otherwise unused |
 | `FSETLOCKING_BYCALLER` | __fsetlocking() constant to set locking to be maintained by the caller. |
 | `FSETLOCKING_INTERNAL` | __fsetlocking() constant to set locking to be maintained by stdio. |
@@ -3074,7 +3074,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `acl_dup` | 23.1.6.1 ACL Storage Management |
 | `acl_get_qualifier` | 23.1.6.2 (3) Manipulate ACL entry tag type and qualifier |
 | `acl_maximal_permset_mask_np` | nonstandard - manipulate permissions within an ACL entry using bitmasks |
-| `acosf` | * Math Functions * * |
+| `acosf` | Math Functions |
 | `addmntent` | Write the mount table entry described by MNT to STREAM. |
 | `addseverity` | Add or remove severity level. |
 | `adjtime` | Adjust the current time of day by the amount in DELTA. |
