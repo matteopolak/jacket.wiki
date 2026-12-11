@@ -52,6 +52,12 @@ if !generate_bindings(options, "mylib.jai") exit(1);
 | `Struct` | A struct, union or class, or an Objective-C interface, protocol or category. |
 | `Typedef` | A `typedef` or `using` alias. |
 
+## Constants
+
+| Name | Summary |
+| --- | --- |
+| `GENERATOR_DEFAULT_SYSTEM_INCLUDE_PATH` | Stands for the system include directories of the C compiler when it is added to `system_include_paths`. |
+
 ## Procedures
 
 | Name | Summary |
