@@ -57,7 +57,7 @@ constants.
 | `operator==` | guiddef.h: two GUIDs are equal when all 16 bytes are, as its C++ `operator==` compares them. |
 | `uid` | The GUID that `text` spells in registry form, `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX` in hex digits of either case, with or without the surrounding braces. |
 
-The docs site also lists 28005 declarations that have no description.
+The docs site also lists 28022 declarations that have no description.
 
 ---
 
