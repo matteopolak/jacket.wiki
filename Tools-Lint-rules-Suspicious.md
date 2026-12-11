@@ -708,6 +708,56 @@ main :: () {
 
 An expression statement containing no call. The editor offers the likely intent: `==` becomes `=`, `x + 1;` becomes `x += 1;`, a procedure name gets `()`, and any other statement is removed.
 
+## note_ends_with_separator
+
+Finds a note whose text ends with `,` or `;`, which was probably meant to end the list or statement.
+
+Category `suspicious`, `warn` by default.
+
+*Example*
+
+```jai
+#import "Basic";
+
+helper :: () {} @tag;
+
+main :: () {
+    helper();
+    print("done\n");
+}
+```
+
+*Diagnostic*
+
+```text
+warning[note_ends_with_separator]: `;` is part of the note `@tag;`
+  --> example.jai:3:17
+   |
+ 3 | helper :: () {} @tag;
+   |                 ^^^^^
+   |
+help: put a space before the `;` to end the note there
+   |
+ 3 ~ helper :: () {} @tag ;
+   |
+   = note: `note_ends_with_separator` is `warn` by default
+```
+
+*Fixed*
+
+```jai
+#import "Basic";
+
+helper :: () {} @tag ;
+
+main :: () {
+    helper();
+    print("done\n");
+}
+```
+
+A plain note (not `@"..."`) whose text ends with `,` or `;`. The punctuation is part of the note, so it no longer ends the parameter list or statement; the editor offers a space before it.
+
 ## pointer_into_resizable
 
 Finds a pointer into a resizable array used after a `@GrowsArray` call may have moved the array (`p := *xs[i]; array_add(*xs, v); use(p);`).
