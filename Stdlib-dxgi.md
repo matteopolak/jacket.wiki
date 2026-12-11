@@ -12,7 +12,7 @@ Bindings to DXGI, the Windows graphics infrastructure for adapters, outputs and 
 #import "dxgi";
 ```
 
-The docs site also lists 401 declarations that have no description.
+The docs site also lists 400 declarations that have no description.
 
 ---
 

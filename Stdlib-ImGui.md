@@ -43,8 +43,10 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `ImFontAtlas` | Load and rasterize multiple TTF/OTF fonts into a same texture. |
 | `ImFontAtlasCustomRect` | See ImFontAtlas::AddCustomRectXXX functions. |
 | `ImFontAtlasFlags` | Flags for ImFontAtlas build |
+| `ImFontConfig` | `[SECTION]` Font API (ImFontConfig, ImFontGlyph, ImFontAtlasFlags, ImFontAtlas, ImFontGlyphRangesBuilder, ImFont) |
 | `ImFontGlyph` | Hold rendering data for one glyph. |
 | `ImFontGlyphRangesBuilder` | Helper to build glyph ranges from text/string data. |
+| `ImNewWrapper` | IM_MALLOC(), IM_FREE(), IM_NEW(), IM_PLACEMENT_NEW(), IM_DELETE() We call C++ constructor on own allocated memory via the placement "new(ptr) Type()" syntax. |
 | `ImVec2` | ImVec2: 2D vector used to store positions, sizes etc. |
 | `ImVec4` | ImVec4: 4D vector used to store clipping rectangles, colors etc. |
 | `ImWchar` | Character types (we generally use UTF-8 encoded string in the API. |
@@ -68,6 +70,7 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `SliderFlags` | Flags for DragFloat(), DragInt(), SliderFloat(), SliderInt() etc. |
 | `SortDirection` | A sorting direction |
 | `Storage` | Helper: Key->Value storage Typically you don't have to worry about this since a storage is held within each Window. |
+| `Style` | `[SECTION]` ImGuiStyle You may modify the ImGui::GetStyle() main instance during initialization and before NewFrame(). |
 | `StyleVar` | Enumeration for PushStyleVar() / PopStyleVar() to temporarily modify the ImGuiStyle structure. |
 | `TabBarFlags` | Flags for ImGui::BeginTabBar() |
 | `TabItemFlags` | Flags for ImGui::BeginTabItem() |
@@ -164,7 +167,7 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `TreeNode` | Widgets: Trees |
 | `Value` | Widgets: Value() Helpers. |
 
-The docs site also lists 317 declarations that have no description.
+The docs site also lists 314 declarations that have no description.
 
 ---
 

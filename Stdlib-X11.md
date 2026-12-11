@@ -80,6 +80,17 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XModifierKeymap` | Data structure for X{Set,Get}ModifierMapping |
 | `XOM` | unused: typedef void (*XOMProc)(); |
 | `XPixmapFormatValues` | Data structure for retrieving info about pixmap formats. |
+| `XrmBinding` | Conversion of Strings to Lists |
+| `XrmBindingList` | Conversion of Strings to Lists |
+| `XrmClass` | Quark Management |
+| `XrmClassList` | Quark Management |
+| `XrmHashBucket` | Resource Manager Functions |
+| `XrmName` | Name and Class lists. |
+| `XrmNameList` | Quark Management |
+| `XrmOptionKind` | Command line option mapping to resource entries |
+| `XrmQuark` | Quark Management |
+| `XrmQuarkList` | Quark Management |
+| `XrmRepresentation` | Resource Representation Types and Values |
 | `XSegment` | Data structures for graphics operations. |
 | `XServerInterpretedAddress` | Data structure for ServerFamilyInterpreted addresses in host routines |
 | `XSetWindowAttributes` | Data structure for setting window attributes. |
@@ -217,13 +228,14 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XInitExtension` | routines for dealing with extensions |
 | `XInitThreads` | multithread routines |
 | `XOpenDisplay` | X function declarations. |
+| `Xpermalloc` | Memory Management |
 | `XReconfigureWMWindow` | ICCCM routines for things that don't require special include files; other declarations are given in Xutil.h |
 | `XRegisterIMInstantiateCallback` | internal connections for IMs |
 | `XrmQuarkToString` | find string for quark |
 | `XrmStringToQuark` | find quark for string, create new quark if none already exists |
 | `XRootWindow` | these are routines for which there are also macros |
 
-The docs site also lists 4158 declarations that have no description.
+The docs site also lists 4146 declarations that have no description.
 
 ---
 

@@ -17,15 +17,17 @@ decompresses a block into a buffer of known capacity.
 
 | Name | Summary |
 | --- | --- |
-| `LZ4_streamDecode_t` | -********************************************** Streaming Decompression Functions Bufferless synchronous API ********************************************** |
+| `LZ4_stream_t` | Streaming Compression Functions |
+| `LZ4_streamDecode_t` | Streaming Decompression Functions Bufferless synchronous API |
 | `LZ4_streamDecode_t_internal` | LZ4_streamDecode_t : Never ever use below internal definitions directly ! |
+| `LZ4_streamHC_t` | Streaming Compression Bufferless synchronous API |
 
 ## Constants
 
 | Name | Summary |
 | --- | --- |
 | `LZ4_HASH_SIZE_U32` | required as macro for static allocation |
-| `LZ4_HASHLOG` | -************************************************************ Private Definitions ************************************************************* Do not use these definitions directly. |
+| `LZ4_HASHLOG` | Private Definitions Do not use these definitions directly. |
 | `LZ4_MAX_INPUT_SIZE` | 2 113 929 216 bytes |
 | `LZ4_MEMORY_USAGE_MIN` | These are absolute limits, they should not be changed by users |
 | `LZ4_STREAM_MINSIZE` | static size, for inter-version compatibility |
@@ -33,7 +35,8 @@ decompresses a block into a buffer of known capacity.
 | `LZ4_VERSION_MAJOR` | for breaking interface changes |
 | `LZ4_VERSION_MINOR` | for new (non-breaking) interface capabilities |
 | `LZ4_VERSION_RELEASE` | for tweaks, bug-fixes, or development |
-| `LZ4HC_CLEVEL_MIN` | --- Useful constants --- |
+| `LZ4HC_CLEVEL_MIN` | Useful constants |
+| `LZ4HC_DICTIONARY_LOGSIZE` | PRIVATE DEFINITIONS : Do not use these definitions directly. |
 
 ## Procedures
 
@@ -42,11 +45,11 @@ decompresses a block into a buffer of known capacity.
 | `LZ4_attach_dictionary` | LZ4_attach_dictionary() : stable since v1.10.0 |
 | `LZ4_attach_HC_dictionary` | LZ4_attach_HC_dictionary() : stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times. |
 | `LZ4_compress` | Obsolete compression functions (since v1.7.3) |
-| `LZ4_compress_default` | -************************************ Simple Functions ************************************ LZ4_compress_default() : Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer... |
+| `LZ4_compress_default` | Simple Functions LZ4_compress_default() : Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. |
 | `LZ4_compress_destSize` | LZ4_compress_destSize() : Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. |
 | `LZ4_compress_fast` | LZ4_compress_fast() : Same as LZ4_compress_default(), but allows selection of "acceleration" factor. |
 | `LZ4_compress_fast_continue` | LZ4_compress_fast_continue() : Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. |
-| `LZ4_compress_HC` | -************************************ Block Compression ************************************ LZ4_compress_HC() : Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. |
+| `LZ4_compress_HC` | Block Compression LZ4_compress_HC() : Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. |
 | `LZ4_compress_HC_continue_destSize` | LZ4_compress_HC_continue_destSize() : v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. |
 | `LZ4_compress_HC_destSize` | LZ4_compress_HC_destSize() : v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. |
 | `LZ4_compressBound` | LZ4_compressBound() : Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation... |
@@ -75,7 +78,7 @@ decompresses a block into a buffer of known capacity.
 | `LZ4_sizeofStateHC` | LZ4_compress_HC_extStateHC() : Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`. |
 | `LZ4_uncompress` | Obsolete decompression functions (since v1.8.0) |
 
-The docs site also lists 67 declarations that have no description.
+The docs site also lists 64 declarations that have no description.
 
 ---
 

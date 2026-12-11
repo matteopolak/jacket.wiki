@@ -7,11 +7,21 @@ library.
 
 Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other procedures by name.
 
+`#import "Vulkan"()(VK_NO_PROTOTYPES = true)` leaves out the procedures, as defining `VK_NO_PROTOTYPES` does for the C
+header: the types, constants and `PFN_` procedure types stay, the program does not link the Vulkan library, and it
+loads every procedure itself, starting with `vkGetInstanceProcAddr` from a library it opens.
+
 ## Import
 
 ```jai
 #import "Vulkan";
 ```
+
+## Parameters
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `VK_NO_PROTOTYPES` | `false` | Leaves out the procedure declarations. |
 
 ## Types
 
@@ -130,6 +140,7 @@ Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other proced
 | `VK_EXT_fragment_density_map_offset` | VK_EXT_fragment_density_map_offset is a preprocessor guard. |
 | `VK_EXT_fragment_shader_interlock` | VK_EXT_fragment_shader_interlock is a preprocessor guard. |
 | `VK_EXT_frame_boundary` | VK_EXT_frame_boundary is a preprocessor guard. |
+| `VK_EXT_full_screen_exclusive` | VK_EXT_full_screen_exclusive is a preprocessor guard. |
 | `VK_EXT_global_priority` | VK_EXT_global_priority is a preprocessor guard. |
 | `VK_EXT_global_priority_query` | VK_EXT_global_priority_query is a preprocessor guard. |
 | `VK_EXT_graphics_pipeline_library` | VK_EXT_graphics_pipeline_library is a preprocessor guard. |
@@ -278,12 +289,15 @@ Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other proced
 | `VK_KHR_external_fence` | VK_KHR_external_fence is a preprocessor guard. |
 | `VK_KHR_external_fence_capabilities` | VK_KHR_external_fence_capabilities is a preprocessor guard. |
 | `VK_KHR_external_fence_fd` | VK_KHR_external_fence_fd is a preprocessor guard. |
+| `VK_KHR_external_fence_win32` | VK_KHR_external_fence_win32 is a preprocessor guard. |
 | `VK_KHR_external_memory` | VK_KHR_external_memory is a preprocessor guard. |
 | `VK_KHR_external_memory_capabilities` | VK_KHR_external_memory_capabilities is a preprocessor guard. |
 | `VK_KHR_external_memory_fd` | VK_KHR_external_memory_fd is a preprocessor guard. |
+| `VK_KHR_external_memory_win32` | VK_KHR_external_memory_win32 is a preprocessor guard. |
 | `VK_KHR_external_semaphore` | VK_KHR_external_semaphore is a preprocessor guard. |
 | `VK_KHR_external_semaphore_capabilities` | VK_KHR_external_semaphore_capabilities is a preprocessor guard. |
 | `VK_KHR_external_semaphore_fd` | VK_KHR_external_semaphore_fd is a preprocessor guard. |
+| `VK_KHR_external_semaphore_win32` | VK_KHR_external_semaphore_win32 is a preprocessor guard. |
 | `VK_KHR_format_feature_flags2` | VK_KHR_format_feature_flags2 is a preprocessor guard. |
 | `VK_KHR_fragment_shader_barycentric` | VK_KHR_fragment_shader_barycentric is a preprocessor guard. |
 | `VK_KHR_fragment_shading_rate` | VK_KHR_fragment_shading_rate is a preprocessor guard. |
@@ -392,11 +406,14 @@ Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other proced
 | `VK_KHR_video_maintenance2` | VK_KHR_video_maintenance2 is a preprocessor guard. |
 | `VK_KHR_video_queue` | VK_KHR_video_queue is a preprocessor guard. |
 | `VK_KHR_vulkan_memory_model` | VK_KHR_vulkan_memory_model is a preprocessor guard. |
+| `VK_KHR_win32_keyed_mutex` | VK_KHR_win32_keyed_mutex is a preprocessor guard. |
+| `VK_KHR_win32_surface` | VK_KHR_win32_surface is a preprocessor guard. |
 | `VK_KHR_workgroup_memory_explicit_layout` | VK_KHR_workgroup_memory_explicit_layout is a preprocessor guard. |
 | `VK_KHR_zero_initialize_workgroup_memory` | VK_KHR_zero_initialize_workgroup_memory is a preprocessor guard. |
 | `VK_LUNARG_direct_driver_loading` | VK_LUNARG_direct_driver_loading is a preprocessor guard. |
 | `VK_MESA_image_alignment_control` | VK_MESA_image_alignment_control is a preprocessor guard. |
 | `VK_MSFT_layered_driver` | VK_MSFT_layered_driver is a preprocessor guard. |
+| `VK_NV_acquire_winrt_display` | VK_NV_acquire_winrt_display is a preprocessor guard. |
 | `VK_NV_clip_space_w_scaling` | VK_NV_clip_space_w_scaling is a preprocessor guard. |
 | `VK_NV_cluster_acceleration_structure` | VK_NV_cluster_acceleration_structure is a preprocessor guard. |
 | `VK_NV_command_buffer_inheritance` | VK_NV_command_buffer_inheritance is a preprocessor guard. |
@@ -422,6 +439,7 @@ Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other proced
 | `VK_NV_external_memory` | VK_NV_external_memory is a preprocessor guard. |
 | `VK_NV_external_memory_capabilities` | VK_NV_external_memory_capabilities is a preprocessor guard. |
 | `VK_NV_external_memory_rdma` | VK_NV_external_memory_rdma is a preprocessor guard. |
+| `VK_NV_external_memory_win32` | VK_NV_external_memory_win32 is a preprocessor guard. |
 | `VK_NV_fill_rectangle` | VK_NV_fill_rectangle is a preprocessor guard. |
 | `VK_NV_fragment_coverage_to_color` | VK_NV_fragment_coverage_to_color is a preprocessor guard. |
 | `VK_NV_fragment_shader_barycentric` | VK_NV_fragment_shader_barycentric is a preprocessor guard. |
@@ -460,6 +478,7 @@ Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other proced
 | `VK_NV_VIEWPORT_ARRAY2_EXTENSION_NAME` | VK_NV_VIEWPORT_ARRAY2_EXTENSION_NAME is a legacy alias |
 | `VK_NV_VIEWPORT_ARRAY2_SPEC_VERSION` | VK_NV_VIEWPORT_ARRAY2_SPEC_VERSION is a legacy alias |
 | `VK_NV_viewport_swizzle` | VK_NV_viewport_swizzle is a preprocessor guard. |
+| `VK_NV_win32_keyed_mutex` | VK_NV_win32_keyed_mutex is a preprocessor guard. |
 | `VK_NVX_binary_import` | VK_NVX_binary_import is a preprocessor guard. |
 | `VK_NVX_image_view_handle` | VK_NVX_image_view_handle is a preprocessor guard. |
 | `VK_NVX_multiview_per_view_attributes` | VK_NVX_multiview_per_view_attributes is a preprocessor guard. |
@@ -511,7 +530,7 @@ Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other proced
 | `vulkan_video_codec_vp9std_decode` | vulkan_video_codec_vp9std_decode is a preprocessor guard. |
 | `vulkan_video_codecs_common` | vulkan_video_codecs_common is a preprocessor guard. |
 
-The docs site also lists 5543 declarations that have no description.
+The docs site also lists 5612 declarations that have no description.
 
 ---
 

@@ -70,10 +70,11 @@ if code != .OK print("transfer failed: %\n", to_string(curl_easy_strerror(code))
 | `curl_xferinfo_callback` | This is the CURLOPT_XFERINFOFUNCTION callback prototype. |
 | `CURLcode` | All possible error codes from all sorts of curl functions. |
 | `curlfiletype` | enumeration of file types |
+| `CURLFORMcode` | use this for multipart formpost building Returns code for curl_formadd() |
 | `CURLoption` | All CURLOPT_* values. |
 | `CURLproxycode` | Proxy error codes. |
 | `CURLUcode` | the error codes for the URL API |
-| `CURLversion` | ************************************************************************** Structures for querying information about the curl library at runtime. |
+| `CURLversion` | Structures for querying information about the curl library at runtime. |
 
 ## Constants
 
@@ -347,7 +348,7 @@ if code != .OK print("transfer failed: %\n", to_string(curl_easy_strerror(code))
 | `curl_ws_send` | NAME curl_ws_send() |
 | `curl_ws_start_frame` | NAME curl_ws_start_frame() |
 
-The docs site also lists 315 declarations that have no description.
+The docs site also lists 314 declarations that have no description.
 
 ---
 

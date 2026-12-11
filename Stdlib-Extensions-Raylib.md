@@ -31,6 +31,7 @@ CloseWindow();
 
 | Name | Summary |
 | --- | --- |
+| `AudioCallback` | Audio Loading and Playing Functions (Module: audio) |
 | `AudioStream` | AudioStream, custom audio stream |
 | `AutomationEvent` | Automation event |
 | `AutomationEventList` | Automation event list |
@@ -43,7 +44,7 @@ CloseWindow();
 | `CameraMode` | Camera system modes |
 | `CameraProjection` | Camera projection |
 | `Color` | Color, 4 components, R8G8B8A8 (32bit) |
-| `ConfigFlags` | ---------------------------------------------------------------------------------- Enumerators Definition ----------------------------------------------------------------------------------... |
+| `ConfigFlags` | Enumerators Definition System/Window config flags NOTE: Every bit registers one state (use it with bit masks) By default all flags are set to 0 |
 | `CubemapLayout` | Cubemap layouts |
 | `FilePathList` | File path list |
 | `Font` | Font, font texture and GlyphInfo array data |
@@ -657,6 +658,7 @@ CloseWindow();
 | `MemAlloc` | Memory management, using internal allocators |
 | `PlaySound` | Wave/Sound management functions |
 | `rlActiveTextureSlot` | Textures state |
+| `rlBegin` | Functions Declaration - Vertex level operations |
 | `rlBindImageTexture` | Buffer management |
 | `rlComputeShaderDispatch` | Compute shader management |
 | `rlCopyFramebuffer` | WARNING: Copy and resize framebuffer functionality only defined for software backend |
@@ -665,7 +667,7 @@ CloseWindow();
 | `rlEnableShader` | Shader state |
 | `rlEnableVertexArray` | Vertex buffers state |
 | `rlGetMatrixModelview` | Matrix state management |
-| `rlglInit` | ------------------------------------------------------------------------------------ Functions Declaration - rlgl functionality... |
+| `rlglInit` | Functions Declaration - rlgl functionality rlgl initialization functions |
 | `rlLoadDrawCube` | Quick and dirty cube/quad buffers load->draw->unload |
 | `rlLoadFramebuffer` | Framebuffer management (fbo) |
 | `rlLoadRenderBatch` | Render batch management NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode but this render batch API is exposed in case of custom batches are required |
@@ -673,18 +675,20 @@ CloseWindow();
 | `rlLoadShaderBuffer` | Shader buffer storage object management (ssbo) |
 | `rlLoadTexture` | Textures management |
 | `rlLoadVertexArray` | Vertex buffers management |
+| `SetGesturesEnabled` | Gestures and Touch Handling Functions (Module: rgestures) |
 | `SetLoadFileDataCallback` | File access custom callbacks WARNING: Callbacks setup is intended for advanced users |
 | `SetRandomSeed` | Random values generation functions |
-| `SetShapesTexture` | ------------------------------------------------------------------------------------ Basic Shapes Drawing Functions (Module: shapes)... |
+| `SetShapesTexture` | Basic Shapes Drawing Functions (Module: shapes) Set texture and rectangle to be used on shapes drawing NOTE: It can be useful when using basic shapes and one single font, defining a font char white... |
 | `SetTargetFPS` | Timing-related functions |
 | `SetTextLineSpacing` | Text font info functions |
 | `SetTraceLogLevel` | Logging system |
 | `ShowCursor` | Cursor-related functions |
 | `SwapScreenBuffer` | Custom frame control functions NOTE: Those functions are intended for advanced users that want full control over the frame processing By default EndDrawing() does this job: draws everything +... |
 | `TakeScreenshot` | Misc. functions |
+| `UpdateCamera` | Camera System Functions (Module: rcamera) |
 | `UploadMesh` | Mesh management functions |
 
-The docs site also lists 787 declarations that have no description.
+The docs site also lists 783 declarations that have no description.
 
 ---
 

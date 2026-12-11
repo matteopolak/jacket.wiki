@@ -5,7 +5,8 @@
 Bindings to Direct3D 11. `D3D11CreateDevice` creates a device and its immediate context; the interfaces
 are COM structs.
 
-The debug-layer interfaces are always included. `#import "d3d11"()(INCLUDE_DEBUG_BINDINGS = true)` is accepted.
+The debug-layer interfaces of `d3d11sdklayers.h` (`ID3D11Debug`, `ID3D11InfoQueue` and the rest) are left out unless
+the import asks for them: `#import "d3d11"()(INCLUDE_DEBUG_BINDINGS = true)`.
 
 ## Import
 
@@ -17,7 +18,7 @@ The debug-layer interfaces are always included. `#import "d3d11"()(INCLUDE_DEBUG
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `INCLUDE_DEBUG_BINDINGS` | `false` | Accepted so a program written for another binding of this API imports unchanged. The debug-layer interfaces are always present. |
+| `INCLUDE_DEBUG_BINDINGS` | `false` | Includes the debug-layer interfaces, their enums and constants. |
 
 ## Types
 
@@ -25,7 +26,7 @@ The debug-layer interfaces are always included. `#import "d3d11"()(INCLUDE_DEBUG
 | --- | --- |
 | `D3D11_CBUFFER_TYPE` | These are defined as version-neutral in d3dcommon.h |
 
-The docs site also lists 1302 declarations that have no description.
+The docs site also lists 1301 declarations that have no description.
 
 ---
 
