@@ -40,7 +40,6 @@ if !generate_bindings(options, "mylib.jai") exit(1);
 | `Declaration_Visit_Result` | Returned by a declaration visitor. |
 | `Enum` | An enum. |
 | `Function` | A function, method, constructor or destructor. |
-| `Function_Like_Macro_Types` | The types of the function-like macro `name`: a parameter type or the result that is empty is the one the body gives. |
 | `Function_Type` | The signature of a function: its result, its arguments and how it is declared. |
 | `Generate_Bindings_Options` | Describes the headers to bind and how the bindings are written. |
 | `Library` | A library for the bindings to link against, as it is given in the options. |
@@ -78,7 +77,6 @@ if !generate_bindings(options, "mylib.jai") exit(1);
 | `get_int_type` | Returns a new integer type of `size` bytes, signed or unsigned. |
 | `get_libc_paths` | Returns the generic and the target-specific libc include directories for `os` and `cpu`, and whether they were found. |
 | `get_type_name` | Returns the name of the typedef, enum, struct or other declaration that `type` refers to. |
-| `gm_takes_printf_format` | Whether `cur`, a variadic function whose type is `type`, has a printf format attribute naming its last fixed argument as the format, as `void Text(const char *fmt, ...) __attribute__((format(printf... |
 | `print_declaration_to_builder` | Appends the Jai source for the declaration `_decl` to `builder`. |
 | `print_enum` | Appends the Jai source for the enum `_enum` to `builder`, and counts it. |
 | `print_type_to_builder` | Appends the Jai spelling of the type `ty` to `builder`, with names relative to `current_scope`. |

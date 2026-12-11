@@ -46,6 +46,7 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `ImFontConfig` | `[SECTION]` Font API (ImFontConfig, ImFontGlyph, ImFontAtlasFlags, ImFontAtlas, ImFontGlyphRangesBuilder, ImFont) |
 | `ImFontGlyph` | Hold rendering data for one glyph. |
 | `ImFontGlyphRangesBuilder` | Helper to build glyph ranges from text/string data. |
+| `ImGuiContext` | The type of the library's context, as the name `ImGuiContext` that public code gives it. |
 | `ImNewWrapper` | IM_MALLOC(), IM_FREE(), IM_NEW(), IM_PLACEMENT_NEW(), IM_DELETE() We call C++ constructor on own allocated memory via the placement "new(ptr) Type()" syntax. |
 | `ImVec2` | A 2D vector with fields `x` and `y`, also reachable as the array `component`. |
 | `ImVec4` | A 4D vector with fields `x`, `y`, `z`, `w`, also reachable as the array `component`; `xy`, `yz`, `zw` view pairs as a `Vector2` and `xyz`, `yzw` triples as a `Vector3`. |
@@ -165,9 +166,10 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `TableSetupColumn` | Tables: Headers & Columns declaration |
 | `TextUnformatted` | Widgets: Text |
 | `TreeNode` | Widgets: Trees |
+| `TreeNodeEx` | The same with `flags`. |
 | `Value` | Widgets: Value() Helpers. |
 
-The docs site also lists 326 declarations that have no description.
+The docs site also lists 324 declarations that have no description.
 
 ---
 
