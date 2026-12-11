@@ -114,12 +114,14 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | Name | Summary |
 | --- | --- |
 | `CONNINFO_KEYWORDS` | Every keyword libpq accepts, in the order it lists them. |
+| `DATE_INFINITY` | `infinity` of a `Date`. |
 | `DATE_MINUS_INFINITY` | `-infinity` of a `Date`. |
 | `ENTRY_FORMAT` | The version of what an entry holds and how its statement is rewritten. |
 | `MICROSECONDS_PER_DAY` | The number of microseconds in a day. |
 | `MIGRATIONS_TABLE` | The name of the table that records which migrations ran. |
 | `NULL` | The SQL null value, for any nullable parameter. |
 | `TIMESTAMP_INFINITY` | `infinity` of a `Timestamp` or `Local_Timestamp`, as the server stores it. |
+| `TIMESTAMP_MINUS_INFINITY` | `-infinity` of a `Timestamp` or `Local_Timestamp`. |
 
 ## Procedures
 

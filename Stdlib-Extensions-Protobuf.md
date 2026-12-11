@@ -58,7 +58,6 @@ allocations (or use a no-op-free arena for the whole message).
 | `add_borrowed` | Records a borrowed input: its strings and bytes are views that free must skip. |
 | `add_decoded` | Appends a zeroed element for the decoder to fill, with the same allocator as append_decoded. |
 | `add_storage` | Adds one bounded payload allocation to the current top-level message's storage. |
-| `allocate_bytes` | Allocates byte storage whose caller must completely initialize before exposing it. |
 | `append_decoded` | Grows a repeated array with a stable arena allocator captured by its container. |
 | `append_unknown` | Unknown wire copies use the same stable arena as repeated containers. |
 | `append_unknown_byte` | Appends one re-encoded closed-enum tag byte to unknown storage. |
