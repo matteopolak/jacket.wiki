@@ -23,7 +23,7 @@ Every option is in the [reference](Tools-Command-line-reference#compiling). Thes
 - `-profile`, `-profile_ops` and `-coverage` (with `-interp`) count what the interpreter runs ([coverage](https://github.com/matteopolak/jacket/blob/main/docs/tools/coverage.md)).
 - `-dev_*` flags study the compiler itself and may change at any time.
 - A build flavor (`-od`, `-o`, `-very_debug`) overrides a build metaprogram's optimization level. Don't combine it with `-O0` to `-O3`.
-- Cranelift writes unoptimized builds and hands LLVM what it cannot build. `-backend llvm` uses LLVM for unoptimized builds too ([Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/native/cranelift-backend.md)). `-backend tpde` has TPDE write an unoptimized Linux build and fails on anything it cannot write ([TPDE backend](https://github.com/matteopolak/jacket/blob/main/docs/native/tpde-backend.md)).
+- Cranelift writes unoptimized builds and hands LLVM what it cannot build. `-backend llvm` uses LLVM for unoptimized builds too ([Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/native/cranelift-backend.md)). `-backend tpde` has TPDE write an unoptimized Linux build and fails on anything it cannot write ([TPDE backend](https://github.com/matteopolak/jacket/blob/main/docs/native/tpde-backend.md)). `-backend tpde-direct` has TPDE compile jaic's IR without building LLVM IR first; it is a prototype for x86-64 Linux, and fails on anything it cannot write ([TPDE from jaic IR](https://github.com/matteopolak/jacket/blob/main/docs/native/tpde-direct.md)).
 
 ### Where the executable goes
 
