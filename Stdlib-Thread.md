@@ -87,6 +87,8 @@ destroy(*shared.mutex);
 | Name | Summary |
 | --- | --- |
 | `add_work` | Queues `work` for one of the group's workers; `group_proc` receives the same pointer. |
+| `atomic_read` | Atomically reads `pointer.*`. |
+| `atomic_swap` | Thread code shares data through atomics, so `Thread` also makes `atomic_swap` and `atomic_read` visible. |
 | `cvariable_wait` | Waits on a raw operating-system condition variable, giving up after `wait_time_ms` (never, when negative). |
 | `destroy` | Releases the resources of a mutex. |
 | `get_completed_work` | The pointers of the work finished since the last call, in temporary storage. |
