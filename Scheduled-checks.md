@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-11 20:10 UTC (commit `e400b1dd0`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-11 20:24 UTC (commit `51e4e4b76`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,8 +11,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-11
 | lsp-compare | failed | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48637854578) | compare shard 3/4, compare shard 1/4 |
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
+| upstream corpus | failed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48861283841) | corpus (macos-15, shard 2/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
 | mutants | cancelled | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47518058167) |  |
-| upstream corpus | running | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48861283841) |  |
 | differential | passed | [2026-12-10](https://github.com/matteopolak/jacket/actions/runs/48638293228) |  |
 | websocket interop | passed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48864879075) |  |
 | discover upstreams | not run yet | | |
