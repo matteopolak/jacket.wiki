@@ -59,11 +59,11 @@ assert(transform_point(m, xyz(1, 2, 3)) == xyz(11, 2, 3));
 | `FLOAT32_INFINITY` | Positive infinity as a `float`. |
 | `FLOAT32_MAX` | The largest finite `float`, about 3.4028235e38. |
 | `FLOAT32_MIN` | The smallest positive normal `float`, about 1.1755e-38. |
-| `FLOAT32_NAN` | A quiet-or-signalling NaN (bit pattern `0x7FBFFFFF`) as a `float`. |
+| `FLOAT32_NAN` | A quiet NaN (bit pattern `0x7FC00000`) as a `float`. |
 | `FLOAT64_INFINITY` | Positive infinity as a `float64`. |
 | `FLOAT64_MAX` | The largest finite `float64`, about 1.7976931348623157e308. |
 | `FLOAT64_MIN` | The smallest positive normal `float64`, about 2.2250738585072014e-308. |
-| `FLOAT64_NAN` | A NaN (bit pattern `0x7FF7FFFFFFFFFFFF`) as a `float64`; test for it with `isnan`. |
+| `FLOAT64_NAN` | A quiet NaN (bit pattern `0x7FF80000_00000000`) as a `float64`; test for it with `isnan`. |
 | `LOSSTH` | An angle magnitude of about 1.07e9 (2^30) beyond which a trigonometric function written with `DP1` to `DP3` reduction has lost every significant digit. |
 | `Matrix2_Identity` | The 2x2 identity: ones on the diagonal, zeros elsewhere. |
 | `Matrix3_Identity` | The 3x3 identity: ones on the diagonal, zeros elsewhere. |
