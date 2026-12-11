@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-11 21:48 UTC (commit `534d8498e`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-11 22:31 UTC (commit `6e152debf`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-11
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48861283841) | corpus (macos-15, shard 2/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
 | mutants | cancelled | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47518058167) |  |
-| differential | running | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48879659697) |  |
+| differential | passed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48879659697) |  |
 | websocket interop | passed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48864879075) |  |
 | discover upstreams | not run yet | | |
 
@@ -27,8 +27,9 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 ## Corpus updates
 
-698 pinned repositories: 1 moved, 1 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+698 pinned repositories: 2 moved, 2 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 1 | 4 | 2026-12-11 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/062bb3ab4a59...42dcd4b79b7b) |
 | [sivertjoe/Advent-of-Code](https://github.com/sivertjoe/Advent-of-Code) | 1 | 7 | 2026-12-11 | [compare](https://github.com/sivertjoe/Advent-of-Code/compare/7c5aeff1277b...1bb0155f6b06) |
