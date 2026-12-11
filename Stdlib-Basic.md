@@ -80,8 +80,8 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `advance` | Removes the first `amount` bytes (one by default) from the string `s` points to. |
 | `advance_through_ensured_space` | Counts the first `bytes` of the space from `ensure_contiguous_space` as written. |
 | `align_forward` | Rounds `orig_size` up to a multiple of `alignment`. |
-| `alloc` | Allocates `size` bytes with the context allocator and returns a pointer to them. |
-| `alloc_string` | A string of `count` bytes in newly allocated memory, with the context allocator. |
+| `alloc` | Allocates `size` bytes with `allocator`, the context allocator by default, and returns a pointer to them. |
+| `alloc_string` | A string of `count` bytes in newly allocated memory, with `allocator`, the context allocator by default. |
 | `allocations_before_this_call_will_not_be_considered_leaks` | Makes every allocation made so far exempt from leak reports, so a report lists only what leaked after this call. |
 | `append` | Appends `length` bytes at `s` to `builder`. |
 | `append_and_steal_buffers` | Appends everything in `steal_from` to `builder` and leaves `steal_from` empty. |
@@ -107,7 +107,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `assert_helper` | Calls `context.assertion_failed` with the formatted `message` and returns what it returns. |
 | `auto_release_temp` | Rewinds temporary storage to where it is now when the enclosing scope ends. |
 | `builder_string_length` | The number of bytes in `builder`. |
-| `builder_to_string` | The text in `builder` as a new string, allocated with the context allocator (not the builder's). |
+| `builder_to_string` | The text in `builder` as a new string, allocated with `allocator`, or the context allocator when it is not given (not the builder's). |
 | `calendar_to_apollo` | The `Apollo_Time` for a `Calendar_Time`; the reverse of `to_calendar`. |
 | `calendar_to_iso_string` | Spells `ct` in ISO 8601 form such as `1970-01-01T00:00:00.000Z`, in temporary storage. |
 | `calendar_to_string` | Spells `ct` as text such as `1 January 1970, 00:00:00`, in temporary storage. |
@@ -181,7 +181,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `my_is_digit` | Whether `c` is an ASCII digit, `0` to `9`. |
 | `nanoseconds_to_apollo` | An `Apollo_Time` of `m` nanoseconds. |
 | `New` | Allocates a `T` with `context.allocator` and returns a pointer to it. |
-| `NewArray` | Allocates `count` elements of `T` with `context.allocator`. |
+| `NewArray` | Allocates `count` elements of `T` with `allocator`, the context allocator by default. |
 | `operator+` | Adds `a` and `b`. |
 | `operator-` | Subtracts `b` from `a`. |
 | `operator<` | Returns whether `a` is less than `b`, comparing as signed values. |
