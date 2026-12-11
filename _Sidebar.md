@@ -330,7 +330,7 @@
 </details>
 
 <details>
-<summary>Platform bindings (30)</summary>
+<summary>Platform bindings (33)</summary>
 
 - [Android](Stdlib-Android)
 - [Android/AAudio](Stdlib-Android-AAudio)
@@ -355,6 +355,9 @@
 - [stb_image](Stdlib-stb_image)
 - [stb_image_resize](Stdlib-stb_image_resize)
 - [stb_image_write](Stdlib-stb_image_write)
+- [Toolchains/Android](Stdlib-Toolchains-Android)
+- [Toolchains/iOS](Stdlib-Toolchains-iOS)
+- [Toolchains/macOS](Stdlib-Toolchains-macOS)
 - [Vulkan](Stdlib-Vulkan)
 - [Wasi_Numeric_Runtime](Stdlib-Wasi_Numeric_Runtime)
 - [Windows](Stdlib-Windows)

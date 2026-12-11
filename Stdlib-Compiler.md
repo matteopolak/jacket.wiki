@@ -68,9 +68,9 @@ main :: () {}
 | `Code_Directive_Modify` | A `#modify` directive. |
 | `Code_Directive_Module_Parameters` | A `#module_parameters` directive. |
 | `Code_Directive_Overlay` | An `#overlay` directive that applies `declaration_or_using` to `target_expression`. |
-| `Code_Directive_Poke_Name` | A `#poke_name` directive on `expression`. |
+| `Code_Directive_Poke_Name` | A `#poke_name` directive that puts a name into the module `module_struct` names. |
 | `Code_Directive_Procedure_Name` | A `#procedure_name` directive. |
-| `Code_Directive_Run` | A `#run`: the `expression` or `procedure` that runs at compile time. |
+| `Code_Directive_Run` | A `#run`: the `procedure` that runs at compile time. |
 | `Code_Directive_Scope` | A scope directive such as `#scope_file`. |
 | `Code_Directive_Through` | A `#through` directive. |
 | `Code_Directive_Wildcard` | A `#wildcard` directive. |
@@ -141,6 +141,7 @@ main :: () {}
 
 | Name | Summary |
 | --- | --- |
+| `Build_Output_Type` | The older name of `Build_Options.Output_Type`. |
 | `OPERATOR_TYPE_MAX_ASCII_VALUE` | The largest `Operator_Type` value that is an ASCII code. |
 
 ## Procedures
@@ -158,6 +159,7 @@ main :: () {}
 | `compiler_end_intercept` | Stops receiving messages for `w`, which lets the build carry on to its end. |
 | `compiler_get_base_path` | Returns the folder the compiler installation lives in. |
 | `compiler_get_code` | Turns the node `node` back into a `Code` value you can insert with `#insert`. |
+| `compiler_get_command_line_arguments` | The arguments of the command line after the `-` that ends the compiler's own arguments, as the older Compiler module gave them. |
 | `compiler_get_nodes` | Returns the syntax tree of `code` as its root node and the flat list of expressions in it. |
 | `compiler_get_version_info` | Fills `version_info` with the compiler's version numbers and returns the version as a string. |
 | `compiler_make_procedure_live` | Makes sure the procedure `header` is compiled into the program even if nothing calls it. |

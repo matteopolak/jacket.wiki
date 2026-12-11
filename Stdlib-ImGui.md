@@ -163,11 +163,12 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `StyleColorsDark` | Styles |
 | `TableGetSortSpecs` | Tables: Sorting & Miscellaneous functions |
 | `TableSetupColumn` | Tables: Headers & Columns declaration |
+| `TextColored` | `Text`, in the color `col`. |
 | `TextUnformatted` | Widgets: Text |
 | `TreeNode` | Widgets: Trees |
 | `Value` | Widgets: Value() Helpers. |
 
-The docs site also lists 314 declarations that have no description.
+The docs site also lists 315 declarations that have no description.
 
 ---
 

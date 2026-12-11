@@ -163,6 +163,9 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [stb_image](Stdlib-stb_image): Bindings to stb_image, a decoder for common image formats.
 - [stb_image_resize](Stdlib-stb_image_resize): Bindings to stb_image_resize, which scales images.
 - [stb_image_write](Stdlib-stb_image_write): Bindings to stb_image_write, an encoder that writes images to files or through a callback.
+- [Toolchains/Android](Stdlib-Toolchains-Android): The target triple and NDK folders a build for Android hands to clang: the procedures of [Android/Toolchain] that public code imports under this name.
+- [Toolchains/iOS](Stdlib-Toolchains-iOS): The target triple and SDK a build for iOS, or its simulator, hands to clang.
+- [Toolchains/macOS](Stdlib-Toolchains-macOS): The target triple and SDK a build for macOS hands to clang.
 - [Vulkan](Stdlib-Vulkan): Bindings to the Vulkan graphics API: the core types, constants and procedures from the system's Vulkan library.
 - [Wasi_Numeric_Runtime](Stdlib-Wasi_Numeric_Runtime): C numeric conversion support for the compiler's WASI command runtime.
 - [Windows](Stdlib-Windows): Bindings to the Win32 API: kernel32, user32, gdi32 and other system libraries, with their types and constants.
