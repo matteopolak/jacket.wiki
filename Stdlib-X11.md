@@ -201,20 +201,14 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 
 | Name | Summary |
 | --- | --- |
-| `BlackPixel` | The C macro `BlackPixel(dpy, scr)`, as a procedure. |
-| `DefaultGC` | The C macro `DefaultGC(dpy, scr)`, as a procedure. |
-| `DefaultRootWindow` | The C macro `DefaultRootWindow(dpy)`, as a procedure. |
-| `DefaultScreen` | The C macro `DefaultScreen(dpy)`, as a procedure. |
-| `DefaultScreenOfDisplay` | The C macro `DefaultScreenOfDisplay(dpy)`, as a procedure. |
-| `DefaultVisual` | The C macro `DefaultVisual(dpy, scr)`, as a procedure. |
 | `enable_drag_and_drop` | Makes `window` and its ancestors accept drops of the data types named in `typelist`. |
 | `glXChooseFBConfig` | GLX 1.3 and later |
 | `glXGetCurrentDisplay` | GLX 1.2 and later |
 | `glXGetProcAddress` | GLX 1.4 and later |
 | `glXQueryExtensionsString` | GLX 1.1 and later |
 | `init_global_display` | Xlib requests retain the connection's existing asynchronous error handler. |
-| `ScreenOfDisplay` | The C macro `ScreenOfDisplay(dpy, scr)`, as a procedure. |
-| `WhitePixel` | The C macro `WhitePixel(dpy, scr)`, as a procedure. |
+| `IsKeypadKey` | Keysym macros, used on Keysyms to test for classes of symbols |
+| `ScreenOfDisplay` | macros for screen oriented applications (toolkit) |
 | `x_color_to_pixel` | Returns the pixel value for `col` in `cmap`. |
 | `x_demand_attention` | Asks the window manager to mark `win` as needing the user's attention. |
 | `x_draw_button` | Draws a button in `w`: a rectangle at `x`, `y` of `width` by `height` pixels with `msg` centred in it. |
@@ -223,7 +217,7 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `x_toolkit_create_simple_window` | Creates an unmapped window of `width` by `height` pixels under `parent` and returns it. |
 | `XActivateScreenSaver` | The following are given in alphabetical order |
 | `XAllocClassHint` | The following declarations are alphabetized. |
-| `XDestroyImage` | The C macro `XDestroyImage(ximage)`, as a procedure. |
+| `XDestroyImage` | These macros are used to give some sugar to the image routines so that naive people are more comfortable with them. |
 | `xdnd_context_reset` | Resets `dnd` to the state of no drag in progress. |
 | `XInitExtension` | routines for dealing with extensions |
 | `XInitThreads` | multithread routines |
@@ -235,7 +229,7 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XrmStringToQuark` | find quark for string, create new quark if none already exists |
 | `XRootWindow` | these are routines for which there are also macros |
 
-The docs site also lists 4146 declarations that have no description.
+The docs site also lists 4193 declarations that have no description.
 
 ---
 

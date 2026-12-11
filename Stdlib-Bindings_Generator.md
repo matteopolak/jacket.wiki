@@ -40,6 +40,7 @@ if !generate_bindings(options, "mylib.jai") exit(1);
 | `Declaration_Visit_Result` | Returned by a declaration visitor. |
 | `Enum` | An enum. |
 | `Function` | A function, method, constructor or destructor. |
+| `Function_Like_Macro_Types` | The types of the function-like macro `name`: a parameter type or the result that is empty is the one the body gives. |
 | `Function_Type` | The signature of a function: its result, its arguments and how it is declared. |
 | `Generate_Bindings_Options` | Describes the headers to bind and how the bindings are written. |
 | `Library` | A library for the bindings to link against, as it is given in the options. |

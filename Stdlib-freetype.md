@@ -240,8 +240,8 @@ Open the library with `FT_Init_FreeType`, load a font with `FT_New_Face`, choose
 | `FT_Get_SubGlyph_Info` | function: FT_Get_SubGlyph_Info |
 | `FT_Get_Track_Kerning` | function: FT_Get_Track_Kerning |
 | `FT_Get_Transform` | function: FT_Get_Transform |
-| `FT_HAS_COLOR` | The C macro `FT_HAS_COLOR(face)`, as a procedure. |
-| `FT_HAS_KERNING` | The C macro `FT_HAS_KERNING(face)`, as a procedure. |
+| `FT_HAS_COLOR` | macro: FT_HAS_COLOR |
+| `FT_HAS_KERNING` | macro: FT_HAS_KERNING |
 | `FT_Init_FreeType` | function: FT_Init_FreeType |
 | `FT_Library_Version` | function: FT_Library_Version |
 | `FT_Load_Char` | function: FT_Load_Char |

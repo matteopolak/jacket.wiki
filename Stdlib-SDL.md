@@ -532,7 +532,7 @@ finish with `SDL_Quit`.
 | `SDL_AudioStreamGet` | Get converted/resampled data from the stream |
 | `SDL_AudioStreamPut` | Add data to be converted/resampled to the stream. |
 | `SDL_BuildAudioCVT` | Initialize an SDL_AudioCVT structure for conversion. |
-| `SDL_BUTTON` | The C macro `SDL_BUTTON(X)`, as a procedure. |
+| `SDL_BUTTON` | Used as a mask when testing buttons in buttonstate. |
 | `SDL_CalculateGammaRamp` | Calculate a 256 entry gamma ramp for a gamma value. |
 | `SDL_CaptureMouse` | Capture the mouse and to track input outside an SDL window. |
 | `SDL_ClearComposition` | Dismiss the composition window/IME without disabling the subsystem. |
@@ -603,6 +603,7 @@ finish with `SDL_Quit`.
 | `SDL_FreeSurface` | Free an RGB surface. |
 | `SDL_FreeWAV` | Free data previously allocated with SDL_LoadWAV() or SDL_LoadWAV_RW(). |
 | `SDL_GameControllerAddMapping` | Add support for controllers that SDL is unaware of or to cause an existing controller to have a different binding. |
+| `SDL_GameControllerAddMappingsFromFile` | Load a set of mappings from a file, filtered by the current SDL_GetPlatform() |
 | `SDL_GameControllerAddMappingsFromRW` | Load a set of Game Controller mappings from a seekable SDL data stream. |
 | `SDL_GameControllerClose` | Close a game controller previously opened with SDL_GameControllerOpen(). |
 | `SDL_GameControllerEventState` | Query or change current state of Game Controller events. |
@@ -690,6 +691,7 @@ finish with `SDL_Quit`.
 | `SDL_GetError` | Retrieve a message about the last error that occurred on the current thread. |
 | `SDL_GetErrorMsg` | Get the last error message that was set for the current thread. |
 | `SDL_GetEventFilter` | Query the current event filter. |
+| `SDL_GetEventState` | } |
 | `SDL_GetGlobalMouseState` | Get the current state of the mouse in relation to the desktop. |
 | `SDL_GetGrabbedWindow` | Get the window that currently has an input grab enabled. |
 | `SDL_GetHint` | Get the value of a hint. |
@@ -881,6 +883,7 @@ finish with `SDL_Quit`.
 | `SDL_hid_write` | Write an Output report to a HID device. |
 | `SDL_HideWindow` | Hide a window. |
 | `SDL_iconv_string` | This function converts a buffer or string between encodings in one pass, returning a string that must be freed with SDL_free() or NULL on error. |
+| `SDL_iconv_utf8_locale` | Some helper macros for common cases... |
 | `SDL_Init` | Initialize the SDL library. |
 | `SDL_InitSubSystem` | Compatibility function to initialize the SDL library. |
 | `SDL_IntersectFRect` | Calculate the intersection of two rectangles with float precision. |
@@ -949,13 +952,14 @@ finish with `SDL_Quit`.
 | `SDL_JoystickSetVirtualButton` | Set values on an opened, virtual-joystick's button. |
 | `SDL_JoystickSetVirtualHat` | Set values on an opened, virtual-joystick's hat. |
 | `SDL_JoystickUpdate` | Update the current state of the open joysticks. |
-| `SDL_LoadBMP` | The C macro `SDL_LoadBMP(file)`, as a procedure. |
+| `SDL_LoadBMP` | Load a surface from a file. |
 | `SDL_LoadBMP_RW` | Load a BMP image from a seekable SDL data stream. |
 | `SDL_LoadDollarTemplates` | Load Dollar Gesture templates from a file. |
 | `SDL_LoadFile` | Load all the data from a file path. |
 | `SDL_LoadFile_RW` | Load all the data from an SDL data stream. |
 | `SDL_LoadFunction` | Look up the address of the named function in a shared object. |
 | `SDL_LoadObject` | Dynamically load a shared object. |
+| `SDL_LoadWAV` | Loads a WAV from a file. |
 | `SDL_LoadWAV_RW` | Load the audio data of a WAVE file into memory. |
 | `SDL_LockAudio` | This function is a legacy means of locking the audio device. |
 | `SDL_LockAudioDevice` | Use this function to lock out the audio callback function for a specified device. |
@@ -1085,6 +1089,7 @@ finish with `SDL_Quit`.
 | `SDL_RWtell` | Determine the current read/write offset in an SDL_RWops data stream. |
 | `SDL_RWwrite` | Write to an SDL_RWops data stream. |
 | `SDL_SaveAllDollarTemplates` | Save all currently loaded Dollar Gesture templates. |
+| `SDL_SaveBMP` | Save a surface to a file. |
 | `SDL_SaveBMP_RW` | Save a surface to a seekable SDL data stream in BMP format. |
 | `SDL_SaveDollarTemplate` | Save a currently loaded Dollar Gesture template. |
 | `SDL_SemPost` | Atomically increment a semaphore's value and wake waiting threads. |
@@ -1195,7 +1200,7 @@ finish with `SDL_Quit`.
 | `SDL_UpdateYUVTexture` | Update a rectangle within a planar YV12 or IYUV texture with new pixel data. |
 | `SDL_UpperBlit` | Perform a fast blit from the source surface to the destination surface. |
 | `SDL_UpperBlitScaled` | Perform a scaled surface copy to a destination surface. |
-| `SDL_VERSION` | The C macro `SDL_VERSION(x)`, as a procedure. |
+| `SDL_VERSION` | Macro to determine SDL version program was compiled against. |
 | `SDL_VideoInit` | Initialize the video subsystem, optionally specifying a video driver. |
 | `SDL_VideoQuit` | Shut down the video subsystem, if initialized with SDL_VideoInit(). |
 | `SDL_WaitEvent` | Wait indefinitely for the next available event. |
@@ -1212,7 +1217,7 @@ finish with `SDL_Quit`.
 | `SDL_WriteLE64` | Use this function to write 64 bits in native format to a SDL_RWops as little-endian data. |
 | `SDL_WriteU8` | Use this function to write a byte to an SDL_RWops. |
 
-The docs site also lists 1332 declarations that have no description.
+The docs site also lists 1338 declarations that have no description.
 
 ---
 
