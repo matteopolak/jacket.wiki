@@ -185,6 +185,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `nanoseconds_to_apollo` | An `Apollo_Time` of `m` nanoseconds. |
 | `New` | Allocates a `T` with `context.allocator` and returns a pointer to it. |
 | `NewArray` | Allocates `count` elements of `T` with `allocator`, the context allocator by default. |
+| `operator!` | Returns whether `a` is zero, as `if !t` asks of an `Apollo_Time` that was never set. |
 | `operator+` | Adds `a` and `b`. |
 | `operator-` | Subtracts `b` from `a`. |
 | `operator<` | Returns whether `a` is less than `b`, comparing as signed values. |
