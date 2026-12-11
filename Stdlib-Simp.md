@@ -114,6 +114,7 @@ while true {
 | `end_prepare_text` | Closes the run and lays its glyphs out as `font.current_quads`, with the pen at the origin and the baseline at `y = 0`. |
 | `ensure_fonts_are_initted` | Starts FreeType if it isn't running. |
 | `find_loaded_font` | The font already loaded from this file name, or null. |
+| `find_window_info` | What Simp keeps for `window`, or null if it has not drawn into that window yet. |
 | `generate_quads_for_prepared_text` | Fills `font.current_quads` with one quad per prepared glyph, laid out from the pen at `x` with the baseline at `y`, both in drawing units. |
 | `get_baseline_height` | The distance from the top of a line to its baseline, in pixels. |
 | `get_character_width_in_pixels` | The width in pixels of the one UTF-8 character at `utf8`. |
