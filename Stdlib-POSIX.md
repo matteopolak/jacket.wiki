@@ -69,7 +69,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `dof_ioctl_data` | This structure is used to register one or more dof_helper_t(s). |
 | `dof_ioctl_data_t` | This structure is used to register one or more dof_helper_t(s). |
 | `drand48_data` | Data structure for communication with thread safe versions. |
-| `DT` | File types for `d_type'. |
+| `DT` | d_type value when the type is not known. |
 | `dtrace_argdesc` | DTrace Argument Types |
 | `dtrace_argdesc_t` | DTrace Argument Types |
 | `dtrace_bufdesc` | DTrace Buffer Interface |
@@ -4141,7 +4141,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `writev` | [writev(2)](http://man7.org/linux/man-pages/man2/writev.2.html) writes to an fd from the `__count` buffers described by `__iov`. |
 | `wscanf` | Read formatted input from stdin. |
 
-The docs site also lists 20209 declarations that have no description.
+The docs site also lists 20195 declarations that have no description.
 
 ---
 
