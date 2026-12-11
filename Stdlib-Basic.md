@@ -32,6 +32,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `REPLACEMENT_INTERFACE` | `Memory_Debugger_Interface` | The memory debugger's implementation, to replace it with your own. |
 | `VISUALIZE_MEMORY_DEBUGGER` | `true` | Lets the memory debugger draw its live view. |
 | `TEMP_ALLOCATOR_OVERWRITE_MEMORY` | `false` | Overwrites temporary storage when it is reset, to expose stale pointers. |
+| `TEMP_ALLOCATOR_POISON_FREED_MEMORY` | `false` | Fills temporary storage with a recognizable byte when it is freed. It does what `TEMP_ALLOCATOR_OVERWRITE_MEMORY` does. |
 
 ## Types
 
@@ -66,7 +67,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `APOLLO_TIME_FOR_JAN_1_1970` | The `Apollo_Time` of 1970-01-01 00:00 UTC, the zero of the Unix clock. |
 | `APOLLO_TIME_INVALID` | The `Apollo_Time` that functions return when they fail. |
 | `S128_ERROR` | What a failed `S128` operation returns, such as a division by zero: every bit set, which is -1. |
-| `SET_STORAGE_MARK_STAMP` | The byte freed temporary storage is filled with by `set_temporary_storage_mark` when Basic's `TEMP_ALLOCATOR_OVERWRITE_MEMORY` parameter is on, so a stale... |
+| `SET_STORAGE_MARK_STAMP` | The byte freed temporary storage is filled with by `set_temporary_storage_mark` when Basic's `TEMP_ALLOCATOR_OVERWRITE_MEMORY` or... |
 | `STRING_BUILDER_BUFFER_SIZE` | The bytes of text a `String_Builder`'s own buffer holds: `STRING_BUILDER_BYTES` less the buffer's header. |
 | `temp` | The temporary allocator: a scratch heap that is never freed piece by piece. |
 | `temporary_allocator` | Another name for `temp`. |
