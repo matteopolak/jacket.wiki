@@ -60,7 +60,7 @@ assert(line_text(*buffer, 0) == "hello, there");
 | `line_start` | The offset of the first byte of `line`. |
 | `line_text` | The text of `line` without its line break. |
 | `next_word` | The offset where the word right of `index` ends. |
-| `previous_code_point` | The start of the code point that ends at `index`. |
+| `previous_code_point` | The start of the code point that ends at `index`, the inverse of the steps `decode_at` takes forward: a byte that is not part of a well-formed sequence ending at `index` is a code point of its own. |
 | `previous_word` | The offset where the word left of `index` starts. |
 | `redo` | Redoes the last undone step. |
 | `replace` | Replaces `count` bytes at `offset` with `text`, as one undo step. |
