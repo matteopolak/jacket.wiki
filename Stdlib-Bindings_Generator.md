@@ -78,6 +78,7 @@ if !generate_bindings(options, "mylib.jai") exit(1);
 | `get_int_type` | Returns a new integer type of `size` bytes, signed or unsigned. |
 | `get_libc_paths` | Returns the generic and the target-specific libc include directories for `os` and `cpu`, and whether they were found. |
 | `get_type_name` | Returns the name of the typedef, enum, struct or other declaration that `type` refers to. |
+| `gm_takes_printf_format` | Whether `cur`, a variadic function whose type is `type`, has a printf format attribute naming its last fixed argument as the format, as `void Text(const char *fmt, ...) __attribute__((format(printf... |
 | `print_declaration_to_builder` | Appends the Jai source for the declaration `_decl` to `builder`. |
 | `print_enum` | Appends the Jai source for the enum `_enum` to `builder`, and counts it. |
 | `print_type_to_builder` | Appends the Jai spelling of the type `ty` to `builder`, with names relative to `current_scope`. |

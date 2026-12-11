@@ -47,8 +47,8 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `ImFontGlyph` | Hold rendering data for one glyph. |
 | `ImFontGlyphRangesBuilder` | Helper to build glyph ranges from text/string data. |
 | `ImNewWrapper` | IM_MALLOC(), IM_FREE(), IM_NEW(), IM_PLACEMENT_NEW(), IM_DELETE() We call C++ constructor on own allocated memory via the placement "new(ptr) Type()" syntax. |
-| `ImVec2` | ImVec2: 2D vector used to store positions, sizes etc. |
-| `ImVec4` | ImVec4: 4D vector used to store clipping rectangles, colors etc. |
+| `ImVec2` | A 2D vector with fields `x` and `y`, also reachable as the array `component`. |
+| `ImVec4` | A 4D vector with fields `x`, `y`, `z`, `w`, also reachable as the array `component`; `xy`, `yz`, `zw` view pairs as a `Vector2` and `xyz`, `yzw` triples as a `Vector3`. |
 | `ImWchar` | Character types (we generally use UTF-8 encoded string in the API. |
 | `ImWchar16` | Character types (we generally use UTF-8 encoded string in the API. |
 | `InputTextCallback` | Callback and functions types |
@@ -163,12 +163,11 @@ Create a context with `CreateContext`, call `NewFrame` each frame, build windows
 | `StyleColorsDark` | Styles |
 | `TableGetSortSpecs` | Tables: Sorting & Miscellaneous functions |
 | `TableSetupColumn` | Tables: Headers & Columns declaration |
-| `TextColored` | `Text`, in the color `col`. |
 | `TextUnformatted` | Widgets: Text |
 | `TreeNode` | Widgets: Trees |
 | `Value` | Widgets: Value() Helpers. |
 
-The docs site also lists 315 declarations that have no description.
+The docs site also lists 326 declarations that have no description.
 
 ---
 
