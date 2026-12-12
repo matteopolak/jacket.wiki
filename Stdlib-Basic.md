@@ -186,7 +186,6 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `New` | Allocates a `T` with `context.allocator` and returns a pointer to it. |
 | `NewArray` | Allocates `count` elements of `T` with `allocator`, the context allocator by default. |
 | `operator!` | Returns whether `a` is zero, as `if !t` asks of an `Apollo_Time` that was never set. |
-| `operator%` | The remainder of `a` divided by `b`, which has the sign of `a`. |
 | `operator+` | Adds `a` and `b`. |
 | `operator-` | Subtracts `b` from `a`. |
 | `operator/` | Divides `a` by `b`, rounding the quotient toward zero. |

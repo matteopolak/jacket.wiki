@@ -108,7 +108,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [lz4](Stdlib-lz4): Bindings to LZ4, a fast block compressor.
 - [md5](Stdlib-md5): MD5 digests as hex strings: `md5` for checksums and legacy formats.
 - [meow_hash](Stdlib-meow_hash): Meow hash, a fast 128-bit non-cryptographic hash built on AES instructions.
-- [xxHash](Stdlib-xxHash): Bindings to the xxHash library: fast non-cryptographic 32- and 64-bit hashes of a buffer (`native_XXH32`, `native_XXH64`), or of data fed in pieces (`XXH64_reset`, `XXH64_update`, `XXH64_digest`).
+- [xxHash](Stdlib-xxHash): Bindings to the xxHash library: fast non-cryptographic 64-bit hash of a buffer (`native_XXH64`), or of data fed in pieces (`XXH64_reset`, `XXH64_update`, `XXH64_digest`).
 
 ## Standard library: Debugging, profiling and testing
 
