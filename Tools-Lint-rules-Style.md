@@ -235,6 +235,52 @@ A name declared only in another target's `#if` branch is in no scope of this com
 
 A bare `[name]` is also accepted when a module the documented file imports exports `name` (`module_files::publishing_modules`, as the doc site resolves it).
 
+## context_spelling
+
+Finds `Context` where `#Context` names the context's type.
+
+Category `style`, `warn` by default.
+
+*Example*
+
+```jai
+#import "Basic";
+
+main :: () {
+    current: Context;
+    print("%\n", size_of(#Context) > 0);
+}
+```
+
+*Diagnostic*
+
+```text
+warning[context_spelling]: `Context` is the older spelling of `#Context`
+  --> example.jai:4:14
+   |
+ 4 |     current: Context;
+   |              ^^^^^^^
+   |
+help: write `#Context`
+   |
+ 4 ~     current: #Context;
+   |
+   = note: `context_spelling` is `warn` by default
+```
+
+*Fixed*
+
+```jai
+#import "Basic";
+
+main :: () {
+    current: #Context;
+    print("%\n", size_of(#Context) > 0);
+}
+```
+
+Only a `Context` that no declaration provides. A `Context` the program declares or imports is left alone.
+
 ## enum_member_prefix
 
 Finds every member of an enum starts with the enum's name.
