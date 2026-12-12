@@ -49,6 +49,7 @@ free(err);
 | `get_quoted_command_string` | Joins `args` into one command line with a space between them, each quoted as `append_quoted` does. |
 | `init_named_pipe_pair` | Sets up `pipe` as one end of a new named pipe and returns the other end for the child, as `(success, client_handle)`. |
 | `kill_process` | Terminates the child with exit code `1` and returns whether that was done: `false` for a process that was never started, and `true` without doing anything for one that has already ended. |
+| `os_run_command` | `run_command` with the answer in the order older programs read it: whether the program ran to its end, its exit code, and its output and error text. |
 | `read_from_process` | Waits up to `timeout_ms` for the child's output or error and reads what arrived into the two buffers: `(success, output_bytes, error_bytes)`. |
 | `read_pipe` | Reads what is available now from one pipe of a process into `buffer`, and returns `(success, bytes_read)`. |
 | `run_command` | Runs a program to its end and returns how it ended: `(process_result, output_string, error_string, timeout_reached)`. |

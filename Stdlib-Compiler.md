@@ -103,6 +103,8 @@ main :: () {}
 | `Code_Using` | `using` of an expression, or the `using` of a parameter. |
 | `Code_While` | A `while` loop that runs `block` as long as `condition` holds. |
 | `Compiler_Message` | The older name of `Message`. |
+| `Compiler_Message_Complete` | The older name of `Message_Complete`. |
+| `Completion_Error_Code` | Whether the build of a workspace succeeded, as `Message_Complete.error_code` says. |
 | `Data_Segment` | A named piece of the program's data that a metaprogram asked for with `add_data_segment`. |
 | `Data_Segment_Characteristics` | How a global data segment may be used. |
 | `Data_Segment_Index` | Where `add_global_data` puts bytes. |
