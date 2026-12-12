@@ -227,16 +227,15 @@ main :: () {
 
 > [!SPECULATIVE]
 
-`using` with a module inside a struct body makes the module's names visible to the struct's own procedures, including with `,only(...)`. The module is named by a constant, here one declared before the struct:
+`using` with a module inside a struct body makes the module's names visible to the struct's own procedures, including with `,only(...)`. The module is imported by a constant in the struct, like any other struct constant:
 
 ```jai
 #import "Basic";
 
-M :: #import "Math";
-
 Point :: struct {
     x, y: float;
 
+    M :: #import "Math";
     using,only(sqrt) M;
 
     length :: (p: Point) -> float {
@@ -248,6 +247,8 @@ main :: () {
     print("%\n", Point.length(.{ 3, 4 }));
 }
 ```
+
+A module imported at file scope, `M :: #import "Math";` above the struct, works the same way.
 
 The calculator is the module `Calc` in `docs/examples/modules/calc/modules/Calc/`, with `calculate` as its interface and everything else private to it. Its code is unchanged since [Polymorphism](Learn-Polymorphism), so two problems remain: `FUNCTIONS` repeats the name of every builtin, and the only check that the answers are right is reading what a program prints. The next chapter fixes both while compiling. Its examples go back to one file so that they run on this page.
 
