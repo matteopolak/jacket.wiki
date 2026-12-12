@@ -49,7 +49,8 @@ assert(event.data.count == 2);
 
 | Name | Summary |
 | --- | --- |
-| `close` | Sends close and waits for the peer under close_timeout, then releases the connection. |
+| `abort` | Drops the connection at once, without a close handshake: the link is closed and later reads and writes fail with `.CLOSED`. |
+| `close` | Sends close and waits for the peer under close_timeout, then closes the link. |
 | `error_text` | A one-line description of an error, for logs. |
 | `free` | Releases the codec's buffers and resets every field, `role` and `limits` included, so the codec must be set up again before reuse. |
 | `parse` | Parses frames from `bytes` until one message or control frame is complete, and returns how many bytes it used and the event. |
