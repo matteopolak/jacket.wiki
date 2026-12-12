@@ -3600,7 +3600,6 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `panic_with_data` | Used to panic the kernel from user space and add additional data to the paniclog. |
 | `parse_printf_format` | Parse FMT, and fill in N elements of ARGTYPES with the types needed for the conversions FMT specifies. |
 | `pathconf` | Get file-specific configuration information about PATH. |
-| `pause` | Suspend the process until a signal arrives. |
 | `pclose` | Close a stream opened by popen and return the status of its child. |
 | `perror` | Print a message describing the meaning of the value of errno. |
 | `personality` | [personality(2)](http://man7.org/linux/man-pages/man2/personality.2.html) sets the calling process' personality. |
@@ -4141,7 +4140,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `writev` | [writev(2)](http://man7.org/linux/man-pages/man2/writev.2.html) writes to an fd from the `__count` buffers described by `__iov`. |
 | `wscanf` | Read formatted input from stdin. |
 
-The docs site also lists 20195 declarations that have no description.
+The docs site also lists 20197 declarations that have no description.
 
 ---
 
