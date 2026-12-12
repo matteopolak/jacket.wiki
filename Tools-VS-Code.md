@@ -90,6 +90,18 @@ pnpm run package         # jacket-vscode-<version>.vsix
 
 Packaging writes `THIRD_PARTY_NPM.txt`, the license texts of the npm packages the bundle contains (`scripts/notices.ts`, from `pnpm ls --prod`), and puts it in the `.vsix` beside `LICENSE`. It fails when a bundled package has no license.
 
+### Timing the editor
+
+`pnpm run test:latency` opens a generated workspace in VS Code with a release `jailsp`, types in a procedure body, and prints the 50th, 95th and 99th percentile of the time from each edit to the result in VS Code: inlay hints, semantic tokens, hover, definition, highlights, symbols, completion, signature help and diagnostics. It is not part of `test:e2e`.
+
+```sh
+cargo build --release -p jai-language-server
+cd editors/vscode
+JAILSP=../../target/release/jailsp [VSCODE_EXECUTABLE=...] pnpm run test:latency [25000x6 150000x36]
+```
+
+The program is the one `tools/bench/lsp_editor.py` works in (`tools/bench/lsp_workspace.py` writes it), so the table compares with that script's on the same machine. It needs `python3`. `JACKET_LATENCY_KEYS` and `JACKET_LATENCY_ROUNDS` set the keystrokes (20) and repeats (6). Without arguments it runs both sizes. Do not run it beside builds.
+
 To try a change by hand, run `just vscode-try [FOLDER]`. It builds the tools and the extension and opens VS Code in a throwaway profile that points at the built binaries and sets `JAIC_STDLIB` to this checkout. Open a new terminal after switching profiles. The setup is `vscode_settings` and `cmd_vscode_try` in `tools/dev/dev.py`. Keep its PATH, editor paths and package list in step when you add a tool. Debug builds ship source maps, and startup failures log a stack to the Jai output channel.
 
 CI runs the `vscode-extension` job: dependency ages, lint, tests, and integration tests under `xvfb-run` with a stand-in formatter. In `release.yml` the `vscode` job packages the VSIX, attaches it to the release and publishes to both stores with `--skip-duplicate`, using `VSCE_PAT` and `OVSX_PAT`. Its steps skip without them. To publish by hand:
