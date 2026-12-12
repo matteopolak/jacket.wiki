@@ -241,34 +241,6 @@ main :: () {
 
 A `cast(int)` converts on purpose. `#type,isa T` is the looser variant: a value of the new type converts to `T` on its own.
 
-### Taking other integer types with `#from`
-
-> [!SPECULATIVE]
-
-A distinct integer type can list other integer types of the same size with `#from(...)`. Their values, and pointers to them and arrays of them, are taken as the type's own bits with no conversion, where a plain distinct type would refuse them:
-
-```jai
-#import "Basic";
-
-Size :: #type,isa s32 #from(s32, u32);
-
-total :: (sizes: [] Size) -> s32 {
-    sum: s32;
-    for sizes sum += it;
-    return sum;
-}
-
-main :: () {
-    counts := u32.[1, 2, 3];
-    signed: s32 = 4;
-
-    print("%\n", total(counts));
-    print("%\n", total(.[signed]));
-}
-```
-
-`#from` needs a distinct type, and every type in the list must be the size of the base. `u64` in the list above would be an error.
-
 The program is now in three parts, tokenizing, parsing and evaluating, and the answers are right. Errors do not say where they happened: `2 * (3 +` is reported as "not an expression" with no location. `peek_token` tokenizes every token twice, and every node comes from `New` and is never freed. The next chapter keeps the tokens in an array, points into the source instead of copying it, and builds error messages that show the place.
 
 The references have every detail: [structs](Language-Structs), [using](Language-using), [enums](Language-Enums) and [unions](Language-Unions-and-tagged-unions).
