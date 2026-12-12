@@ -33,7 +33,7 @@ main :: () {
     defer free(api);
     response, error := get(api, "/hello");
     assert(error.kind == .NONE);
-    defer free(*response);
+    defer close(*response);
     assert(response.status == 200);
 }
 ```
@@ -73,7 +73,6 @@ assert(parser.head.target == "/users?id=7");
 | `Client_Error_Kind` | What went wrong when the client did not get, or could not read, an answer (`Client_Error.kind`), with `.NONE` for success. |
 | `Client_Request` | A request. |
 | `Client_Response` | A response: the status and headers, and the body still waiting on its connection. |
-| `Client_Settings` | Pool settings, for the whole program. |
 | `Client_Upgrade` | What `client_upgrade` returns: the reply, the connection it switched and the bytes already read from it. |
 | `Context_Handler` | A route callback with caller-owned state, borrowed until the app stops. |
 | `Date_Cache` | The date text for the current second, formatted again only when the second changes. |

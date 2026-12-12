@@ -27,7 +27,6 @@ assert(as_string(*out) == "<h1>A &amp; B</h1>");
 | `Link_Check` | How far `check_links` checks each internal link. |
 | `Out` | Reusable page storage. |
 | `Site_Writer` | Concurrent output-tree metadata and collected errors. |
-| `Template` | Implementation entry points used by generated templates. |
 
 ## Procedures
 
