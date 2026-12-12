@@ -58,6 +58,7 @@ assert(found && key == "name" && value == "jai");
 | `is_absolute_path` | Whether `path` is absolute: it starts with `/` elsewhere, or with a drive letter, `:` and a separator on Windows. |
 | `is_any` | Whether the byte `c` appears in `chars`. |
 | `join` | The strings one after another, with `separator` between them. |
+| `last_index_of_string` | The index where `substring` last appears in `s`, and whether it was found. |
 | `match_token` | Reads the next token as `parse_token` does and returns it with whether it is equal to `match`. |
 | `match_token_nocase` | Like `match_token`, with ASCII letters matched in either case. |
 | `normalize_line_endings` | Removes the carriage return from every `\r\n` pair in `s`, in place, and shortens `s`. |

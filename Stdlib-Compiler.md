@@ -102,6 +102,7 @@ main :: () {}
 | `Code_Unary_Operator` | A unary operator applied to `subexpression`. |
 | `Code_Using` | `using` of an expression, or the `using` of a parameter. |
 | `Code_While` | A `while` loop that runs `block` as long as `condition` holds. |
+| `Compiler_Message` | The older name of `Message`. |
 | `Data_Segment` | A named piece of the program's data that a metaprogram asked for with `add_data_segment`. |
 | `Data_Segment_Characteristics` | How a global data segment may be used. |
 | `Data_Segment_Index` | Where `add_global_data` puts bytes. |
@@ -187,6 +188,7 @@ main :: () {}
 | `set_build_options` | Replaces the options of workspace `w`. |
 | `set_build_options_dc` | Changes the few options that may still change while a build is running, such as its output name and path. |
 | `set_optimization` | Sets the options that go with an optimization level: bounds and cast checks, the LLVM optimization settings, inlining and so on. |
+| `set_optimization_level` | Sets the LLVM optimization from a numeric level, 0 to 3, and a size level: 0 for speed, 1 for small code, 2 or more for the smallest code. |
 
 The docs site also lists 5 declarations that have no description.
 
