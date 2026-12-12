@@ -1,18 +1,18 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 20:39 UTC (commit `bc449629d`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 21:04 UTC (commit `48090254f`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48902193963) | TPDE (ubuntu-24.04-arm), native tests under ASan and UBSan (ubuntu-24.04, 4/4), native tests under ASan and UBSan (ubuntu-24.04, 1/4), native tests under ASan and UBSan (macos-15, 1/2, O0), native tests under ASan and UBSan (macos-15, 2/2, O0) and 3 more |
 | determinism | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/48907348512) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 1/3) |
+| differential | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020627216) | differential (ubuntu-24.04) |
 | fuzzing | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009921995) | fuzz lsp_workspace, fuzz lsp_typing, fuzz coverage, fuzz windows_imports, fuzz jailint_fix and 8 more |
-| fuzzing (weekly) | failed | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47530485821) | fuzz interp (AddressSanitizer), fuzz check (AddressSanitizer), corpus coverage of lsp_edits, corpus coverage of lsp, corpus coverage of lsp_typing and 1 more |
 | lsp-compare | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020405730) | compare shard 3/4, compare shard 1/4, compare shard 4/4 |
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009607419) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 3/4) and 3 more |
-| differential | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020627216) |  |
+| fuzzing (weekly) | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) |  |
 | mutants | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | websocket interop | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49012764362) |  |
 | discover upstreams | not run yet | | |
