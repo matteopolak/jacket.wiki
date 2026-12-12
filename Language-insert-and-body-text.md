@@ -16,6 +16,10 @@ The `#insert` directive places a code value at the point where it appears, and t
 
 The directive can also take code produced by a `#run` expression, combined with a format string. Formatting placeholders are processed in a string that `#insert` assembles. <sup>[1](https://www.youtube.com/watch?v=k8tTHY_LOys&t=4535s "jblow-stream-2025-03-29-buying-melania-coin, 1:15:35") [2](https://www.youtube.com/watch?v=v5QXBSBLGW0&t=4224s "valigo-2025-10-15-test-runner-from-scratch-advanced, 1:10:24")</sup>
 
+### Names a metaprogram adds later
+
+An `#insert` whose operand names something no source declares yet waits as long as a metaprogram can still add code. A metaprogram that adds the name with `add_build_string` after the `TYPECHECKED_ALL_WE_CAN` phase message satisfies it, as in `#insert tag_code;`. The unknown name is reported only once no more code can arrive. <sup>[1](https://github.com/onelivesleft/jai-cookbook/blob/f930091e363248807f594e1b8443e87e27cb9678/compiling/generate_code_for_tags.jai#L59 "onelivesleft/jai-cookbook, compiling/generate_code_for_tags.jai:59")</sup>
+
 ### Placement
 
 The directive works in data scopes, and it is also valid inside a struct dereference, as in `x.(#insert y)`. Inside a struct body, it generates struct members, and it can turn code describing a struct into an actual struct. An expression can also be inserted into the body of `main`. <sup>[1](https://www.youtube.com/watch?v=CHm6BnaKc2E&t=13148s "jblow-stream-2020-12-03-programming-compiler-improvementing-also-chai, 3:39:08") [2](https://www.youtube.com/watch?v=cZURS_OuS4I&t=4634s "jblow-stream-2021-07-11-someday-we-will-have-created-enough, 1:17:14") [3](https://www.youtube.com/watch?v=Y1RQHM9G4AM&t=1365s "judah-2023-04-14-jai-w-judah-001-insert-run, 0:22:45") [4](https://www.youtube.com/watch?v=vBa6wKvzsYo&t=8841s "valigo-2025-02-27-opengl-loader-library-jai-from-scratch, 2:27:21") [5](https://www.youtube.com/watch?v=7Uf4fnu6qyM&t=9387s "valigo-2024-12-26-metaprogramming-jai-implementing-odins-else-jai, 2:36:27")</sup>

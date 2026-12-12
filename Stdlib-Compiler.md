@@ -56,10 +56,12 @@ main :: () {}
 | `Code_Defer` | A `defer` of `block`. |
 | `Code_Directive_Add_Context` | An `#add_context` directive; `expression` is the declaration added to the context. |
 | `Code_Directive_Bake` | A `#bake_arguments`, `#bake_constants` or `#dynamic_specialize` applied to `procedure_call`. |
+| `Code_Directive_Bind_Scope` | `#scope_bind(scope_argument)(idents)`: makes the named local variables visible in the scope `scope_argument` gives. |
 | `Code_Directive_Bytes` | A `#bytes` directive whose bytes come from `expression`. |
 | `Code_Directive_Code` | A `#code` directive: `expression` is the code it quotes and `code_flags` say how it was written. |
 | `Code_Directive_Context_Type` | A directive that names the type of the context. |
 | `Code_Directive_Exists` | An `#exists` query about `query_expression`, with an optional `sync_expression`. |
+| `Code_Directive_Get_Scope` | A scope value: `#scope_current`, `#scope_caller`, `#scope_ident(x)`, `#scope_parent(x)` or `#scope_make(parent)`. |
 | `Code_Directive_Import` | `#import`. |
 | `Code_Directive_Insert` | An `#insert`: `expression` is the code to insert. |
 | `Code_Directive_Library` | A `#library` directive that names the native library `name`. |
@@ -71,7 +73,8 @@ main :: () {}
 | `Code_Directive_Poke_Name` | A `#poke_name` directive that puts a name into the module `module_struct` names. |
 | `Code_Directive_Procedure_Name` | A `#procedure_name` directive. |
 | `Code_Directive_Run` | A `#run`: the `procedure` that runs at compile time. |
-| `Code_Directive_Scope` | A scope directive such as `#scope_file`. |
+| `Code_Directive_Scope` | The older name of `Code_Directive_Set_Scope`. |
+| `Code_Directive_Set_Scope` | A scope directive such as `#scope_file`. |
 | `Code_Directive_Through` | A `#through` directive. |
 | `Code_Directive_Wildcard` | A `#wildcard` directive. |
 | `Code_Enum` | An enum. |
