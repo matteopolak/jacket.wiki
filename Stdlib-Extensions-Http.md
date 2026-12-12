@@ -6,7 +6,8 @@ HTTP for fibers: a server, a client, in-memory test tools, and the message codec
 
 - Server: register handlers on an `App` with `get` and the other method procedures, then `serve`
   it. Handlers return a string, a value encoded as JSON, a `Response` or an `Http_Error`.
-- Client: `get` and `send` on a `Client`; free each response with `close`.
+- Client: `get_text` and `get_json` for one call, `get` and `send` on a `Client` for the rest;
+  free each response with `free`.
 - Tests: `test_client` sends requests to an `App` in memory, without a socket.
 - Codecs: a `Parser` reads HTTP/1.x requests or responses from buffers the caller fills, in pieces
   of any size, with strict RFC 9112 framing; the writers build heads and chunked bodies.
@@ -15,7 +16,7 @@ HTTP/2 is used when TLS negotiates `h2`; handlers and client calls do not change
 touch no socket and build for every target, wasm included; the server, client and test tools
 need `Extensions/Io` and are left out on wasm. Failures are values: the parser's `.ERROR` event
 and `Parser.error`, an `Http_Error` from a handler, a `Client_Error` from a client call. Memory
-a parser or response owns is released with `parser_free` and `close`; everything else is
+a parser or response owns is released with `free`; everything else is
 borrowed or in temporary storage, as each procedure says.
 
 ```jai,skip_on(wasm)
@@ -25,14 +26,14 @@ hello :: () -> string {
 
 main :: () {
     app: App;
-    defer free_app(*app);
+    defer free(*app);
     get(*app, "/hello", hello);
 
     api := test_client(*app);
-    defer free_test_client(api);
+    defer free(api);
     response, error := get(api, "/hello");
     assert(error.kind == .NONE);
-    defer close(*response);
+    defer free(*response);
     assert(response.status == 200);
 }
 ```
@@ -41,8 +42,8 @@ The parser on its own:
 
 ```jai
 parser: Parser;
-parser_init(*parser, .REQUEST);
-defer parser_free(*parser);
+init(*parser, .REQUEST);
+defer free(*parser);
 
 request := "GET /users?id=7 HTTP/1.1\r\nHost: example.com\r\n\r\n";
 bytes: [] u8 = .{ request.count, request.data };
@@ -73,6 +74,7 @@ assert(parser.head.target == "/users?id=7");
 | `Client_Request` | A request. |
 | `Client_Response` | A response: the status and headers, and the body still waiting on its connection. |
 | `Client_Settings` | Pool settings, for the whole program. |
+| `Client_Upgrade` | What `client_upgrade` returns: the reply, the connection it switched and the bytes already read from it. |
 | `Context_Handler` | A route callback with caller-owned state, borrowed until the app stops. |
 | `Date_Cache` | The date text for the current second, formatted again only when the second changes. |
 | `Error_Handler` | Called for every error response (a handler's `Http_Error`, a failed extractor, 404, 405, 413...) to make the response. |
@@ -146,7 +148,6 @@ assert(parser.head.target == "/users?id=7");
 | `close_exchange` | Releases an exchange; unfinished directions are reset. |
 | `close_http2_channel` | Closes this scope's connections and waits for TLS links to stop using their configuration. |
 | `close_idle_connections` | Closes every idle connection of the running scheduler, HTTP/2 ones included (they are also closed when it ends). |
-| `close_server` | Stops, joins and releases an owned Server handle, clearing the caller's pointer. |
 | `conflict` | An `Http_Error` with status 409, for when the request clashes with the current state, such as a duplicate. |
 | `created` | `value` as JSON with status 201 and, when `location` is given, a `Location` header: the answer to a request that made something. |
 | `default_port` | The port a URL without one means. |
@@ -183,10 +184,10 @@ assert(parser.head.target == "/users?id=7");
 | `finish_stream` | Ends an HTTP/2 streamed response with terminal fields. |
 | `forbidden` | An `Http_Error` with status 403, for when the caller is known but not allowed. |
 | `format_http_date` | Writes `seconds` since 1970-01-01 UTC as an IMF-fixdate (always 29 bytes). |
-| `free_app` | Releases what the app owns after servers and requests have stopped using it. |
-| `free_error` | Releases the strings an error from the client holds. |
-| `free_test_client` | Releases a client made by `test_client` before the test ends. |
+| `free` | Releases the parser's buffers. |
 | `get` | `get(*app, "/users/{id}", handler)`. |
+| `get_json` | The body of a `GET` read as JSON into a `T`, in one call. |
+| `get_text` | The body of a `GET` as text, in one call: no client to declare, no response to free. |
 | `gone` | An `Http_Error` with status 410, for when the resource existed and has been removed for good. |
 | `group` | Routes under `prefix` that share `middleware`, which runs after the app's own. |
 | `has_token` | True when a comma-separated header value (Connection, Upgrade, Accept-Encoding...) lists `token`, compared without regard to case. |
@@ -198,6 +199,8 @@ assert(parser.head.target == "/users?id=7");
 | `http_date_now` | The date for the current time (see http_date). |
 | `http_error` | An error with a status and a detail text (used as it is). |
 | `http_statistics` | The counts of the running scheduler's pools, for tests and diagnostics. |
+| `idle` | True when no message has begun: the connection may close without it being an error. |
+| `init` | Prepares `p` to read requests or responses. |
 | `input_error` | The error for bad input found by an extractor: names where the input came from and which part. |
 | `internal_error` | An `Http_Error` with status 500, for when something failed that is not the caller's fault. |
 | `json` | `value` as JSON with `Content-Type: application/json`. |
@@ -212,11 +215,6 @@ assert(parser.head.target == "/users?id=7");
 | `parse_method` | The Method for a token (case-sensitive: method names are). |
 | `parse_query` | Splits `a=1&b=two&flag` into decoded pairs (`flag` has an empty value). |
 | `parse_url` | Reads an absolute `http://` or `https://` URL (the port defaults to 80 and 443). |
-| `parser_free` | Releases the parser's buffers. |
-| `parser_idle` | True when no message has begun: the connection may close without it being an error. |
-| `parser_init` | Prepares `p` to read requests or responses. |
-| `parser_reset` | Starts over for a new connection, keeping the allocated buffers. |
-| `parser_trim` | Between messages: gives back the head and trailer storage that grew past `limit` bytes (each of the six arrays on its own), so a connection that once saw a huge head does not keep it. |
 | `patch` | Adds a `PATCH` route; the template, handler and `max_body` work as for `get`. |
 | `peer_text` | `1.2.3.4:5678` or `[::1]:5678`. |
 | `percent_decode` | Decodes `%XX` escapes (and `+` as a space when `plus_is_space`, which forms and queries use but paths do not). |
@@ -236,6 +234,7 @@ assert(parser.head.target == "/users?id=7");
 | `register_handler` | Registers a callback without extractors, with separate caller-owned state for each route. |
 | `release_tls_config` | Frees a client TLS config that connections were made with. |
 | `remove_header` | Takes a default header off again. |
+| `reset` | Starts over for a new connection, keeping the allocated buffers. |
 | `response_trailers` | Returns the HTTP/2 terminal fields after the complete body has been read. |
 | `run_tests` | Runs the tests one after another on the calling thread, prints a line per test (and the details of what failed), then a summary. |
 | `send` | Sends `request` and returns once the status line and headers have arrived. |
@@ -254,6 +253,7 @@ assert(parser.head.target == "/users?id=7");
 | `test_failure_count` | Totals so far, for programs that run their own loop instead of `run_tests`. |
 | `text` | Plain text with `Content-Type: text/plain; charset=utf-8`. |
 | `too_many_requests` | An `Http_Error` with status 429, for when the caller is over a rate limit; add `Retry-After` with `with_header`. |
+| `trim` | Between messages: gives back the head and trailer storage that grew past `limit` bytes (each of the six arrays on its own), so a connection that once saw a huge head does not keep it. |
 | `unauthorized` | An `Http_Error` with status 401, for when the caller has not authenticated. |
 | `unavailable` | An `Http_Error` with status 503, for when the service cannot answer now; add `Retry-After` with `with_header`. |
 | `unprocessable` | An `Http_Error` with status 422, for when the request is well-formed but its content cannot be processed. |
