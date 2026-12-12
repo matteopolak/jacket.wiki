@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 18:59 UTC (commit `ec762ae13`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 20:39 UTC (commit `bc449629d`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -8,12 +8,12 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12
 | determinism | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/48907348512) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 1/3) |
 | fuzzing | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009921995) | fuzz lsp_workspace, fuzz lsp_typing, fuzz coverage, fuzz windows_imports, fuzz jailint_fix and 8 more |
 | fuzzing (weekly) | failed | [2026-12-05](https://github.com/matteopolak/jacket/actions/runs/47530485821) | fuzz interp (AddressSanitizer), fuzz check (AddressSanitizer), corpus coverage of lsp_edits, corpus coverage of lsp, corpus coverage of lsp_typing and 1 more |
-| lsp-compare | failed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48879274388) | compare shard 2/4, compare shard 4/4, compare shard 1/4, compare shard 3/4 |
+| lsp-compare | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020405730) | compare shard 3/4, compare shard 1/4, compare shard 4/4 |
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009607419) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 3/4) and 3 more |
+| differential | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020627216) |  |
 | mutants | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
-| differential | passed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48879659697) |  |
 | websocket interop | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49012764362) |  |
 | discover upstreams | not run yet | | |
 
