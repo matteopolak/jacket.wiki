@@ -18,6 +18,7 @@ other systems the module is empty.
 | `utf8_to_wide` | Converts UTF-8 to a null-terminated UTF-16 string allocated with `context.allocator`. |
 | `utf8_to_wide_new` | Converts UTF-8 to a null-terminated UTF-16 string allocated with `context.allocator`, or returns null on failure. |
 | `wide_to_utf8` | Converts UTF-16 to a UTF-8 string allocated with `context.allocator`, with a null byte after its last character. |
+| `wide_to_utf8_new` | Like `wide_to_utf8`, but returns the string alone: empty when the input is null, empty or invalid. |
 
 ---
 
