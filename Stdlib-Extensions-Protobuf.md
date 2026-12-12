@@ -25,8 +25,6 @@ allocations (or use a no-op-free arena for the whole message).
 | Name | Summary |
 | --- | --- |
 | `Decode_Options` | Limits for decode and merge. |
-| `Error` | An encoding or decoding failure. |
-| `Error_Kind` | Why encoding or decoding stopped. |
 | `Json_Any_Proc` | Writes the fields of `bytes` (with `out`) or reads them into `result` (with `input`). |
 | `Json_In` | The state of a running from_json, for Any codecs. |
 | `Json_Options` | How to_json writes and from_json reads. |
@@ -35,6 +33,8 @@ allocations (or use a no-op-free arena for the whole message).
 | `Map_Storage` | Map container selection for the shared map operations. |
 | `Message_Extra` | What a message needs only sometimes: its unknown fields and, for a top-level decoded message, the blocks that hold everything it decoded. |
 | `Protobuf_Decoded` | Names the decoder that built a message, so `free(*message, Protobuf_Decoded)` can release it. |
+| `Protobuf_Error` | An encoding or decoding failure. |
+| `Protobuf_Error_Kind` | Why encoding or decoding stopped. |
 | `Reader` | Decoder state shared by nested generated messages; end bounds only decrease for a child. |
 | `Scalar` | Wire kinds specialized by generated field operations. |
 | `Scrap` | A dead region of the arena (an outgrown array buffer or a block tail) that later small allocations are served from. |

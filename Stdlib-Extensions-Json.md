@@ -67,24 +67,26 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | Name | Summary |
 | --- | --- |
 | `append_json_string` | Appends `text` as a JSON string with its quotes. |
+| `as_bool` | The boolean and true, or false and false when the value is not a boolean. |
+| `as_float64` | Any number, rounded to the nearest float64. |
+| `as_s64` | A number that is written as an integer and fits. |
+| `as_string` | The text and true, or "" and false when the value is not a string. |
+| `as_u64` | The same as `as_s64`, for an unsigned integer. |
+| `at` | Element `index` of an array, or null. |
+| `count` | How many elements an array has, or members an object has; 0 for anything else. |
+| `erase` | Removes the members of an object named `key` and frees them, keeping the order of the rest. |
 | `error_text` | The error as one line: `message at line 3, column 5 (tags[2])`. |
 | `free` | Releases what `from_json` allocated for a value of any type of yours: its strings, arrays, pointers (and what they point to), tables and nested values, all with `free`. |
 | `from_json` | Decodes a `T` from a source in pieces. |
 | `from_param` | Decodes a `T` from one piece of text: an integer, float, bool, string or enum. |
 | `from_query` | Decodes a `T` from `pairs`. |
+| `get` | The member `key` of an object (the last one, if the key repeats), or null. |
 | `index_stats` | How many documents were indexed and how many were not. |
-| `json_array` | An empty JSON array; fill it with `json_push`. |
+| `json_array` | An empty JSON array; fill it with `push`. |
 | `json_array_next` | Moves to the next element of the array: `.ITEM` with the reader at its value, or `.END`. |
-| `json_as_bool` | The boolean and true, or false and false when the value is not a boolean. |
-| `json_as_float64` | Any number, rounded to the nearest float64. |
-| `json_as_s64` | A number that is written as an integer and fits. |
-| `json_as_string` | The text and true, or "" and false when the value is not a string. |
-| `json_as_u64` | The same as `json_as_s64`, for an unsigned integer. |
-| `json_at` | Element `index` of an array, or null. |
 | `json_begin_array` | `[`. |
 | `json_begin_object` | `{`. |
 | `json_bool` | A JSON `true` or `false`. |
-| `json_count` | How many elements an array has, or members an object has; 0 for anything else. |
 | `json_decode` | Reads a `T` into `out` from the reader `r`; false after recording an error. |
 | `json_duplicate_field` | Records a duplicate-field error for `key`. |
 | `json_encode` | Writes the JSON of the value `value` points to to the writer `w`. |
@@ -93,7 +95,6 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `json_fail` | Records an error at the current position (when there is none yet) and returns false. |
 | `json_fail_at` | Like `json_fail`, at the byte `offset`. |
 | `json_float` | NaN and infinities have no JSON spelling and become null. |
-| `json_get` | The member `key` of an object (the last one, if the key repeats), or null. |
 | `json_int` | A JSON number from a signed integer. |
 | `json_item` | Starts an array element. |
 | `json_keep_key` | Keeps a key from json_read_name: a slice of the input with `borrow` (unless it had escapes and lives in the scratch space), else a copy. |
@@ -103,13 +104,12 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `json_missing_field` | Records a missing-field error for `key`. |
 | `json_next_is_null` | Whether the next value is `null`, without consuming it. |
 | `json_null` | A JSON `null`. |
-| `json_object` | An empty JSON object; fill it with `json_set`. |
+| `json_object` | An empty JSON object; fill it with `set`. |
 | `json_object_next` | Reads up to the next member of the object: its key (valid until the next read) and the colon after it, or the closing brace. |
 | `json_path_index` | Like `json_path_key`, for an array element. |
 | `json_path_key` | Say the value being read is at `key` / `index` of its parent. |
 | `json_path_text` | The error's path in jsonpath form, as `jsonb_path_query` takes it: `$` for the document itself, `$.address.tags[2]`, and a key that is not a plain identifier quoted: `$."we ird"`. |
 | `json_peek` | The next significant byte (0 at the end of the input). |
-| `json_push` | Appends to an array; `array` takes ownership of `item`. |
 | `json_read_bool` | Reads `true` or `false`. |
 | `json_read_float32` | Reads any number into a float32. |
 | `json_read_float64` | Reads any number into a float64. |
@@ -123,8 +123,6 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `json_reader_error` | The reader's error with its line, column and path filled in; the caller owns it and frees it with free. |
 | `json_reader_free` | Releases a reader's scratch space. |
 | `json_reader_init` | Starts a reader over `text` for a decoder written by hand instead of generated from a type. |
-| `json_remove` | Removes the members of an object named `key` and frees them, keeping the order of the rest. |
-| `json_set` | Sets a member of an object, replacing the last member with that key; `object` takes ownership of `value` and copies `key`. |
 | `json_skip_value` | Checks the next value and moves past it without keeping anything. |
 | `json_string` | A JSON string. |
 | `json_uint` | A JSON number from an unsigned integer. |
@@ -138,6 +136,8 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `json_write_string` | Writes a quoted, escaped string. |
 | `json_write_uint` | Writes an unsigned integer. |
 | `json_write_value` | Writes a `Json_Value`. |
+| `push` | Appends to an array; `array` takes ownership of `item`. |
+| `set` | Sets a member of an object, replacing the last member with that key; `object` takes ownership of `value` and copies `key`. |
 | `to_json` | Encodes `value`. |
 | `to_json_value` | Encodes `value` into a `Json_Value`, the inverse of `from_json` on a value: the tree holds what parsing `to_json`'s output gives, so... |
 | `write_json` | Like `to_json`, appending to a `String_Builder` instead of allocating a string. |

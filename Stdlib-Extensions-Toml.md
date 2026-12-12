@@ -8,7 +8,7 @@ Documents own their source, nodes and decoded strings; `free(*doc)` releases the
 ```jai
 doc, error := parse_toml("name = 'tool'\n");
 assert(error.kind == .NONE);
-assert(toml_get(doc.root, "name").text == "tool");
+assert(get(doc.root, "name").text == "tool");
 free(*doc);
 ```
 
@@ -41,20 +41,19 @@ free(*doc);
 
 | Name | Summary |
 | --- | --- |
+| `create` | Allocates a detached node. |
 | `error_text` | The error as one line: `message at line 3, column 5`, and the key path when it has one. |
 | `free` | Releases the document's source, nodes and strings with the allocator it was made under, and resets it. |
 | `from_toml` | Decodes `text` into a `T`, which must be a struct, without building a document. |
-| `new_toml_document` | Creates an empty document to build with `toml_new_value`, `toml_insert` and `toml_push`. |
+| `get` | Returns the value of `key` in `table`, or null when the key is absent or `table` is null or not a table. |
+| `insert` | Inserts an absent key and a detached same-document node. |
 | `parse_toml` | Parses a complete TOML 1.1 document. |
+| `push` | Appends a detached same-document node. |
+| `set_text` | Copies a string with the document's allocator. |
 | `to_toml` | Writes a struct as a TOML document: key/value lines first, then `[table]` and `[[array of tables]]` headers for struct fields; null pointers are omitted. |
+| `toml_document` | Creates an empty document to build with `create`, `insert` and `push`. |
 | `toml_error_path` | Returns the key path of the value the error is about, as `$["table"]["key"]`. |
-| `toml_get` | Returns the value of `key` in `table`, or null when the key is absent or `table` is null or not a table. |
-| `toml_get_path` | Follows `keys` from `table` one table at a time, as `toml_get` does for each. |
-| `toml_insert` | Inserts an absent key and a detached same-document node. |
-| `toml_new_value` | Allocates a detached node. |
-| `toml_push` | Appends a detached same-document node. |
 | `toml_set_fraction` | Copies exact fractional-second digits. |
-| `toml_set_text` | Copies a string with the document's allocator. |
 | `toml_statement_path` | Copies a statement's decoded key segments into caller storage, borrowing the strings from doc. |
 
 ---
