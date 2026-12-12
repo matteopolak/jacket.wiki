@@ -10,7 +10,7 @@ Pg :: #import "Extensions/Postgres";
 
 main :: () {
     Io.io_run(() {
-        config, error := Pg.parse_url("postgres://app@localhost/app_dev");
+        config, error := Pg.parse_config("postgres://app@localhost/app_dev");
         db:, error = Pg.connect(config);
         if error.kind != .NONE {
             print("%\n", Pg.error_text(error));
@@ -19,7 +19,7 @@ main :: () {
         defer Pg.close(db);
 
         result:, error = Pg.query_dynamic(db, "SELECT id, name FROM users WHERE id > $1", 10);
-        defer Pg.free_result(*result);
+        defer Pg.free(*result);
         for row: 0..result.row_count - 1 {
             id := Pg.get(*result, row, 0, s64);
             name := Pg.get(*result, row, 1, string);
@@ -74,6 +74,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `Format` | How a value travels on the wire: server text, or its binary form. |
 | `Host_Port` | One server of a multi-host connection string. |
 | `Interval` | `interval`: months, days and microseconds are kept apart, as Postgres keeps them, because a month has no fixed number of days and a day has no fixed number of microseconds across a daylight-saving... |
+| `Isolation` | Transaction isolation level for `transaction`. |
 | `Json_Column` | One line of the hand-written `db/json_columns.jai`: |
 | `Json_Duplicate_Keys` | What decoding does when a JSON object repeats a key. |
 | `Json_Options` | How `json` and `jsonb` columns decode into structs. |
@@ -106,6 +107,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `Target_Session_Attrs` | Which of several servers `connect` accepts, as libpq's `target_session_attrs`. |
 | `Time` | `time` (without time zone): microseconds since midnight. |
 | `Timestamp` | `timestamptz`: an instant, in microseconds since 2000-01-01 00:00:00 UTC (Postgres' own epoch). |
+| `Transaction_Options` | How `transaction` runs its body; `.{}` is a read-write transaction at the server's isolation level that runs the body once. |
 | `Transaction_Status` | Where the session is in a transaction, as the server last reported it. |
 | `Uuid` | `uuid`: the 16 bytes in network order. |
 
@@ -135,12 +137,10 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `check_schema` | Stops the compile when `file` (the generated schema) was made from other migrations than the ones in the project now. |
 | `civil_from_date` | The year, month and day of a date. |
 | `close` | Ends the session (Terminate) and frees the connection. |
-| `close_listener` | Stops listening: the connection goes back to the pool without its subscriptions, and the listener is freed. |
-| `close_pool` | Closes the idle connections and frees the pool once every borrowed one is back. |
 | `close_portal` | Drops a portal by name. |
 | `close_prepared` | Drops a prepared statement by name. |
 | `column_index` | The first column with this name, or -1. |
-| `config_from_conninfo` | The `Config` for the options of a connection string, as `parse_conninfo` makes it. |
+| `config_from_conninfo` | The `Config` for the options of a connection string, as `parse_config` makes it. |
 | `connect` | Opens a connection and authenticates. |
 | `conninfo_get` | The value of `keyword` and whether it was set. |
 | `conninfo_set` | Sets `keyword` to a copy of `value`, replacing what was there. |
@@ -174,16 +174,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `field_type` | The type of a column's field, or a problem: an enum the catalog does not list. |
 | `find_project_root` | The folder that holds the project's files: from the file with the query, the nearest folder up the tree with a `jacket.toml` or the first folder of MIGRATIONS (`db`, by default); if there is none... |
 | `for_expansion` | Makes `Pg.each` loopable. |
-| `free_config` | Frees the strings of a config from `parse_conninfo`, `parse_url` or `copy_config`; does nothing for one the program built. |
-| `free_conninfo` | Frees the strings of the options. |
-| `free_copy_rows` | Frees the rows of a binary COPY and everything they point to. |
-| `free_error` | Frees what the error owns. |
-| `free_loaded` | Frees what `load_many` returned. |
-| `free_notification` | Frees a notification's strings. |
-| `free_pipeline_result` | Frees a result from `pipeline_next_result`. |
-| `free_result` | Frees a result and everything decoded from it. |
-| `free_rows` | Frees the result data of `rows`. |
-| `free_statement_info` | Frees what `describe_statement` returned. |
+| `free` | Frees what the error owns. |
 | `generate_schema` | Reads the catalog of the migrations' schema database (see schema_databases.jai) on the server `config` names, building it first when there is none, and returns the text of `db/schema.jai`; or what... |
 | `get` | The value at `row` and `column` as a `T`. |
 | `has_key` | `?`: the jsonb document has the top-level key: `Pg.has_key(it.settings, "beta")`. |
@@ -194,7 +185,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `in` | `= any(values)`: `Pg.in(it.id, ids)`. |
 | `insert` | Inserts `value` and returns the row the table now holds (with its defaults and generated columns). |
 | `insert_many` | Inserts each value in turn (one statement each), stopping at the first error. |
-| `is_conninfo` | Whether `text` is something a program should hand to `parse_conninfo`: a URI or a list with an `=` in it. psql and libpq use this to tell a connection string from a database name. |
+| `is_conninfo` | Whether `text` is something a program should hand to `parse_config`: a URI or a list with an `=` in it. psql and libpq use this to tell a connection string from a database name. |
 | `is_null` | Whether the value is NULL. |
 | `json` | `value` as a `json`/`jsonb` parameter. |
 | `json_column_type` | The Jai type a json or jsonb column holds, from the `Json_Columns` visible where this is called (a macro, so the generated file sees the user's list), else `Json_Raw`. |
@@ -227,11 +218,10 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `or_else` | The value, or `default` when it is NULL. |
 | `pack_json_options` | A `Json_Columns` entry's three options as the second parameter of `Json(T, OPTIONS)`: two bits each, in the order of the enums. |
 | `parameter` | A ParameterStatus value, or "" if the server did not report it. |
-| `parse_conninfo` | libpq's connection strings: a URI (see `parse_url`) or `host=localhost port=5432 dbname=app`, where a value with spaces is quoted, `'a value'`, and `\` escapes the next character (`\'` and `\\`... |
+| `parse_config` | libpq's connection strings: a URI (`postgres://user:password@host:port/database?sslmode=verify-full&application_name=api`, or `postgresql://`; a Unix socket directory goes in `host`, percent-encoded... |
 | `parse_conninfo_options` | Parses a URI (`postgresql://` or `postgres://`) or a `key=value` list. |
 | `parse_require_auth` | Reads a `require_auth` value (libpq's syntax: see `Config.require_auth`). |
 | `parse_schema_text` | The structs and enums of `db/schema.jai`, which must have the shape `generate` writes: one declaration per line of the form `Name :: struct @note(...) {`, then `name: Type; @note` per field line... |
-| `parse_url` | `postgres://user:password@host:port/database?sslmode=verify-full&application_name=api`. |
 | `parse_uuid` | `Uuid` from "0f8fad5b-d9cb-469f-a165-70867728950e" (dashes optional, any case). |
 | `passfile_password` | The password for a login from the password file, or an empty string. |
 | `ping` | A round trip that runs nothing: an empty Sync. |
