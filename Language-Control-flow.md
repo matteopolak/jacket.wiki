@@ -32,6 +32,8 @@ group_fraction := cast(float) (new_fill_weight / ifx root_weight else 1);
 
 Both branch expressions of an `ifx` have to agree in type, and implicit casts are inserted where required. When the branches are blocks, the final statement of each one supplies that block's result. <sup>[1](https://www.youtube.com/watch?v=7Uf4fnu6qyM&t=7885s "valigo-2024-12-26-metaprogramming-jai-implementing-odins-else-jai, 2:11:25") [2](https://www.youtube.com/watch?v=7Uf4fnu6qyM&t=8017s "valigo-2024-12-26-metaprogramming-jai-implementing-odins-else-jai, 2:13:37") [3](https://www.youtube.com/watch?v=eHbTD8_-2ak&t=5274s "jblow-stream-2023-02-03-chai-lattes-all-day, 1:27:54")</sup>
 
+An `ifx` written as a statement whose block bodies end in statements, such as assignments, runs as an `if` and gives no value. <sup>[1](https://github.com/mimhufford/adventofcode/blob/773bc0b0c30a1882e289b512b67b46598b478464/2019/18.jai#L14 "mimhufford/adventofcode, 2019/18.jai:14")</sup>
+
 The `else` part of an `ifx` may be left out. When the condition is false in that case, the `ifx` returns the default value of its `then` expression's type. <sup>[1](https://www.youtube.com/watch?v=6n5OiGuBm2U&t=13428s "jblow-stream-2021-11-21-changing-laws-universe, 3:43:48") [2](https://www.youtube.com/watch?v=6n5OiGuBm2U&t=13637s "jblow-stream-2021-11-21-changing-laws-universe, 3:47:17") [3](https://www.youtube.com/watch?v=6n5OiGuBm2U&t=13440s "jblow-stream-2021-11-21-changing-laws-universe, 3:44:00")</sup>
 
 ```jai

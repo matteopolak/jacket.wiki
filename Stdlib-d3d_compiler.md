@@ -26,7 +26,7 @@ Bindings to the Direct3D HLSL compiler.
 | `D3DCompile` | Reviewed string overloads deliberately ignore define slices. |
 | `D3DCompileFromFile` | Compiles the HLSL file `file_name` for `target`, starting at `entry_point`. |
 
-The docs site also lists 327 declarations that have no description.
+The docs site also lists 329 declarations that have no description.
 
 ---
 
