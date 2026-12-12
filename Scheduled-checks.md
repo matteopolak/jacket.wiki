@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 21:30 UTC (commit `6d9fc6c98`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 21:37 UTC (commit `feddc280e`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009607419) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 3/4) and 3 more |
-| mutants | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
+| mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | websocket interop | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49012764362) |  |
 | discover upstreams | not run yet | | |
 
