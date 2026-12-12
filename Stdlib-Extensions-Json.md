@@ -20,7 +20,7 @@ ada := User.{ id = 7, display_name = "Ada" };
 text := to_json(ada); // pretty: to_json(ada, pretty = true)
 user, error := from_json(User, text); // error.kind == .NONE on success
 value, value_error := from_json(Json_Value, text); // when the shape is unknown
-free_json(*user); // also for a Json_Value and a Json_Error
+free(*user, Json_Decoded); // also for a Json_Value and a Json_Error
 ```
 
 Credits: the attribute names and the encoding rules are modelled on serde and serde_json
@@ -37,17 +37,18 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | Name | Summary |
 | --- | --- |
 | `Array_Status` | What `json_array_next` found: an item, the end of the array, or an error. |
-| `Build_Frame` | An array or object being built in a tree, and the key of the member whose value comes next. |
+| `Json_Decoded` | Names the decoder that built a value, so `free(*value, Json_Decoded)` can release it. |
 | `Json_Duplicate_Keys` | What a repeated key in an object does; see `Json_Options`. |
 | `Json_Error` | Why decoding failed and where. |
 | `Json_Error_Kind` | Why decoding failed. |
 | `Json_Fill` | Where a document comes from when it is not in memory yet: `fill` puts the next piece of text in `buffer` and returns how many bytes it wrote (0 at the end), and a non-empty string when the source... |
-| `Json_Index_Stats` | How the structural index fared since the program began, for tests and curiosity. |
+| `Json_Index_Stats` | How the structural index fared since the program began. |
 | `Json_Kind` | What a `Json_Value` holds. |
 | `Json_Member` | One `key: value` of an object. |
 | `Json_Options` | Limits and strictness for `from_json`. |
 | `Json_Presence` | A field that distinguishes a key that is missing, a `null` and a value. |
 | `Json_Reader` | Reads one JSON document. |
+| `Json_Scan` | Which scanning paths decoding takes. |
 | `Json_Source` | A document that arrives in pieces; see `Json_Fill`. |
 | `Json_Value` | One JSON value. |
 | `Json_Writer` | Where an encoder writes: the builder, whether to indent, and the nesting depth. |
@@ -58,7 +59,6 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 
 | Name | Summary |
 | --- | --- |
-| `BUILD_INLINE_FRAMES` | How many frames a tree writer keeps inline. |
 | `POWER_OF_FIVE_128` | The 128-bit significands of the powers of five from 5^-342 up, two words each. |
 | `POWER_OF_TEN_126` | The 128-bit significands of the powers of ten from 10^-324 up, two words each. |
 
@@ -68,10 +68,11 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | --- | --- |
 | `append_json_string` | Appends `text` as a JSON string with its quotes. |
 | `error_text` | The error as one line: `message at line 3, column 5 (tags[2])`. |
-| `free_json` | Releases the `message` and `path` of an error and clears it. |
+| `free` | Releases what `from_json` allocated for a value of any type of yours: its strings, arrays, pointers (and what they point to), tables and nested values, all with `free`. |
 | `from_json` | Decodes a `T` from a source in pieces. |
 | `from_param` | Decodes a `T` from one piece of text: an integer, float, bool, string or enum. |
 | `from_query` | Decodes a `T` from `pairs`. |
+| `index_stats` | How many documents were indexed and how many were not. |
 | `json_array` | An empty JSON array; fill it with `json_push`. |
 | `json_array_next` | Moves to the next element of the array: `.ITEM` with the reader at its value, or `.END`. |
 | `json_as_bool` | The boolean and true, or false and false when the value is not a boolean. |
@@ -119,7 +120,7 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `json_read_string` | A string value, copied into new memory from context.allocator (with `borrow`, a slice of the input when it has no escapes). |
 | `json_read_unsigned` | Like `json_read_signed`, for an unsigned integer up to `high`. |
 | `json_read_value` | Reads any value into a Json_Value. |
-| `json_reader_error` | The reader's error with its line, column and path filled in; the caller owns it and frees it with free_json. |
+| `json_reader_error` | The reader's error with its line, column and path filled in; the caller owns it and frees it with free. |
 | `json_reader_free` | Releases a reader's scratch space. |
 | `json_reader_init` | Starts a reader over `text` for a decoder written by hand instead of generated from a type. |
 | `json_remove` | Removes the members of an object named `key` and frees them, keeping the order of the rest. |

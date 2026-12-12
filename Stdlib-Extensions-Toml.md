@@ -3,13 +3,13 @@
 > **API reference:** [Extensions/Toml on the docs site](https://jacket.matteopolak.com/api/Extensions/Toml) has every declaration with its signature, examples and source link.
 
 General TOML 1.1 values, parsing and semantic writing. The core only consumes memory.
-Documents own their source, nodes and decoded strings; free_toml releases them together.
+Documents own their source, nodes and decoded strings; `free(*doc)` releases them together.
 
 ```jai
 doc, error := parse_toml("name = 'tool'\n");
 assert(error.kind == .NONE);
 assert(toml_get(doc.root, "name").text == "tool");
-free_toml(*doc);
+free(*doc);
 ```
 
 ## Import
@@ -23,7 +23,8 @@ free_toml(*doc);
 | Name | Summary |
 | --- | --- |
 | `Toml_Datetime` | A date or time field of a typed struct: which of the four spellings it is, and its fields. |
-| `Toml_Document` | Owns the source, nodes and decoded strings; release with free_toml. |
+| `Toml_Decoded` | Names the decoder that built a value, so `free(*value, Toml_Decoded)` can release it. |
+| `Toml_Document` | Owns the source, nodes and decoded strings; release with free. |
 | `Toml_Error` | Messages are static; errors remain valid after input/document release. |
 | `Toml_Error_Kind` | Failure category; NONE means parsing or writing succeeded. |
 | `Toml_Kind` | The value stored in a TOML node; temporal spellings retain their distinct kinds. |
@@ -40,14 +41,12 @@ free_toml(*doc);
 
 | Name | Summary |
 | --- | --- |
-| `free_toml` | Releases the document's source, nodes and strings with the allocator it was made under, and resets it. |
-| `free_toml_value` | Releases what a decode allocated, for a decoded struct: strings, arrays, pointers (and what they point to) and nested structs. |
+| `error_text` | The error as one line: `message at line 3, column 5`, and the key path when it has one. |
+| `free` | Releases the document's source, nodes and strings with the allocator it was made under, and resets it. |
 | `from_toml` | Decodes `text` into a `T`, which must be a struct, without building a document. |
 | `new_toml_document` | Creates an empty document to build with `toml_new_value`, `toml_insert` and `toml_push`. |
 | `parse_toml` | Parses a complete TOML 1.1 document. |
 | `to_toml` | Writes a struct as a TOML document: key/value lines first, then `[table]` and `[[array of tables]]` headers for struct fields; null pointers are omitted. |
-| `toml_decode` | Decodes `text` into `out`, which must hold a default `T`; see `from_toml`. |
-| `toml_encode` | Encodes the value `value` points to as TOML, like `to_toml` without copying it first. |
 | `toml_error_path` | Returns the key path of the value the error is about, as `$["table"]["key"]`. |
 | `toml_get` | Returns the value of `key` in `table`, or null when the key is absent or `table` is null or not a table. |
 | `toml_get_path` | Follows `keys` from `table` one table at a time, as `toml_get` does for each. |
@@ -57,7 +56,6 @@ free_toml(*doc);
 | `toml_set_fraction` | Copies exact fractional-second digits. |
 | `toml_set_text` | Copies a string with the document's allocator. |
 | `toml_statement_path` | Copies a statement's decoded key segments into caller storage, borrowing the strings from doc. |
-| `write_toml` | Writes a deterministic semantic TOML document. |
 
 ---
 

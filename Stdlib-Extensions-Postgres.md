@@ -199,7 +199,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `json` | `value` as a `json`/`jsonb` parameter. |
 | `json_column_type` | The Jai type a json or jsonb column holds, from the `Json_Columns` visible where this is called (a macro, so the generated file sees the user's list), else `Json_Raw`. |
 | `json_path` | `@?`: the jsonpath matches: `Pg.json_path(it.settings, "$.tags[*] ? |
-| `json_value` | The document as a `Json_Value` tree, which the caller releases with `free_json` (from Extensions/Json); any JSON can be read this way, whatever `T` a column would map it to. |
+| `json_value` | The document as a `Json_Value` tree, which the caller releases with `free` (from Extensions/Json); any JSON can be read this way, whatever `T` a column would map it to. |
 | `like` | `like`: `Pg.like(it.email, "%@example.com")`. |
 | `line_column_of_position` | The line and column of a 1-based character position in `text`, or 0 and 0 for no position. |
 | `listen` | LISTEN on a channel. |
