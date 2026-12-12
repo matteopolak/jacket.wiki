@@ -68,12 +68,11 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `Connection` | An open session. |
 | `Conninfo` | The options a connection string set. |
 | `Copy_Info` | The shape of a COPY the server has started. |
-| `Date` | `date`: days since 2000-01-01. |
 | `Describe_Request` | One request to the describe service, decoded from its JSON. |
 | `Error_Kind` | What sort of failure a `Pg_Error` is. |
+| `Flush_Mode` | What `flush` asks of the server. |
 | `Format` | How a value travels on the wire: server text, or its binary form. |
 | `Host_Port` | One server of a multi-host connection string. |
-| `Interval` | `interval`: months, days and microseconds are kept apart, as Postgres keeps them, because a month has no fixed number of days and a day has no fixed number of microseconds across a daylight-saving... |
 | `Isolation` | Transaction isolation level for `transaction`. |
 | `Json_Column` | One line of the hand-written `db/json_columns.jai`: |
 | `Json_Duplicate_Keys` | What decoding does when a JSON object repeats a key. |
@@ -88,9 +87,10 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `Notification` | A message from `NOTIFY` on a channel the connection LISTENs to. |
 | `Numeric` | `numeric`: an exact decimal, as its text: "-12.3400", "0", "NaN", "Infinity", "-Infinity". |
 | `Oid` | The type OIDs this client knows by number. |
+| `Order` | The direction of `order_by` in `select` and `each`. |
 | `Parameter` | A name and value, as the server reports run-time settings. |
 | `Pg_Error` | What a call returns. |
-| `Pipeline` | The pipeline of a connection (`pipeline_enter`). |
+| `Pipeline` | The pipeline of a connection (`begin_pipeline`). |
 | `Pipeline_Kind` | What a pipeline reported next. |
 | `Pipeline_Result` | What one queued statement or sync point turned into. |
 | `Pipeline_Step` | The kind of request queued in a pipeline. |
@@ -101,23 +101,27 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `Rewrite` | A typed query's SQL with `%` holes rewritten to `$n`, and where each edit is. |
 | `Schema_Databases` | What the describe service remembers about schema databases between requests. |
 | `Script_Hooks` | What `run_script` does with each statement's outcome. |
+| `Sql_Date` | `date`: days since 2000-01-01. |
+| `Sql_Interval` | `interval`: months, days and microseconds are kept apart, as Postgres keeps them, because a month has no fixed number of days and a day has no fixed number of microseconds across a daylight-saving... |
+| `Sql_Time` | `time` (without time zone): microseconds since midnight. |
+| `Sql_Uuid` | `uuid`: the 16 bytes in network order. |
 | `Sqlstate` | The five-character SQLSTATE, packed into a number so that it compares and switches like an enum: `if error.code == .UNIQUE_VIOLATION`. |
 | `Startup_Parameter` | One run-time setting sent in the startup message (`work_mem`, `search_path`, ...). |
 | `Statement_Info` | What the server makes of a statement without running it: the types it infers for `$1`, `$2`, ... and the columns it would return (none for a statement that returns no rows). |
+| `Sync_Mode` | Whether `sync` also sends what is queued. |
 | `Target_Session_Attrs` | Which of several servers `connect` accepts, as libpq's `target_session_attrs`. |
-| `Time` | `time` (without time zone): microseconds since midnight. |
+| `Text_Params` | Parameters that are already text: `values` in text format, `$1` first, and the OIDs to declare for them in `types` (0, or fewer than `values`, leaves the rest to the server). |
 | `Timestamp` | `timestamptz`: an instant, in microseconds since 2000-01-01 00:00:00 UTC (Postgres' own epoch). |
 | `Transaction_Options` | How `transaction` runs its body; `.{}` is a read-write transaction at the server's isolation level that runs the body once. |
 | `Transaction_Status` | Where the session is in a transaction, as the server last reported it. |
-| `Uuid` | `uuid`: the 16 bytes in network order. |
 
 ## Constants
 
 | Name | Summary |
 | --- | --- |
 | `CONNINFO_KEYWORDS` | Every keyword libpq accepts, in the order it lists them. |
-| `DATE_INFINITY` | `infinity` of a `Date`. |
-| `DATE_MINUS_INFINITY` | `-infinity` of a `Date`. |
+| `DATE_INFINITY` | `infinity` of a `Sql_Date`. |
+| `DATE_MINUS_INFINITY` | `-infinity` of a `Sql_Date`. |
 | `ENTRY_FORMAT` | The version of what an entry holds and how its statement is rewritten. |
 | `MICROSECONDS_PER_DAY` | The number of microseconds in a day. |
 | `MIGRATIONS_TABLE` | The name of the table that records which migrations ran. |
@@ -131,14 +135,16 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | --- | --- |
 | `acquire` | A connection for this fiber alone, until `release`. |
 | `assign_names` | The Jai names of the catalog's types. |
+| `begin_pipeline` | Starts pipeline mode on a connection. |
 | `byte_of_character` | The byte offset in `text` of a 1-based character position (what an ErrorResponse's `P` field counts, in characters, not bytes). |
 | `cancel_query` | Asks the server to cancel the statement `c` is running, as libpq's PQcancel does. |
 | `check_json_columns` | Stops the compile when a `Json_Columns` entry names something that is not a json or jsonb column. |
 | `check_schema` | Stops the compile when `file` (the generated schema) was made from other migrations than the ones in the project now. |
+| `chunk_rows` | Makes the next statement to be read deliver its rows `count` at a time (`.ROWS`; the last piece may have fewer), then end with a `.RESULT` that has no rows but the command tag, so a large result... |
 | `civil_from_date` | The year, month and day of a date. |
 | `close` | Ends the session (Terminate) and frees the connection. |
-| `close_portal` | Drops a portal by name. |
-| `close_prepared` | Drops a prepared statement by name. |
+| `close_portal` | Queues a close of a portal. |
+| `close_prepared` | Closing a statement or portal that does not exist is not an error. |
 | `column_index` | The first column with this name, or -1. |
 | `config_from_conninfo` | The `Config` for the options of a connection string, as `parse_config` makes it. |
 | `connect` | Opens a connection and authenticates. |
@@ -151,17 +157,18 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `create_pool` | The config is copied. |
 | `database_url` | The compile-time database's URL: JACKET_DATABASE_URL, else DATABASE_URL, from the environment; when it has neither, the same two names in the project's `.env` file. |
 | `date_from_civil` | The date of a proleptic Gregorian calendar day. |
-| `days` | Spans of time as an `Interval`, for arithmetic on timestamps: `Pg.now() - Pg.days(7)`. |
+| `days` | Spans of time as an `Sql_Interval`, for arithmetic on timestamps: `Pg.now() - Pg.days(7)`. |
 | `decode_json` | Decodes a document into a `T`. |
 | `delete` | Deletes the rows that pass `where` and returns how many there were. |
 | `describe_answer` | Describes `request.sql` on `db` and returns the answer as JSON text: {"kind":"ok","entry":{...}} the cache entry (see entry_to_json) {"kind":"sql_error","error":{...}} the server refused the... |
 | `describe_failure` | "migration 0007_add_teams.sql failed at line 3: relation ... does not exist". |
-| `describe_portal` | Describes a portal (a cursor, say) by name: the columns it returns. |
-| `describe_prepared` | Describes a prepared statement by name, without a pipeline (Describe, Sync). |
+| `describe_portal` | Queues a describe of a portal. |
+| `describe_prepared` | The result of these four is `.RESULT`; a describe also fills `result.columns`, and a statement describe `parameter_types`. |
 | `describe_statement` | Parses `sql` as the unnamed prepared statement and describes it (Parse, Describe, Sync). |
 | `diff_schema` | Reads the catalog of the migrations' schema database (see schema_databases.jai), compares it with the structs in `schema_file`, and returns the proposed SQL; or what went wrong. |
 | `dotenv_value` | The value `key` gets in the text of a `.env` file, and whether it is assigned at all. |
 | `each` | A select whose columns come from the loop that reads it: only the fields of `T` the body reads, plus the primary key, are fetched; the other fields of `it` stay zero. |
+| `end_pipeline` | Ends pipeline mode. |
 | `entry_from_json` | Reads an entry back from its JSON. |
 | `entry_to_json` | The JSON document of a cache entry. |
 | `enum_label` | The label an enum member name stands for: the inverse of `enum_member_name`. |
@@ -169,12 +176,14 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `error_fields` | The fields of the error, never null: `Pg.error_fields(error).constraint`. |
 | `error_text` | One line describing the error, in temporary storage. |
 | `execute` | Runs a statement and returns the number of rows it affected. |
+| `execute_prepared` | Runs a prepared statement with `args` (see `query_dynamic`), results in text format. |
 | `execute_script` | Runs SQL that may hold several statements, without parameters (the simple query protocol), and discards any rows. |
 | `fetch_all` | Every row decoded and copied, with the strings, arrays and documents it points to, into one block from `allocator`. |
 | `field_type` | The type of a column's field, or a problem: an enum the catalog does not list. |
 | `find_project_root` | The folder that holds the project's files: from the file with the query, the nearest folder up the tree with a `jacket.toml` or the first folder of MIGRATIONS (`db`, by default); if there is none... |
+| `flush` | Sends everything queued. |
 | `for_expansion` | Makes `Pg.each` loopable. |
-| `free` | Frees what the error owns. |
+| `free` | Frees the strings of a config from `parse_config` or `copy_config`; does nothing for one the program built. |
 | `generate_schema` | Reads the catalog of the migrations' schema database (see schema_databases.jai) on the server `config` names, building it first when there is none, and returns the text of `db/schema.jai`; or what... |
 | `get` | The value at `row` and `column` as a `T`. |
 | `has_key` | `?`: the jsonb document has the top-level key: `Pg.has_key(it.settings, "beta")`. |
@@ -209,6 +218,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `min_server_version` | MIN_SERVER_VERSION: the oldest server major version the project supports; 0 accepts any. |
 | `minutes` | An interval of exact minutes. |
 | `next_notification` | The oldest queued notification, without waiting. |
+| `next_result` | Reads the result of the oldest queued statement or sync point, sending what is still unsent first. |
 | `notify` | NOTIFY a channel, with a payload of up to 7999 bytes. |
 | `now` | The current time from the system clock. |
 | `numeric_to_float64` | The numeric as a float, and false if its text does not read as a number. |
@@ -216,36 +226,16 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `operator+` | Months, days and microseconds added field by field. |
 | `operator-` | Every field negated. |
 | `or_else` | The value, or `default` when it is NULL. |
-| `pack_json_options` | A `Json_Columns` entry's three options as the second parameter of `Json(T, OPTIONS)`: two bits each, in the order of the enums. |
+| `pack_json_options` | A `Json_Columns` entry's three options as the second parameter of `Sql_Json(T, OPTIONS)`: two bits each, in the order of the enums. |
 | `parameter` | A ParameterStatus value, or "" if the server did not report it. |
 | `parse_config` | libpq's connection strings: a URI (`postgres://user:password@host:port/database?sslmode=verify-full&application_name=api`, or `postgresql://`; a Unix socket directory goes in `host`, percent-encoded... |
 | `parse_conninfo_options` | Parses a URI (`postgresql://` or `postgres://`) or a `key=value` list. |
 | `parse_require_auth` | Reads a `require_auth` value (libpq's syntax: see `Config.require_auth`). |
 | `parse_schema_text` | The structs and enums of `db/schema.jai`, which must have the shape `generate` writes: one declaration per line of the form `Name :: struct @note(...) {`, then `name: Type; @note` per field line... |
-| `parse_uuid` | `Uuid` from "0f8fad5b-d9cb-469f-a165-70867728950e" (dashes optional, any case). |
+| `parse_uuid` | `Sql_Uuid` from "0f8fad5b-d9cb-469f-a165-70867728950e" (dashes optional, any case). |
 | `passfile_password` | The password for a login from the password file, or an empty string. |
 | `ping` | A round trip that runs nothing: an empty Sync. |
-| `pipeline_abandon` | Gives up on everything queued: asks the server to cancel what runs, reads and drops all answers up to the last sync point (queuing one if needed), and leaves pipeline mode. |
-| `pipeline_chunked_rows` | Makes the next statement to be read deliver its rows `count` at a time (`.ROWS`; the last piece may have fewer), then end with a `.RESULT` that has no rows but the command tag, so a large result... |
-| `pipeline_close_portal` | Queues a close of a portal. |
-| `pipeline_close_statement` | Closing a statement or portal that does not exist is not an error. |
-| `pipeline_describe_portal` | Queues a describe of a portal. |
-| `pipeline_describe_statement` | The result of these four is `.RESULT`; a describe also fills `result.columns`, and a statement describe `parameter_types`. |
-| `pipeline_enter` | Starts pipeline mode on a connection. |
-| `pipeline_execute_prepared` | Runs a prepared statement with `args` (see `pipeline_query`), results in text format. |
-| `pipeline_execute_prepared_text` | Runs a prepared statement with parameters that are already text. |
-| `pipeline_exit` | Ends pipeline mode. |
-| `pipeline_flush` | Sends everything queued. |
-| `pipeline_flush_request` | Asks the server to send the answers so far without ending the batch, and sends everything queued. |
-| `pipeline_next_result` | Reads the result of the oldest queued statement or sync point, sending what is still unsent first. |
-| `pipeline_pending` | Statements waiting for their results, sync points included. |
-| `pipeline_prepare` | Prepares a named statement. |
-| `pipeline_query` | Queues a statement with parameters `$1`, `$2`, ... from `args` (see `query_dynamic` for the types), results in text format. |
-| `pipeline_query_binary` | `pipeline_query` with results in binary format. |
-| `pipeline_query_text` | Queues a statement whose parameters are already text. |
-| `pipeline_queue_sync` | Queues a sync point without sending. |
-| `pipeline_single_row` | `pipeline_chunked_rows` with one row per result. |
-| `pipeline_sync` | Queues a sync point and sends everything queued. |
+| `prepare` | Prepares a named statement. |
 | `propose_migration` | Compares the structs with the catalog and writes the SQL that would bring the migrated schema to what the structs say. |
 | `query` | Runs the statement and returns its rows. |
 | `query_as` | `query` into your own struct. |
@@ -276,7 +266,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `scram_pbkdf2_runs` | How many times a SCRAM exchange ran PBKDF2 in this process: cache hits do not count. |
 | `scram_secret` | The SCRAM-SHA-256 secret the server stores for a password, to put in `ALTER ROLE ... |
 | `seconds` | An interval of exact seconds. |
-| `select` | The rows of `T`'s table that pass `where`, in `order_by` order (`desc` for descending), at most `limit` of them (-1: all) after skipping `offset`. |
+| `select` | The rows of `T`'s table that pass `where`, in `order_by` order (`direction = .DESCENDING` to reverse it), at most `limit` of them (-1: all) after skipping `offset`. |
 | `set_trace` | Starts tracing: `proc` gets a line per message from now on (null stops). |
 | `some` | A non-null `Nullable` holding `value`. |
 | `source_offset_of` | The offset in the source of a byte of the rewritten statement. |
@@ -291,6 +281,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `statement_id_of_hex` | `id_hex` read back. |
 | `statement_name` | The server name of the statement a query with this text and these parameter types is prepared as (`j` and 16 hex digits), for looking it up in `pg_prepared_statements`. |
 | `stream` | `query` for results too big to hold: the rows arrive `batch` at a time and `for` decodes them one by one, so at most one batch is in memory. |
+| `sync` | Queues a sync point: the batch since the last one ends, and the server runs it as one implicit transaction. |
 | `take` | The answer to a statement queued with `queue` or `queue_execute`: its rows, or the count of rows it changed. |
 | `timestamp_from_civil` | The instant at that wall-clock reading, taken as UTC. |
 | `transaction` | Runs `body` in a transaction on a connection from the pool. |
@@ -298,6 +289,7 @@ Pg :: #import "Extensions/Postgres"(MIGRATIONS = "sql/migrations", SCHEMA = "sql
 | `unlisten` | Stops listening to one channel. |
 | `unlisten_all` | Stops listening to every channel. |
 | `unpack_json_options` | The options `pack_json_options` packed. |
+| `unread` | Statements waiting for their results, sync points included. |
 | `update` | Sets fields of the rows that pass `where`: `set = #code it.score = score + 1` (or a block of such assignments). |
 | `upper` | `upper(value)`. |
 | `uuid_text` | "0f8fad5b-d9cb-469f-a165-70867728950e", in temporary storage. |
