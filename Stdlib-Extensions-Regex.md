@@ -16,9 +16,9 @@ date, ok := Regex.parse(Date, "2026-10-11"); // date.year is a u16, date.month a
 
 // Compiled at run time, for a pattern only known then.
 user_pattern := "[a-z]+";
-re, compiled, error := Regex.compile(user_pattern);
-assert(compiled);
-defer Regex.free_regex(*re);
+re, error := Regex.compile(user_pattern);
+assert(error.kind == .NONE);
+defer Regex.free(*re);
 words := Regex.find_all(*re, "one two");
 defer array_free(words);
 assert(words.count == 2 && words[1].text == "two");
@@ -42,11 +42,12 @@ license is `LICENSE-unicode.txt` in this folder.
 
 | Name | Summary |
 | --- | --- |
-| `Captures` | Where each group matched, from `captures` or `captures_all`. |
-| `Error` | Why a pattern did not compile, from `compile`. |
-| `Match` | One match: its byte range and a view of the matched text, from `find` or `find_all`. |
-| `Options` | Pattern flags, also settable inside the pattern: (?i) (?m) (?s) (?U) (?x) (?R) (?-u). |
 | `Regex` | A compiled pattern from `compile`. |
+| `Regex_Captures` | Where each group matched, from `captures` or `captures_all`. |
+| `Regex_Error` | Why a pattern did not compile, from `compile`. |
+| `Regex_Error_Kind` | What was wrong with a pattern. |
+| `Regex_Match` | One match: its byte range and a view of the matched text, from `find` or `find_all`. |
+| `Regex_Options` | Pattern flags, also settable inside the pattern: (?i) (?m) (?s) (?U) (?x) (?R) (?-u). |
 
 ## Procedures
 
@@ -55,20 +56,20 @@ license is `LICENSE-unicode.txt` in this folder.
 | `captures` | The leftmost match at or after `start`, with where each group matched. |
 | `captures_all` | `captures` for every match, as `find_all` finds them. |
 | `captures_into` | Like `captures`, into your own struct (see `parse_into`). |
-| `clone` | A regex for another thread: it shares the compiled pattern (parse, programs and one-pass table) with `re` and has a search cache of its own, so it costs far less than a second... |
 | `compile` | Compiles `pattern`. |
+| `copy` | A copy for another thread: it shares the compiled pattern (parse, programs and one-pass table) with `re` and has a search cache of its own, so it costs far less than a second... |
+| `error_text` | One line describing `error`. |
 | `escape` | `text` with every regex metacharacter escaped, so it matches literally. |
 | `find` | The leftmost match at or after byte `start`. |
 | `find_all` | Every match, left to right, not overlapping. |
-| `free_regex` | Releases everything `compile` allocated for the regex: the parsed pattern, both programs and the search tables. |
+| `free` | Releases everything `compile` allocated for the regex: the parsed pattern, both programs and the search tables. |
 | `group` | Group `index`'s text, and whether it took part in the match. |
 | `is_match` | Whether the pattern matches anywhere in `text`, starting at or after byte `start`. |
 | `is_one_pass` | Whether captures for this pattern are found in a single scan, which makes `captures` faster. |
 | `parse` | The whole of `text` against the pattern, with its named groups parsed. |
 | `parse_into` | Like parse, into your own struct: each field takes the named group of the same name, and is a string, integer, float, bool (`true` / `false`) or enum (a member's name, any case). |
-| `replace` | Returns a copy of `text` with the first match replaced, allocated with the context allocator for the caller to free. |
+| `replace` | Returns a copy of `text` with the first `limit` matches replaced (one by default), allocated with the context allocator for the caller to free. |
 | `replace_all` | Returns a copy of `text` with every match replaced; `replacement` and the result work as in `replace`. |
-| `replace_n` | Returns a copy of `text` with the first `limit` matches replaced (all of them when limit < 0), as `replace` does. |
 | `span` | Group `index`'s byte range, or -1, -1. |
 | `split` | The pieces of `text` between matches, as views into `text`, in a new array the caller frees. |
 

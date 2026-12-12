@@ -16,7 +16,7 @@ results: *Io.Channel(int); // a fiber's procedure cannot capture locals: share t
 main :: () {
     Io.io_run(() { // the scheduler runs on this thread
         results = Io.make_channel(int, 4);
-        defer Io.free_channel(results);
+        defer Io.free(results);
 
         for 1..4 Io.spawn((n: int) {
             Io.sleep(10 * n);
@@ -68,22 +68,17 @@ WebAssembly cannot switch stacks, so importing this module for wasm is a compile
 | `Capabilities` | What the engine found it could use, from `capabilities`. |
 | `Close_Proc` | Closes the source. |
 | `Condition` | Fibers waiting until another fiber says that something changed. |
-| `Fiber` | One fiber. |
-| `Fiber_Handle` | A name for one fiber, returned by `spawn`. |
 | `Fiber_Mutex` | A lock for fibers. |
-| `Fiber_State` | Where a fiber is in its life: waiting in the pool, ready, running, blocked on a timer, channel or mutex, or finished. |
 | `File_Mode` | How `open_file` opens a file. |
 | `Io_Error` | Why a blocking call returned early or failed. |
 | `Io_File` | An open file from `open_file`; close it with `close`. |
 | `Io_Statistics` | What the running scheduler has done so far, for tests and diagnostics (nothing here is needed to use the module). |
 | `Line_Reader` | Reads lines from `source`. |
 | `Local_Drop` | What `set_scheduler_local` is given to release a value when its scheduler ends. |
-| `Local_Entry` | One stored value of `set_scheduler_local`; the scheduler keeps a list of them. |
 | `Pipe_Half` | One direction of a pipe: the bytes written and not yet read. |
 | `Pipe_Stream` | One end of a pipe made by `make_pipe`: what one end writes, the other reads. |
 | `Read_Proc` | Reads what is there, up to `buffer.count` bytes, waiting for at least one: 0 means the end. |
 | `Reader` | A source of bytes: a pointer to its data and the procedures to use on it. |
-| `Spawn_Entry` | The procedure a spawned fiber starts with. |
 | `Tcp_Listener` | A listening socket from `tcp_listen`. |
 | `Tcp_Stream` | A connected socket, from `accept` or `connect`. |
 | `Wait_Group` | Waits for a number of tasks, as many as were `add`ed and have not yet been `done`. |
@@ -119,9 +114,9 @@ WebAssembly cannot switch stacks, so importing this module for wasm is a compile
 | `connect_unix` | Connects to the Unix-domain socket at `path`. |
 | `current` | The handle of the running fiber. |
 | `done` | Marks one task of the `Wait_Group` finished, waking its waiters when it was the last. |
+| `error_text` | One line describing `error`. |
 | `file_size` | The size of the file in bytes. |
-| `free_channel` | Frees a channel from `make_channel`. |
-| `free_line_reader` | Frees the reader's buffer. |
+| `free` | Frees a channel from `make_channel`. |
 | `in_scheduler` | Whether the calling code runs on a fiber of a scheduler, that is inside `io_run`. |
 | `interrupted` | True once SIGINT or SIGTERM arrived after `catch_interrupts`, or `request_interrupt` ran. |
 | `io_run` | Runs `proc` as the first fiber of a new scheduler on this thread and returns when it has returned. |

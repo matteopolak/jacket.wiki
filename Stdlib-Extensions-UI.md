@@ -50,48 +50,42 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 
 | Name | Summary |
 | --- | --- |
-| `Align` | How a container places children across its axis. |
 | `App_Options` | Options for `run_app`. |
 | `App_Window` | What `run_app` can tell the app about the window. |
-| `Atlas` | The glyph atlas: a one-channel texture filled row by row, uploaded by the renderer when `version` changes. |
-| `Axis` | Which way a container lays out its children. |
-| `Batch` | A run of instances drawn with one scissor rectangle. |
 | `Button_Options` | Options for `button`. |
 | `Button_Variant` | Looks of a button. |
 | `Color` | A colour with straight (not premultiplied) alpha, each channel 0 to 1. |
-| `Container` | An open container, returned by `row`, `column` and the other containers so `for` can close it. |
 | `Cursor_Kind` | The mouse cursor shapes widgets ask for. |
 | `Draw_Cmd` | One display list entry. |
 | `Draw_Kind` | What a display list entry draws. |
 | `Draw_List` | The display list of a frame plus the clip stack used while building it. |
+| `Edit_Unit` | What a movement or deletion covers. |
 | `Editor_Options` | Options for `text_editor` and `text_field`. |
 | `Find_Query` | How `find` picks a node: every field that is set must match. |
-| `Font` | A loaded font file. |
 | `Font_Metrics` | Vertical metrics in points. |
 | `Font_Slot` | Which font a piece of text uses. |
-| `Glyph` | Where a glyph is in the atlas and how to place it. |
 | `Headless_Options` | Options for `headless`. |
 | `Highlight_Proc` | A procedure that colours one line of text by appending spans (unlisted text uses the default colour). |
 | `Highlight_Span` | A coloured range of one line, produced by an editor's highlight procedure. |
 | `Input_Event` | A queued input event. |
 | `Input_Kind` | What an input event is. |
 | `Input_State` | The pointer, modifiers and the keyboard events a frame sees. |
-| `Instance_Data` | One entry of the instance buffer, as the shader reads it. |
-| `Justify` | How a container places children along its axis when none of them grow. |
 | `Key_Result` | What `handle_key` did. |
+| `Layout_Align` | How a container places children across its axis. |
+| `Layout_Axis` | Which way a container lays out its children. |
+| `Layout_Justify` | How a container places children along its axis when none of them grow. |
 | `Modifiers` | Which modifier keys are held. |
 | `Mouse_Button` | Mouse buttons. |
 | `Node` | One widget in the tree. |
 | `Node_Events` | What happened to a node this frame, from the input events routed to it. |
 | `Node_Kind` | How a node lays out and paints. |
+| `Node_Role` | What a widget is, kept on its node for tests, for tools and for a later accessibility export. |
+| `Node_Style` | Layout and paint options for a container or widget. |
 | `Paint_Proc` | A procedure that paints a node's rectangle. |
-| `Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
 | `Rendered_Image` | Pixels read back from an offscreen render: rows top to bottom, 4 bytes per pixel (R, G, B, A). |
 | `Renderer` | A renderer bound to one window or to an offscreen target. |
-| `Role` | What a widget is, kept on its node for tests, for tools and for a later accessibility export. |
-| `Split` | An open split: the two panes are visited with `for pane: split(...)`. |
 | `Split_Options` | Options for `split`. |
-| `Style` | Layout and paint options for a container or widget. |
+| `Split_Pane` | An open split: the two panes are visited with `for pane: split(...)`. |
 | `Tab_Options` | Options for `tab`. |
 | `Tab_Result` | What a click on a tab did. |
 | `Text_Edit` | A piece of text being edited. |
@@ -102,14 +96,14 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `Theme` | The look of the library's widgets. |
 | `Theme_Mode` | Light or dark defaults for `default_theme`. |
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
+| `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
 | `UI_State` | All the state of one UI: its tree, fonts, input and the frame being drawn. |
-| `Unit` | What a movement or deletion covers. |
+| `Widget_Container` | An open container, returned by `row`, `column` and the other containers so `for` can close it. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
-| `add_synthetic_font` | Add a fixed-metrics font (no glyphs are drawn) to the next slot. |
 | `begin_container` | Open a container as the current parent; `end_container` closes it. |
 | `begin_frame` | Start a frame: reset the per-frame arena, clear the display list and open the root container. |
 | `button` | A push button. |
@@ -117,6 +111,7 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `checkbox` | A checkbox with a caption. |
 | `click` | Move the pointer to the centre of `node` and click it. |
 | `click_at` | Click at a point in the window. |
+| `close` | Release the renderer and its GPU objects. |
 | `column` | A container that lays its children out top to bottom. |
 | `contains` | Whether the point lies inside `rect`. |
 | `contents` | The whole text, as a copy in temporary storage. |
@@ -128,7 +123,6 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `default_theme` | The built-in theme for `mode`. |
 | `delete_by` | Delete one `unit` before (`direction` -1) or after (1) the caret, or the selection if there is one. |
 | `delete_selection` | Delete the selection. |
-| `destroy_renderer` | Release the renderer and its GPU objects. |
 | `divider` | Draws and drags the divider between split panes. |
 | `draw_image` | Draw borrowed, straight-alpha RGBA8 pixels stretched into `rect`. |
 | `draw_rect` | Fill `rect` with `color`; `radius` rounds the corners and `border` draws an outline inside. |
@@ -146,11 +140,7 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `frame` | Run one frame with the app's `build` procedure. |
 | `frame_allocator` | The allocator of the per-frame arena: memory that lives until the next frame begins. |
 | `frame_string` | A copy of `text` that lives until the next frame, for strings a node keeps. |
-| `free_draw_list` | Release the display list. |
-| `free_text_edit` | Release the text and its history. |
-| `free_text_system` | Release every font and the glyph cache. |
-| `free_ui` | Release everything a UI owns. |
-| `get_glyph` | The glyph for `code` in a font slot at `size` points, rasterized into the atlas on first use. |
+| `free` | Release every font and the glyph cache. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
 | `handle_key` | Apply one KEY or TEXT input event to `edit`. |
 | `has_selection` | Whether any text is selected. |
@@ -169,7 +159,6 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `list_item` | A row in a list or tree: highlighted when `selected`, indented by `indent` points. |
 | `load_font` | Open the font file at `path` into the next slot. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
-| `load_fonts_from` | `load_system_fonts` for these candidate files: the first sans file that loads, the first monospace file that loads, then every fallback that loads. |
 | `load_system_fonts` | Load the platform's usual fonts: a sans font into slot 0, a monospace font into slot 1, then a few fallbacks for symbols and CJK. |
 | `move_by` | Move the caret one `unit` left or right. |
 | `move_caret` | Put the caret at `offset` (clamped), selecting from the old anchor when `extend` is set. |
@@ -185,10 +174,8 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `push_clip` | Restrict drawing to `rect` (intersected with the clip already in force) until `pop_clip`. |
 | `push_ui` | Make `ui` the current UI for the code that follows (a second window, or tests). |
 | `redo_edit` | Redo the last undone step. |
-| `release_fonts_from` | Frees the fonts in slots `first` and up, leaving the earlier ones. |
 | `render_to_image` | Draw the UI's display list offscreen and read the pixels back. |
 | `request_frame` | Ask for another frame (animation, a blinking caret). |
-| `reset_atlas_if_full` | Forget the cached glyphs and clear the atlas, when it ran out of room. |
 | `reset_draw_list` | Empty the display list for a new frame. |
 | `resize` | Change the logical size of the window a UI draws into. |
 | `resize_target` | Match the target to a new size in pixels (a window resize). |

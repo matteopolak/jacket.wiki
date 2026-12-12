@@ -10,11 +10,15 @@ DEFLATE compression (RFC 1951) with its zlib (RFC 1950) and gzip (RFC 1952) wrap
 
 bytes := cast([] u8) "hello hello hello hello";
 packed := deflate(bytes, .GZIP);
-unpacked, ok, error := inflate(packed, .GZIP);
-assert(ok && cast(string) unpacked == "hello hello hello hello");
+defer free(packed.data);
+
+unpacked, error := inflate(packed, .GZIP);
+defer free(unpacked.data);
+assert(error.kind == .NONE && cast(string) unpacked == "hello hello hello hello");
 ```
 
-Results are allocated with `context.allocator` and owned by the caller. Errors are static strings.
+Results are allocated with `context.allocator` and owned by the caller. An error owns nothing:
+its message is a literal.
 
 ## Import
 
@@ -27,14 +31,10 @@ Results are allocated with `context.allocator` and owned by the caller. Errors a
 | Name | Summary |
 | --- | --- |
 | `Deflate_Container` | The framing around the compressed blocks. |
-
-## Constants
-
-| Name | Summary |
-| --- | --- |
-| `DEFAULT_MAX_OUTPUT` | inflate refuses to produce more than this many bytes unless told otherwise. |
-| `GZIP_MIN_SIZE` | A gzip member is at least this long: 10 bytes of header and 8 of trailer. |
-| `MAX_RATIO` | DEFLATE cannot expand a byte past 1032 bytes of output. |
+| `Deflate_Error` | The outcome of a decode. |
+| `Deflate_Error_Kind` | What went wrong. |
+| `Deflate_Options` | Settings for `deflate`. |
+| `Inflate_Options` | Limits and framing rules for `inflate` and `inflate_into`. |
 
 ## Procedures
 
@@ -42,12 +42,10 @@ Results are allocated with `context.allocator` and owned by the caller. Errors a
 | --- | --- |
 | `adler32` | Adler-32 (the checksum of zlib). |
 | `crc32` | CRC-32 (the checksum of gzip and PNG). |
-| `deflate` | Compresses `data`. |
-| `deflate_sync` | Encodes a raw DEFLATE message ending at Z_SYNC_FLUSH, with the four-byte tail omitted. |
-| `inflate` | Decompresses `data` into a new buffer. |
-| `inflate_complete` | Decompresses a complete protocol payload, rejecting trailing bytes. |
-| `inflate_into` | Like `inflate`, into a buffer the caller sized. |
-| `inflate_sync` | Decodes a sync-flushed message with a borrowed history tail (at most 32 KiB). |
+| `deflate` | Compresses `data`; the caller frees the result. |
+| `error_text` | One line describing `error`. |
+| `inflate` | Decompresses `data` into a new buffer the caller frees. |
+| `inflate_into` | Like `inflate`, into a buffer the caller sized, with no allocation. |
 
 ---
 
