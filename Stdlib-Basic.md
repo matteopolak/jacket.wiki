@@ -79,6 +79,11 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 
 | Name | Summary |
 | --- | --- |
+| `_check_alloc` | Records `size` bytes at `memory` from `allocator` as live. |
+| `_check_create_heap` | Records the heap `a` as live. |
+| `_check_destroy_heap` | Records the heap `a` as gone. |
+| `_check_free` | Records the allocation at `memory` as freed. |
+| `_check_realloc` | Records that the allocation of `old_size` bytes at `old_memory` moved to `new_memory`, now `new_size` bytes. |
 | `add_allocation_to_table` | Records a new allocation with the memory debugger. |
 | `advance` | Removes the first `amount` bytes (one by default) from the string `s` points to. |
 | `advance_through_ensured_space` | Counts the first `bytes` of the space from `ensure_contiguous_space` as written. |
@@ -223,6 +228,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `resizable` | A dynamic array that takes over the memory of `a`: same data, count and capacity, no copy. |
 | `seconds_since_init` | Seconds since the first call to this procedure, from the monotonic clock. |
 | `seconds_to_apollo` | An `Apollo_Time` of `m` seconds. |
+| `set_initial_data` | Points the temporary storage `ts` at `size` bytes of memory at `data` and empties it. |
 | `set_temporary_storage_mark` | Rewinds temporary storage to `state`, a value from `get_temporary_storage_mark`. |
 | `set_working_directory` | Makes `s` the working directory of the whole program, for every thread, and returns whether it worked. |
 | `signed_divide_with_remainder` | Divides `dividend` by `divisor`, rounding the quotient toward zero. |

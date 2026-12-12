@@ -23,6 +23,7 @@
 - [Documenting a library](Learn-Documenting-a-library)
 - [Memory safety and the linter](Learn-Memory-safety-and-the-linter)
 - [Build profiles and the output folder](Learn-Build-profiles)
+- [Build recipes](Learn-Build-recipes)
 - [Other targets](Learn-Other-targets)
 
 <details>

@@ -207,7 +207,7 @@ A metaprogram written for one project can't be reused easily. A plugin is a modu
 
 [Workspaces and plugins](Language-Workspaces) describes every message, the plugin hooks and how options reach a plugin, and the [Compiler module](Language-The-Compiler-module-interface) describes the checked syntax tree that messages carry.
 
-The executable above landed in the project folder, not under `target/out/` with the profile's name, because the metaprogram chose its own name and place. [Build programs](Learn-Build-programs) shows how a metaprogram keeps the profile's settings and Jacket's output folder.
+The executable above landed in the project folder, not under `target/out/` with the profile's name, because the metaprogram chose its own name and place. [Build programs](Learn-Build-programs) shows how a metaprogram keeps the profile's settings and Jacket's output folder, and [Build recipes](Learn-Build-recipes) has short examples of the usual jobs.
 
 ---
 

@@ -104,7 +104,7 @@ For `jacket test` and `bench`, the flags after `--` are the command line. Source
 
 ### Where the settings go
 
-jaic applies none of the settings itself. They go into a workspace's `Build_Options` through one Jai procedure, `apply_build_profile` from [`Extensions/Build_Profile`](Tools-Build-profiles-in-a-metaprogram). How a workspace gets them depends on how the build starts:
+jaic applies none of the settings itself. They go into a workspace's `Build_Options` through one Jai procedure, `apply_build_profile` from [`Extensions/Build_Profile`](Tools-Build-profiles-in-a-metaprogram). [Build recipes](Learn-Build-recipes) shows it in use. How a workspace gets them depends on how the build starts:
 
 - **The main file.** jaic compiles a prelude before the main file, in the same workspace. The prelude's `#run` writes the settings into that workspace's options before the main file's own compile-time code runs. It uses `write_build_settings`, the procedure behind `apply_build_profile`, which does not count the workspace as one that applied them. The prelude imports only `Compiler` and `Extensions/Build_Settings`.
   - Settings that change nothing (`Data::changes_settings` is false, which is `debug`'s values) need no prelude. A plain `jaic main.jai` does not compile `Compiler` for it. The workspace starts with the default options and the command line's `-exe`, `-output_path` and `-intermediate_path` folders.

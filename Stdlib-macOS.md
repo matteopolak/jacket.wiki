@@ -69,6 +69,7 @@ Bindings to CoreFoundation and the CoreServices file-system events API on macOS.
 
 | Name | Summary |
 | --- | --- |
+| `cfstring_from_string` | Makes a CFString holding the UTF-8 text of `text`. |
 | `FSEventsCopyUUIDForDevice` | FSEventsCopyUUIDForDevice() |
 | `FSEventsGetCurrentEventId` | FSEventsGetCurrentEventId() |
 | `FSEventsGetLastEventIdForDeviceBeforeTime` | FSEventsGetLastEventIdForDeviceBeforeTime() |

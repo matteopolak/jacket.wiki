@@ -99,7 +99,7 @@ $ jacket clean --dry-run
 
 `[output] max-size` caps the cache, so an old checkout doesn't fill the disk. [The output folder](Tools-Output-folder) has the details.
 
-A profile chooses compiler flags. A program that needs more control over its own build, such as a different executable name or a file copied next to it, writes a build program, the subject of [Build programs](Learn-Build-programs).
+A profile chooses compiler flags. A program that needs more control over its own build, such as a different executable name or a file copied next to it, writes a build program, the subject of [Build programs](Learn-Build-programs). [Build recipes](Learn-Build-recipes) shows the common ones.
 
 ---
 
