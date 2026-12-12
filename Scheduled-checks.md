@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 03:08 UTC (commit `b71409e7f`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 05:52 UTC (commit `184976e02`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -27,18 +27,25 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 ## Corpus updates
 
-698 followed repositories (6 more held at a consumer's submodule commit): 7 moved, 7 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+668 followed repositories (49 more held at a consumer's submodule commit): 6 moved, 6 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [GufNZ/jai](https://github.com/GufNZ/jai) | 12 | 1 | 2026-12-12 | [compare](https://github.com/GufNZ/jai/compare/f4af726bc859...6cf797e6fd98) |
-| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 12 | 66 | 2026-12-12 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/0beaff73955d...97cc477903c7) |
-| [jai-toolbox/physically_based_rendering](https://github.com/jai-toolbox/physically_based_rendering) | 1 | 4 | 2026-12-12 | [compare](https://github.com/jai-toolbox/physically_based_rendering/compare/1cdfc3af80f5...fb0e3c170901) |
-| [jai-toolbox/opengl](https://github.com/jai-toolbox/opengl) | 6 | 249 | 2026-12-12 | [compare](https://github.com/jai-toolbox/opengl/compare/81b56204a039...f99e49f2219d) |
+| [GufNZ/jai](https://github.com/GufNZ/jai) | 20 | 1 | 2026-12-12 | [compare](https://github.com/GufNZ/jai/compare/f4af726bc859...3d98c19e8cda) |
+| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 20 | 103 | 2026-12-12 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/0beaff73955d...ab3e6f7ddf0b) |
+| [focus-editor/focus](https://github.com/focus-editor/focus) | 1 | 1 | 2026-12-12 | [compare](https://github.com/focus-editor/focus/compare/bfa9e4aa83f0...95503df6a5c8) |
 | [max3a3/WGPU-jai-examples](https://github.com/max3a3/WGPU-jai-examples) | 2 | 3 | 2026-12-11 | [compare](https://github.com/max3a3/WGPU-jai-examples/compare/be32671fa84f...baac7821b7e7) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 1 | 4 | 2026-12-11 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/062bb3ab4a59...42dcd4b79b7b) |
 | [sivertjoe/Advent-of-Code](https://github.com/sivertjoe/Advent-of-Code) | 1 | 7 | 2026-12-11 | [compare](https://github.com/sivertjoe/Advent-of-Code/compare/7c5aeff1277b...1bb0155f6b06) |
 
 ## New repositories
 
-No discovery result yet: the daily `discover upstreams` run has not finished.
+Found by the `discover upstreams` run of 2026-12-12: 5 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#adding-projects)).
+
+| Repository | Stars | Last push | .jai files |
+| --- | --- | --- | --- |
+| [mattiebw/Tremble](https://github.com/mattiebw/Tremble) | 0 | 2026-12-09 | 38 |
+| [Stuart-Mouse/Stuart-Mouse.github.io](https://github.com/Stuart-Mouse/Stuart-Mouse.github.io) | 0 | 2026-12-09 | 27 |
+| [Mano-Liaoyan/jai](https://github.com/Mano-Liaoyan/jai) | 0 | 2026-12-08 | 51 |
+| [apilatosba/jai_to_spirv_compiler](https://github.com/apilatosba/jai_to_spirv_compiler) | 0 | 2026-12-07 | 11 |
+| [mattiebw/jai-box3d](https://github.com/mattiebw/jai-box3d) | 0 | 2026-11-28 | 4 |
