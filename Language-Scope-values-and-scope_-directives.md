@@ -20,6 +20,24 @@ A `Scope` value can be given as an argument to another macro whose parameter has
 
 `#insert,scope(S) body;` inserts the `Code` value `body` so that its identifiers resolve in the scope `S`. The `(remove=...)` argument list follows the scope argument. In a `for_expansion`, the loop body is run with `#insert,scope(body_scope) body;`, which follows `#scope_bind(iterators)(it, it_index);`, where `body_scope` is the scope of the loop body. A `Code` parameter can also serve as the target scope: `#insert,scope(filter_code) #code ...` inserts the following code block into the scope from which the `filter_code` argument came. <sup>[1](https://github.com/hgranthorner/Jails/commit/9968fed5c737ce85edf5bc36a1f3899e6bf3b1f0 "corpus-commits-2026-12-04-support-jai-version-first-class-scopes-hgranthorner-jails") [2](https://github.com/rezich/Enumerated_Array/commit/a45ae6114f84a4fc1b7930d834c7acadcdfa56ae "corpus-commits-2026-12-04-use-jai-version-iterator-scopes-order-rezich-enumerated") [3](https://github.com/Stuart-Mouse/jai-code-format/commit/c3b14547474240e75eb4019c3258f6d72158a59a "corpus-commits-2026-12-02-validate-quick-lambda-stuart-mouse")</sup>
 
+## Lookups through a scope
+
+A name is looked up when the macro that holds the scope is expanded, so it finds what is declared at that point in the scope's code: a name declared after the call is not found, and one declared between taking the scope and the call is. Each instantiation of a polymorphic procedure has its own scopes, so `#scope_caller` in a macro called from it names that instance's locals.
+
+A scope is only reachable from the procedure it was written in. Code in a nested procedure that uses a scope of the outer one is rejected, as is any use of a `Scope` that would keep it at run time: a variable, a struct member, a procedure result or an argument to an ordinary procedure.
+
+## Names a macro hides and binds
+
+Code inserted with `#insert,scope(S)` sees `S` and its enclosing scopes, never the locals of the macro that inserts it, whatever the number of macro levels between the macro and the code. A name in `S` wins over the same name in the caller or in a macro that passed the code on.
+
+`#scope_bind(S)(name)` makes `name` visible in `S` from then on. When `S` already has that name, the bound one replaces it for the lookups that follow.
+
+## Insertions end like blocks
+
+An insertion into a scope ends like a block: a `defer` in the inserted code runs when that insertion ends, once per insertion, and names that a braced `#code` declares are not visible afterwards. A `Code` without braces that declares a name declares it in the scope it is inserted into, so inserting it twice into one scope, or inserting it where the name is already declared, is an error that points at the second insertion.
+
+An error in text produced by `#insert` on a string is reported against `<#insert at file>`, with a note at the `#insert` that produced it. Two inserted strings that declare the same name in one scope are an error in the second, and a procedure name may repeat only when the parameter types differ.
+
 ---
 
 Generated from [`docs/language/scope-values.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/scope-values.md).
