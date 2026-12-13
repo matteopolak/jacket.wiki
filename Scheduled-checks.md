@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 20:23 UTC (commit `67219a0e0`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 22:07 UTC (commit `ee6abc2de`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13
 | upstream corpus | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49143263432) | corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
 | sanitizers | running | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) |  |
 | differential | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153971202) |  |
-| discover upstreams | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49033872833) |  |
+| discover upstreams | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49168557252) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
 | websocket interop | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49146587506) |  |
@@ -31,8 +31,8 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 3 | 2026-12-13 | [compare](https://github.com/colinbellino/sokol-jai/compare/a539ffe0b67e...5d1f445f84f8) |
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 1 | 9 | 2026-12-13 | [compare](https://github.com/4iwen/raytracing/compare/8fe346ea393b...22cec57c911a) |
-| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-13 | [compare](https://github.com/colinbellino/sokol-jai/compare/a539ffe0b67e...eacaa67c1365) |
 | [apilatosba/VulkanJaiImguiBackend](https://github.com/apilatosba/VulkanJaiImguiBackend) | 1 | 1 | 2026-12-13 | [compare](https://github.com/apilatosba/VulkanJaiImguiBackend/compare/744b5cc9edb8...1717ca614800) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 7 | 2026-12-13 | [compare](https://github.com/Grouflon/pluebrint/compare/6bd146535468...2667beff83c9) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 4 | 1 | 2026-12-12 | [compare](https://github.com/GufNZ/jai/compare/4bb8cf1ab82c...24d46a206fc7) |
@@ -40,8 +40,11 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-12 (partial: GitHub's rate limit ended the code search early): 1 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-13 (partial: GitHub's rate limit ended the code search early): 4 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
+| [Thoq-jar/qai](https://github.com/Thoq-jar/qai) | 0 | 2026-12-13 | 10 |
+| [DemonKingSwarn/rtx-term](https://github.com/DemonKingSwarn/rtx-term) | 0 | 2026-12-13 | 3 |
+| [AkifSahn/jaiui](https://github.com/AkifSahn/jaiui) | 0 | 2026-12-13 | 3 |
 | [jai-toolbox/index_pool](https://github.com/jai-toolbox/index_pool) | 0 | 2026-12-12 | 1 |
