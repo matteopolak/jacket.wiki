@@ -155,7 +155,7 @@ main :: () {}
 | Name | Summary |
 | --- | --- |
 | `add_build_file` | Adds the source file `filename` to workspace `w`, as if it were passed on the command line. |
-| `add_build_string` | Adds the source text `data` to workspace `w`. |
+| `add_build_string` | Adds the source text `data` to workspace `w`, by default the one whose compile-time code is running. |
 | `add_data_segment` | Asks for a named data segment in the program being built. |
 | `add_global_data` | Copies `data` into a data segment and returns the stored bytes, which live in the built program. |
 | `compiler_add_library_search_directory` | Adds `path` to the folders searched for native libraries named by `#library`. |
