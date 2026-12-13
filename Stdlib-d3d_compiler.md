@@ -13,12 +13,6 @@ Bindings to the Direct3D HLSL compiler.
 #import "d3d_compiler";
 ```
 
-## Types
-
-| Name | Summary |
-| --- | --- |
-| `D3D11_CBUFFER_TYPE` | These are defined as version-neutral in d3dcommon.h |
-
 ## Procedures
 
 | Name | Summary |
@@ -26,7 +20,7 @@ Bindings to the Direct3D HLSL compiler.
 | `D3DCompile` | Reviewed string overloads deliberately ignore define slices. |
 | `D3DCompileFromFile` | Compiles the HLSL file `file_name` for `target`, starting at `entry_point`. |
 
-The docs site also lists 329 declarations that have no description.
+The docs site also lists 64 declarations that have no description.
 
 ---
 

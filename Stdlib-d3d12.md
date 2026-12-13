@@ -19,7 +19,7 @@ the import asks for them: `#import "d3d12"()(INCLUDE_DEBUG_BINDINGS = true)`.
 | --- | --- | --- |
 | `INCLUDE_DEBUG_BINDINGS` | `false` | Includes the debug-layer interfaces, their enums and constants. |
 
-The docs site also lists 1517 declarations that have no description.
+The docs site also lists 1374 declarations that have no description.
 
 ---
 

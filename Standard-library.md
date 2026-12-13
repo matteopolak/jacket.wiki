@@ -145,7 +145,10 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Android/EGL](Stdlib-Android-EGL): Bindings to EGL on Android, with helpers that set up an OpenGL ES 2 context on a native window.
 - [Android/Toolchain](Stdlib-Android-Toolchain): Builds and signs Android apps and installs them on a device.
 - [d3d11](Stdlib-d3d11): Bindings to Direct3D 11.
+- [d3d11_shader](Stdlib-d3d11_shader): Bindings to `d3d11shader.h`, the shader reflection types that `d3d11` and `d3d_compiler` share.
 - [d3d12](Stdlib-d3d12): Bindings to Direct3D 12.
+- [d3d12_shader](Stdlib-d3d12_shader): Bindings to `d3d12shader.h`, the shader reflection types that `d3d12` and `d3d_compiler` share.
+- [d3d_common](Stdlib-d3d_common): Bindings to `d3dcommon.h`, the Direct3D types that `d3d11`, `d3d12` and `d3d_compiler` share.
 - [d3d_compiler](Stdlib-d3d_compiler): Bindings to the Direct3D HLSL compiler.
 - [dxc_compiler](Stdlib-dxc_compiler): Bindings to the DirectX Shader Compiler.
 - [dxgi](Stdlib-dxgi): Bindings to DXGI, the Windows graphics infrastructure for adapters, outputs and swap chains.

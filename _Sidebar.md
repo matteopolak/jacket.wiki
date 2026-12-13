@@ -331,14 +331,17 @@
 </details>
 
 <details>
-<summary>Platform bindings (33)</summary>
+<summary>Platform bindings (36)</summary>
 
 - [Android](Stdlib-Android)
 - [Android/AAudio](Stdlib-Android-AAudio)
 - [Android/EGL](Stdlib-Android-EGL)
 - [Android/Toolchain](Stdlib-Android-Toolchain)
 - [d3d11](Stdlib-d3d11)
+- [d3d11_shader](Stdlib-d3d11_shader)
 - [d3d12](Stdlib-d3d12)
+- [d3d12_shader](Stdlib-d3d12_shader)
+- [d3d_common](Stdlib-d3d_common)
 - [d3d_compiler](Stdlib-d3d_compiler)
 - [dxc_compiler](Stdlib-dxc_compiler)
 - [dxgi](Stdlib-dxgi)

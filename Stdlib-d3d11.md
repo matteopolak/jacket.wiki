@@ -20,13 +20,7 @@ the import asks for them: `#import "d3d11"()(INCLUDE_DEBUG_BINDINGS = true)`.
 | --- | --- | --- |
 | `INCLUDE_DEBUG_BINDINGS` | `false` | Includes the debug-layer interfaces, their enums and constants. |
 
-## Types
-
-| Name | Summary |
-| --- | --- |
-| `D3D11_CBUFFER_TYPE` | These are defined as version-neutral in d3dcommon.h |
-
-The docs site also lists 1301 declarations that have no description.
+The docs site also lists 1160 declarations that have no description.
 
 ---
 
