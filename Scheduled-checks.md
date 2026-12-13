@@ -1,9 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 00:12 UTC (commit `78d3b5451`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 01:58 UTC (commit `997cf5179`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49036418509) | VS Code extension, TPDE (ubuntu-24.04-arm), native tests under ASan and UBSan (ubuntu-24.04, 4/4), native tests under ASan and UBSan (macos-15, 2/2, O0), native tests under ASan and UBSan (ubuntu-24.04, 2/4) and 14 more |
 | determinism | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49038929291) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 1/3) |
 | differential | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020627216) | differential (ubuntu-24.04) |
 | fuzzing | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009921995) | fuzz lsp_workspace, fuzz lsp_typing, fuzz coverage, fuzz windows_imports, fuzz jailint_fix and 8 more |
@@ -12,7 +13,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009607419) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 3/4) and 3 more |
-| compiler checks | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49036418509) |  |
 | discover upstreams | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49033872833) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | websocket interop | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49012764362) |  |
