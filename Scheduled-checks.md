@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 23:23 UTC (commit `92eb740fa`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 23:32 UTC (commit `92eb740fa`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | fuzzing | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49143914481) | fuzz interp, fuzz lsp_typing, fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 6 and 5 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153785469) | compare shard 3/4, compare shard 2/4, compare shard 1/4 |
+| sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49143263432) | corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
 | compiler checks | running | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49172037119) |  |
 | determinism | running | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49175684817) |  |
-| sanitizers | running | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) |  |
 | differential | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49171821117) |  |
 | discover upstreams | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49168557252) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
