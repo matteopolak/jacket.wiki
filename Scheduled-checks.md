@@ -1,11 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12 22:39 UTC (commit `326b5bd2c`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 00:12 UTC (commit `78d3b5451`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-11](https://github.com/matteopolak/jacket/actions/runs/48902193963) | TPDE (ubuntu-24.04-arm), native tests under ASan and UBSan (ubuntu-24.04, 4/4), native tests under ASan and UBSan (ubuntu-24.04, 1/4), native tests under ASan and UBSan (macos-15, 1/2, O0), native tests under ASan and UBSan (macos-15, 2/2, O0) and 3 more |
-| determinism | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/48907348512) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 1/3) |
+| determinism | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49038929291) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 1/3) |
 | differential | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49020627216) | differential (ubuntu-24.04) |
 | fuzzing | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009921995) | fuzz lsp_workspace, fuzz lsp_typing, fuzz coverage, fuzz windows_imports, fuzz jailint_fix and 8 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
@@ -13,6 +12,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-12
 | rust coverage | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47658910328) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-06](https://github.com/matteopolak/jacket/actions/runs/47657908110) | thread (ubuntu-24.04), address (ubuntu-24.04) |
 | upstream corpus | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009607419) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 3/4) and 3 more |
+| compiler checks | running | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49036418509) |  |
 | discover upstreams | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49033872833) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | websocket interop | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49012764362) |  |
@@ -31,8 +31,8 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [GufNZ/jai](https://github.com/GufNZ/jai) | 1 | 1 | 2026-12-12 | [compare](https://github.com/GufNZ/jai/compare/4bb8cf1ab82c...5a5c33a486c5) |
-| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 3 | 24 | 2026-12-12 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/2495d62a16ce...e647c19af972) |
+| [GufNZ/jai](https://github.com/GufNZ/jai) | 4 | 1 | 2026-12-12 | [compare](https://github.com/GufNZ/jai/compare/4bb8cf1ab82c...24d46a206fc7) |
+| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 6 | 26 | 2026-12-12 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/2495d62a16ce...f21a1425b73d) |
 
 ## New repositories
 
