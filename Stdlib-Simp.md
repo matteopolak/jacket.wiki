@@ -76,6 +76,7 @@ while true {
 | `Texture_Format` | How the texels of a bitmap or texture are laid out. |
 | `Texture_Platform_Specific` | The part of a `Texture` that belongs to the graphics API. |
 | `Window_Info` | What Simp keeps for each window it draws into. |
+| `Window_Info_Platform_Specific` | The part of a `Window_Info` that belongs to the platform. |
 
 ## Procedures
 
