@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 19:54 UTC (commit `f30835468`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 19:59 UTC (commit `f30835468`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -9,13 +9,13 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153785469) | compare shard 3/4, compare shard 2/4, compare shard 1/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
+| upstream corpus | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49372897323) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 1/4), corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
 | compiler checks | cancelled | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49172037119) |  |
-| upstream corpus | running | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49372897323) |  |
+| websocket interop | running | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49379045735) |  |
 | differential | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49171821117) |  |
 | discover upstreams | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49168557252) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
-| websocket interop | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49146587506) |  |
 
 ## Tool pins
 
