@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13 23:52 UTC (commit `3c35fb305`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 00:11 UTC (commit `3c35fb305`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-13
 | lsp-compare | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153785469) | compare shard 3/4, compare shard 2/4, compare shard 1/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49143263432) | corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
-| compiler checks | running | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49172037119) |  |
+| compiler checks | cancelled | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49172037119) |  |
 | differential | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49171821117) |  |
 | discover upstreams | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49168557252) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
@@ -27,10 +27,11 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 ## Corpus updates
 
-668 followed repositories (49 more held at a consumer's submodule commit): 7 moved, 7 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+668 followed repositories (49 more held at a consumer's submodule commit): 8 moved, 8 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 2 | 12 | 2026-12-14 | [compare](https://github.com/TraceMyers/Ack/compare/bc313489ff44...8232da6ed382) |
 | [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-13 | [compare](https://github.com/apilatosba/vulkan_jai/compare/4c3f2c3b0e33...51a5cba2f22e) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 3 | 2026-12-13 | [compare](https://github.com/colinbellino/sokol-jai/compare/a539ffe0b67e...5d1f445f84f8) |
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 1 | 9 | 2026-12-13 | [compare](https://github.com/4iwen/raytracing/compare/8fe346ea393b...22cec57c911a) |
