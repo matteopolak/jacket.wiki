@@ -90,6 +90,7 @@ WebAssembly cannot switch stacks, so importing this module for wasm is a compile
 
 | Name | Summary |
 | --- | --- |
+| `CONNECT_ATTEMPT_DELAY_MS` | How long `connect_any` waits for an attempt before it starts the next one, in milliseconds (RFC 8305's recommended connection attempt delay). |
 | `DEFAULT_LINE_LIMIT` | The default for `make_line_reader`'s `limit`: the longest line it accepts, in bytes. |
 | `NO_DEADLINE` | A `with_deadline` argument that adds no limit. |
 
@@ -111,6 +112,7 @@ WebAssembly cannot switch stacks, so importing this module for wasm is a compile
 | `clear_interrupt` | Clears the flag (tests that run several servers in one process). |
 | `close` | No more values will be sent. |
 | `connect` | Connects to `address`. |
+| `connect_any` | Connects to the first of `addresses` that accepts, by Happy Eyeballs (RFC 8305): the first address is tried at once and each next one `delay_ms` after the previous attempt started, or as soon as one... |
 | `connect_unix` | Connects to the Unix-domain socket at `path`. |
 | `current` | The handle of the running fiber. |
 | `done` | Marks one task of the `Wait_Group` finished, waking its waiters when it was the last. |
@@ -148,7 +150,8 @@ WebAssembly cannot switch stacks, so importing this module for wasm is a compile
 | `recv` | Takes the oldest value, blocking while the channel is empty. |
 | `release_unused_stack` | Gives the memory of the running fiber's stack that no frame uses any more back to the system: the pages below the current frames that earlier, deeper calls touched. |
 | `request_interrupt` | Sets the flag by hand, as a signal would (tests and programs that stop themselves). |
-| `resolve` | Looks `host` up (an address literal, or a name for the system's resolver, which runs on a helper thread so only this fiber waits) and gives its first address, IPv4 preferred. |
+| `resolve` | Looks `host` up (an address literal, or a name for the system's resolver, which runs on a helper thread so only this fiber waits) and gives one address: the first IPv4 one, or the first address if it... |
+| `resolve_all` | Looks `host` up like `resolve` and gives every address it has, at most 16, in the order to try them: the system's preference, with IPv6 and IPv4 addresses alternating... |
 | `scheduler_local` | The value a library stored for `key` on the running scheduler, or null. |
 | `send` | Puts `value` into the channel, blocking while it is full. |
 | `set_scheduler_local` | Stores `value` for `key` on the running scheduler; `drop` (if not null) gets it when the scheduler ends. |

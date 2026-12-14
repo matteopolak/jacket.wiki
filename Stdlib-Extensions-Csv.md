@@ -21,7 +21,7 @@ assert(error.kind == .NONE && users[0].name == "ada" && users[0].age == 36);
 text, _ := to_csv(users, .{ line_ending = .LF });
 assert(text == "name,age\nada,36\n");
 free(text);
-free(*users, Csv_Decoded);
+free_csv(*users);
 
 r := csv_reader(cast([] u8) "name,age\nada,36\n", .{ header = true });
 defer free(*r);
@@ -31,7 +31,7 @@ assert(present && fields[0] == "ada" && fields[1] == "36");
 typed := csv_reader(User, cast([] u8) "name,age\nada,36\n", .{ header = true });
 defer free(*typed);
 for user: typed {
-    defer free(*user, Csv_Decoded);
+    defer free_csv(*user);
     assert(user.name == "ada" && user.age == 36);
 }
 assert(typed.error.kind == .NONE);
@@ -48,7 +48,6 @@ assert(typed.error.kind == .NONE);
 | Name | Summary |
 | --- | --- |
 | `Csv_Core` | The parser state every reader shares: the input window, the position, the header and the column mapping. |
-| `Csv_Decoded` | Names the decoder that built a row, so `free(*row, Csv_Decoded)` can release it. |
 | `Csv_Error` | The outcome of a CSV operation; `kind` is `.NONE` on success. |
 | `Csv_Error_Kind` | Why reading, writing or decoding a CSV failed. |
 | `Csv_Line_Ending` | The record terminator written by `write_csv`. |
@@ -65,6 +64,7 @@ assert(typed.error.kind == .NONE);
 | `error_text` | The error as one line: `message at line 3, column 5`, and the header column when it has one. |
 | `for_expansion` | Iterates a reader: `for row: reader` runs the body per record (a `[] string` or a `Row`) until the input ends or a record fails, and `reader.error` then says which. |
 | `free` | Releases a record from `copy`, including its field strings, and zeroes it. |
+| `free_csv` | Releases every row of an array from `from_csv` and the array. |
 | `from_csv` | Decodes every record of `text` into a `Row`, matching header names (or declaration order without a header; see `@csv(name=...)` and `@csv(skip)`). |
 | `next` | Returns the next record as borrowed fields, or false with `.NONE` at the end of the input. |
 | `to_csv` | Writes `rows` as a CSV document, a header record and then one record per element, and returns it as text from `context.allocator`; free it with `free`. |

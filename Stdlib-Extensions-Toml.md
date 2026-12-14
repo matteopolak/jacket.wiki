@@ -23,7 +23,6 @@ free(*doc);
 | Name | Summary |
 | --- | --- |
 | `Toml_Datetime` | A date or time field of a typed struct: which of the four spellings it is, and its fields. |
-| `Toml_Decoded` | Names the decoder that built a value, so `free(*value, Toml_Decoded)` can release it. |
 | `Toml_Document` | Owns the source, nodes and decoded strings; release with free. |
 | `Toml_Error` | Messages are static; errors remain valid after input/document release. |
 | `Toml_Error_Kind` | Failure category; NONE means parsing or writing succeeded. |
@@ -44,6 +43,7 @@ free(*doc);
 | `create` | Allocates a detached node. |
 | `error_text` | The error as one line: `message at line 3, column 5`, and the key path when it has one. |
 | `free` | Releases the document's source, nodes and strings with the allocator it was made under, and resets it. |
+| `free_toml` | Releases what `from_toml` allocated for a struct of yours: strings, arrays, pointers (and what they point to) and nested structs. |
 | `from_toml` | Decodes `text` into a `T`, which must be a struct, without building a document. |
 | `get` | Returns the value of `key` in `table`, or null when the key is absent or `table` is null or not a table. |
 | `insert` | Inserts an absent key and a detached same-document node. |

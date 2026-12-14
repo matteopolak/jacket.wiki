@@ -20,7 +20,7 @@ ada := User.{ id = 7, display_name = "Ada" };
 text := to_json(ada); // pretty: to_json(ada, pretty = true)
 user, error := from_json(User, text); // error.kind == .NONE on success
 value, value_error := from_json(Json_Value, text); // when the shape is unknown
-free(*user, Json_Decoded); // also for a Json_Value and a Json_Error
+free_json(*user); // also for a Json_Value and a Json_Error
 ```
 
 Credits: the attribute names and the encoding rules are modelled on serde and serde_json
@@ -37,7 +37,6 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | Name | Summary |
 | --- | --- |
 | `Array_Status` | What `json_array_next` found: an item, the end of the array, or an error. |
-| `Json_Decoded` | Names the decoder that built a value, so `free(*value, Json_Decoded)` can release it. |
 | `Json_Duplicate_Keys` | What a repeated key in an object does; see `Json_Options`. |
 | `Json_Error` | Why decoding failed and where. |
 | `Json_Error_Kind` | Why decoding failed. |
@@ -76,7 +75,8 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `count` | How many elements an array has, or members an object has; 0 for anything else. |
 | `erase` | Removes the members of an object named `key` and frees them, keeping the order of the rest. |
 | `error_text` | The error as one line: `message at line 3, column 5 (tags[2])`. |
-| `free` | Releases what `from_json` allocated for a value of any type of yours: its strings, arrays, pointers (and what they point to), tables and nested values, all with `free`. |
+| `free` | Releases everything `value` owns and leaves it null. |
+| `free_json` | Releases what `from_json` allocated for a value of any type of yours: its strings, arrays, pointers (and what they point to), tables and nested values, all with `free`. |
 | `from_json` | Decodes a `T` from a source in pieces. |
 | `from_param` | Decodes a `T` from one piece of text: an integer, float, bool, string or enum. |
 | `from_query` | Decodes a `T` from `pairs`. |
