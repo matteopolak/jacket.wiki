@@ -26,6 +26,7 @@ assert(lengths[0] == 3);
 
 | Name | Summary |
 | --- | --- |
+| `bubble_sort` | Sorts `array` in place with repeated passes that swap neighbours, and returns it. |
 | `compare_floats` | A three-way comparator for `quick_sort` and `intro_sort`: `-1`, `0` or `1` for `a < b`, a tie and `a > b`. |
 | `compare_strings` | A three-way comparator for strings, `-1`, `0` or `1`, comparing bytes in order, so UTF-8 text sorts by code point and upper case comes before lower case. |
 | `insertion_sort` | Sorts an array view in place by insertion with a three-way comparator. |
