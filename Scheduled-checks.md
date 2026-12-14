@@ -1,10 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 00:11 UTC (commit `3c35fb305`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 02:55 UTC (commit `8bf6a0a27`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| determinism | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49175684817) | determinism (ubuntu-24.04, 2/3) |
+| determinism | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49196113184) | determinism (macos-15, 2/3), determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (macos-15, 3/3) |
 | fuzzing | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49143914481) | fuzz interp, fuzz lsp_typing, fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 6 and 5 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153785469) | compare shard 3/4, compare shard 2/4, compare shard 1/4 |
@@ -27,10 +27,11 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 ## Corpus updates
 
-668 followed repositories (49 more held at a consumer's submodule commit): 8 moved, 8 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+668 followed repositories (49 more held at a consumer's submodule commit): 9 moved, 9 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [ahmedqarmout2/raylib-jai](https://github.com/ahmedqarmout2/raylib-jai) | 1 | 5 | 2026-12-14 | [compare](https://github.com/ahmedqarmout2/raylib-jai/compare/6dc884af32e4...0c326f23afe9) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 2 | 12 | 2026-12-14 | [compare](https://github.com/TraceMyers/Ack/compare/bc313489ff44...8232da6ed382) |
 | [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-13 | [compare](https://github.com/apilatosba/vulkan_jai/compare/4c3f2c3b0e33...51a5cba2f22e) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 3 | 2026-12-13 | [compare](https://github.com/colinbellino/sokol-jai/compare/a539ffe0b67e...5d1f445f84f8) |
