@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 22:05 UTC (commit `96bda7805`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-14 22:21 UTC (commit `96bda7805`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | determinism | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49196113184) | determinism (macos-15, 2/3), determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3), determinism (macos-15, 3/3) |
+| differential | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49400046706) | differential (ubuntu-24.04), metamorphic (1/4), metamorphic (3/4), metamorphic (4/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49373251120) | fuzz stdlib group 2, fuzz stdlib group 6, fuzz stdlib group 8, fuzz stdlib group 1, fuzz stdlib group 4 and 5 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49372897323) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 1/4), corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
 | compiler checks | cancelled | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49172037119) |  |
-| differential | running | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49400046706) |  |
 | discover upstreams | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49168557252) |  |
 | lsp-compare | passed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49399617082) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
