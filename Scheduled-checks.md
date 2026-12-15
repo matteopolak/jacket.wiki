@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 23:43 UTC (commit `42f090441`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 23:49 UTC (commit `42f090441`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15
 | lsp-compare | passed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49399617082) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
-| websocket interop | passed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49379045735) |  |
+| websocket interop | passed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49677035145) |  |
 
 ## Tool pins
 
