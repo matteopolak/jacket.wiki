@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 04:44 UTC (commit `db70700cc`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 06:17 UTC (commit `db70700cc`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49450838501) | scripting interpreter (LLVM-free WebAssembly), replay fuzz regressions, jaic on Windows x64 (MSVC, graphics), jaic on Windows arm64 (MSVC, graphics), stdlib runtime tests (windows-arm64, 1/2) and 16 more |
 | determinism | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49458573483) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 1/3) |
 | differential | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49400046706) | differential (ubuntu-24.04), metamorphic (1/4), metamorphic (3/4), metamorphic (4/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49373251120) | fuzz stdlib group 2, fuzz stdlib group 6, fuzz stdlib group 8, fuzz stdlib group 1, fuzz stdlib group 4 and 5 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49372897323) | corpus (ubuntu-24.04, shard 2/4), corpus (macos-15, shard 1/4), corpus (ubuntu-24.04, shard 4/4), corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 1/4) and 3 more |
-| compiler checks | running | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49450838501) |  |
 | discover upstreams | passed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49442969055) |  |
 | lsp-compare | passed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49399617082) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
