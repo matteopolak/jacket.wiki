@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 23:26 UTC (commit `42f090441`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 23:43 UTC (commit `42f090441`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49450838501) | scripting interpreter (LLVM-free WebAssembly), replay fuzz regressions, jaic on Windows x64 (MSVC, graphics), jaic on Windows arm64 (MSVC, graphics), stdlib runtime tests (windows-arm64, 1/2) and 16 more |
 | determinism | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49458573483) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 1/3) |
 | differential | failed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49400046706) | differential (ubuntu-24.04), metamorphic (1/4), metamorphic (3/4), metamorphic (4/4), metamorphic (2/4) |
+| fuzzing | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49672672895) | fuzz lsp_typing, fuzz jailint_fix, fuzz stdlib group 4, fuzz stdlib group 7, fuzz stdlib group 3 and 5 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49672095711) | corpus (macos-15, shard 3/4), corpus (macos-15, shard 1/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 2/4) and 3 more |
-| fuzzing | running | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49672672895) |  |
 | discover upstreams | passed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49442969055) |  |
 | lsp-compare | passed | [2026-12-14](https://github.com/matteopolak/jacket/actions/runs/49399617082) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
@@ -53,7 +53,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [creikey/fastcord](https://github.com/creikey/fastcord) | 36 | 112 | 2026-12-15 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...1e2d52539c3a) |
+| [creikey/fastcord](https://github.com/creikey/fastcord) | 37 | 112 | 2026-12-15 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...9e626f9c22fb) |
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 3 | 9 | 2026-12-15 | [compare](https://github.com/4iwen/raytracing/compare/508424909679...3ec4366cab89) |
 | [Stuart-Mouse/jai-code-format](https://github.com/Stuart-Mouse/jai-code-format) | 2 | 3 | 2026-12-15 | [compare](https://github.com/Stuart-Mouse/jai-code-format/compare/3c4f05b6a77d...a88408dfdd09) |
 
