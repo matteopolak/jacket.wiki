@@ -3,13 +3,13 @@
 > **API reference:** [Extensions/Toml on the docs site](https://jacket.matteopolak.com/api/Extensions/Toml) has every declaration with its signature, examples and source link.
 
 General TOML 1.1 values, parsing and semantic writing. The core only consumes memory.
-Documents own their source, nodes and decoded strings; `free(*doc)` releases them together.
+Documents own their source, nodes and decoded strings; `free_toml(*doc)` releases them together.
 
 ```jai
 doc, error := parse_toml("name = 'tool'\n");
 assert(error.kind == .NONE);
 assert(get(doc.root, "name").text == "tool");
-free(*doc);
+free_toml(*doc);
 ```
 
 ## Import
@@ -42,7 +42,6 @@ free(*doc);
 | --- | --- |
 | `create` | Allocates a detached node. |
 | `error_text` | The error as one line: `message at line 3, column 5`, and the key path when it has one. |
-| `free` | Releases the document's source, nodes and strings with the allocator it was made under, and resets it. |
 | `free_toml` | Releases what `from_toml` allocated for a struct of yours: strings, arrays, pointers (and what they point to) and nested structs. |
 | `from_toml` | Decodes `text` into a `T`, which must be a struct, without building a document. |
 | `get` | Returns the value of `key` in `table`, or null when the key is absent or `table` is null or not a table. |

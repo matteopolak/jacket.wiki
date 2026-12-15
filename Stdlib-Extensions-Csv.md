@@ -63,7 +63,7 @@ assert(typed.error.kind == .NONE);
 | `csv_reader` | Creates a reader of records over `input`, which it borrows; release it with `free(*reader)`. |
 | `error_text` | The error as one line: `message at line 3, column 5`, and the header column when it has one. |
 | `for_expansion` | Iterates a reader: `for row: reader` runs the body per record (a `[] string` or a `Row`) until the input ends or a record fails, and `reader.error` then says which. |
-| `free` | Releases a record from `copy`, including its field strings, and zeroes it. |
+| `free` | Releases the reader's storage with the allocator it was made under. |
 | `free_csv` | Releases every row of an array from `from_csv` and the array. |
 | `from_csv` | Decodes every record of `text` into a `Row`, matching header names (or declaration order without a header; see `@csv(name=...)` and `@csv(skip)`). |
 | `next` | Returns the next record as borrowed fields, or false with `.NONE` at the end of the input. |

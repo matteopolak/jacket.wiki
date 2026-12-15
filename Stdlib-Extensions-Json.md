@@ -75,7 +75,6 @@ Credits: the attribute names and the encoding rules are modelled on serde and se
 | `count` | How many elements an array has, or members an object has; 0 for anything else. |
 | `erase` | Removes the members of an object named `key` and frees them, keeping the order of the rest. |
 | `error_text` | The error as one line: `message at line 3, column 5 (tags[2])`. |
-| `free` | Releases everything `value` owns and leaves it null. |
 | `free_json` | Releases what `from_json` allocated for a value of any type of yours: its strings, arrays, pointers (and what they point to), tables and nested values, all with `free`. |
 | `from_json` | Decodes a `T` from a source in pieces. |
 | `from_param` | Decodes a `T` from one piece of text: an integer, float, bool, string or enum. |
