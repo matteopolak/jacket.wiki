@@ -85,7 +85,15 @@ When to print:
 The rows do not overlap, so the shares add up to 100%:
 
 - `front end` is parsing, semantic analysis and lowering to IR. `compile-time code` is the time `#run` and metaprograms spent running. It happens in the middle of semantic analysis, so its time is taken out of the front end, not added.
-- When a build program (`build.jai`) creates workspaces, its own compile is `build script` and the workspaces' compile is `front end`, with `· 2 workspaces` when there are several. With none, the time the build program's messages took is `workspaces`.
+- When a build program (`build.jai`) creates workspaces, `build script` is the time spent compiling and running the build program itself. Each workspace it creates shows as its own phases: `parse`, `check` and `compile-time code` (named after the workspace when there is one). With several workspaces, each is a row of its own with those phases under it. The time the build program spends handling a workspace's messages belongs to `build script`; after the build program has finished, time outside a workspace's compile is `workspaces`.
+
+  ```text
+    build script         1.31 s   22%
+    workspaces            40 ms    1%
+    parse                 61 ms    1%
+    check                1.63 s   28%
+    compile-time code    2.80 s   48%  focus
+  ```
 - `prepare output` finishes the IR for the backend, `load backend` opens the code generator's library (a `lazy-llvm` build), and `codegen` writes the objects. Under `codegen`, dim rows give each stage (`lower`, `optimize`, `emit`, `unit`) its share of the summed CPU time, applied to `codegen`'s wall time, so they add up to the `codegen` row.
 - `link` runs the linker and `debug info` collects macOS debug information.
 
