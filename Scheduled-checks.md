@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 06:17 UTC (commit `db70700cc`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-15 10:04 UTC (commit `db70700cc`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -27,10 +27,12 @@ These pins are behind the latest stable upstream release ([how to move one](http
 
 ## Corpus updates
 
-672 followed repositories (49 more held at a consumer's submodule commit): 3 moved, 3 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+672 followed repositories (49 more held at a consumer's submodule commit): 5 moved, 5 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [apilatosba/jai_queue](https://github.com/apilatosba/jai_queue) | 1 | 3 | 2026-12-15 | [compare](https://github.com/apilatosba/jai_queue/compare/6a5e3d69e38c...d85785350551) |
+| [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-15 | [compare](https://github.com/apilatosba/vulkan_jai/compare/51a5cba2f22e...421d9c63bda7) |
 | [ahmedqarmout2/raylib-jai](https://github.com/ahmedqarmout2/raylib-jai) | 1 | 1 | 2026-12-15 | [compare](https://github.com/ahmedqarmout2/raylib-jai/compare/0c326f23afe9...8d0b8867a316) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 1 | 5 | 2026-12-15 | [compare](https://github.com/creikey/fastcord/compare/1691ba79fc36...aece91cbb31c) |
 | [ostef/OhMyGUI](https://github.com/ostef/OhMyGUI) | 25 | 29 | 2026-12-15 | [compare](https://github.com/ostef/OhMyGUI/compare/1ec176828d98...fc4bed604cb1) |
