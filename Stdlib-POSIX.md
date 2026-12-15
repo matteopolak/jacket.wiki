@@ -4140,7 +4140,7 @@ On Linux, `stat`, `lstat` and `fstat` fill the same `stat_t` record on every arc
 | `writev` | [writev(2)](http://man7.org/linux/man-pages/man2/writev.2.html) writes to an fd from the `__count` buffers described by `__iov`. |
 | `wscanf` | Read formatted input from stdin. |
 
-The docs site also lists 20196 declarations that have no description.
+The docs site also lists 20205 declarations that have no description.
 
 ---
 

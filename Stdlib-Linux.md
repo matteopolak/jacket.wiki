@@ -321,7 +321,7 @@ the typed `epoll_ctl` and `inotify_init`.
 | `io_uring_register` | Registers the resources `opcode` names (`IORING_REGISTER_*`) with the ring; returns what the kernel does, or -1 with `errno` set. |
 | `io_uring_setup` | Creates an io_uring of `entries` submission entries and fills in `p`; returns its descriptor, or -1 with `errno` set. |
 
-The docs site also lists 788 declarations that have no description.
+The docs site also lists 789 declarations that have no description.
 
 ---
 
