@@ -482,6 +482,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_NVX_binary_import` | VK_NVX_binary_import is a preprocessor guard. |
 | `VK_NVX_image_view_handle` | VK_NVX_image_view_handle is a preprocessor guard. |
 | `VK_NVX_multiview_per_view_attributes` | VK_NVX_multiview_per_view_attributes is a preprocessor guard. |
+| `VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI` | VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI is a legacy alias |
 | `VK_QCOM_cooperative_matrix_conversion` | VK_QCOM_cooperative_matrix_conversion is a preprocessor guard. |
 | `VK_QCOM_data_graph_model` | VK_QCOM_data_graph_model is a preprocessor guard. |
 | `VK_QCOM_elapsed_timer_query` | VK_QCOM_elapsed_timer_query is a preprocessor guard. |
@@ -530,7 +531,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `vulkan_video_codec_vp9std_decode` | vulkan_video_codec_vp9std_decode is a preprocessor guard. |
 | `vulkan_video_codecs_common` | vulkan_video_codecs_common is a preprocessor guard. |
 
-The docs site also lists 5612 declarations that have no description.
+The docs site also lists 6010 declarations that have no description.
 
 ---
 

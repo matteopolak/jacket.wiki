@@ -348,7 +348,7 @@ if code != .OK print("transfer failed: %\n", to_string(curl_easy_strerror(code))
 | `curl_ws_send` | NAME curl_ws_send() |
 | `curl_ws_start_frame` | NAME curl_ws_start_frame() |
 
-The docs site also lists 314 declarations that have no description.
+The docs site also lists 326 declarations that have no description.
 
 ---
 

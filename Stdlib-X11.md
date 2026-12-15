@@ -229,7 +229,7 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XrmStringToQuark` | find quark for string, create new quark if none already exists |
 | `XRootWindow` | these are routines for which there are also macros |
 
-The docs site also lists 4195 declarations that have no description.
+The docs site also lists 4194 declarations that have no description.
 
 ---
 

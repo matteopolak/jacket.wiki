@@ -1217,7 +1217,7 @@ finish with `SDL_Quit`.
 | `SDL_WriteLE64` | Use this function to write 64 bits in native format to a SDL_RWops as little-endian data. |
 | `SDL_WriteU8` | Use this function to write a byte to an SDL_RWops. |
 
-The docs site also lists 1338 declarations that have no description.
+The docs site also lists 1342 declarations that have no description.
 
 ---
 
