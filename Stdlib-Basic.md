@@ -196,11 +196,12 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `operator-` | Subtracts `b` from `a`. |
 | `operator/` | Divides `a` by `b`, rounding the quotient toward zero. |
 | `operator<` | Returns whether `a` is less than `b`, comparing as signed values. |
+| `operator<<` | Shifts `a` left by `count` bits. |
 | `operator<=` | Returns whether `a` is less than or equal to `b`, comparing as signed values. |
 | `operator==` | Returns whether `a` and `b` are the same 128-bit value. |
 | `operator>` | Returns whether `a` is greater than `b`, comparing as signed values. |
 | `operator>=` | Returns whether `a` is greater than or equal to `b`, comparing as signed values. |
-| `operator>>` | Shifts `a` right by `count` bits, keeping its sign. |
+| `operator>>` | Shifts `a` right by `count` bits, filling with zeros. |
 | `pack_stack_trace` | Copies the current stack trace into a slice that stays valid after the call returns. |
 | `parse_number` | Reads the decimal digits of `s` from `cursor` and returns the index after them and their value. |
 | `peek` | The last element of the array, without removing it. |
