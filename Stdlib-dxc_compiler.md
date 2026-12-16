@@ -55,9 +55,9 @@ Bindings to the DirectX Shader Compiler.
 | `IDxcUtils` | Various utility functions for DXC. |
 | `IDxcValidator` | Interface to DXC shader validator. |
 | `IDxcValidator2` | Interface to DXC shader validator. |
-| `IDxcVersionInfo` | PDB Version information. |
-| `IDxcVersionInfo2` | PDB Version Information. |
-| `IDxcVersionInfo3` | PDB Version Information. |
+| `IDxcVersionInfo` | Version information. |
+| `IDxcVersionInfo2` | Version Information. |
+| `IDxcVersionInfo3` | Version Information. |
 | `Shader_Type` | The shader stage `DXC_Compile` compiles for. |
 
 ## Constants

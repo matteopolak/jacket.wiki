@@ -32,6 +32,7 @@ Bindings to stb_vorbis, an Ogg Vorbis decoder.
 | `stb_vorbis_get_file_offset` | returns the current seek point within the file, or offset from the beginning of the memory buffer. |
 | `stb_vorbis_get_frame_float` | these functions return the total length of the vorbis stream |
 | `stb_vorbis_get_info` | get general information about the file |
+| `stb_vorbis_get_playback_sample_offset` | this function returns the count of returned samples from the beginning of the file. |
 | `stb_vorbis_get_sample_offset` | this function returns the offset (in samples) from the beginning of the file that will be returned by the next decode, if it is known, or -1 otherwise. after a `flush_pushdata()` call, this may take... |
 | `stb_vorbis_get_samples_float_interleaved` | Channel coercion rules: Let M be the number of channels requested, and N the number of channels present, and Cn be the nth channel; let stereo L be the sum of all L and center channels, and stereo R... |
 | `stb_vorbis_open_file` | create an ogg vorbis decoder from a filename via `fopen()`. on failure, returns NULL and sets *error (possibly to `VORBIS_file_open_failure`). |
@@ -41,7 +42,7 @@ Bindings to stb_vorbis, an Ogg Vorbis decoder.
 | `stb_vorbis_seek_start` | these functions seek in the Vorbis file to (approximately) '`sample_number`'. after calling `seek_frame()`, the next call to `get_frame_*()` will include the specified sample. after calling... |
 | `stb_vorbis_stream_length_in_samples` | this function is equivalent to `stb_vorbis_seek(f,0)` |
 
-The docs site also lists 14 declarations that have no description.
+The docs site also lists 21 declarations that have no description.
 
 ---
 

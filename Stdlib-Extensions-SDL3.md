@@ -588,6 +588,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_PEN_TOUCH_EVENTS` | A variable controlling whether pen events should generate synthetic touch events. |
 | `SDL_HINT_POLL_SENTINEL` | A variable controlling the use of a sentinel event when polling the event queue. |
 | `SDL_HINT_PREFERRED_LOCALES` | Override for `SDL_GetPreferredLocales`. |
+| `SDL_HINT_PS2_GS_COLOR_DEPTH` | A variable controlling the pixel storage mode of the PS2's framebuffer. |
 | `SDL_HINT_PS2_GS_HEIGHT` | A variable controlling the height of the PS2's framebuffer in pixels. |
 | `SDL_HINT_PS2_GS_MODE` | A variable controlling the video mode of the console. |
 | `SDL_HINT_PS2_GS_PROGRESSIVE` | A variable controlling whether the signal is interlaced or progressive. |
@@ -1677,9 +1678,9 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GL_GetProcAddress` | Get an OpenGL function by name. |
 | `SDL_GL_GetSwapInterval` | Get the swap interval for the current OpenGL context. |
 | `SDL_GL_LoadLibrary` | Dynamically load an OpenGL library. |
-| `SDL_GL_MakeCurrent` | Set up an OpenGL context for rendering into an OpenGL window. |
+| `SDL_GL_MakeCurrent` | Set the currently-active OpenGL context. |
 | `SDL_GL_ResetAttributes` | Reset all previously set OpenGL context attributes to their default values. |
-| `SDL_GL_SetAttribute` | Set an OpenGL window attribute before window creation. |
+| `SDL_GL_SetAttribute` | Set an OpenGL window attribute before context creation. |
 | `SDL_GL_SetSwapInterval` | Set the swap interval for the current OpenGL context. |
 | `SDL_GL_SwapWindow` | Update a window with OpenGL rendering. |
 | `SDL_GL_UnloadLibrary` | Unload the OpenGL library previously loaded by `SDL_GL_LoadLibrary`. |

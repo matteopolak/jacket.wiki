@@ -77,6 +77,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_API_VERSION_1_2` | Patch version should always be set to 0 |
 | `VK_API_VERSION_1_3` | Patch version should always be set to 0 |
 | `VK_API_VERSION_1_4` | Patch version should always be set to 0 |
+| `VK_ARM_cooperative_matrix_layouts` | `VK_ARM_cooperative_matrix_layouts` is a preprocessor guard. |
 | `VK_ARM_data_graph` | `VK_ARM_data_graph` is a preprocessor guard. |
 | `VK_ARM_data_graph_instruction_set_tosa` | `VK_ARM_data_graph_instruction_set_tosa` is a preprocessor guard. |
 | `VK_ARM_data_graph_neural_accelerator_statistics` | `VK_ARM_data_graph_neural_accelerator_statistics` is a preprocessor guard. |
@@ -105,6 +106,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_EXT_conditional_rendering` | `VK_EXT_conditional_rendering` is a preprocessor guard. |
 | `VK_EXT_conservative_rasterization` | `VK_EXT_conservative_rasterization` is a preprocessor guard. |
 | `VK_EXT_cooperative_matrix_maintenance1` | `VK_EXT_cooperative_matrix_maintenance1` is a preprocessor guard. |
+| `VK_EXT_cooperative_vector` | `VK_EXT_cooperative_vector` is a preprocessor guard. |
 | `VK_EXT_custom_border_color` | `VK_EXT_custom_border_color` is a preprocessor guard. |
 | `VK_EXT_custom_resolve` | `VK_EXT_custom_resolve` is a preprocessor guard. |
 | `VK_EXT_debug_marker` | `VK_EXT_debug_marker` is a preprocessor guard. |
@@ -134,6 +136,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_EXT_external_memory_acquire_unmodified` | `VK_EXT_external_memory_acquire_unmodified` is a preprocessor guard. |
 | `VK_EXT_external_memory_dma_buf` | `VK_EXT_external_memory_dma_buf` is a preprocessor guard. |
 | `VK_EXT_external_memory_host` | `VK_EXT_external_memory_host` is a preprocessor guard. |
+| `VK_EXT_external_semaphore_drm_syncobj` | `VK_EXT_external_semaphore_drm_syncobj` is a preprocessor guard. |
 | `VK_EXT_filter_cubic` | `VK_EXT_filter_cubic` is a preprocessor guard. |
 | `VK_EXT_fragment_density_map` | `VK_EXT_fragment_density_map` is a preprocessor guard. |
 | `VK_EXT_fragment_density_map2` | `VK_EXT_fragment_density_map2` is a preprocessor guard. |
@@ -205,6 +208,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_EXT_shader_atomic_float` | `VK_EXT_shader_atomic_float` is a preprocessor guard. |
 | `VK_EXT_shader_atomic_float2` | `VK_EXT_shader_atomic_float2` is a preprocessor guard. |
 | `VK_EXT_shader_demote_to_helper_invocation` | `VK_EXT_shader_demote_to_helper_invocation` is a preprocessor guard. |
+| `VK_EXT_shader_early_and_late_fragment_tests` | `VK_EXT_shader_early_and_late_fragment_tests` is a preprocessor guard. |
 | `VK_EXT_shader_float8` | `VK_EXT_shader_float8` is a preprocessor guard. |
 | `VK_EXT_shader_image_atomic_int64` | `VK_EXT_shader_image_atomic_int64` is a preprocessor guard. |
 | `VK_EXT_shader_long_vector` | `VK_EXT_shader_long_vector` is a preprocessor guard. |
@@ -233,6 +237,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_EXT_validation_cache` | `VK_EXT_validation_cache` is a preprocessor guard. |
 | `VK_EXT_validation_features` | `VK_EXT_validation_features` is a preprocessor guard. |
 | `VK_EXT_validation_flags` | `VK_EXT_validation_flags` is a preprocessor guard. |
+| `VK_EXT_vertex_address_binding_unrestricted` | `VK_EXT_vertex_address_binding_unrestricted` is a preprocessor guard. |
 | `VK_EXT_vertex_attribute_divisor` | `VK_EXT_vertex_attribute_divisor` is a preprocessor guard. |
 | `VK_EXT_vertex_attribute_robustness` | `VK_EXT_vertex_attribute_robustness` is a preprocessor guard. |
 | `VK_EXT_vertex_input_dynamic_state` | `VK_EXT_vertex_input_dynamic_state` is a preprocessor guard. |
@@ -241,12 +246,13 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_EXT_zero_initialize_device_memory` | `VK_EXT_zero_initialize_device_memory` is a preprocessor guard. |
 | `VK_GOOGLE_decorate_string` | `VK_GOOGLE_decorate_string` is a preprocessor guard. |
 | `VK_GOOGLE_display_timing` | `VK_GOOGLE_display_timing` is a preprocessor guard. |
+| `VK_GOOGLE_hdr_smpte_st_209450_metadata` | `VK_GOOGLE_hdr_smpte_st_209450_metadata` is a preprocessor guard. |
 | `VK_GOOGLE_hlsl_functionality1` | `VK_GOOGLE_hlsl_functionality1` is a preprocessor guard. |
 | `VK_GOOGLE_HLSL_FUNCTIONALITY1_EXTENSION_NAME` | `VK_GOOGLE_HLSL_FUNCTIONALITY1_EXTENSION_NAME` is a legacy alias |
 | `VK_GOOGLE_HLSL_FUNCTIONALITY1_SPEC_VERSION` | `VK_GOOGLE_HLSL_FUNCTIONALITY1_SPEC_VERSION` is a legacy alias |
 | `VK_GOOGLE_surfaceless_query` | `VK_GOOGLE_surfaceless_query` is a preprocessor guard. |
 | `VK_GOOGLE_user_type` | `VK_GOOGLE_user_type` is a preprocessor guard. |
-| `VK_HEADER_VERSION` | Version of this file |
+| `VK_HEADER_VERSION` | to 0 Version of this file |
 | `VK_HEADER_VERSION_COMPLETE` | Complete version of this file |
 | `VK_HUAWEI_cluster_culling_shader` | `VK_HUAWEI_cluster_culling_shader` is a preprocessor guard. |
 | `VK_HUAWEI_hdr_vivid` | `VK_HUAWEI_hdr_vivid` is a preprocessor guard. |
@@ -316,6 +322,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_KHR_maintenance1` | `VK_KHR_maintenance1` is a preprocessor guard. |
 | `VK_KHR_maintenance10` | `VK_KHR_maintenance10` is a preprocessor guard. |
 | `VK_KHR_maintenance11` | `VK_KHR_maintenance11` is a preprocessor guard. |
+| `VK_KHR_maintenance12` | `VK_KHR_maintenance12` is a preprocessor guard. |
 | `VK_KHR_MAINTENANCE1_EXTENSION_NAME` | `VK_KHR_MAINTENANCE1_EXTENSION_NAME` is a legacy alias |
 | `VK_KHR_MAINTENANCE1_SPEC_VERSION` | `VK_KHR_MAINTENANCE1_SPEC_VERSION` is a legacy alias |
 | `VK_KHR_maintenance2` | `VK_KHR_maintenance2` is a preprocessor guard. |
@@ -414,6 +421,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_MESA_image_alignment_control` | `VK_MESA_image_alignment_control` is a preprocessor guard. |
 | `VK_MSFT_layered_driver` | `VK_MSFT_layered_driver` is a preprocessor guard. |
 | `VK_NV_acquire_winrt_display` | `VK_NV_acquire_winrt_display` is a preprocessor guard. |
+| `VK_NV_application_driver_state` | `VK_NV_application_driver_state` is a preprocessor guard. |
 | `VK_NV_clip_space_w_scaling` | `VK_NV_clip_space_w_scaling` is a preprocessor guard. |
 | `VK_NV_cluster_acceleration_structure` | `VK_NV_cluster_acceleration_structure` is a preprocessor guard. |
 | `VK_NV_command_buffer_inheritance` | `VK_NV_command_buffer_inheritance` is a preprocessor guard. |
@@ -448,6 +456,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_NV_geometry_shader_passthrough` | `VK_NV_geometry_shader_passthrough` is a preprocessor guard. |
 | `VK_NV_glsl_shader` | `VK_NV_glsl_shader` is a preprocessor guard. |
 | `VK_NV_inherited_viewport_scissor` | `VK_NV_inherited_viewport_scissor` is a preprocessor guard. |
+| `VK_NV_internal_handle` | `VK_NV_internal_handle` is a preprocessor guard. |
 | `VK_NV_linear_color_attachment` | `VK_NV_linear_color_attachment` is a preprocessor guard. |
 | `VK_NV_low_latency` | `VK_NV_low_latency` is a preprocessor guard. |
 | `VK_NV_low_latency2` | `VK_NV_low_latency2` is a preprocessor guard. |
@@ -474,11 +483,14 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `VK_NV_shader_sm_builtins` | `VK_NV_shader_sm_builtins` is a preprocessor guard. |
 | `VK_NV_shader_subgroup_partitioned` | `VK_NV_shader_subgroup_partitioned` is a preprocessor guard. |
 | `VK_NV_shading_rate_image` | `VK_NV_shading_rate_image` is a preprocessor guard. |
+| `VK_NV_video_encode_downsampled_pictures` | `VK_NV_video_encode_downsampled_pictures` is a preprocessor guard. |
+| `VK_NV_video_encode_rate_limited_quantization_map` | `VK_NV_video_encode_rate_limited_quantization_map` is a preprocessor guard. |
 | `VK_NV_viewport_array2` | `VK_NV_viewport_array2` is a preprocessor guard. |
 | `VK_NV_VIEWPORT_ARRAY2_EXTENSION_NAME` | `VK_NV_VIEWPORT_ARRAY2_EXTENSION_NAME` is a legacy alias |
 | `VK_NV_VIEWPORT_ARRAY2_SPEC_VERSION` | `VK_NV_VIEWPORT_ARRAY2_SPEC_VERSION` is a legacy alias |
 | `VK_NV_viewport_swizzle` | `VK_NV_viewport_swizzle` is a preprocessor guard. |
 | `VK_NV_win32_keyed_mutex` | `VK_NV_win32_keyed_mutex` is a preprocessor guard. |
+| `VK_NV_ycbcr_image_mipmaps` | `VK_NV_ycbcr_image_mipmaps` is a preprocessor guard. |
 | `VK_NVX_binary_import` | `VK_NVX_binary_import` is a preprocessor guard. |
 | `VK_NVX_image_view_handle` | `VK_NVX_image_view_handle` is a preprocessor guard. |
 | `VK_NVX_multiview_per_view_attributes` | `VK_NVX_multiview_per_view_attributes` is a preprocessor guard. |
@@ -531,7 +543,7 @@ loads every procedure itself, starting with `vkGetInstanceProcAddr` from a libra
 | `vulkan_video_codec_vp9std_decode` | `vulkan_video_codec_vp9std_decode` is a preprocessor guard. |
 | `vulkan_video_codecs_common` | `vulkan_video_codecs_common` is a preprocessor guard. |
 
-The docs site also lists 6010 declarations that have no description.
+The docs site also lists 6095 declarations that have no description.
 
 ---
 

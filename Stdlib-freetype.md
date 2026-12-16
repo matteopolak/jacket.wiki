@@ -196,7 +196,7 @@ Open the library with `FT_Init_FreeType`, load a font with `FT_New_Face`, choose
 | `FT_RASTER_FLAG_DEFAULT` | A list of bit flag constants as used in the `flags` field of a `FT_Raster_Params` structure. |
 | `ft_raster_flag_default` | these constants are deprecated; use the corresponding `FT_RASTER_FLAG_XXX` values instead |
 | `ft_render_mode_normal` | these constants are deprecated; use the corresponding `FT_Render_Mode` values instead |
-| `FT_RENDER_POOL_SIZE` | The size in bytes of the render pool used by the scan-line converter to do all of its work. |
+| `FT_RENDER_POOL_SIZE` | The size in bytes of the stack render pool used by the scan-line converters. |
 | `ft_sfnt_head` | these constants are deprecated; use the corresponding `FT_Sfnt_Tag` values instead |
 | `FT_STYLE_FLAG_ITALIC` | A list of bit flags to indicate the style of a given face. |
 | `FT_SUBGLYPH_FLAG_ARGS_ARE_WORDS` | A list of constants describing subglyphs. |

@@ -38,6 +38,7 @@ finish with `SDL_Quit`.
 | `SDL_BlendMode` | The blend mode used in `SDL_RenderCopy` and drawing operations. |
 | `SDL_BlendOperation` | The blend operation used when combining source and destination pixel components |
 | `SDL_blit` | The type of function used for surface blitting functions. |
+| `SDL_bool` | A boolean (true/false) type. |
 | `SDL_Color` | The bits of this structure can be directly reinterpreted as an integer-packed color which uses the `SDL_PIXELFORMAT_RGBA32` format (`SDL_PIXELFORMAT_ABGR8888` on little-endian systems and... |
 | `SDL_CommonEvent` | Fields shared by every event |
 | `SDL_cond` | The SDL condition variable structure, defined in SDL_syscond.c |
@@ -62,6 +63,7 @@ finish with `SDL_Quit`.
 | `SDL_FRect` | A rectangle, with the origin at the upper left (floating point). |
 | `SDL_GameController` | The gamecontroller structure used to identify an SDL game controller |
 | `SDL_GameControllerAxis` | The list of axes available from a controller |
+| `SDL_GameControllerBindType` | Types of game controller control bindings. |
 | `SDL_GameControllerButton` | The list of buttons available from a controller |
 | `SDL_GameControllerButtonBind` | Get the SDL joystick layer binding for this controller button/axis mapping |
 | `SDL_GestureID` | A signed 64-bit integer type. |
@@ -99,6 +101,7 @@ finish with `SDL_Quit`.
 | `SDL_KeyCode` | The possible values for keycodes. |
 | `SDL_Keymod` | Enumeration of valid key mods (possibly OR'd together). |
 | `SDL_Keysym` | The SDL keysym structure, used in key events. |
+| `SDL_Locale` | A struct to provide locale data. |
 | `SDL_LogCategory` | The predefined log categories |
 | `SDL_LogOutputFunction` | The prototype for the log output callback function. |
 | `SDL_LogPriority` | The predefined log priorities |
@@ -1210,7 +1213,7 @@ finish with `SDL_Quit`.
 | `SDL_WriteLE64` | Use this function to write 64 bits in native format to a `SDL_RWops` as little-endian data. |
 | `SDL_WriteU8` | Use this function to write a byte to an `SDL_RWops`. |
 
-The docs site also lists 1349 declarations that have no description.
+The docs site also lists 1346 declarations that have no description.
 
 ---
 

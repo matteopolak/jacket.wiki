@@ -22,6 +22,7 @@ the formats and loaders that `Extensions/Image` does not have, such as GIF, HDR 
 
 | Name | Summary |
 | --- | --- |
+| `stbi_info_res` | get image dimensions, components, etc without fully decoding (new api) |
 | `stbi_io_callbacks` | load image by filename, open file, or memory buffer |
 
 ## Procedures
@@ -31,7 +32,7 @@ the formats and loaders that `Extensions/Image` does not have, such as GIF, HDR 
 | `stbi_convert_iphone_png_to_rgb` | indicate whether we should process iphone images back to canonical format, or just pass them through "as-is" |
 | `stbi_failure_reason` | get a VERY brief reason for failure on most compilers (and ALL modern mainstream compilers) this is threadsafe |
 | `stbi_image_free` | free the loaded image -- this is just `free()` |
-| `stbi_info_from_memory` | get image dimensions & components without fully decoding |
+| `stbi_info_from_memory` | get image dimensions & components without fully decoding (old api) |
 | `stbi_is_hdr_from_callbacks` | `stbi_is_hdr` is always defined, but always returns false if `STBI_NO_HDR` |
 | `stbi_load_16_from_memory` | 16-bits-per-channel interface |
 | `stbi_load_from_memory` | 8-bits-per-channel interface |
@@ -40,7 +41,7 @@ the formats and loaders that `Extensions/Image` does not have, such as GIF, HDR 
 | `stbi_set_unpremultiply_on_load_thread` | as above, but only applies to images loaded on the thread that calls the function this function is only available if your compiler supports thread-local variables; calling it will fail to link if... |
 | `stbi_zlib_decode_malloc_guesssize` | ZLIB client - used by PNG, available for other purposes |
 
-The docs site also lists 36 declarations that have no description.
+The docs site also lists 41 declarations that have no description.
 
 ---
 

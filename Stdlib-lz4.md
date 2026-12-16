@@ -44,7 +44,6 @@ decompresses a block into a buffer of known capacity.
 | --- | --- |
 | `LZ4_attach_dictionary` | `LZ4_attach_dictionary()` : stable since v1.10.0 |
 | `LZ4_attach_HC_dictionary` | `LZ4_attach_HC_dictionary()` : stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times. |
-| `LZ4_compress` | Obsolete compression functions (since v1.7.3) |
 | `LZ4_compress_default` | Simple Functions |
 | `LZ4_compress_destSize` | Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. |
 | `LZ4_compress_fast` | Same as `LZ4_compress_default`, but allows selection of "acceleration" factor. |
@@ -53,32 +52,29 @@ decompresses a block into a buffer of known capacity.
 | `LZ4_compress_HC_continue_destSize` | `LZ4_compress_HC_continue_destSize()` : v1.9.0+ Similar to `LZ4_compress_HC_continue`, but will read as much data as possible from `src` to fit into... |
 | `LZ4_compress_HC_destSize` | `LZ4_compress_HC_destSize()` : v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. |
 | `LZ4_compressBound` | Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer... |
-| `LZ4_compressHC` | deprecated compression functions |
-| `LZ4_create` | Obsolete streaming functions (since v1.7.0) degraded functionality; do not use! |
 | `LZ4_createStreamHC` | `LZ4_createStreamHC()` and `LZ4_freeStreamHC` : These functions create and release memory for LZ4 HC streaming state. |
 | `LZ4_decoderRingBufferSize` | `LZ4_decoderRingBufferSize()` : v1.8.2+ |
 | `LZ4_decompress_fast` | Obsolete `LZ4_decompress_fast` variants (since v1.9.0) : These functions used to be faster than `LZ4_decompress_safe`, but this is no longer the case. |
-| `LZ4_decompress_safe` | Returns the number of bytes decompressed into destination buffer (necessarily <= dstCapacity) If destination buffer is not large enough, decoding will stop and output an error code (negative value). |
+| `LZ4_decompress_safe` | Returns the number of bytes decompressed into destination buffer (necessarily <= dstCapacity), or a negative error code (v1.11.0+) : -1 : generic error : malformed or truncated input, or invalid... |
 | `LZ4_decompress_safe_continue` | This decoding function allows decompression of consecutive blocks in "streaming" mode. |
 | `LZ4_decompress_safe_partial` | Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'. |
 | `LZ4_decompress_safe_partial_usingDict` | Behaves the same as `LZ4_decompress_safe_partial` with the added ability to specify a memory segment for past data. |
 | `LZ4_decompress_safe_usingDict` | Works the same as a combination of `LZ4_setStreamDecode` followed by `LZ4_decompress_safe_continue` However, it's stateless... |
-| `LZ4_decompress_safe_withPrefix64k` | Obsolete streaming decoding functions (since v1.7.0) |
 | `LZ4_initStream` | `LZ4_initStream()` : v1.9.0+ An `LZ4_stream_t` structure must be initialized at least once. |
 | `LZ4_initStreamHC` | `LZ4_initStreamHC()` : v1.9.0+ Required before first use of a statically allocated `LZ4_streamHC_t`. |
 | `LZ4_loadDict` | Use this function to reference a static dictionary into `LZ4_stream_t`. |
 | `LZ4_loadDictSlow` | `LZ4_loadDictSlow()` : v1.10.0+ Same as `LZ4_loadDict`, but uses a bit more cpu to reference the dictionary content more thoroughly. |
-| `LZ4_resetStream` | An `LZ4_stream_t` structure must be initialized at least once. |
+| `LZ4_resetStream` | `LZ4_resetStream()` : deprecated (v1.11.0) `LZ4_resetStream`(s) is replaced by `LZ4_initStream`(s, sizeof(*s)) : same behavior, @s may contain garbage. |
 | `LZ4_resetStream_fast` | `LZ4_resetStream_fast()` : v1.9.0+ Use this to prepare an `LZ4_stream_t` for a new chain of dependent blocks (e.g.... |
-| `LZ4_resetStreamHC` | `LZ4_resetStreamHC()` is now replaced by `LZ4_initStreamHC`. |
+| `LZ4_resetStreamHC` | `LZ4_resetStreamHC()` : deprecated (v1.11.0) `LZ4_resetStreamHC`(s, level) is replaced by : `LZ4_initStreamHC`(s, sizeof(*s)); `LZ4_resetStreamHC_fast(s, level)`; Same behavior : @s may contain... |
 | `LZ4_resetStreamHC_fast` | These functions compress data in successive blocks of any size, using previous blocks as dictionary, to improve compression ratio. |
 | `LZ4_saveDict` | If last 64KB data cannot be guaranteed to remain available at its current memory location, save it into a safer place (char* safeBuffer). |
+| `LZ4_saveDictHC` | save history content (up to 64 KB) into a user-provided buffer param safeBuffer. |
 | `LZ4_setStreamDecode` | An `LZ4_streamDecode_t` context can be allocated once and re-used multiple times. |
 | `LZ4_sizeofState` | Same as `LZ4_compress_fast`, using an externally allocated memory space for its state. |
 | `LZ4_sizeofStateHC` | Same as `LZ4_compress_HC`, but using an externally allocated memory segment for `state`. |
-| `LZ4_uncompress` | Obsolete decompression functions (since v1.8.0) |
 
-The docs site also lists 64 declarations that have no description.
+The docs site also lists 37 declarations that have no description.
 
 ---
 

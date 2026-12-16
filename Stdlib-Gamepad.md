@@ -102,6 +102,7 @@ while true {
 | `libevdev_property_from_name` | Look up an input property by its name. |
 | `libevdev_property_from_name_n` | Look up an input property by its name. |
 | `libevdev_property_get_name` | Returns the name of the given input prop (e.g. `INPUT_PROP_BUTTONPAD`) or NULL for an invalid property |
+| `libevdev_remove_ff_effect` | Removes the force feedback effect from the given device |
 | `libevdev_set_abs_flat` | Change the flat for the given `EV_ABS` event code, if the code exists. |
 | `libevdev_set_abs_fuzz` | Change the fuzz for the given `EV_ABS` event code, if the code exists. |
 | `libevdev_set_abs_info` | Change the abs info for the given `EV_ABS` event code, if the code exists. |
@@ -128,6 +129,7 @@ while true {
 | `libevdev_uinput_get_fd` | Return the file descriptor used to create this uinput device. |
 | `libevdev_uinput_get_syspath` | Return the syspath representing this uinput device. |
 | `libevdev_uinput_write_event` | Post an event through the uinput device. |
+| `libevdev_upload_ff_effect` | Uploads a force feedback effect to the given device. |
 | `update_gamepad` | Reads the controller and refreshes `gamepad`. |
 
 The docs site also lists 6 declarations that have no description.

@@ -15,7 +15,7 @@ encoder.
 #import "stb_image_write";
 ```
 
-The docs site also lists 15 declarations that have no description.
+The docs site also lists 23 declarations that have no description.
 
 ---
 
