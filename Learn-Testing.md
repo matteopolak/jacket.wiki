@@ -404,9 +404,15 @@ jacket test --accept needs_text     # writes the //= stderr section of needs_tex
 ```console
 $ jacket test --exact compile_fail/needs_text
 > slugs  test . 1 test . 1 threads
-  + compile_fail/needs_text      187 ms
+  + compile_fail/needs_text      185 ms
 + 1 passed in 0.19 s
-$ sed -n '/^\/\/= stderr/,$p' tests/compile_fail/needs_text.jai
+$ cat tests/compile_fail/needs_text.jai
+#import "slugs";
+
+main :: () {
+    slugify(42);
+}
+
 //= stderr
 //| needs_text.jai:4:13: error[call-mismatch]: in call to `slugify`: argument of type `s64` does not match parameter type `string`
 //|         slugify(42);
