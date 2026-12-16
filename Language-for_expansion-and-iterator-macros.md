@@ -22,10 +22,10 @@ for foo: VALUES { ... }
 
 ## Loop body insertion
 
-The expanded body becomes code that is part of the loop, rather than the result of an automatic function call. A `for_expansion` macro inserts its loop body with `#insert body()`, which also invokes that body. <sup>[1](https://www.youtube.com/watch?v=KCwOHX0W0JM&t=15122s "jblow-stream-2020-12-03-programming-compiler-bugs-then-maybe-game, 4:12:02") [2](https://www.youtube.com/watch?v=16F0PAWNVxo&t=10994s "jblow-stream-2019-09-04-compiler-pro-gramming, 3:03:14")</sup>
+The expanded body becomes code that is part of the loop, rather than the result of an automatic function call. A `for_expansion` macro inserts its loop body with `#insert body;`. <sup>[1](https://www.youtube.com/watch?v=KCwOHX0W0JM&t=15122s "jblow-stream-2020-12-03-programming-compiler-bugs-then-maybe-game, 4:12:02") [2](https://www.youtube.com/watch?v=16F0PAWNVxo&t=10994s "jblow-stream-2019-09-04-compiler-pro-gramming, 3:03:14")</sup>
 
 ```jai
-#insert body()
+#insert body;
 ```
 
 A `for` loop over a custom type is turned directly into the expansion, with no scope placed around the call. The expansion may also choose different generated code at compile time from a value passed to it. A for expansion copies the array when it is called. <sup>[1](https://www.youtube.com/watch?v=16F0PAWNVxo&t=4252s "jblow-stream-2019-09-04-compiler-pro-gramming, 1:10:52") [2](https://www.youtube.com/watch?v=uZuEmv_YDgk&t=1022s "nuno-afonso-2020-01-29-joy-programming-jai-part-9-macros, 0:17:02") [3](https://www.youtube.com/watch?v=NUjsvUaB9jo&t=10734s "jblow-stream-2020-06-22-metaprogramming-soa-stuff, 2:58:54")</sup>
@@ -44,10 +44,10 @@ it_index := base_index + i;
 
 ## Loop controls
 
-Code in a `for_expansion` that contains no loop and does not map the loop controls can cause an infinite loop. Replacements for loop controls are passed to `#insert body` as named arguments. <sup>[1](https://www.youtube.com/watch?v=0dnr6IbeGZE&t=7525s "jblow-stream-2021-07-30-harvey-dent-can-we-trust-him, 2:05:25") [2](https://www.youtube.com/watch?v=16F0PAWNVxo&t=18587s "jblow-stream-2019-09-04-compiler-pro-gramming, 5:09:47")</sup>
+Code in a `for_expansion` that contains no loop and does not map the loop controls can cause an infinite loop. Replacements for loop controls are passed to `#insert` as named arguments, written in parentheses before the code value. <sup>[1](https://www.youtube.com/watch?v=0dnr6IbeGZE&t=7525s "jblow-stream-2021-07-30-harvey-dent-can-we-trust-him, 2:05:25") [2](https://www.youtube.com/watch?v=16F0PAWNVxo&t=18587s "jblow-stream-2019-09-04-compiler-pro-gramming, 5:09:47")</sup>
 
 ```jai
-#insert body(break=(break bucket;), remove={bucket.occupied[i]=false; bucket.count-=1;});
+#insert (break = {break bucket;}, remove = {bucket.occupied[i]=false; bucket.count-=1;}) body;
 ```
 
 ## Joint children

@@ -4,7 +4,7 @@ What the Jai language and its compiler do, one page per topic. Every paragraph e
 
 - [Lexical structure](Language-Lexical-structure): Tokens, literals, comments, identifiers, keywords and statement terminators.
 - [Variable declarations](Language-Variable-declarations): Variable declarations, compound declarations, order and globals.
-- [Constants](Language-Constants): Constant declarations, compile-time constants and `#is_constant`.
+- [Constants](Language-Constants): Constant declarations, compile-time constants and `is_constant`.
 - [Initialization](Language-Initialization): Default initialization, initializers, `---` and zero values.
 - [Scopes and identifiers](Language-Scopes-and-identifiers): Scopes, file and global scope, identifier lookup, shadowing and export.
 - [Scope export and visibility](Language-Scope-export-and-visibility): Exporting declarations from a scope and what is visible where.
@@ -46,7 +46,7 @@ What the Jai language and its compiler do, one page per topic. Every paragraph e
 - [Polymorphic structs](Language-Polymorphic-structs): Structs with `$` parameters and how they are instantiated.
 - [How polymorphic calls are matched](Language-How-polymorphic-calls-are-matched): How a polymorphic call is matched, instantiated, shared and reused.
 - [#modify](Language-modify): The `#modify` directive on procedures and structs.
-- [Baking arguments](Language-Baking-arguments): `#bake_arguments`, `#bake_values` and baked constants.
+- [Baking arguments](Language-Baking-arguments): `#bake_arguments`, `#bake_constants` and baked constants.
 - [Procedure overloading](Language-Procedure-overloading): Overloaded procedures, overload sets and how a call picks one.
 - [Macros](Language-Macros): Macros and `#expand`: declarations, parameters, arguments and return.
 - [Macro declarations, parameters and calls](Language-Macro-declarations-parameters-and-calls): Declaring a macro, its parameters and arguments, calls and return.

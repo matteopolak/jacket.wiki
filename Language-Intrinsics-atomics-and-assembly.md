@@ -58,10 +58,10 @@ The compiler selects machine registers, so source code does not have to name the
 
 Inside `#asm`, the `?` symbol refers to a higher-level identifier, and that identifier sets the size of an operand or operation. The identifier may name a type, or it may be an integer literal. Its value must be known at compile time. <sup>[1](https://www.youtube.com/watch?v=_buMXq9AKfg&t=3454s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 0:57:34") [2](https://www.youtube.com/watch?v=_buMXq9AKfg&t=3458s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 0:57:38") [3](https://www.youtube.com/watch?v=_buMXq9AKfg&t=3449s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 0:57:29")</sup>
 
-A dot followed by an integer gives an operand its size. The older letter-based suffixes are deprecated but still accepted. The following instruction applies the `.16` size to `popcount`. <sup>[1](https://www.youtube.com/watch?v=_buMXq9AKfg&t=10511s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 2:55:11") [2](https://www.youtube.com/watch?v=OEduaaTHFOI&t=15767s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature, 4:22:47") [3](https://www.youtube.com/watch?v=_buMXq9AKfg&t=10600s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 2:56:40")</sup>
+A dot followed by an integer gives an operand its size. The older letter-based suffixes are deprecated but still accepted. The following instruction applies the `.16` size to `popcnt`. <sup>[1](https://www.youtube.com/watch?v=_buMXq9AKfg&t=10511s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 2:55:11") [2](https://www.youtube.com/watch?v=OEduaaTHFOI&t=15767s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature, 4:22:47") [3](https://www.youtube.com/watch?v=_buMXq9AKfg&t=10600s "jblow-stream-2025-02-25-compiler-work-cool-inline-assembly-feature-bumxq9akfg, 2:56:40")</sup>
 
 ```jai
-popcount.16 result, value
+popcnt.16 result, value
 ```
 
 ### Feature sets

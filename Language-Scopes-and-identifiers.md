@@ -53,7 +53,7 @@ A scope keeps its names in a collection, and every name keeps the overloads atta
 
 Statement order is significant in an imperative scope: statements are read from top to bottom and take effect in that order. Processing an imperative scope in sequence is required, because a `#run` placed later or an `if` condition can depend on constants declared before it. <sup>[1](https://www.youtube.com/watch?v=RF06v-7h9PQ&t=4715s "jblow-stream-2021-03-21-spooky-halloween-documentating-snacks-starring, 1:18:35") [2](https://www.youtube.com/watch?v=YLRZ862KJQM&t=10278s "jblow-stream-2019-01-29-night-time-compiler-improvement-stream, 2:51:18") [3](https://www.youtube.com/watch?v=bwmV4sOX3RE&t=15095s "jblow-stream-2019-09-04-compiler-pro-gramming-bwmv4sox3re, 4:11:35")</sup>
 
-In an imperative scope, a procedure must be defined before the statement that uses it. Types and procedures cannot all be defined inside one imperative scope, since types cannot be forward declared. <sup>[1](https://www.youtube.com/watch?v=Ize2MhbF7r0&t=1052s "jblow-stream-2019-01-29-compiler-improvement-stream, 0:17:32") [2](https://www.youtube.com/watch?v=Ize2MhbF7r0&t=4792s "jblow-stream-2019-01-29-compiler-improvement-stream, 1:19:52")</sup>
+In an imperative scope, a variable must be declared before the statement that uses it. A procedure or constant declared in the scope may be used before its declaration. <sup>[1](https://www.youtube.com/watch?v=Ize2MhbF7r0&t=1052s "jblow-stream-2019-01-29-compiler-improvement-stream, 0:17:32") [2](https://www.youtube.com/watch?v=Ize2MhbF7r0&t=4792s "jblow-stream-2019-01-29-compiler-improvement-stream, 1:19:52")</sup>
 
 ## Declarative scopes
 

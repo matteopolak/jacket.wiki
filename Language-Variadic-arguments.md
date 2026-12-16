@@ -22,7 +22,7 @@ Spread passes an existing array into a variadic procedure using `..`. Spread is 
 
 ## Restrictions
 
-A procedure can have at most one variadic parameter, and it must be the last parameter. A function with a variadic argument cannot return a variadic value. Optional arguments placed after the variadic parameter are not supported. <sup>[1](https://www.youtube.com/watch?v=IAHkiJZmr7k&t=8430s "jblow-stream-2021-04-28-compilerino, 2:20:30") [2](https://www.youtube.com/watch?v=1vzyU37VKFc&t=4522s "jblow-stream-2021-07-02-making-thing, 1:15:22") [3](https://www.youtube.com/watch?v=4ETyCHgU9qA&t=12681s "jblow-stream-2021-11-01-delivering-value-people-also-tea, 3:31:21") [4](https://www.youtube.com/watch?v=FduMy4UB9yA&t=8631s "jblow-stream-2019-01-29-super-stream-sunday-launcher-box, 2:23:51")</sup>
+A procedure can have at most one variadic parameter, and it must be the last parameter that has no default value. A function with a variadic argument cannot return a variadic value. Parameters with default values may follow the variadic parameter; a call that omits them uses the defaults, and they can be given by name, as in `log(format, ..args, flags = .WARNING)`. <sup>[1](https://www.youtube.com/watch?v=IAHkiJZmr7k&t=8430s "jblow-stream-2021-04-28-compilerino, 2:20:30") [2](https://www.youtube.com/watch?v=1vzyU37VKFc&t=4522s "jblow-stream-2021-07-02-making-thing, 1:15:22") [3](https://www.youtube.com/watch?v=4ETyCHgU9qA&t=12681s "jblow-stream-2021-11-01-delivering-value-people-also-tea, 3:31:21") [4](https://www.youtube.com/watch?v=FduMy4UB9yA&t=8631s "jblow-stream-2019-01-29-super-stream-sunday-launcher-box, 2:23:51")</sup>
 
 ---
 

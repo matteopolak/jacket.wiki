@@ -6,33 +6,35 @@ A native user interface library for jaic programs.
 
 Windows, rendering and text are our own: the window comes from `Window_Creation`, drawing from
 `Extensions/WebGPU` (Metal, Vulkan or D3D12 natively, the page's WebGPU in the playground) and
-text from FreeType into a glyph atlas. The widget tree is retained and keyed but declared with
-plain calls every frame, so the app owns its data and the library owns scroll offsets, focus and
-cursors. Containers are `for` blocks.
+text from FreeType into a glyph atlas. Widgets are built once. What changes over time lives in
+signals (`create_signal`, `create_memo`), and each text, style or paint that reads one is
+redone alone when it changes. A frame with nothing changed does nothing. Containers are `for`
+blocks.
 
 ```jai,no_run
 #import "Basic";
 #import "Extensions/UI";
 
-App :: struct {
-    count: int;
+Counter :: struct {
+    count: *Signal(int);
 }
 
 main :: () {
-    app: App;
+    app: Counter;
     run_app(.{ title = "Counter", width = 320, height = 200 }, *app, build);
 }
 
-build :: (app: *App) {
+build :: (app: *Counter) {
+    app.count = create_signal(0);
     for column(.{ gap = 8, padding = 16 }) {
-        label(tprint("Clicked % times", app.count));
-        if button("Click me") app.count += 1;
+        label_with(app, (app: *Counter) -> string { return tprint("Clicked % times", get(app.count)); });
+        button("Click me", .{ on_click = handler(app, (app: *Counter) { set(app.count, peek(app.count) + 1); }) });
     }
 }
 ```
 
-Tests drive the same `build` procedures without a window or a GPU (`headless`, `frame`, `click`,
-`layout_dump`).
+Tests build the same procedures without a window or a GPU (`headless`, `mount`, `frame`,
+`click`, `layout_dump`) and count the work a change causes in `ui.stats`.
 
 ## Import
 
@@ -52,63 +54,78 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | --- | --- |
 | `App_Options` | Options for `run_app`. |
 | `App_Window` | What `run_app` can tell the app about the window. |
+| `Bool_Source` | Whether something is true, as a constant or as a procedure that reads signals. |
 | `Button_Options` | Options for `button`. |
-| `Button_Variant` | Looks of a button. |
+| `Button_Variant` | How a button looks. |
 | `Color` | A colour with straight (not premultiplied) alpha, each channel 0 to 1. |
 | `Cursor_Kind` | The mouse cursor shapes widgets ask for. |
 | `Draw_Cmd` | One display list entry. |
 | `Draw_Kind` | What a display list entry draws. |
 | `Draw_List` | The display list of a frame plus the clip stack used while building it. |
+| `Each_Item` | One row of an `each`, as its row procedure sees it. |
 | `Edit_Unit` | What a movement or deletion covers. |
 | `Editor_Options` | Options for `text_editor` and `text_field`. |
+| `Effect` | A procedure that runs again when what it read changes. |
 | `Find_Query` | How `find` picks a node: every field that is set must match. |
 | `Font_Metrics` | Vertical metrics in points. |
 | `Font_Slot` | Which font a piece of text uses. |
+| `Frame_Stats` | What a frame did, counted since the last `reset_stats`. |
+| `Handler` | A procedure and the data it is called with. |
 | `Headless_Options` | Options for `headless`. |
 | `Highlight_Proc` | A procedure that colours one line of text by appending spans (unlisted text uses the default colour). |
 | `Highlight_Span` | A coloured range of one line, produced by an editor's highlight procedure. |
 | `Input_Event` | A queued input event. |
+| `Input_Handler` | A handler for the input events routed to a node: keys, text, composition and commands while the node is focused, and mouse events while it is pressed or, for scrolls, under the pointer. |
 | `Input_Kind` | What an input event is. |
-| `Input_State` | The pointer, modifiers and the keyboard events a frame sees. |
+| `Input_State` | The queued events, the pointer and the modifiers. |
+| `Interaction` | What the pointer and keyboard are doing to a node. |
+| `Key_Handler` | A handler for keys and commands before the focused node sees them: global shortcuts. |
 | `Key_Result` | What `handle_key` did. |
 | `Layout_Align` | How a container places children across its axis. |
 | `Layout_Axis` | Which way a container lays out its children. |
 | `Layout_Justify` | How a container places children along its axis when none of them grow. |
+| `List_Item_Options` | Options for `list_item`. |
+| `Measure_Proc` | A procedure that gives a LEAF's natural size. |
 | `Modifiers` | Which modifier keys are held. |
 | `Mouse_Button` | Mouse buttons. |
 | `Node` | One widget in the tree. |
-| `Node_Events` | What happened to a node this frame, from the input events routed to it. |
 | `Node_Kind` | How a node lays out and paints. |
 | `Node_Role` | What a widget is, kept on its node for tests, for tools and for a later accessibility export. |
 | `Node_Style` | Layout and paint options for a container or widget. |
-| `Paint_Proc` | A procedure that paints a node's rectangle. |
+| `Paint_Proc` | A procedure that records a node's drawing. |
+| `Reactive` | The reactive graph of one UI, or of a test. |
+| `Reactive_Error` | One reported mistake. |
+| `Reactive_Error_Kind` | What a mistake in the reactive graph was. |
 | `Rendered_Image` | Pixels read back from an offscreen render: rows top to bottom, 4 bytes per pixel (R, G, B, A). |
 | `Renderer` | A renderer bound to one window or to an offscreen target. |
+| `Scope` | Owns what is created while it is current. |
 | `Split_Options` | Options for `split`. |
-| `Split_Pane` | An open split: the two panes are visited with `for pane: split(...)`. |
+| `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
 | `Tab_Options` | Options for `tab`. |
-| `Tab_Result` | What a click on a tab did. |
 | `Text_Edit` | A piece of text being edited. |
 | `Text_Mark` | A range of the text drawn with a background: search results, diagnostics, matching brackets. |
-| `Text_Options` | Options for text: all optional. |
+| `Text_Options` | What a text widget needs beyond its string. |
 | `Text_Style` | How text is drawn. |
 | `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
 | `Theme` | The look of the library's widgets. |
 | `Theme_Mode` | Light or dark defaults for `default_theme`. |
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
 | `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
-| `UI_State` | All the state of one UI: its tree, fonts, input and the frame being drawn. |
+| `UI_State` | All the state of one UI: its tree, fonts, input and display list. |
 | `Widget_Container` | An open container, returned by `row`, `column` and the other containers so `for` can close it. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
+| `after` | Run `handler` once the UI's clock has passed `seconds` from now. |
 | `begin_container` | Open a container as the current parent; `end_container` closes it. |
-| `begin_frame` | Start a frame: reset the per-frame arena, clear the display list and open the root container. |
+| `bind` | Run `proc(data, node)` as an effect: it runs now and again whenever a signal or memo it read changes. |
+| `bind_text` | Bind the node's text to `text(data)`: the node's text and label are replaced when a signal the procedure reads changes. |
 | `button` | A push button. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
-| `checkbox` | A checkbox with a caption. |
+| `checkbox` | A check box with an optional caption, over a boolean signal. |
+| `clear_reactive_errors` | Forget the reported errors. |
 | `click` | Move the pointer to the centre of `node` and click it. |
 | `click_at` | Click at a point in the window. |
 | `close` | Release the renderer and its GPU objects. |
@@ -116,33 +133,40 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `contains` | Whether the point lies inside `rect`. |
 | `contents` | The whole text, as a copy in temporary storage. |
 | `copy_selection` | Copy the selection to the clipboard. |
+| `create_effect` | A new effect, owned by the current scope. |
+| `create_memo` | A new memo, owned by the current scope. |
 | `create_offscreen_renderer` | Create a renderer drawing into an offscreen texture of `width` by `height` pixels, for tests and screenshots. |
+| `create_scope` | A new scope, owned by the current scope. |
+| `create_signal` | A new signal holding `value`, owned by the current scope. |
 | `create_window_renderer` | Create a renderer drawing into `window`'s surface. |
 | `current_ui` | The UI being built (`context.ui`). |
 | `cut_selection` | Copy the selection to the clipboard and delete it. |
 | `default_theme` | The built-in theme for `mode`. |
 | `delete_by` | Delete one `unit` before (`direction` -1) or after (1) the caret, or the selection if there is one. |
 | `delete_selection` | Delete the selection. |
-| `divider` | Draws and drags the divider between split panes. |
+| `dispose` | Free `cell` (a signal, memo, effect or scope) and everything it owns, newest first, running their cleanups. |
+| `divider` | The draggable bar between the two panes of a split. |
 | `draw_image` | Draw borrowed, straight-alpha RGBA8 pixels stretched into `rect`. |
 | `draw_rect` | Fill `rect` with `color`; `radius` rounds the corners and `border` draws an outline inside. |
 | `draw_text` | Draw one line of `text` with its top left at (`x`, `y`) and return its width in points. |
 | `draw_text_baseline` | Draw one line of `text` with its baseline at `baseline`, returning its width in points. |
+| `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
 | `end_container` | Close the innermost open container. |
-| `end_frame` | Finish the frame: drop nodes nobody declared, lay the tree out and fix focus. |
-| `events_of` | What happened to `node` this frame. |
+| `enter_scope` | Make `scope` the owner of what is created next, until `leave_scope`. |
 | `find` | The first node matching `query`, in tree order, or null. |
 | `find_label` | The first node with this label. |
 | `find_role` | The nth node with this role. |
+| `flush` | Run every effect that is stale, shallowest first, until none is. |
 | `focus_node` | Give keyboard focus to `node`. |
 | `font_metrics` | Ascent, descent and line height of a font slot at `size` points. |
 | `for_expansion` | Close the container when its `for` body is done. |
-| `frame` | Run one frame with the app's `build` procedure. |
-| `frame_allocator` | The allocator of the per-frame arena: memory that lives until the next frame begins. |
-| `frame_string` | A copy of `text` that lives until the next frame, for strings a node keeps. |
-| `free` | Release every font and the glyph cache. |
+| `forget_cleanup` | Drop the cleanup registered on `owner` for `data`, without running it. |
+| `frame` | Run one frame: apply queued input, run due timers, run the effects that signals made stale, then lay out and paint what changed. |
+| `free` | Dispose everything in `reactive` and release it. |
+| `get` | The signal's value. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
 | `handle_key` | Apply one KEY or TEXT input event to `edit`. |
+| `handler` | A `Handler` that calls `proc(data)`. |
 | `has_selection` | Whether any text is selected. |
 | `headless` | A UI that is not attached to a window. |
 | `hex` | A colour from a `0xRRGGBB` number. |
@@ -151,40 +175,53 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `insert_tab` | Insert spaces up to the next multiple of `width` columns. |
 | `insert_text` | Replace the selection (or insert at the caret) with `text`. |
 | `inset` | `rect` shrunk by `amount` on every side. |
+| `interaction_of` | The node's pointer and keyboard state. |
 | `intersect` | The overlap of two rectangles (zero-sized when they do not touch). |
-| `key` | Give the next widget an explicit key, for items in a list whose order changes. |
 | `label` | One line of text. |
+| `label_with` | A line of text that follows signals. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
-| `layout_tree` | Measure and arrange the whole tree for the window's size. |
-| `list_item` | A row in a list or tree: highlighted when `selected`, indented by `indent` points. |
+| `leave_scope` | Go back to the owner that was current before the matching `enter_scope`. |
+| `list_item` | A selectable row of text. |
 | `load_font` | Open the font file at `path` into the next slot. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
 | `load_system_fonts` | Load the platform's usual fonts: a sans font into slot 0, a monospace font into slot 1, then a few fallbacks for symbols and CJK. |
+| `mount` | Build the app's widgets: run `build(app)` once, inside the UI's root scope. |
 | `move_by` | Move the caret one `unit` left or right. |
 | `move_caret` | Put the caret at `offset` (clamped), selecting from the old anchor when `extend` is set. |
 | `move_vertically` | Move the caret `lines` lines up (negative) or down, keeping its horizontal position. |
+| `needs_frame` | Whether `frame` has work to do: queued input, a stale effect, a node waiting to be laid out or painted, or a timer that is due. |
+| `next_wake` | The time of the earliest timer, or 0 when there is none. |
 | `offset_by` | Offset one `unit` to the left (`direction` -1) or right (1) of `from`. |
+| `on_cleanup` | Run `proc(data)` when the current scope or effect run is disposed or runs again. |
 | `pair_kerning` | Pair adjustment in points. |
-| `panel` | A column on the theme's panel colour. |
+| `panel` | A column on the theme's surface colour. |
 | `paste_clipboard` | Replace the selection with the clipboard's text. |
+| `peek` | The signal's value, without making the reader depend on it. |
 | `pop_clip` | End the innermost `push_clip`. |
+| `pop_reactive` | Restore the `Reactive` that was current before the matching `push_reactive`. |
 | `pop_ui` | Restore the UI that was current before the matching `push_ui`. |
 | `present` | Draw the UI's display list into the window. |
 | `primary` | Whether the platform's main shortcut modifier is held. |
 | `push_clip` | Restrict drawing to `rect` (intersected with the clip already in force) until `pop_clip`. |
-| `push_ui` | Make `ui` the current UI for the code that follows (a second window, or tests). |
+| `push_reactive` | Make `reactive` the one that `create_signal` and the rest use, until `pop_reactive`. |
+| `push_ui` | Make `ui` the current UI for the code that follows: its reactive graph receives new signals and its tree new widgets. |
+| `reactive_errors` | The errors reported since the last `clear_reactive_errors`. |
+| `reactive_pending` | Whether any effect is waiting to run. |
+| `read` | The current value of `s`. |
 | `redo_edit` | Redo the last undone step. |
 | `render_to_image` | Draw the UI's display list offscreen and read the pixels back. |
-| `request_frame` | Ask for another frame (animation, a blinking caret). |
 | `reset_draw_list` | Empty the display list for a new frame. |
+| `reset_stats` | Zero the counters in `ui.stats`. |
 | `resize` | Change the logical size of the window a UI draws into. |
 | `resize_target` | Match the target to a new size in pixels (a window resize). |
 | `rgb` | A colour from 0 to 255 channels. |
 | `round_half_up` | `value` rounded to the nearest whole number (halves go up). |
 | `row` | A container that lays its children out left to right. |
-| `run_app` | Open a window and run `build` for every frame until the window closes. |
+| `run_app` | Open a window, run `build` once and run frames until the window closes. |
 | `run_app_with` | Like `run_app`, for a UI the caller owns (to set the theme or hooks first, or to inspect it after). |
-| `scroll` | A column whose content scrolls vertically (horizontally with `axis = .HORIZONTAL`) when it is larger than the space it is given. |
+| `same_rect` | Whether two rectangles have the same position and size. |
+| `scoped_new` | Zeroed memory for one `T`, freed when the current scope or effect run is disposed or runs again. |
+| `scroll` | A container that clips its children and scrolls them with the wheel when they do not fit. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
 | `select_word_at` | Select the word around `offset`. |
@@ -199,15 +236,23 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `send_mouse_up` | Queue a button release at the position of the last queued move. |
 | `send_scroll` | Queue wheel or trackpad scrolling; positive `dy` scrolls the content up (towards its end). |
 | `send_text` | Queue typed text, one event per code point. |
-| `separator` | A horizontal rule in a column (a vertical one in a row). |
+| `separator` | A one point rule across the parent's axis. |
+| `set` | Store a new value. |
 | `set_contents` | Replace everything with `text` and put the caret at the start. |
+| `set_label` | Replace the node's label, which names it to tests and a later accessibility export. |
+| `set_marks` | Replace the marks drawn over the text: search results, diagnostics, matching brackets. |
 | `set_scale` | Set the device scale; glyphs rasterized at another scale stay in the cache under their own size. |
+| `set_style` | Replace the node's style. |
+| `set_text` | Replace the node's text. |
+| `set_text_style` | Replace the node's text style. |
 | `set_theme` | Replace the theme of the UI being built. |
-| `spacer` | Empty space that grows to fill what is left in its row or column. |
+| `set_value` | Replace the node's value, for the same. |
+| `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
+| `source` | A `Bool_Source` that calls `proc(data)`. |
+| `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
-| `state` | The retained value of type `T` stored on a node, created zeroed on first use and kept until the node leaves the tree. |
-| `tab` | One tab in a `tab_bar`, drawn selected when `active`. |
+| `tab` | One tab in a `tab_bar`. |
 | `tab_bar` | A row of tabs. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
 | `text_field` | A single-line text field over `edit`. |
@@ -217,11 +262,11 @@ Tests drive the same `build` procedures without a window or a GPU (`headless`, `
 | `ui_time` | The frame's current time in seconds. |
 | `undo_edit` | Undo the last step and put the caret where it belongs. |
 | `visible_lines` | The visible rows of an editor as (first line, last line, line height), from its last layout. |
-| `wake_in` | Ask for a frame in `seconds` even if no input arrives (animation, a blinking caret). |
-| `warn_zero_size_focusables` | A focusable widget with no room is reported once: it cannot be seen or clicked, and nothing else says why. |
-| `widget` | Declare a widget: find or create its node, make it the next child of the open container and return it. |
+| `widget` | Declare a widget: make its node, as the next child of the open container, and return it. |
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
+
+The docs site also lists 1 declaration that has no description.
 
 ---
 

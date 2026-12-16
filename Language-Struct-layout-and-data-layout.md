@@ -22,6 +22,8 @@ The byte size of a struct counts the storage for every member plus any padding b
 
 A `#place a` directive within a struct makes the following declaration overlap the storage starting at member `a`, which gives a second view of that same storage. <sup>[1](https://www.reddit.com/r/Jai/comments/18cv6ed/im_porting_a_piece_of_code_that_was_written_in/kcdcdrs/ "reddit-2023-12-07-im-porting-piece-code-that-was-kcdcdrs")</sup>
 
+jaic still accepts `#place` but warns that it is deprecated. The current spelling is `#overlay(a)` written before the member that shares the storage, as in `#overlay(_11) floats: [9] float;`.
+
 ## Packing and bit fields
 
 Smaller member types are not packed together. Bit fields in the C style are absent from the language. <sup>[1](https://www.youtube.com/watch?v=K45J_9jns7w&t=1123s "jblow-2014-12-11-q-iteration-arrays-uninitialized-values-enums, 0:18:43") [2](https://www.reddit.com/r/Jai/comments/1s4srr8/does_jai_have_anything_like_bit_fields_or_bit_sets/ocqemk0/ "reddit-2026-03-27-does-jai-have-anything-like-bit-ocqemk0")</sup>

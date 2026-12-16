@@ -1,4 +1,4 @@
-Constant declarations, compile-time constants and `#is_constant`.
+Constant declarations, compile-time constants and `is_constant`.
 
 ## Declaration syntax
 
@@ -48,9 +48,9 @@ Arithmetic on constants is folded by the compiler, so a constant multiplication 
 
 Constants and global variables are in scope across the whole code file, including code files that this file loads. A procedure can read a constant in scope without taking it as a parameter. A procedure can require that a given value be available at compile time, and that value may then be used in a later constant expression. <sup>[1](https://www.youtube.com/watch?v=BFSemTDX9Go&t=5016s "understanding-types-time-2026-11-20-learning-jai-programming-episode-4, 1:23:36") [2](https://www.youtube.com/watch?v=CHm6BnaKc2E&t=13425s "jblow-stream-2020-12-03-programming-compiler-improvementing-also-chai, 3:43:45") [3](https://www.youtube.com/watch?v=mEXk8gnX2u0&t=1252s "jblow-stream-2019-01-29-compiler-demo, 0:20:52")</sup>
 
-## `#is_constant`
+## `is_constant`
 
-The built-in `#is_constant` yields true when an expression is a compile-time constant and false for a value that is not one. Applied to a `bool` cast of `S1`, a fixed array, it yields true; applied to a `bool` cast of `S2`, a runtime array, it yields false. <sup>[1](https://www.youtube.com/watch?v=mGe5d6dPHAU&t=508s "jblow-2018-02-13-demo-arguments-after-varargs-array-bool, 0:08:28") [2](https://www.youtube.com/watch?v=mEXk8gnX2u0&t=1199s "jblow-stream-2019-01-29-compiler-demo, 0:19:59")</sup>
+The built-in `is_constant(expression)` yields true when an expression is a compile-time constant and false for a value that is not one. Applied to a `bool` cast of `S1`, a fixed array, it yields true; applied to a `bool` cast of `S2`, a runtime array, it yields false. <sup>[1](https://www.youtube.com/watch?v=mGe5d6dPHAU&t=508s "jblow-2018-02-13-demo-arguments-after-varargs-array-bool, 0:08:28") [2](https://www.youtube.com/watch?v=mEXk8gnX2u0&t=1199s "jblow-stream-2019-01-29-compiler-demo, 0:19:59")</sup>
 
 ## Errors
 

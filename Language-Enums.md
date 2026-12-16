@@ -128,7 +128,7 @@ Referring to a member that the enum does not declare is reported as an error. An
 
 ### Restrictions
 
-Inside an enum body, `if` statements are allowed, whereas macros are not. Enums nested inside another enum are treated as ill-defined, so the enum parser does not handle them. Members appended to an enum once dependent code is already compiling may produce undecidable results. Enums are not supported as tag unions. <sup>[1](https://www.youtube.com/watch?v=y1iH90Q6AS0&t=6507s "jblow-stream-2021-03-21-compiler-programming, 1:48:27") [2](https://www.youtube.com/watch?v=GJhvmNgJFdQ&t=2825s "jblow-2014-11-12-namespaces-using-part-1, 0:47:05") [3](https://www.youtube.com/watch?v=CnFF_G8wvjM&t=3004s "jblow-stream-2020-06-22-programming-compiler-stuff-struct-literals, 0:50:04") [4](https://www.youtube.com/watch?v=kh6_9Dp6UMw&t=10213s "jblow-stream-2025-03-05-finishing-reading-this-long-article-then, 2:50:13")</sup>
+Inside an enum body, a static `#if` is allowed, whereas macros are not. Enums nested inside another enum are treated as ill-defined, so the enum parser does not handle them. Members appended to an enum once dependent code is already compiling may produce undecidable results. Enums are not supported as tag unions. <sup>[1](https://www.youtube.com/watch?v=y1iH90Q6AS0&t=6507s "jblow-stream-2021-03-21-compiler-programming, 1:48:27") [2](https://www.youtube.com/watch?v=GJhvmNgJFdQ&t=2825s "jblow-2014-11-12-namespaces-using-part-1, 0:47:05") [3](https://www.youtube.com/watch?v=CnFF_G8wvjM&t=3004s "jblow-stream-2020-06-22-programming-compiler-stuff-struct-literals, 0:50:04") [4](https://www.youtube.com/watch?v=kh6_9Dp6UMw&t=10213s "jblow-stream-2025-03-05-finishing-reading-this-long-article-then, 2:50:13")</sup>
 
 ---
 

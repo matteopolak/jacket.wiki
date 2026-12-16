@@ -30,17 +30,13 @@ Local variables of a lambda may live on the heap. A value that a lambda returns 
 
 ## Quick lambdas
 
-A quick lambda is written with the `->` operator. A quick lambda is a shorthand for a polymorphic lambda, and the compiler produces its code separately for the type of the argument at every call. <sup>[1](https://www.youtube.com/watch?v=l9qU4DPiazQ&t=8288s "jblow-stream-2021-11-28-delivering-bitter-herb-people, 2:18:08") [2](https://www.youtube.com/watch?v=HVxM4-i_vZc&t=2826s "jblow-stream-2019-01-29-demo-constructors-destructors, 0:47:06")</sup>
+A quick lambda is written with the `=>` operator, with the parameters on its left and the body expression (or a block) on its right. A quick lambda is a shorthand for a polymorphic lambda, and the compiler produces its code separately for the type of the argument at every call. <sup>[1](https://www.youtube.com/watch?v=l9qU4DPiazQ&t=8288s "jblow-stream-2021-11-28-delivering-bitter-herb-people, 2:18:08") [2](https://www.youtube.com/watch?v=HVxM4-i_vZc&t=2826s "jblow-stream-2019-01-29-demo-constructors-destructors, 0:47:06")</sup>
 
 ```jai
-array_find(test_array, (element) -> array_find(element.a, 1));
+array_find(test_array, (element) => array_find(element.a, 1));
 ```
 
 A quick lambda may contain more than one return statement. The compiler does not currently type-check the values given to return in a quick lambda. A quick lambda may appear in a constructor, where it can assign a generated serial number. <sup>[1](https://www.youtube.com/watch?v=uPt6CReL-ks&t=6497s "jblow-stream-2021-11-28-crank-session-quick-lambda-robustness-maybe, 1:48:17") [2](https://www.youtube.com/watch?v=uPt6CReL-ks&t=6511s "jblow-stream-2021-11-28-crank-session-quick-lambda-robustness-maybe, 1:48:31") [3](https://www.youtube.com/watch?v=HVxM4-i_vZc&t=2836s "jblow-stream-2019-01-29-demo-constructors-destructors, 0:47:16")</sup>
-
-```jai
-x.serial is inline get next serial
-```
 
 ---
 

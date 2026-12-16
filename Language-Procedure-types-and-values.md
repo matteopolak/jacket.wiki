@@ -42,7 +42,7 @@ Procedure type information records the type of each argument and each result, an
 
 ### Void-pointer procedure entries
 
-Applying `#type_info_procedures_are void_pointers` to a struct of procedures makes each procedure entry in `Type_Info` a void pointer, for use when the specific procedure types are not needed. Procedure names and locations remain available, and the resulting `Type_Info` data is smaller. <sup>[1](https://www.youtube.com/watch?v=eZGdjvMyeH0&t=10592s "jblow-stream-2021-07-29-harvey-dent-can-we-trust-him-ezgdjvmyeh0, 2:56:32") [2](https://www.youtube.com/watch?v=T45_0H727_4&t=16656s "jblow-stream-2021-07-28-harvey-dent-can-we-trust-him, 4:37:36")</sup>
+Applying `#type_info_procedures_are_void_pointers` to a struct of procedures makes each procedure entry in `Type_Info` a void pointer, for use when the specific procedure types are not needed. Procedure names and locations remain available, and the resulting `Type_Info` data is smaller. <sup>[1](https://www.youtube.com/watch?v=eZGdjvMyeH0&t=10592s "jblow-stream-2021-07-29-harvey-dent-can-we-trust-him-ezgdjvmyeh0, 2:56:32") [2](https://www.youtube.com/watch?v=T45_0H727_4&t=16656s "jblow-stream-2021-07-28-harvey-dent-can-we-trust-him, 4:37:36")</sup>
 
 ---
 

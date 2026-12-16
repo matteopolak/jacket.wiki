@@ -34,12 +34,12 @@ A function call prefixed with `#run` is evaluated at compile time. The expressio
 
 When a procedure accepts a struct value, passing a pointer to that struct can cause an implicit dereference, and a pointer to a `Format` struct is implicitly dereferenced when handed to a procedure taking that struct. <sup>[1](https://www.youtube.com/watch?v=_7CYiaOyzUo&t=9396s "valigo-2025-02-02-jai-metaprogramming-detecting-implicit, 2:36:36") [2](https://www.youtube.com/watch?v=_7CYiaOyzUo&t=9530s "valigo-2025-02-02-jai-metaprogramming-detecting-implicit, 2:38:50")</sup>
 
-## The `procedure_of` operator
+## The `#procedure_of_call` directive
 
-The `procedure_of` form, applied to a call expression, resolves the call to a particular procedure without executing it. Applying it to a procedure that does not exist is a compiler error. The example below shows `procedure_of` applied to the call `B of five`. <sup>[1](https://www.youtube.com/watch?v=gwwHZflJ13o&t=11562s "jblow-stream-2020-12-03-programming-compiler-stuff-not-enough-sleep, 3:12:42") [2](https://www.youtube.com/watch?v=y-d6GXNsbX4&t=3249s "jblow-2018-06-06-compiler-demo-small-features-improvements, 0:54:09") [3](https://www.youtube.com/watch?v=y-d6GXNsbX4&t=3174s "jblow-2018-06-06-compiler-demo-small-features-improvements, 0:52:54")</sup>
+`#procedure_of_call`, applied to a call expression, resolves the call to the procedure it would run, without running it. Applying it to a name that does not exist is a compiler error. <sup>[1](https://www.youtube.com/watch?v=gwwHZflJ13o&t=11562s "jblow-stream-2020-12-03-programming-compiler-stuff-not-enough-sleep, 3:12:42") [2](https://www.youtube.com/watch?v=y-d6GXNsbX4&t=3249s "jblow-2018-06-06-compiler-demo-small-features-improvements, 0:54:09") [3](https://www.youtube.com/watch?v=y-d6GXNsbX4&t=3174s "jblow-2018-06-06-compiler-demo-small-features-improvements, 0:52:54")</sup>
 
 ```jai
-resolved is procedure of call B of five
+resolved :: #procedure_of_call combine("a", "b");
 ```
 
 ## Errors

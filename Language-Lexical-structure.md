@@ -12,13 +12,13 @@ A variable declared with the triple-dash form is left uninitialized. The example
 
 ## Statement terminators
 
-Semicolons may be used as terminators, but a program does not need them. <sup>[1](https://www.reddit.com/r/Jai/comments/y4a825/is_it_weird_to_be_fluent_in_a_language_that/ise9mnz/ "reddit-2022-10-15-it-weird-be-fluent-language-that-ise9mnz")</sup>
+A statement ends with a semicolon, so a declaration or expression statement that has none is an error. A statement that ends in a block, such as an `if`, a loop or a procedure body, needs no semicolon after the closing brace, and a stray extra semicolon is accepted. <sup>[1](https://www.reddit.com/r/Jai/comments/y4a825/is_it_weird_to_be_fluent_in_a_language_that/ise9mnz/ "reddit-2022-10-15-it-weird-be-fluent-language-that-ise9mnz")</sup>
 
 ## Integer literals
 
 A binary integer literal begins with the prefix `0b`. Hexadecimal notation can express values outside the range the lexer accepts. <sup>[1](https://www.youtube.com/watch?v=SVYTvxGA1Yo&t=9424s "jblow-stream-2022-01-10-delivering-value-people, 2:37:04") [2](https://www.youtube.com/watch?v=2jKN7SZDR6U&t=16501s "jblow-stream-rescuing-sidney-coleman-from-purgatory-3, 4:35:01")</sup>
 
-The lexer accepts 9223372036854775807 as an `s64` literal. It rejects -9223372036854775808, and it also rejects integer literals whose values would have type `u64`. <sup>[1](https://www.youtube.com/watch?v=HiXWDFa8oM8&t=18049s "jblow-stream-2021-03-22-compiler-fixins, 5:00:49") [2](https://www.youtube.com/watch?v=uxOpCSx9t6A&t=651s "jblow-stream-2021-03-22-sidney-coleman-tuesdays, 0:10:51") [3](https://www.youtube.com/watch?v=HiXWDFa8oM8&t=18086s "jblow-stream-2021-03-22-compiler-fixins, 5:01:26")</sup>
+An integer literal may be as large as 18446744073709551615, the largest `u64`; a larger one is an error. A literal that does not fit the type it is given is an error too, so `x: u8 = 256;` is rejected. <sup>[1](https://www.youtube.com/watch?v=HiXWDFa8oM8&t=18049s "jblow-stream-2021-03-22-compiler-fixins, 5:00:49") [2](https://www.youtube.com/watch?v=uxOpCSx9t6A&t=651s "jblow-stream-2021-03-22-sidney-coleman-tuesdays, 0:10:51") [3](https://www.youtube.com/watch?v=HiXWDFa8oM8&t=18086s "jblow-stream-2021-03-22-compiler-fixins, 5:01:26")</sup>
 
 An integer literal determines its type independently. A cast can then change that type. <sup>[1](https://www.youtube.com/watch?v=CnFF_G8wvjM&t=3022s "jblow-stream-2020-06-22-programming-compiler-stuff-struct-literals, 0:50:22")</sup>
 

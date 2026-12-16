@@ -102,15 +102,17 @@ jai.exe server/sokoban.jai-llvm-release -import_dir Local_Modules
 
 The kind of output (executable or library) and the build mode (debug or release) are both chosen through build options. Two kinds of debug build exist; one of them is built with LLVM and the other with the x64 backend. A debug build performs no optimizations. <sup>[1](https://www.youtube.com/watch?v=vAdu2aUT4U0&t=3614s "jblow-stream-2019-01-29-libraries-discussion, 1:00:14") [2](https://www.youtube.com/watch?v=8PknIuByV2k&t=2292s "jblow-stream-2023-03-30-highlight-programming-language-q, 0:38:12") [3](https://www.youtube.com/watch?v=mIqxnuVbZ9I&t=11691s "jblow-stream-2019-01-29-game-engine-programming-miqxnuvbz9i, 3:14:51")</sup>
 
-Debug and release builds may behave differently, because release mode leaves out checks such as the ones that test array bounds. Release mode turns on the complete set of Clang optimizations. Writing the flag `-- release` after the file name selects a release build. <sup>[1](https://www.youtube.com/watch?v=-jUlUKPlIEw&t=6591s "jblow-stream-2021-03-22-making-gains, 1:49:51") [2](https://www.youtube.com/watch?v=rzE6bz2Uf7g&t=7375s "jblow-2020-11-30-making-big-change-without-breaking-program, 2:02:55") [3](https://www.reddit.com/r/Jai/comments/1w993n3/me_trying_to_explain_jai_to_my_friends/pb9mdge/ "reddit-2026-09-21-me-trying-explain-jai-my-friends-pb9mdge") [4](https://www.youtube.com/watch?v=B8LP7c-EaJw&t=7546s "jblow-stream-cutting-down-trees, 2:05:46")</sup>
+Debug and release builds may behave differently, because release mode leaves out checks such as the ones that test array bounds. Release mode turns on the complete set of Clang optimizations. Arguments written after a lone `-` on the command line go to the build file, which reads them from `compile_time_command_line` in the build options, so a build file can choose a release build from an argument such as `release`. In jaic the options `-o` and `-od` select optimized builds directly. <sup>[1](https://www.youtube.com/watch?v=-jUlUKPlIEw&t=6591s "jblow-stream-2021-03-22-making-gains, 1:49:51") [2](https://www.youtube.com/watch?v=rzE6bz2Uf7g&t=7375s "jblow-2020-11-30-making-big-change-without-breaking-program, 2:02:55") [3](https://www.reddit.com/r/Jai/comments/1w993n3/me_trying_to_explain_jai_to_my_friends/pb9mdge/ "reddit-2026-09-21-me-trying-explain-jai-my-friends-pb9mdge") [4](https://www.youtube.com/watch?v=B8LP7c-EaJw&t=7546s "jblow-stream-cutting-down-trees, 2:05:46")</sup>
 
 ```jai
-jai.exe c:/sokoban/src/first.jai -- release
+jaic first.jai - release
 ```
 
-Passing `official_build` on the command line changes `force_crash_emails`. Using a release build also changes that value. <sup>[1](https://www.youtube.com/watch?v=5X9gcwvdcT0&t=13016s "jblow-stream-2025-11-28-fast-travel, 3:36:56")</sup>
+Passing `official_build` on the command line changes `force_crash_emails`. Using a release build also changes that value. jaic has neither the `official_build` argument nor a `force_crash_emails` field. <sup>[1](https://www.youtube.com/watch?v=5X9gcwvdcT0&t=13016s "jblow-stream-2025-11-28-fast-travel, 3:36:56")</sup>
 
 ## Command-line options
+
+The options below follow the original compiler. jaic accepts `-verbose`, `-add`, `-output_path` and `-import_dir`, but rejects `-debug`, `-debug4`, `-perf`, `-plug`, `-seed` and `-llvm` as unknown options; `jaic -help` lists what it takes.
 
 A Jai command can contain zero or more options, and options can also come after the source file. The compiler provides a small set of command-line options. The `verbose` option gives extra detail on metaprogramming. <sup>[1](https://www.youtube.com/watch?v=IAf5csr5Oj0&t=4085s "writing-my-first-2026-11-18-learning-jai-programming-episode-1, 1:08:05") [2](https://www.youtube.com/watch?v=IAf5csr5Oj0&t=4118s "writing-my-first-2026-11-18-learning-jai-programming-episode-1, 1:08:38") [3](https://www.youtube.com/watch?v=tpcsCnpOY0s&t=814s "jblow-clips-2026-11-25-jonathan-blow-why-c-javascript-get, 0:13:34") [4](https://www.youtube.com/watch?v=uM3MVgmin-s&t=3620s "compiler-options-memory-2026-11-19-learning-jai-programming-episode-2, 1:00:20")</sup>
 

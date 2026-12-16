@@ -118,7 +118,7 @@ value : bool = 0;
 
 ## any
 
-A value whose type is unknown until run time can be stored in `any`. A single `any` can hold a string as well as values of other types. Its type information is stored in `any.type`, and the address of its value is stored in `any.value`. <sup>[1](https://www.youtube.com/watch?v=0eYESiqMUmw&t=1494s "jblow-stream-2019-01-29-demo-implicit-polymorphism-stronger-type-info, 0:24:54") [2](https://www.youtube.com/watch?v=JWIregr388Y&t=622s "tsoding-daily-2026-06-11-stealing-ideas-from-nixos, 0:10:22") [3](https://www.youtube.com/watch?v=JWIregr388Y&t=706s "tsoding-daily-2026-06-11-stealing-ideas-from-nixos, 0:11:46") [4](https://www.youtube.com/watch?v=ue5MOTCaqSw&t=5975s "jblow-2015-05-08-replacing-printf-part-3, 1:39:35")</sup>
+A value whose type is unknown until run time can be stored in `any`. A single `any` can hold a string as well as values of other types. Its type information is stored in `any.type`, and the address of its value is stored in `any.value_pointer`. <sup>[1](https://www.youtube.com/watch?v=0eYESiqMUmw&t=1494s "jblow-stream-2019-01-29-demo-implicit-polymorphism-stronger-type-info, 0:24:54") [2](https://www.youtube.com/watch?v=JWIregr388Y&t=622s "tsoding-daily-2026-06-11-stealing-ideas-from-nixos, 0:10:22") [3](https://www.youtube.com/watch?v=JWIregr388Y&t=706s "tsoding-daily-2026-06-11-stealing-ideas-from-nixos, 0:11:46") [4](https://www.youtube.com/watch?v=ue5MOTCaqSw&t=5975s "jblow-2015-05-08-replacing-printf-part-3, 1:39:35")</sup>
 
 The compiler treats `any` as a struct with special handling. Any value converts implicitly to `any`, and the first field holds a pointer to type information while the second is an untyped pointer to the data. <sup>[1](https://www.youtube.com/watch?v=F98DvzBbZOo&t=3050s "jblow-stream-2020-12-03-compiler-bug-fixin-maybe-string-surgery, 0:50:50") [2](https://www.youtube.com/watch?v=JoNkttD_MUs&t=768s "jblow-2015-02-12-demo-run-time-compile-time-type, 0:12:48") [3](https://www.youtube.com/watch?v=JoNkttD_MUs&t=754s "jblow-2015-02-12-demo-run-time-compile-time-type, 0:12:34")</sup>
 
@@ -128,7 +128,7 @@ In embedded builds without run-time type information, the type information carri
 
 ## optional
 
-Given a `Code` argument, `optional` produces a result whose type is the type of that argument. The example below shows the signature of `optional`, whose result type is `code.type`. <sup>[1](https://www.reddit.com/r/Jai/comments/1v1ljmd/optional_chaining_in_jai/ "reddit-2026-07-20-optional-chaining-jai-1v1ljmd")</sup>
+`optional` is not predefined: naming it without a declaration is an unknown identifier. A program can write such a helper itself; given a `Code` argument, it produces a result whose type is the type of that argument. The example below shows the signature of `optional`, whose result type is `code.type`. <sup>[1](https://www.reddit.com/r/Jai/comments/1v1ljmd/optional_chaining_in_jai/ "reddit-2026-07-20-optional-chaining-jai-1v1ljmd")</sup>
 
 ```jai
 optional :: ($code: Code) -> code.type

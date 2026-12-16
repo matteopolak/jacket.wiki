@@ -6,7 +6,7 @@ Compiler plugins can execute arbitrary computation at compile time. <sup>[1](htt
 
 ### Setup
 
-Compilation fails when a program imports `Metaprogram_Plugins` and does not call `init_plugins()`. Calling `init_plugins()` fills the `PLUGIN_INIT_STRING` placeholder. <sup>[1](https://www.youtube.com/watch?v=KY8v1dtzImA&t=3520s "jblow-stream-2025-07-14-compiler-game-programming, 0:58:40")</sup>
+A metaprogram that imports `Metaprogram_Plugins` calls `init_plugins()`, even with an empty list of plugins. The call fills in the placeholder that holds the code importing and creating the requested plugins, so skipping it leaves the plugins uninitialized. <sup>[1](https://www.youtube.com/watch?v=KY8v1dtzImA&t=3520s "jblow-stream-2025-07-14-compiler-game-programming, 0:58:40")</sup>
 
 ### Usage
 

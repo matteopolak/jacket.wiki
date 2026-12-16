@@ -51,7 +51,7 @@ The directive can take a `scope(caller_code)` argument together with a `Code` re
 Inside a `for` expansion, the directive takes named arguments called `break`, `continue`, and `remove`, and each one replaces the corresponding loop control. The `remove` keyword can take `#assert false` as its value. A `continue` in a `for` body can be redirected to a construct of choice, and this includes vector4-style loop expansions. <sup>[1](https://www.youtube.com/watch?v=rq_jQ8FwmZE&t=6081s "jblow-stream-2023-02-18-compiler-q-people, 1:41:21") [2](https://www.youtube.com/watch?v=OAIqCpqszVw&t=5603s "jblow-2022-12-21-programming-language-q-december-2022, 1:33:23") [3](https://www.youtube.com/watch?v=uhdcC9c-0rw&t=11440s "jblow-stream-2019-10-01-csi-compiler-source-improvement, 3:10:40") [4](https://www.youtube.com/watch?v=16F0PAWNVxo&t=14287s "jblow-stream-2019-09-04-compiler-pro-gramming, 3:58:07") [5](https://www.youtube.com/watch?v=4MBXWFfGYpo&t=4880s "jblow-stream-2022-07-31-value-go-brrrrrrr, 1:21:20")</sup>
 
 ```jai
-#insert body(break={break bucket;}, remove={bucket.occupied[i]=false; bucket.count-=1;});
+#insert (break = {break bucket;}, remove = {bucket.occupied[i]=false; bucket.count-=1;}) body;
 ```
 
 A statement that follows `break` in a block of an inserted macro body produces a compiler warning. By default, code given to `#insert` has no view of the surrounding loop variables. <sup>[1](https://www.youtube.com/watch?v=16F0PAWNVxo&t=17802s "jblow-stream-2019-09-04-compiler-pro-gramming, 4:56:42") [2](https://www.youtube.com/watch?v=16F0PAWNVxo&t=18151s "jblow-stream-2019-09-04-compiler-pro-gramming, 5:02:31")</sup>
@@ -73,7 +73,7 @@ macro :: (code: Code) #expand f
 
 ### Errors
 
-Inserting a non-constant value is rejected. A `#insert` placed outside imperative scope is an error. The compiler reports an error when there are too many recursive `#insert` directives. <sup>[1](https://www.youtube.com/watch?v=7Uf4fnu6qyM&t=9375s "valigo-2024-12-26-metaprogramming-jai-implementing-odins-else-jai, 2:36:15") [2](https://www.youtube.com/watch?v=RqpNMayi86A&t=5998s "jblow-stream-2020-12-04-programming-compiler-improvementing, 1:39:58") [3](https://www.youtube.com/watch?v=bwmV4sOX3RE&t=7053s "jblow-stream-2019-09-04-compiler-pro-gramming-bwmv4sox3re, 1:57:33")</sup>
+Inserting a non-constant value is rejected. An `#insert` at file scope that inserts a statement, such as an assignment, is an error, because only declarations belong there. The compiler reports an error when there are too many recursive `#insert` directives. <sup>[1](https://www.youtube.com/watch?v=7Uf4fnu6qyM&t=9375s "valigo-2024-12-26-metaprogramming-jai-implementing-odins-else-jai, 2:36:15") [2](https://www.youtube.com/watch?v=RqpNMayi86A&t=5998s "jblow-stream-2020-12-04-programming-compiler-improvementing, 1:39:58") [3](https://www.youtube.com/watch?v=bwmV4sOX3RE&t=7053s "jblow-stream-2019-09-04-compiler-pro-gramming-bwmv4sox3re, 1:57:33")</sup>
 
 ## Body text
 

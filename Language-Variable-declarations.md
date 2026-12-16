@@ -2,7 +2,7 @@ Variable declarations, compound declarations, order and globals.
 
 ## Declaration forms
 
-Each declaration ties an identifier to a value. A variable declaration lists the name first, followed by a colon, the type, an equals sign, and the initial value. Leaving out the type makes the compiler take it from the value. C-style declarations are refused, and the compiler proposes the Jai form in their place. <sup>[1](https://www.youtube.com/watch?v=4q0cgjXhhTo&t=874s "jblow-2015-04-09-rewriting-dependency-system, 0:14:34") [2](https://www.youtube.com/watch?v=CSWNiZqsSUw&t=5s "absolute-bajoding-2026-11-19-how-declare-variables-jai, 0:00:05") [3](https://www.youtube.com/watch?v=CSWNiZqsSUw&t=18s "absolute-bajoding-2026-11-19-how-declare-variables-jai, 0:00:18") [4](https://www.youtube.com/watch?v=hx8laU_uyB4&t=4854s "jblow-stream-2021-03-22-sidney-coleman-tuesdays-2, 1:20:54")</sup>
+Each declaration ties an identifier to a value. A variable declaration lists the name first, followed by a colon, the type, an equals sign, and the initial value. Leaving out the type makes the compiler take it from the value. C-style declarations are refused, and the compiler should propose the Jai form in their place (jaic does not yet: see `negative/declarations-c-style-suggestion`). <sup>[1](https://www.youtube.com/watch?v=4q0cgjXhhTo&t=874s "jblow-2015-04-09-rewriting-dependency-system, 0:14:34") [2](https://www.youtube.com/watch?v=CSWNiZqsSUw&t=5s "absolute-bajoding-2026-11-19-how-declare-variables-jai, 0:00:05") [3](https://www.youtube.com/watch?v=CSWNiZqsSUw&t=18s "absolute-bajoding-2026-11-19-how-declare-variables-jai, 0:00:18") [4](https://www.youtube.com/watch?v=hx8laU_uyB4&t=4854s "jblow-stream-2021-03-22-sidney-coleman-tuesdays-2, 1:20:54")</sup>
 
 A variable declaration may take the form `name: type;`. The compiler reports that a semicolon is expected after a declaration when a struct declaration has none. The example below declares an integer named `cbp` with no value. <sup>[1](https://www.youtube.com/watch?v=yO6vyTKXBoE&t=4355s "jblow-stream-2019-01-29-compiler-bug-fixin-yo6vytkxboe, 1:12:35") [2](https://www.youtube.com/watch?v=hx8laU_uyB4&t=9016s "jblow-stream-2021-03-22-sidney-coleman-tuesdays-2, 2:30:16")</sup>
 
@@ -53,7 +53,7 @@ Declaring a struct on the stack runs that struct's implicit constructor. A decla
 
 A variable is tied to the scope where it is declared. A variable declared inside a procedure remains in effect until the procedure finishes. Writing a name followed by a colon creates a fresh variable, which may hide an existing variable with the same identifier. A variable placed in the `constants block` is visible from every other scope in the procedure. <sup>[1](https://www.youtube.com/watch?v=n4HzpVrlOwk&t=581s "jblow-clips-2026-09-08-jonathan-blow-who-controls-open-source, 0:09:41") [2](https://www.youtube.com/watch?v=BFSemTDX9Go&t=5036s "understanding-types-time-2026-11-20-learning-jai-programming-episode-4, 1:23:56") [3](https://www.youtube.com/watch?v=No_YUmlzQXE&t=1479s "jblow-2017-07-27-animation-control-6, 0:24:39") [4](https://www.youtube.com/watch?v=yke7obG0lQU&t=10721s "jblow-stream-2021-11-30-documentapalooza-day-2, 2:58:41")</sup>
 
-A variable declaration is not admitted among a block's declarations and belongs in the statement part of the block. Declarations are not allowed in `while`, `do while`, `for`, or `if` at present. <sup>[1](https://www.youtube.com/watch?v=6yW-T9Xuo_Y&t=710s "jblow-stream-2019-01-29-game-engine-programming-animation-control-4, 0:11:50") [2](https://www.youtube.com/watch?v=29GUoTkn_kw&t=4801s "jblow-stream-2019-01-29-compiler-programming-polymorphism-cleanup, 1:20:01") [3](https://www.youtube.com/watch?v=-jUlUKPlIEw&t=15458s "jblow-stream-2021-03-22-making-gains, 4:17:38")</sup>
+A variable declaration is not admitted among a block's declarations and belongs in the statement part of the block. An `if` condition cannot hold a declaration. A `while` condition can (see control flow). <sup>[1](https://www.youtube.com/watch?v=6yW-T9Xuo_Y&t=710s "jblow-stream-2019-01-29-game-engine-programming-animation-control-4, 0:11:50") [2](https://www.youtube.com/watch?v=29GUoTkn_kw&t=4801s "jblow-stream-2019-01-29-compiler-programming-polymorphism-cleanup, 1:20:01") [3](https://www.youtube.com/watch?v=-jUlUKPlIEw&t=15458s "jblow-stream-2021-03-22-making-gains, 4:17:38")</sup>
 
 ## Declaration order
 
@@ -69,7 +69,7 @@ Code introduced by a `#run` directive or a metaprogram can define new global var
 
 ## Redeclaration
 
-The compiler compiles code that redeclares a name. Handling of redeclarations is not yet implemented. <sup>[1](https://www.youtube.com/watch?v=kv3vV9Fc1bU&t=4584s "valigo-2025-02-12-jai-enterprizzze-xml-opengl-edition-part, 1:16:24")</sup>
+Declaring a name twice in one scope, in a procedure or at file scope, is an error: `x is already declared in this scope`. An inner scope may reuse an outer name and hide it. <sup>[1](https://www.youtube.com/watch?v=kv3vV9Fc1bU&t=4584s "valigo-2025-02-12-jai-enterprizzze-xml-opengl-edition-part, 1:16:24")</sup>
 
 ---
 

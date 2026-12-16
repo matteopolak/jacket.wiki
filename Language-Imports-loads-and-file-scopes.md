@@ -36,7 +36,7 @@ Math :: #import "Math";
 A parenthesized list after the module name holds module parameters, and a second parenthesized list holds program parameters. The second list can also hold `MEMORY_DEBUGGER=true`, which enables the memory debugger. An empty first list is written `()`, which imports the module with no module parameters. <sup>[1](https://www.youtube.com/watch?v=1vzyU37VKFc&t=3626s "jblow-stream-2021-07-02-making-thing, 1:00:26") [2](https://www.youtube.com/watch?v=BdpCscUNxo4&t=7653s "jblow-stream-2022-01-01-making-value-people, 2:07:33") [3](https://www.youtube.com/watch?v=BdpCscUNxo4&t=4218s "jblow-stream-2022-01-01-making-value-people, 1:10:18")</sup>
 
 ```jai
-#import "Basic"()(ENABLE_ASSERT-false);
+#import "Basic"()(ENABLE_ASSERT=false);
 ```
 
 ### Named and selective imports
@@ -95,7 +95,7 @@ Each load directive sits in an enclosing scope and sends its declarations to a t
 
 A namespace is a named scope whose contents have global storage. When a struct instance is bound into a namespace, its variables can be reached through that namespace. Two procedures with identical names and parameters can occupy separate namespaces. Bringing both into a single namespace by import is an error, because calls would be ambiguous. <sup>[1](https://www.youtube.com/watch?v=b7HAxbhsatI&t=8220s "jblow-stream-2019-01-29-compiler-work-using-improvements, 2:17:00") [2](https://www.youtube.com/watch?v=_XH4JW5k3cI&t=2014s "jblow-2018-06-06-game-engine-programming-settable-starting-level, 0:33:34") [3](https://www.youtube.com/watch?v=gTtykZ8IHXQ&t=1860s "jblow-2018-05-29-wrong-turn-part-1, 0:31:00")</sup>
 
-Namespacing does not yet work for polymorphic declarations, though it works for non-polymorphic ones. Every enum forms its own namespace. Enum values therefore need no prefix and do not clash with other names. <sup>[1](https://www.youtube.com/watch?v=0eYESiqMUmw&t=2371s "jblow-stream-2019-01-29-demo-implicit-polymorphism-stronger-type-info, 0:39:31") [2](https://www.youtube.com/watch?v=GJhvmNgJFdQ&t=2809s "jblow-2014-11-12-namespaces-using-part-1, 0:46:49") [3](https://www.youtube.com/watch?v=3jpHFt65-t4&t=4200s "jblow-stream-2020-12-04-programming-lets-try-make-diagonal-lily, 1:10:00")</sup>
+Namespacing does not yet work for polymorphic declarations, though it works for non-polymorphic ones. Every enum forms its own namespace. Members of two enums can therefore share a name, and an enum member does not clash with other names. <sup>[1](https://www.youtube.com/watch?v=0eYESiqMUmw&t=2371s "jblow-stream-2019-01-29-demo-implicit-polymorphism-stronger-type-info, 0:39:31") [2](https://www.youtube.com/watch?v=GJhvmNgJFdQ&t=2809s "jblow-2014-11-12-namespaces-using-part-1, 0:46:49") [3](https://www.youtube.com/watch?v=3jpHFt65-t4&t=4200s "jblow-stream-2020-12-04-programming-lets-try-make-diagonal-lily, 1:10:00")</sup>
 
 ## Errors
 
@@ -107,7 +107,7 @@ A module that cannot be found in any module search directory is an error. An imp
 
 Certain circular import arrangements, including chains running through several modules, are not handled. In those cases, undeclared identifiers may be reported in place of the cycle. Cycles between imported modules go undetected, because module-level dependency tracking is absent. <sup>[1](https://www.youtube.com/watch?v=4jo6L16j7c4&t=6321s "jblow-stream-2020-12-04-programming-getting-compiler-ready-next, 1:45:21") [2](https://www.youtube.com/watch?v=4jo6L16j7c4&t=6786s "jblow-stream-2020-12-04-programming-getting-compiler-ready-next, 1:53:06") [3](https://x.com/Jonathan_Blow/status/1408159418072453120 "x-2021-06-24-1408159418072453120")</sup>
 
-A struct body cannot contain an import directive at present. While an import is still incomplete, identifier resolution cannot choose between procedures that share a name, because more of them may still be imported. Names from a module are undeclared until the module that declares them is imported. <sup>[1](https://www.youtube.com/watch?v=1PhTtrRfnW8&t=916s "jblow-stream-2019-09-04-compiler-big-structural-changes, 0:15:16") [2](https://www.youtube.com/watch?v=iiuWpSXwKt8&t=3658s "jblow-stream-2019-09-04-working-that-compiler-stuff, 1:00:58") [3](https://www.youtube.com/watch?v=nP0m1KVsYLQ&t=12979s "valigo-2025-02-28-bootstrapping-my-jai-opengl-loader, 3:36:19")</sup>
+While an import is still incomplete, identifier resolution cannot choose between procedures that share a name, because more of them may still be imported. Names from a module are undeclared until the module that declares them is imported. <sup>[1](https://www.youtube.com/watch?v=1PhTtrRfnW8&t=916s "jblow-stream-2019-09-04-compiler-big-structural-changes, 0:15:16") [2](https://www.youtube.com/watch?v=iiuWpSXwKt8&t=3658s "jblow-stream-2019-09-04-working-that-compiler-stuff, 1:00:58") [3](https://www.youtube.com/watch?v=nP0m1KVsYLQ&t=12979s "valigo-2025-02-28-bootstrapping-my-jai-opengl-loader, 3:36:19")</sup>
 
 ---
 
