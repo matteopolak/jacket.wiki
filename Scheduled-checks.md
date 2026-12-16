@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16 04:29 UTC (commit `1b9bed306`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16 05:56 UTC (commit `1b9bed306`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | stb | `2c980bb59` | `21866938d` |
 | meshoptimizer | `9e1f07b15` | `67a14bf48` |
 | mojoshader | `cf2661bcb` | `d4b40d877` |
-| freetype | `0a0221a13` | `d9f34d598` |
+| freetype | `0a0221a13` | `28c9638df` |
 | imgui | `5319d1cff` | `23d6ea121` |
 | rpmalloc | `e4393ff85` | `135082e56` |
 | curl | `curl-8_23_0` | `curl-8_24_0` |
@@ -53,7 +53,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 1 | 1 | 2026-12-16 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/db30bd1bf1b5...589d4f39898e) |
+| [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 2 | 1 | 2026-12-16 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/db30bd1bf1b5...66b70d13970b) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 2 | 19 | 2026-12-16 | [compare](https://github.com/TraceMyers/Ack/compare/d3397b8902c1...8fad92f9e914) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 56 | 148 | 2026-12-16 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...34c4a6b33572) |
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 3 | 9 | 2026-12-15 | [compare](https://github.com/4iwen/raytracing/compare/508424909679...3ec4366cab89) |
