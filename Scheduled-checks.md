@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16 01:37 UTC (commit `fc41c682d`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16 02:40 UTC (commit `a356c32df`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49672095711) | corpus (macos-15, shard 3/4), corpus (macos-15, shard 1/4), corpus (macos-15, shard 4/4), corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 2/4) and 3 more |
-| discover upstreams | passed | [2026-12-15](https://github.com/matteopolak/jacket/actions/runs/49442969055) |  |
+| discover upstreams | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49701513465) |  |
 | lsp-compare | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49686522767) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
@@ -49,25 +49,22 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 ## Corpus updates
 
-672 followed repositories (49 more held at a consumer's submodule commit): 3 moved, 3 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+672 followed repositories (49 more held at a consumer's submodule commit): 4 moved, 4 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [creikey/fastcord](https://github.com/creikey/fastcord) | 47 | 140 | 2026-12-16 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...25f214e409b8) |
+| [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 2 | 19 | 2026-12-16 | [compare](https://github.com/TraceMyers/Ack/compare/d3397b8902c1...8fad92f9e914) |
+| [creikey/fastcord](https://github.com/creikey/fastcord) | 56 | 148 | 2026-12-16 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...34c4a6b33572) |
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 3 | 9 | 2026-12-15 | [compare](https://github.com/4iwen/raytracing/compare/508424909679...3ec4366cab89) |
 | [Stuart-Mouse/jai-code-format](https://github.com/Stuart-Mouse/jai-code-format) | 2 | 3 | 2026-12-15 | [compare](https://github.com/Stuart-Mouse/jai-code-format/compare/3c4f05b6a77d...a88408dfdd09) |
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-15 (partial: GitHub's rate limit ended the code search early): 8 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-16 (partial: GitHub's rate limit ended the code search early): 4 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
+| [qiekn/advent-of-code](https://github.com/qiekn/advent-of-code) | 0 | 2026-12-15 | 2 |
+| [aceinetx/dinojair](https://github.com/aceinetx/dinojair) | 0 | 2026-12-15 | 1 |
+| [DemonKingSwarn/smoothlife](https://github.com/DemonKingSwarn/smoothlife) | 0 | 2026-12-15 | 1 |
 | [MarkRebane/learn-jai-docs](https://github.com/MarkRebane/learn-jai-docs) | 0 | 2026-12-14 | 8 |
-| [DemonKingSwarn/rtx-term](https://github.com/DemonKingSwarn/rtx-term) | 0 | 2026-12-14 | 8 |
-| [AkifSahn/jaiui](https://github.com/AkifSahn/jaiui) | 0 | 2026-12-14 | 3 |
-| [Thoq-jar/qai](https://github.com/Thoq-jar/qai) | 0 | 2026-12-13 | 10 |
-| [jai-toolbox/index_pool](https://github.com/jai-toolbox/index_pool) | 0 | 2026-12-12 | 1 |
-| [mattiebw/Tremble](https://github.com/mattiebw/Tremble) | 0 | 2026-12-09 | 38 |
-| [Mano-Liaoyan/jai](https://github.com/Mano-Liaoyan/jai) | 0 | 2026-12-08 | 51 |
-| [aceinetx/jai-zig-cc](https://github.com/aceinetx/jai-zig-cc) | 0 | 2026-11-27 | 3 |
