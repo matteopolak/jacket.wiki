@@ -71,6 +71,9 @@ Comparisons give a Mask, which selects lanes, reduces to a bool, or becomes a bi
 | `best_vector_tier` | The best tier the processor offers. |
 | `bit_count` | Bits of a u64, for the masks above. |
 | `bitcast` | The same bytes seen as another vector type of the same size. |
+| `can_call_arm_sha2` | Whether the arm SHA-1 and SHA-256 procedures (`sha1c`, `sha256h`, ...) are safe to call: always where they compute with ordinary operations, and on arm64 where the processor has them. |
+| `can_call_arm_sha512` | Whether the arm SHA-512 procedures (`sha512h`, ...) are safe to call: always where they compute with ordinary operations, and on arm64 where the processor has them. |
+| `can_call_x86_sha` | Whether the x86 SHA procedures (`sha1rnds4`, `sha256rnds2`, ...) are safe to call: always where they compute with ordinary operations (compile-time execution, arm64 and other architectures), and on... |
 | `combine` | `low` then `high`, as one vector of twice the lanes. |
 | `convert` | Each lane converted with a cast: floats to integers truncate toward zero, integers to narrower integers keep the low bits. |
 | `count_true` | How many lanes are set. |
@@ -118,6 +121,27 @@ Comparisons give a Mask, which selects lanes, reduces to a bool, or becomes a bi
 | `saturating_add` | a + b per lane, clamped to T's range instead of wrapping. |
 | `saturating_sub` | a - b per lane, clamped to T's range instead of wrapping. |
 | `select` | Lane i from `a` where the mask is set, from `b` where it isn't. |
+| `sha1c` | Four SHA-1 rounds with the choose function (`sha1c`): `abcd` is the state (lane 0 is A), `e` the fifth state word and `wk` four schedule words plus constants. |
+| `sha1h` | `sha1h`: `x` rotated left by 30, the E of the next four SHA-1 rounds. |
+| `sha1m` | Four SHA-1 rounds with the majority function (`sha1m`); see `sha1c`. |
+| `sha1msg1` | `sha1msg1`, the first step of the SHA-1 message schedule. |
+| `sha1msg2` | `sha1msg2`, the last step of the SHA-1 message schedule: each word of `x` xor the word of `y` after it (the last one uses the first result), rotated left by one. |
+| `sha1nexte` | `sha1nexte`: adds `a` rotated left by 30 (the E of the next four rounds) to the top lane of `words`, and keeps its other lanes. |
+| `sha1p` | Four SHA-1 rounds with the parity function (`sha1p`); see `sha1c`. |
+| `sha1rnds4` | Four SHA-1 rounds (`sha1rnds4`). |
+| `sha1su0` | `sha1su0`, the first step of the SHA-1 message schedule: the four words of `w0_3` xor the words two places on, taken from `w4_7` and `w8_11`. |
+| `sha1su1` | `sha1su1`, the last step of the SHA-1 message schedule: the four new words from `tw0_3` (the result of `sha1su0`) and `w12_15`. |
+| `sha256h` | Four SHA-256 rounds (`sha256h`): `abcd` and `efgh` are the two halves of the state (lane 0 is A and E) and `wk` four schedule words plus constants. |
+| `sha256h2` | Four SHA-256 rounds (`sha256h2`): the new `efgh`; see `sha256h`. |
+| `sha256msg1` | `sha256msg1`: adds the small sigma of the next word to each word of `w`; the word above lane 3 comes from lane 0 of `v`. |
+| `sha256msg2` | `sha256msg2`, the last step of the SHA-256 message schedule: `x` plus the small sigma of two earlier words taken from `y`, then of the two words that gives. |
+| `sha256rnds2` | Two SHA-256 rounds (`sha256rnds2`). |
+| `sha256su0` | `sha256su0`, the first step of the SHA-256 message schedule: `w0_3` plus the small sigma of the words one place on, the last one taken from `w4_7`. |
+| `sha256su1` | `sha256su1`, the last step of the SHA-256 message schedule: the four new words from `tw0_3` (the result of `sha256su0`), `w8_11` and `w12_15`. |
+| `sha512h` | Two SHA-512 rounds (`sha512h`). |
+| `sha512h2` | Two SHA-512 rounds (`sha512h2`): from the result `t` of `sha512h`, `x` as `[c, d]` and `y` as `[a, b]`, the new `[a, b]` after the two rounds; see `sha512h`. |
+| `sha512su0` | `sha512su0`, the first step of the SHA-512 message schedule: `w0_1` plus the small sigma of the words one place on, the last one taken from `w2_3`. |
+| `sha512su1` | `sha512su1`, the last step of the SHA-512 message schedule: `s01_02` (the result of `sha512su0`) plus the small sigma of `w14_15` plus `w9_10`. |
 | `shuffle` | Lane i is a[order[i]]. |
 | `splat` | Every lane set to `value`. |
 | `sqrt` | The square root of each float lane; a negative lane gives NaN. |
