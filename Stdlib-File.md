@@ -5,14 +5,14 @@
 Opening, reading, writing and managing files and directories by path.
 
 A `File` is a handle from `file_open`; `read_entire_file` and `write_entire_file` do a whole file in one call, and
-`map_entire_file_start` borrows the content. Names are UTF-8 paths, with `/` as separator on every target (Windows
+`map_entire_file_start` borrows the content until `map_entire_file_end` gives it back. Names are UTF-8 paths, with `/` as separator on every target (Windows
 accepts `\` as well). Every procedure reports failure by its result and does not stop the program. Memory a procedure
 returns comes from `context.allocator` and the caller frees it. Walking directories, copying and metadata are in
 `File_Utilities`.
 
 ```jai
-#import "Extensions/Environment";
-base := temp_directory();
+Files :: #import "Extensions/File";
+base := Files.temp_root();
 path := tprint("%/jai-doc-file-module.txt", base);
 defer file_delete(path);
 
@@ -33,7 +33,7 @@ free(text);
 | Name | Summary |
 | --- | --- |
 | `File` | An open file. |
-| `Map_File_Info` | A whole file's bytes, as `map_entire_file_start` returns them: `data` is the content, and the record must go back to `unmap_entire_file` of `Extensions/File_Map`. |
+| `Map_File_Info` | A whole file's bytes, as `map_entire_file_start` returns them: `data` is the content, and `map_entire_file_end` gives it back. |
 
 ## Constants
 
@@ -69,6 +69,7 @@ free(text);
 | `get_path_os_saved_games` | The path of the current user's Saved Games folder, created if missing, in a new UTF-8 string the caller frees; `""` on failure. |
 | `is_valid` | Whether `file` is open: `false` for a zero `File`, for one `file_open` failed to open, and for one `file_close` closed. |
 | `make_directory_if_it_does_not_exist` | Makes sure the directory `name` exists and returns whether it does afterwards: an existing directory is a success, a file of that name or (without `recursive`) a missing parent is a failure. |
+| `map_entire_file_end` | Gives back what `map_entire_file_start` returned, and leaves `info` empty: on Windows the view and its file are closed; elsewhere the memory the content was read into is freed, with the allocator... |
 | `map_entire_file_start` | Gives a file's whole content as `Map_File_Info.data`; returns `ok` as `false` and empty data when the file cannot be read. |
 | `map_file` | Maps the whole file `name` for reading and returns `ok`; an empty file succeeds with empty `data`. |
 | `read_entire_file` | Reads the rest of an open file, from its current position to its end, into a new string. |

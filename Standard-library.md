@@ -205,7 +205,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Text and formats
 
-- [Extensions/Byte_Search](Stdlib-Extensions-Byte_Search): Fast searches for bytes and substrings, with vector instructions.
 - [Extensions/Csv](Stdlib-Extensions-Csv): Reads and writes CSV with explicit limits.
 - [Extensions/Jai_Format](Stdlib-Extensions-Jai_Format): A source formatter for Jai: indentation, spacing, brace placement and blank lines.
 - [Extensions/Json](Stdlib-Extensions-Json): JSON to and from your own types.
@@ -213,11 +212,11 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Extensions/Protobuf/Schema](Stdlib-Extensions-Protobuf-Schema): Compile-time protobuf schema graphs, or call protobuf_generate to obtain Jai source.
 - [Extensions/Regex](Stdlib-Extensions-Regex): Regular expressions with full Unicode support, whose patterns can be compiled while your program compiles.
 - [Extensions/String_Literal](Stdlib-Extensions-String_Literal): Where a byte of a string literal's value sits in the source.
+- [Extensions/Text](Stdlib-Extensions-Text): Text: UTF-8, searching and everyday string work in one module.
 - [Extensions/Text_Buffer](Stdlib-Extensions-Text_Buffer): An editable UTF-8 text buffer with undo, for editors.
 - [Extensions/Time](Stdlib-Extensions-Time): Exact instants, civil values, explicit zones and calendar-aware spans.
 - [Extensions/Toml](Stdlib-Extensions-Toml): General TOML 1.1 values, parsing and semantic writing.
 - [Extensions/Unicode_Text](Stdlib-Extensions-Unicode_Text): Unicode normalization and text boundaries (UCD 17.0.0).
-- [Extensions/Utf8](Stdlib-Extensions-Utf8): Strict UTF-8 decoding, encoding and validation that never allocate.
 - [Extensions/Uuid](Stdlib-Extensions-Uuid): UUIDs as defined by RFC 9562: parsing, formatting, comparing and generating versions 3, 4, 5 and 7.
 - [Extensions/Vt](Stdlib-Extensions-Vt): A sans-IO parser for terminal output: the DEC ANSI state machine behind escape sequences.
 - [Extensions/Web](Stdlib-Extensions-Web): Compile-time HTML components and a concurrent static-site writer.
@@ -226,12 +225,10 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 - [Extensions/Args](Stdlib-Extensions-Args): Command-line parsing from a struct: each field is an option, notes like `@short=c` refine it.
 - [Extensions/Assets](Stdlib-Extensions-Assets): Load a file a program ships with (a texture, a sound, a level) by a relative path, from disk natively and over fetch() in the browser playground.
-- [Extensions/Directory_List](Stdlib-Extensions-Directory_List): Listing a folder as sorted, relative paths, with a way to stop early and a reason when it fails.
-- [Extensions/Environment](Stdlib-Extensions-Environment): Reading the variables the program was started with.
-- [Extensions/File_Map](Stdlib-Extensions-File_Map): Releasing a file that `File`'s `map_entire_file_start` returned.
-- [Extensions/File_Ops](Stdlib-Extensions-File_Ops): File operations that `File` leaves out: cutting a file to a length, forcing its bytes to the device, and replacing a file by renaming another over it.
+- [Extensions/File](Stdlib-Extensions-File): Files, folders and paths in one module.
 - [Extensions/Pty](Stdlib-Extensions-Pty): Nonblocking pseudoterminal sessions for macOS and Linux.
 - [Extensions/Simple_Package](Stdlib-Extensions-Simple_Package): Releasing a package that `Simple_Package` read.
+- [Extensions/System](Stdlib-Extensions-System): The program's surroundings: its environment variables, other programs it starts, and the machine it runs on.
 
 ## Extensions: Threads and concurrency
 
@@ -267,8 +264,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 - [Extensions/Archive](Stdlib-Extensions-Archive): Reads and writes ZIP and TAR archives within explicit size limits.
 - [Extensions/Deflate](Stdlib-Extensions-Deflate): DEFLATE compression (RFC 1951) with its zlib (RFC 1950) and gzip (RFC 1952) wrappers.
-- [Extensions/Md5](Stdlib-Extensions-Md5): MD5 (RFC 1321) with a raw 16-byte digest and an incremental interface.
-- [Extensions/Meow_Portable](Stdlib-Extensions-Meow_Portable): Portable byte-oriented Meow hash for targets without AES-NI.
+- [Extensions/Digest](Stdlib-Extensions-Digest): Digests, checksums and fast hashes, in one shape.
 
 ## Extensions: Debugging, profiling and testing
 

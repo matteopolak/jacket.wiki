@@ -414,9 +414,8 @@
 </details>
 
 <details>
-<summary>Text and formats (16)</summary>
+<summary>Text and formats (15)</summary>
 
-- [Extensions/Byte_Search](Stdlib-Extensions-Byte_Search)
 - [Extensions/Csv](Stdlib-Extensions-Csv)
 - [Extensions/Jai_Format](Stdlib-Extensions-Jai_Format)
 - [Extensions/Json](Stdlib-Extensions-Json)
@@ -424,11 +423,11 @@
 - [Extensions/Protobuf/Schema](Stdlib-Extensions-Protobuf-Schema)
 - [Extensions/Regex](Stdlib-Extensions-Regex)
 - [Extensions/String_Literal](Stdlib-Extensions-String_Literal)
+- [Extensions/Text](Stdlib-Extensions-Text)
 - [Extensions/Text_Buffer](Stdlib-Extensions-Text_Buffer)
 - [Extensions/Time](Stdlib-Extensions-Time)
 - [Extensions/Toml](Stdlib-Extensions-Toml)
 - [Extensions/Unicode_Text](Stdlib-Extensions-Unicode_Text)
-- [Extensions/Utf8](Stdlib-Extensions-Utf8)
 - [Extensions/Uuid](Stdlib-Extensions-Uuid)
 - [Extensions/Vt](Stdlib-Extensions-Vt)
 - [Extensions/Web](Stdlib-Extensions-Web)
@@ -436,16 +435,14 @@
 </details>
 
 <details>
-<summary>Files and OS (8)</summary>
+<summary>Files and OS (6)</summary>
 
 - [Extensions/Args](Stdlib-Extensions-Args)
 - [Extensions/Assets](Stdlib-Extensions-Assets)
-- [Extensions/Directory_List](Stdlib-Extensions-Directory_List)
-- [Extensions/Environment](Stdlib-Extensions-Environment)
-- [Extensions/File_Map](Stdlib-Extensions-File_Map)
-- [Extensions/File_Ops](Stdlib-Extensions-File_Ops)
+- [Extensions/File](Stdlib-Extensions-File)
 - [Extensions/Pty](Stdlib-Extensions-Pty)
 - [Extensions/Simple_Package](Stdlib-Extensions-Simple_Package)
+- [Extensions/System](Stdlib-Extensions-System)
 
 </details>
 
@@ -492,12 +489,11 @@
 </details>
 
 <details>
-<summary>Compression and hashing (4)</summary>
+<summary>Compression and hashing (3)</summary>
 
 - [Extensions/Archive](Stdlib-Extensions-Archive)
 - [Extensions/Deflate](Stdlib-Extensions-Deflate)
-- [Extensions/Md5](Stdlib-Extensions-Md5)
-- [Extensions/Meow_Portable](Stdlib-Extensions-Meow_Portable)
+- [Extensions/Digest](Stdlib-Extensions-Digest)
 
 </details>
 

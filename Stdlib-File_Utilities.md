@@ -13,9 +13,9 @@ are the caller's to free. On wasm only the directories the host pre-opened can b
 permissions (see `docs/native/wasm-target.md`).
 
 ```jai
-#import "Extensions/Environment";
+Files :: #import "Extensions/File";
 #import "File";
-base := temp_directory();
+base := Files.temp_root();
 path := tprint("%/jai-doc-file-utilities.txt", base);
 defer file_delete(path);
 
