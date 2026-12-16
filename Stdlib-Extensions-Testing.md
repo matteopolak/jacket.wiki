@@ -65,6 +65,7 @@ storage reset first.
 | `case_names` | The names `run_cases` gives the subtests of `cases`: the entry's values, without `/`, shortened, repeats numbered. |
 | `cleanup` | Calls `callback(data)` when the test ends, after its body; the last registered runs first. |
 | `contains` | A string holds `part` as a substring; an array holds `part` as an element. |
+| `count_instructions` | Asks for the instructions the work retires, besides the allocations, in the report. |
 | `each` | An array whose every element `matcher` holds for (an empty array qualifies). |
 | `ends_with` | A string ends with `suffix`; an array ends with the elements of the array `suffix`. |
 | `expect` | Checks `condition`, reports a failure at the caller's line and returns whether it held. |

@@ -117,6 +117,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
 | `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
 | `UI_State` | All the state of one UI: its tree, fonts, input and display list. |
+| `Virtual_Options` | How a `virtual_list` sizes and builds its rows. |
 | `Widget_Container` | An open container, returned by `row`, `column` and the other containers so `for` can close it. |
 
 ## Constants
@@ -227,6 +228,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `scope` | A new scope, owned by the current scope. |
 | `scoped_new` | Zeroed memory for one `T`, freed when the current scope or effect run is disposed or runs again. |
 | `scroll` | A container that clips its children and scrolls them with the wheel when they do not fit. |
+| `scroll_to` | Scroll a `virtual_list` just far enough that the row named `key` is in view. |
+| `scroll_to_index` | Scroll a `virtual_list` just far enough that row `index` is in view. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
 | `select_word_at` | Select the word around `offset`. |
@@ -267,6 +270,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `theme` | The theme of the UI being built. |
 | `ui_time` | The frame's current time in seconds. |
 | `undo_edit` | Undo the last step and put the caret where it belongs. |
+| `virtual_list` | A scrolling list of `count(data)` rows that builds only the rows in view. |
 | `visible_lines` | The visible rows of an editor as (first line, last line, line height), from its last layout. |
 | `widget` | Declare a widget: make its node, as the next child of the open container, and return it. |
 | `with_alpha` | `color` with its alpha replaced. |
