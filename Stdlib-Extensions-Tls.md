@@ -156,11 +156,6 @@ main :: () {
 | Name | Summary |
 | --- | --- |
 | `BATCH_BYTES` | The library makes one record per call (up to 8 KiB of data); a write of more goes through several records into `out` and reaches the connection in one send, up to this much, instead of one send (and... |
-| `ERR_NET_SEND_FAILED` | The library's own network codes (its sockets are not compiled in): what the BIO callbacks return when the Io call under them failed. |
-| `ERR_SSL_WANT_READ` | What the library returns, by name (all negative). |
-| `link_bcrypt` | mbedTLS's entropy source on Windows (BCryptGenRandom). |
-| `link_ws2_32` | x509 name matching parses addresses with inet_pton. |
-| `X509_BADCERT_EXPIRED` | mbedtls_x509_crt_verify's result bits. |
 
 ## Procedures
 
@@ -196,7 +191,7 @@ main :: () {
 | `write_some` | Waits until the library has accepted at least one byte of `bytes` and sends it, together with the records of as many more bytes as fit in `BATCH_BYTES`; returns how many it took. |
 | `writer_of` | The stream as an `Io.Writer`, for code written against writers. |
 
-The docs site also lists 103 declarations that have no description.
+The docs site also lists 35 declarations that have no description.
 
 ---
 
