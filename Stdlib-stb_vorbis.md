@@ -34,7 +34,7 @@ Bindings to stb_vorbis, an Ogg Vorbis decoder.
 | `stb_vorbis_get_info` | get general information about the file |
 | `stb_vorbis_get_playback_sample_offset` | this function returns the count of returned samples from the beginning of the file. |
 | `stb_vorbis_get_sample_offset` | this function returns the offset (in samples) from the beginning of the file that will be returned by the next decode, if it is known, or -1 otherwise. after a `flush_pushdata()` call, this may take... |
-| `stb_vorbis_get_samples_float_interleaved` | Channel coercion rules: Let M be the number of channels requested, and N the number of channels present, and Cn be the nth channel; let stereo L be the sum of all L and center channels, and stereo R... |
+| `stb_vorbis_get_samples_float_interleaved` | Channel coercion rules: |
 | `stb_vorbis_open_file` | create an ogg vorbis decoder from a filename via `fopen()`. on failure, returns NULL and sets *error (possibly to `VORBIS_file_open_failure`). |
 | `stb_vorbis_open_file_section` | create an ogg vorbis decoder from an open FILE *, looking for a stream at the _current_ seek point (ftell). on failure, returns NULL and sets *error. note that... |
 | `stb_vorbis_open_memory` | decode an entire file and output the data interleaved into a `malloc()`ed buffer stored in *output. |

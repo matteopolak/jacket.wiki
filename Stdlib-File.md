@@ -12,9 +12,7 @@ returns comes from `context.allocator` and the caller frees it. Walking director
 
 ```jai
 #import "Extensions/Environment";
-base := environment_variable("TMPDIR");
-if base == "" base = environment_variable("TEMP");
-if base == "" base = "/tmp";
+base := temp_directory();
 path := tprint("%/jai-doc-file-module.txt", base);
 defer file_delete(path);
 

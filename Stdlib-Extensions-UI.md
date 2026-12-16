@@ -7,7 +7,7 @@ A native user interface library for jaic programs.
 Windows, rendering and text are our own: the window comes from `Window_Creation`, drawing from
 `Extensions/WebGPU` (Metal, Vulkan or D3D12 natively, the page's WebGPU in the playground) and
 text from FreeType into a glyph atlas. Widgets are built once. What changes over time lives in
-signals (`create_signal`, `create_memo`), and each text, style or paint that reads one is
+signals (`signal`, `memo`), and each text, style or paint that reads one is
 redone alone when it changes. A frame with nothing changed does nothing. Containers are `for`
 blocks.
 
@@ -25,10 +25,14 @@ main :: () {
 }
 
 build :: (app: *Counter) {
-    app.count = create_signal(0);
+    app.count = signal(0);
     for column(.{ gap = 8, padding = 16 }) {
-        label_with(app, (app: *Counter) -> string { return tprint("Clicked % times", get(app.count)); });
-        button("Click me", .{ on_click = handler(app, (app: *Counter) { set(app.count, peek(app.count) + 1); }) });
+        label(app, (app: *Counter) -> string {
+            return tprint("Clicked % times", get(app.count));
+        });
+        button("Click me", .{ on_click = handler(app, (app: *Counter) {
+            set(app.count, peek(app.count) + 1);
+        }) });
     }
 }
 ```
@@ -54,7 +58,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | --- | --- |
 | `App_Options` | Options for `run_app`. |
 | `App_Window` | What `run_app` can tell the app about the window. |
-| `Bool_Source` | Whether something is true, as a constant or as a procedure that reads signals. |
 | `Button_Options` | Options for `button`. |
 | `Button_Variant` | How a button looks. |
 | `Color` | A colour with straight (not premultiplied) alpha, each channel 0 to 1. |
@@ -99,6 +102,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Rendered_Image` | Pixels read back from an offscreen render: rows top to bottom, 4 bytes per pixel (R, G, B, A). |
 | `Renderer` | A renderer bound to one window or to an offscreen target. |
 | `Scope` | Owns what is created while it is current. |
+| `Selection_Span` | The selected range of a `Text_Edit`, as byte offsets. |
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
 | `Tab_Options` | Options for `tab`. |
@@ -109,10 +113,17 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
 | `Theme` | The look of the library's widgets. |
 | `Theme_Mode` | Light or dark defaults for `default_theme`. |
+| `Timer` | A handler waiting to run once `due` passes, made by `after`. |
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
 | `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
 | `UI_State` | All the state of one UI: its tree, fonts, input and display list. |
 | `Widget_Container` | An open container, returned by `row`, `column` and the other containers so `for` can close it. |
+
+## Constants
+
+| Name | Summary |
+| --- | --- |
+| `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
 
 ## Procedures
 
@@ -121,11 +132,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `after` | Run `handler` once the UI's clock has passed `seconds` from now. |
 | `begin_container` | Open a container as the current parent; `end_container` closes it. |
 | `bind` | Run `proc(data, node)` as an effect: it runs now and again whenever a signal or memo it read changes. |
-| `bind_text` | Bind the node's text to `text(data)`: the node's text and label are replaced when a signal the procedure reads changes. |
 | `button` | A push button. |
+| `caret_of` | The caret's byte offset. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
 | `checkbox` | A check box with an optional caption, over a boolean signal. |
-| `clear_reactive_errors` | Forget the reported errors. |
+| `clear_errors` | Forget the reported errors. |
 | `click` | Move the pointer to the centre of `node` and click it. |
 | `click_at` | Click at a point in the window. |
 | `close` | Release the renderer and its GPU objects. |
@@ -133,26 +144,22 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `contains` | Whether the point lies inside `rect`. |
 | `contents` | The whole text, as a copy in temporary storage. |
 | `copy_selection` | Copy the selection to the clipboard. |
-| `create_effect` | A new effect, owned by the current scope. |
-| `create_memo` | A new memo, owned by the current scope. |
 | `create_offscreen_renderer` | Create a renderer drawing into an offscreen texture of `width` by `height` pixels, for tests and screenshots. |
-| `create_scope` | A new scope, owned by the current scope. |
-| `create_signal` | A new signal holding `value`, owned by the current scope. |
 | `create_window_renderer` | Create a renderer drawing into `window`'s surface. |
 | `current_ui` | The UI being built (`context.ui`). |
 | `cut_selection` | Copy the selection to the clipboard and delete it. |
 | `default_theme` | The built-in theme for `mode`. |
 | `delete_by` | Delete one `unit` before (`direction` -1) or after (1) the caret, or the selection if there is one. |
 | `delete_selection` | Delete the selection. |
-| `dispose` | Free `cell` (a signal, memo, effect or scope) and everything it owns, newest first, running their cleanups. |
 | `divider` | The draggable bar between the two panes of a split. |
 | `draw_image` | Draw borrowed, straight-alpha RGBA8 pixels stretched into `rect`. |
 | `draw_rect` | Fill `rect` with `color`; `radius` rounds the corners and `border` draws an outline inside. |
 | `draw_text` | Draw one line of `text` with its top left at (`x`, `y`) and return its width in points. |
 | `draw_text_baseline` | Draw one line of `text` with its baseline at `baseline`, returning its width in points. |
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
+| `effect` | A new effect, owned by the current scope. |
 | `end_container` | Close the innermost open container. |
-| `enter_scope` | Make `scope` the owner of what is created next, until `leave_scope`. |
+| `errors` | The errors reported since the last `clear_errors`. |
 | `find` | The first node matching `query`, in tree order, or null. |
 | `find_label` | The first node with this label. |
 | `find_role` | The nth node with this role. |
@@ -160,7 +167,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `focus_node` | Give keyboard focus to `node`. |
 | `font_metrics` | Ascent, descent and line height of a font slot at `size` points. |
 | `for_expansion` | Close the container when its `for` body is done. |
-| `forget_cleanup` | Drop the cleanup registered on `owner` for `data`, without running it. |
 | `frame` | Run one frame: apply queued input, run due timers, run the effects that signals made stale, then lay out and paint what changed. |
 | `free` | Dispose everything in `reactive` and release it. |
 | `get` | The signal's value. |
@@ -168,6 +174,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `handle_key` | Apply one KEY or TEXT input event to `edit`. |
 | `handler` | A `Handler` that calls `proc(data)`. |
 | `has_selection` | Whether any text is selected. |
+| `has_selection_of` | Whether anything is selected, as a tracked read. |
 | `headless` | A UI that is not attached to a window. |
 | `hex` | A colour from a `0xRRGGBB` number. |
 | `index_at_x` | The byte offset in `string_to_measure` of the grapheme boundary nearest to horizontal position `x`. |
@@ -178,13 +185,12 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `interaction_of` | The node's pointer and keyboard state. |
 | `intersect` | The overlap of two rectangles (zero-sized when they do not touch). |
 | `label` | One line of text. |
-| `label_with` | A line of text that follows signals. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
-| `leave_scope` | Go back to the owner that was current before the matching `enter_scope`. |
-| `list_item` | A selectable row of text. |
+| `list_item` | A row of text that is never selected. |
 | `load_font` | Open the font file at `path` into the next slot. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
 | `load_system_fonts` | Load the platform's usual fonts: a sans font into slot 0, a monospace font into slot 1, then a few fallbacks for symbols and CJK. |
+| `memo` | A new memo, owned by the current scope. |
 | `mount` | Build the app's widgets: run `build(app)` once, inside the UI's root scope. |
 | `move_by` | Move the caret one `unit` left or right. |
 | `move_caret` | Put the caret at `offset` (clamped), selecting from the old anchor when `extend` is set. |
@@ -197,35 +203,35 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `panel` | A column on the theme's surface colour. |
 | `paste_clipboard` | Replace the selection with the clipboard's text. |
 | `peek` | The signal's value, without making the reader depend on it. |
+| `pending` | Whether any effect is waiting to run. |
 | `pop_clip` | End the innermost `push_clip`. |
 | `pop_reactive` | Restore the `Reactive` that was current before the matching `push_reactive`. |
+| `pop_scope` | Go back to the owner that was current before the matching `push_scope`. |
 | `pop_ui` | Restore the UI that was current before the matching `push_ui`. |
 | `present` | Draw the UI's display list into the window. |
-| `primary` | Whether the platform's main shortcut modifier is held. |
+| `primary_held` | Whether the platform's main shortcut modifier is held. |
 | `push_clip` | Restrict drawing to `rect` (intersected with the clip already in force) until `pop_clip`. |
-| `push_reactive` | Make `reactive` the one that `create_signal` and the rest use, until `pop_reactive`. |
+| `push_reactive` | Make `reactive` the one that `signal` and the rest use, until `pop_reactive`. |
+| `push_scope` | Make `target` the owner of what is created next, until `pop_scope`. |
 | `push_ui` | Make `ui` the current UI for the code that follows: its reactive graph receives new signals and its tree new widgets. |
-| `reactive_errors` | The errors reported since the last `clear_reactive_errors`. |
-| `reactive_pending` | Whether any effect is waiting to run. |
-| `read` | The current value of `s`. |
 | `redo_edit` | Redo the last undone step. |
+| `release` | Release a UI that was allocated with `New`: everything `free` releases, then the block itself. |
 | `render_to_image` | Draw the UI's display list offscreen and read the pixels back. |
 | `reset_draw_list` | Empty the display list for a new frame. |
 | `reset_stats` | Zero the counters in `ui.stats`. |
 | `resize` | Change the logical size of the window a UI draws into. |
 | `resize_target` | Match the target to a new size in pixels (a window resize). |
 | `rgb` | A colour from 0 to 255 channels. |
-| `round_half_up` | `value` rounded to the nearest whole number (halves go up). |
 | `row` | A container that lays its children out left to right. |
 | `run_app` | Open a window, run `build` once and run frames until the window closes. |
-| `run_app_with` | Like `run_app`, for a UI the caller owns (to set the theme or hooks first, or to inspect it after). |
-| `same_rect` | Whether two rectangles have the same position and size. |
+| `scope` | A new scope, owned by the current scope. |
 | `scoped_new` | Zeroed memory for one `T`, freed when the current scope or effect run is disposed or runs again. |
 | `scroll` | A container that clips its children and scrolls them with the wheel when they do not fit. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
 | `select_word_at` | Select the word around `offset`. |
 | `selected_text` | The selected text, valid until the next edit. |
+| `selection_of` | The selected range as (start, end), as a tracked read. |
 | `selection_range` | The selected range as (start, end) byte offsets. |
 | `send_command` | Queues a command from a menu item with no keyboard equivalent. |
 | `send_composition` | Queue marked UTF-8 text. |
@@ -248,11 +254,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_theme` | Replace the theme of the UI being built. |
 | `set_value` | Replace the node's value, for the same. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
-| `source` | A `Bool_Source` that calls `proc(data)`. |
+| `signal` | A new signal holding `value`, owned by the current scope. |
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
-| `tab` | One tab in a `tab_bar`. |
+| `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
 | `text_field` | A single-line text field over `edit`. |
@@ -265,8 +271,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `widget` | Declare a widget: make its node, as the next child of the open container, and return it. |
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
-
-The docs site also lists 1 declaration that has no description.
 
 ---
 

@@ -6,9 +6,6 @@ Bindings to the Android NDK: the native activity and its event loop, assets, inp
 the system log, plus the media and camera APIs when `INCLUDE_MEDIA_BINDINGS` or `INCLUDE_CAMERA_BINDINGS`
 is on.
 
-Set `DEFINE_ANDROID_MAIN_AND_CALL_THIS` to a procedure to have the module define the app's entry points
-and run that procedure as the program's main.
-
 ## Import
 
 ```jai
@@ -19,10 +16,6 @@ and run that procedure as the program's main.
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `DEFINE_ANDROID_MAIN_AND_CALL_THIS` | `null` | A procedure to run as the app's main. When set, the module defines the Android entry points and calls it. |
-| `WAIT_TILL_APP_IS_IN_FOREGROUND_TO_CALL_MAIN` | `true` | Waits until the app is in the foreground before calling the main procedure. |
-| `USE_GLUE_NATIVE_PORT` | `true` | Uses the module's own native-activity glue. |
-| `WARN_ABOUT_SHADOWED_ASSETS` | `true` | Warns when an asset hides another with the same name. |
 | `INCLUDE_MEDIA_BINDINGS` | `false` | Includes the bindings for the NDK's media APIs. |
 | `INCLUDE_CAMERA_BINDINGS` | `false` | Includes the bindings for the NDK's camera API. |
 

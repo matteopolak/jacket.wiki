@@ -65,7 +65,7 @@ Comparisons give a Mask, which selects lanes, reduces to a bool, or becomes a bi
 
 | Name | Summary |
 | --- | --- |
-| `abs` | The absolute value of each lane. |
+| `abs` | The absolute value of each lane: for floats the lane with its sign bit cleared, so -0 gives +0. |
 | `all` | Whether every lane is set. |
 | `any` | Whether at least one lane is set. |
 | `best_vector_tier` | The best tier the processor offers. |

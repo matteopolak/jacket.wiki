@@ -18,24 +18,35 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `Dialog_Kind` | OPEN selects an existing file; SAVE selects an output path; FOLDER selects a directory. |
 | `Dialog_Result` | A dialog outcome with an owned UTF-8 path. |
 | `Dialog_Status` | ACCEPTED, CANCELLED, UNSUPPORTED or FAILED. |
+| `Enabled_Proc` | Whether an item can be chosen right now. |
+| `Item_State` | What a menu remembers about one entry after creation. |
 | `Menu_Item` | A flat native menu entry. |
 | `Native_Menu` | An owned menu installation, used on the window's thread. macOS allows one installation per application; Windows allows one per window. |
+| `Scale_Event` | A window whose pixel scale changed, for example because it moved to a display with another scale or the desktop's text DPI was edited. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
+| `close_window` | Closes a window made by `Window_Creation` and releases what this extension holds for it: composition state, the scale watch and queued events. |
 | `create_native_menu` | Linux has no native menu backend; returns null. |
 | `destroy_native_menu` | Releases a menu; a no-op on Linux. |
 | `detach_text_input` | Restores the original native view class/window procedure before destroying the window. |
+| `discard_menus` | Destroys the menus a failed creation made: those inside the menu bar go with it, the others one by one. |
 | `get_pixel_scale` | The desktop pixel scale of a window, as a multiple of 96 DPI (2 on a Retina display, 1.25 at 120 DPI). |
+| `is_menu_item_checked` | Whether the entry at `action` shows a check mark. |
 | `menu_command` | WM_COMMAND carries a menu/accelerator ID in LOWORD; controls have a nonzero lParam. |
 | `native_file_dialog` | Linux returns UNSUPPORTED without opening a dialog. |
 | `poll_native_menu` | Takes the next selected action ID, or zero when empty. |
+| `refresh_enabled` | Runs the predicates, so the entries a menu shows, or a shortcut would run, are enabled as the program says. |
+| `set_menu_item_checked` | Shows or hides the check mark of an entry. |
 | `set_text_input_rect` | Enables composition and positions candidate UI at a caret in top-left window points. |
 | `translate_accelerator` | Called before TranslateMessage; consumed accelerators must not also become keyboard/text input. |
 | `update_events` | Pumps Input while enabling this extension's menu shortcuts and IME decoding. |
-| `valid_menu` | Checks IDs, titles and shortcut uniqueness without contacting a window server. |
+| `valid_menu` | Checks IDs, titles, menu paths and shortcut uniqueness without contacting a window server. |
+| `watch_pixel_scale` | Starts reporting scale changes of `window` through `scale_events`. |
+
+The docs site also lists 1 declaration that has no description.
 
 ---
 

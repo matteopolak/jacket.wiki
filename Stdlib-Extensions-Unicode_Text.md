@@ -5,6 +5,7 @@
 Unicode normalization and text boundaries (UCD 17.0.0).
 
 - `normalize` and `is_normalized` for the four normalization forms.
+- `code_point_width` and `string_width` for the terminal columns text takes.
 - `segments` and `next_segment` for grapheme cluster, word and sentence boundaries, with
   `next_grapheme`, `previous_grapheme` and `grapheme_count` for moving a cursor by characters.
 
@@ -44,6 +45,7 @@ which appends to the caller's builder. Inputs and outputs are bounded by
 
 | Name | Summary |
 | --- | --- |
+| `code_point_width` | The number of terminal columns code point `cp` takes: 0, 1 or 2. |
 | `grapheme_count` | Counts the extended grapheme clusters in `text`, what a reader sees as characters. |
 | `is_normalized` | Reports whether `text` is already in form `form`. |
 | `next_grapheme` | Returns the end of the grapheme cluster that starts at `index`, which must be a cluster boundary. |
@@ -51,6 +53,7 @@ which appends to the caller's builder. Inputs and outputs are bounded by
 | `normalize` | Appends `text` in normalization form `form` to `builder`. |
 | `previous_grapheme` | Returns the start of the grapheme cluster that ends at or contains the byte before `index`. |
 | `segments` | Returns an iterator over the `kind` boundaries of `text`; advance it with `next_segment`. |
+| `string_width` | The number of terminal columns `text` takes: the sum of `code_point_width` over its code points, as the C library's `wcswidth` counts. |
 
 ---
 

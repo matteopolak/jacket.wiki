@@ -226,8 +226,10 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 - [Extensions/Args](Stdlib-Extensions-Args): Command-line parsing from a struct: each field is an option, notes like `@short=c` refine it.
 - [Extensions/Assets](Stdlib-Extensions-Assets): Load a file a program ships with (a texture, a sound, a level) by a relative path, from disk natively and over fetch() in the browser playground.
+- [Extensions/Directory_List](Stdlib-Extensions-Directory_List): Listing a folder as sorted, relative paths, with a way to stop early and a reason when it fails.
 - [Extensions/Environment](Stdlib-Extensions-Environment): Reading the variables the program was started with.
 - [Extensions/File_Map](Stdlib-Extensions-File_Map): Releasing a file that `File`'s `map_entire_file_start` returned.
+- [Extensions/File_Ops](Stdlib-Extensions-File_Ops): File operations that `File` leaves out: cutting a file to a length, forcing its bytes to the device, and replacing a file by renaming another over it.
 - [Extensions/Pty](Stdlib-Extensions-Pty): Nonblocking pseudoterminal sessions for macOS and Linux.
 - [Extensions/Simple_Package](Stdlib-Extensions-Simple_Package): Releasing a package that `Simple_Package` read.
 
@@ -246,6 +248,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Graphics and windows
 
+- [Extensions/Android_App](Stdlib-Extensions-Android_App): What an Android app written as one native activity needs from the system: the entry point the system calls, waiting for the app's window, reading the files it shipped as assets, and writing to the...
 - [Extensions/Desktop](Stdlib-Extensions-Desktop): Native menus, file dialogs and opt-in text services for desktop windows.
 - [Extensions/Gltf](Stdlib-Extensions-Gltf): Loads, validates and writes glTF 2.0 assets (JSON text or binary GLB) within explicit limits.
 - [Extensions/Image](Stdlib-Extensions-Image): Decodes, encodes and transforms raster images (PNG, JPEG, QOI, BMP and PNM) in plain Jai, on every target including wasm.
@@ -256,12 +259,15 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Audio and video
 
+- [Extensions/Audio_Device](Stdlib-Extensions-Audio_Device): Plays an [Audio_Output](jaidoc:Extensions/Audio_Output/Audio_Output) on the system's default audio device, through SDL3's audio streams.
+- [Extensions/Audio_Output](Stdlib-Extensions-Audio_Output): Audio output with a producer callback or a ring buffer, and pause and seek that take effect at once.
 - [Extensions/Audio_Stream](Stdlib-Extensions-Audio_Stream): Bounded, seekable decoding of WAV PCM/IMA ADPCM and Ogg Vorbis files.
 
 ## Extensions: Compression and hashing
 
 - [Extensions/Archive](Stdlib-Extensions-Archive): Reads and writes ZIP and TAR archives within explicit size limits.
 - [Extensions/Deflate](Stdlib-Extensions-Deflate): DEFLATE compression (RFC 1951) with its zlib (RFC 1950) and gzip (RFC 1952) wrappers.
+- [Extensions/Md5](Stdlib-Extensions-Md5): MD5 (RFC 1321) with a raw 16-byte digest and an incremental interface.
 - [Extensions/Meow_Portable](Stdlib-Extensions-Meow_Portable): Portable byte-oriented Meow hash for targets without AES-NI.
 
 ## Extensions: Debugging, profiling and testing

@@ -436,12 +436,14 @@
 </details>
 
 <details>
-<summary>Files and OS (6)</summary>
+<summary>Files and OS (8)</summary>
 
 - [Extensions/Args](Stdlib-Extensions-Args)
 - [Extensions/Assets](Stdlib-Extensions-Assets)
+- [Extensions/Directory_List](Stdlib-Extensions-Directory_List)
 - [Extensions/Environment](Stdlib-Extensions-Environment)
 - [Extensions/File_Map](Stdlib-Extensions-File_Map)
+- [Extensions/File_Ops](Stdlib-Extensions-File_Ops)
 - [Extensions/Pty](Stdlib-Extensions-Pty)
 - [Extensions/Simple_Package](Stdlib-Extensions-Simple_Package)
 
@@ -467,8 +469,9 @@
 </details>
 
 <details>
-<summary>Graphics and windows (7)</summary>
+<summary>Graphics and windows (8)</summary>
 
+- [Extensions/Android_App](Stdlib-Extensions-Android_App)
 - [Extensions/Desktop](Stdlib-Extensions-Desktop)
 - [Extensions/Gltf](Stdlib-Extensions-Gltf)
 - [Extensions/Image](Stdlib-Extensions-Image)
@@ -480,17 +483,20 @@
 </details>
 
 <details>
-<summary>Audio and video (1)</summary>
+<summary>Audio and video (3)</summary>
 
+- [Extensions/Audio_Device](Stdlib-Extensions-Audio_Device)
+- [Extensions/Audio_Output](Stdlib-Extensions-Audio_Output)
 - [Extensions/Audio_Stream](Stdlib-Extensions-Audio_Stream)
 
 </details>
 
 <details>
-<summary>Compression and hashing (3)</summary>
+<summary>Compression and hashing (4)</summary>
 
 - [Extensions/Archive](Stdlib-Extensions-Archive)
 - [Extensions/Deflate](Stdlib-Extensions-Deflate)
+- [Extensions/Md5](Stdlib-Extensions-Md5)
 - [Extensions/Meow_Portable](Stdlib-Extensions-Meow_Portable)
 
 </details>

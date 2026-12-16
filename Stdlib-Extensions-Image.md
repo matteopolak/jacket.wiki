@@ -38,6 +38,9 @@ assert(error.kind == .NONE && decoded.width == 2 && decoded.pixels[0] == 255);
 | --- | --- |
 | `Decode_Options` | Limits for `decode_image`, `decode_image_as`, `read_image_info` and... |
 | `Encode_Options` | Options for `encode_image`. |
+| `Gif` | A decoded GIF. |
+| `Gif_Frame` | One step of an animation: the whole logical screen as it looks while the frame is shown. |
+| `Gif_Limits` | What `decode_gif` may spend. |
 | `Image` | A decoded image. |
 | `Image_Error` | The outcome of an image operation. |
 | `Image_Error_Kind` | Why a decode or encode failed. |
@@ -61,8 +64,9 @@ assert(error.kind == .NONE && decoded.width == 2 && decoded.pixels[0] == 255);
 | `convert` | The same pixels in another format. |
 | `convert_luma` | The Rec. 709 brightness of an RGB colour, from 0 to 255. |
 | `crop` | The `width` by `height` rectangle with its top left corner at `x, y`. |
+| `decode_gif` | Decodes every frame of a GIF (87a or 89a) into full-size RGBA8 canvases: each frame's pixels are drawn over the previous canvas, with transparency and the file's disposal methods applied (clear to... |
 | `decode_ico` | Decodes the largest entry of an ICO file into owned RGBA8 pixels. |
-| `decode_ico_entry` | Decodes ICO directory entry `index` (counting from 0). |
+| `decode_ico_entry` | Decodes ICO directory entry `index` (counting from 0), and only that entry. |
 | `decode_image` | Decodes a PNG, JPEG, QOI, BMP or PNM file into the nearest pixel format to the one it's stored in. |
 | `decode_image_as` | Like `decode_image`, then converts to `format` if the file holds something else. |
 | `encode_image` | Encodes `image` as a `.PNG`, `.QOI`, `.BMP` or `.PNM` file (PPM, or PGM for gray). |

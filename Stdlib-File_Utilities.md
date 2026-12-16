@@ -15,9 +15,7 @@ permissions (see `docs/native/wasm-target.md`).
 ```jai
 #import "Extensions/Environment";
 #import "File";
-base := environment_variable("TMPDIR");
-if base == "" base = environment_variable("TEMP");
-if base == "" base = "/tmp";
+base := temp_directory();
 path := tprint("%/jai-doc-file-utilities.txt", base);
 defer file_delete(path);
 
