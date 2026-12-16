@@ -49,10 +49,12 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `Fs_Failure` | What a failing call returns. |
 | `Info` | What the system knows about a path. |
 | `Kind` | What a path names. |
+| `Lock_Mode` | Who else may hold a lock on the same file at once. |
 | `Mapping` | A whole file in memory, made by `map`. |
 | `Open_Mode` | How `open` opens a file. |
 | `Place` | Which place `resolve_places` is asked for. |
 | `Seek_From` | Where `seek` counts from. |
+| `Space` | How much room a volume has, in bytes. |
 | `Stream` | An open file. |
 | `Temp_Dir` | A temporary folder made by `make_temp_dir`, removed with everything in it by `remove_temp_dir`. |
 | `Temp_File` | A temporary file made by `make_temp_file`: open for writing and reading, and removed by `remove_temp_file`. |
@@ -72,6 +74,7 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `copy` | Copies the content of the file `from` to `to`. |
 | `copy_tree` | Copies the folder `from` and everything in it to `to`, which is created (with its parents) and may already exist. |
 | `describe` | A line for a log or a message, in temporary storage: `"NOT_FOUND: /tmp/x (system code 2)"`, or `"ok"`. |
+| `disk_space` | How much room the volume holding `path` has, in bytes, for a file or a folder. |
 | `erase` | Erases the file or link `path`, or the empty folder `path`. |
 | `exists` | Whether something is at `path` (a link to nothing counts as nothing). |
 | `extension` | The extension of the last name, without the dot: `extension("a/b.tar.gz")` is `gz`. "" when there is none. |
@@ -91,6 +94,7 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `is_within` | Whether `path` is `base` or below it, name by name, so `/ab` is not below `/a`. |
 | `join` | Joins names with one `/` between them. |
 | `list` | The entries of the folder `path` as relative paths in the order above, from `context.allocator`; free them with `free_entries`. |
+| `lock` | Takes a lock on the file `stream` has open and waits for as long as another stream or program holds a conflicting one. |
 | `make_dir` | Creates the folder `path`. |
 | `make_hard_link` | Makes `path` a second name for the file `existing`: both then name one file, and `same_file` says so. |
 | `make_link` | Makes a symbolic link at `path` that holds the text `target`. |
@@ -128,6 +132,8 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `sync_directory` | Makes the names in the folder `path` durable: call it after creating, renaming or removing a file you must not lose. |
 | `temp_root` | The folder for temporary files: `TMPDIR` when it is set and not empty, else `TEMP`, else the platform default (`/tmp`, or `C:/Windows/Temp` on Windows). |
 | `truncate` | Sets the length of the file to `length`. |
+| `try_lock` | Takes the lock `lock` describes if nothing conflicts, and says whether it did: `false` with no failure means another stream or program holds one, and the stream has no lock. |
+| `unlock` | Gives up the lock of `stream` so others can take it. |
 | `unmap` | Releases a mapping and leaves `data` empty. |
 | `walk` | Calls `visit` with `user_data` for each entry of the folder `path`, in the order above. |
 | `with_extension` | `path` with its extension replaced by `new_extension` (given without the dot), or added when there is none. |

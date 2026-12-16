@@ -11,7 +11,8 @@ CRC-32C, Adler-32, FNV-1a and xxHash are here as well, and `checksum` gives them
 
 Three things to know. MD5 and SHA-1 are broken: use them for formats and protocols that ask for them, not for
 security. No digest is for storing passwords (use a slow, salted password hash). And a digest is not a message
-authentication code: a digest of key and data is not authentication.
+authentication code: a digest of key and data is not authentication, so use `hmac` (and `equal` to compare codes). `hkdf` derives keys
+from a secret.
 
 ```jai
 #import "Extensions/Digest";
@@ -44,11 +45,16 @@ assert(checksum(.CRC32, "123456789") == 0xCBF43926);
 | `digest` | The result of `A` over `data`, a `string` or a `[] u8`. |
 | `digest_file` | The result of `A` over the whole file at `path`, read in blocks so a large file is never held in memory. |
 | `digest_size` | The size of the result of `algorithm` in bytes. |
+| `equal` | Whether two results are the same bytes, in time that does not depend on where they differ. |
 | `equal_bytes` | Whether two results are the same bytes. |
 | `finish` | Ends the computation and returns the result. |
 | `fnv1a` | FNV-1a, 64 bits: tiny, for short strings. |
 | `from_hex` | The result written by `to_hex`, in either case. |
 | `fx_hash` | A multiply-and-fold hash: the cheapest, and good for integers and short keys. |
+| `hkdf` | Derives `output.count` bytes of key from the input keying material `ikm`, an optional `salt` and an optional context `info` (HKDF, RFC 5869): the two steps above in one call. |
+| `hkdf_expand` | The second step of HKDF: fills `output` with keys derived from the pseudorandom key `prk` and the context `info`, which may be empty. |
+| `hkdf_extract` | The first step of HKDF (RFC 5869): a pseudorandom key from input keying material `ikm` and an optional `salt`, which may be empty. |
+| `hmac` | The message authentication code of `data` under `key` (HMAC, RFC 2104), as long as the digest of `A`: `SHA224`, `SHA256`, `SHA384`, `SHA512` or `SHA512_256`, and the weak `MD5` and `SHA1` that older... |
 | `is_cryptographic` | Whether `algorithm` is meant to resist an attacker who wants two inputs with one result. |
 | `meow` | Meow, folded to 64 bits (the two lanes xor-ed): for large byte views. |
 | `meow_lanes` | The two little-endian 64-bit lanes of the Meow hash of `bytes`, as the reference writes them. |
