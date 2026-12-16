@@ -1,9 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16 17:44 UTC (commit `f582dd271`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16 19:04 UTC (commit `42d5c90ac`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| determinism | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49868111082) | determinism (ubuntu-24.04, 1/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 2/3) |
 | differential | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49835586291) | metamorphic (2/4), metamorphic (3/4) |
 | fuzzing | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49820588875) | fuzz lsp_typing, fuzz lsp_workspace, fuzz stdlib group 2, fuzz stdlib group 4, fuzz stdlib group 3 and 5 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
@@ -11,7 +12,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-16
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49820129032) | corpus (macos-15, shard 2/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 3/4), corpus (macos-15, shard 4/4) and 3 more |
 | compiler checks | running | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49861738744) |  |
-| determinism | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49706395845) |  |
 | discover upstreams | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49857985076) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
@@ -31,21 +31,22 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 | Source | Pinned | Latest |
 | --- | --- | --- |
-| imgui | `23d6ea121` | `88995df5c` |
+| imgui | `23d6ea121` | `030a6ed69` |
 
 ## Corpus updates
 
-672 followed repositories (49 more held at a consumer's submodule commit): 8 moved, 8 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
+672 followed repositories (49 more held at a consumer's submodule commit): 9 moved, 9 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 11 | 3 | 2026-12-16 | [compare](https://github.com/mimhufford/AdventOfCode/compare/51d8592991d5...492bf03065f4) |
-| [creikey/fastcord](https://github.com/creikey/fastcord) | 57 | 148 | 2026-12-16 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...8ba16487b45f) |
+| [4iwen/raytracing](https://github.com/4iwen/raytracing) | 0 | unknown | 2026-12-16 | [compare](https://github.com/4iwen/raytracing/compare/508424909679...ed801fac4f71) |
+| [creikey/fastcord](https://github.com/creikey/fastcord) | 58 | 151 | 2026-12-16 | [compare](https://github.com/creikey/fastcord/compare/e8dc321c0c0d...94ba815ca6df) |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 12 | 3 | 2026-12-16 | [compare](https://github.com/mimhufford/AdventOfCode/compare/51d8592991d5...0e640dfd5d7b) |
+| [DavidColson/UI](https://github.com/DavidColson/UI) | 1 | 1 | 2026-12-16 | [compare](https://github.com/DavidColson/UI/compare/6ad0acc74992...b3cb0dd047e0) |
 | [yanchith/editor](https://github.com/yanchith/editor) | 1 | 1 | 2026-12-16 | [compare](https://github.com/yanchith/editor/compare/adfaa1d41e6f...49634d73f393) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 12 | 14 | 2026-12-16 | [compare](https://github.com/gabrielmfern/forbear/compare/2bc31e9888aa...3edd06847503) |
 | [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 2 | 1 | 2026-12-16 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/db30bd1bf1b5...66b70d13970b) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 2 | 19 | 2026-12-16 | [compare](https://github.com/TraceMyers/Ack/compare/d3397b8902c1...8fad92f9e914) |
-| [4iwen/raytracing](https://github.com/4iwen/raytracing) | 0 | unknown | 2026-12-15 | [compare](https://github.com/4iwen/raytracing/compare/508424909679...3ec4366cab89) |
 | [Stuart-Mouse/jai-code-format](https://github.com/Stuart-Mouse/jai-code-format) | 2 | 3 | 2026-12-15 | [compare](https://github.com/Stuart-Mouse/jai-code-format/compare/3c4f05b6a77d...a88408dfdd09) |
 
 ## New repositories
