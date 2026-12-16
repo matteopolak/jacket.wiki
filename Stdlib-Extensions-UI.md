@@ -256,6 +256,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_text_style` | Replace the node's text style. |
 | `set_theme` | Replace the theme of the UI being built. |
 | `set_value` | Replace the node's value, for the same. |
+| `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
