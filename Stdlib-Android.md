@@ -648,7 +648,7 @@ and run that procedure as the program's main.
 | `ATrace_isEnabled` | Returns true if tracing is enabled. |
 | `ATrace_setCounter` | Writes trace message to indicate the value of a given counter. |
 
-The docs site also lists 378 declarations that have no description.
+The docs site also lists 377 declarations that have no description.
 
 ---
 
