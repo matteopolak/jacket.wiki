@@ -51,6 +51,8 @@ Every flag is in the [tools reference](Tools-Command-line-reference).
 
 ### Targets
 
+`jacket build --target android` builds an APK; see [Android](https://github.com/matteopolak/jacket/blob/main/docs/tools/android.md).
+
 `jacket build|check|run --target NAME` (also `-target NAME`) builds for a named target. `NAME` is a `[target.NAME]` table of `jacket.toml` or a built-in board. An LLVM triple still goes to jaic unchanged.
 
 ```toml
