@@ -179,6 +179,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `headless` | A UI that is not attached to a window. |
 | `hex` | A colour from a `0xRRGGBB` number. |
 | `index_at_x` | The byte offset in `string_to_measure` of the grapheme boundary nearest to horizontal position `x`. |
+| `insert_filtered` | Insert `text` in place of the selection, without its line breaks when `single_line`. |
 | `insert_newline` | Insert a line break, repeating the current line's leading blanks. |
 | `insert_tab` | Insert spaces up to the next multiple of `width` columns. |
 | `insert_text` | Replace the selection (or insert at the caret) with `text`. |
