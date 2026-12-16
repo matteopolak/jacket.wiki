@@ -18,7 +18,7 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 
 | Name | Summary |
 | --- | --- |
-| `_XComposeStatus` | Compose sequence status structure, used in calling XLookupString. |
+| `_XComposeStatus` | Compose sequence status structure, used in calling `XLookupString`. |
 | `_XDisplay` | Information about the screen. |
 | `_XEvent` | this union is defined so Xlib can always use the same sized event structure internally, to avoid memory fragmentation. |
 | `_XExtData` | Extensions need a way to hang private data on some structures. |
@@ -45,13 +45,13 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `Visual` | Visual structure; contains information about colormapping possible. |
 | `XCharStruct` | per character font metric information. |
 | `XColor` | Data structure used by color operations |
-| `XComposeStatus` | Compose sequence status structure, used in calling XLookupString. |
+| `XComposeStatus` | Compose sequence status structure, used in calling `XLookupString`. |
 | `XEvent` | this union is defined so Xlib can always use the same sized event structure internally, to avoid memory fragmentation. |
 | `XExtCodes` | This file contains structures used by the extension mechanism. |
 | `XExtData` | Extensions need a way to hang private data on some structures. |
 | `XFontProp` | To allow arbitrary information with fonts, there are additional properties returned. |
 | `XGCValues` | Data structure for setting graphics context. |
-| `XGenericEvent` | GenericEvent. |
+| `XGenericEvent` | `GenericEvent`. |
 | `XHostAddress` | Data structure for host setting; getting routines. |
 | `XImage` | Data structure for "image" data, used by image manipulation routines. |
 | `XkbBehavior` | Structures and access macros used primarily by the server |
@@ -71,10 +71,10 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XkbSymInterpretRec` | Compatibility structures and access macros |
 | `XkbSymMapPtr` | Structures and access macros used primarily by clients |
 | `XkbSymMapRec` | Structures and access macros used primarily by clients |
-| `XKeyboardControl` | Data structure for XChangeKeyboardControl |
-| `XKeyboardState` | Data structure for XGetKeyboardControl |
+| `XKeyboardControl` | Data structure for `XChangeKeyboardControl` |
+| `XKeyboardState` | Data structure for `XGetKeyboardControl` |
 | `XKeyEvent` | Definitions of specific events. |
-| `XKeymapEvent` | generated on EnterWindow and FocusIn when KeyMapState selected |
+| `XKeymapEvent` | generated on EnterWindow and `FocusIn` when KeyMapState selected |
 | `XKeyPressedEvent` | Definitions of specific events. |
 | `XKeyReleasedEvent` | Definitions of specific events. |
 | `XModifierKeymap` | Data structure for X{Set,Get}ModifierMapping |
@@ -94,11 +94,11 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XSegment` | Data structures for graphics operations. |
 | `XServerInterpretedAddress` | Data structure for ServerFamilyInterpreted addresses in host routines |
 | `XSetWindowAttributes` | Data structure for setting window attributes. |
-| `XSizeHints` | new version containing base_width, base_height, and win_gravity fields; used with WM_NORMAL_HINTS. |
-| `XStandardColormap` | This defines a window manager property that clients may use to share standard color maps of type RGB_COLOR_MAP: |
+| `XSizeHints` | new version containing `base_width`, `base_height`, and `win_gravity` fields; used with `WM_NORMAL_HINTS`. |
+| `XStandardColormap` | This defines a window manager property that clients may use to share standard color maps of type `RGB_COLOR_MAP`: |
 | `XTextItem` | PolyText routines take these as arguments. |
-| `XTextProperty` | new structure for manipulating TEXT properties; used with WM_NAME, WM_ICON_NAME, WM_CLIENT_MACHINE, and WM_COMMAND. |
-| `XTimeCoord` | Data structure for XGetMotionEvents. |
+| `XTextProperty` | new structure for manipulating TEXT properties; used with `WM_NAME`, `WM_ICON_NAME`, `WM_CLIENT_MACHINE`, and `WM_COMMAND`. |
+| `XTimeCoord` | Data structure for `XGetMotionEvents`. |
 | `XVisualInfo` | Information used by the visual utility routines to find desired visual type from the many visuals a display may support. |
 | `XWindowChanges` | Data structure for XReconfigureWindow |
 
@@ -106,20 +106,20 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 
 | Name | Summary |
 | --- | --- |
-| `BitmapSuccess` | return codes for XReadBitmapFile and XWriteBitmapFile |
+| `BitmapSuccess` | return codes for `XReadBitmapFile` and `XWriteBitmapFile` |
 | `DontCareState` | don't know or care |
 | `GLX_BAD_SCREEN` | Error codes returned by glXGetConfig: |
 | `GLX_CONFIG_CAVEAT` | GLX 1.3 and later: |
-| `GLX_PbufferClobber` | helps initialization if the server supports the pbuffer * extension and the client doesn't. |
+| `GLX_PbufferClobber` |  |
 | `GLX_SAMPLE_BUFFERS` | 100000 |
 | `GLX_SAMPLES` | 100001 |
 | `GLX_USE_GL` | Tokens for glXChooseVisual and glXGetConfig: |
 | `GLX_VENDOR` | GLX 1.1 and later: |
 | `IconicState` | application wants to start as an icon |
 | `InactiveState` | application believes it is seldom used; |
-| `InputHint` | definition for flags of XWMHints |
+| `InputHint` | definition for flags of `XWMHints` |
 | `NormalState` | most applications want to start this way |
-| `NoValue` | Bitmask returned by XParseGeometry(). |
+| `NoValue` | Bitmask returned by `XParseGeometry`. |
 | `PAllHints` | obsolete |
 | `PAspect` | program specified min and max aspect ratios |
 | `PBaseSize` | program specified base for incrementing |
@@ -129,7 +129,7 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `PResizeInc` | program specified resize increments |
 | `PSize` | program specified size |
 | `PWinGravity` | program specified window gravity |
-| `RectangleOut` | Return values from XRectInRegion() |
+| `RectangleOut` | Return values from `XRectInRegion` |
 | `ReleaseByFreeingColormap` | for killid field above |
 | `USPosition` | user specified x, y |
 | `USSize` | user specified width, height |
@@ -139,7 +139,7 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XA_PRIMARY` | THIS IS A GENERATED FILE |
 | `XCNOENT` | No entry in table |
 | `XCNOMEM` | Out of memory |
-| `XCompoundTextStyle` | COMPOUND_TEXT |
+| `XCompoundTextStyle` | `COMPOUND_TEXT` |
 | `XCSUCCESS` | No error. |
 | `XIMIsInvisible` | Disable caret feedback |
 | `XIMIsPrimary` | UI defined caret feedback |
@@ -156,8 +156,8 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XkbGroup1Index` | Group Index and Mask: |
 | `XkbIM_NoExplicit` | Indicator map flags: |
 | `XkbIM_UseBase` | Indicator map component specifications: |
-| `XkbKB_Permanent` | Key Behavior Qualifier: KB_Permanent indicates that the behavior describes an unalterable characteristic of the keyboard, not an XKB software-simulation of the listed behavior. |
-| `XkbKeyboard` | XKB reports one error: BadKeyboard A further reason for the error is encoded into to most significant byte of the resourceID for the error: XkbErr_BadDevice - the device in question was not found... |
+| `XkbKB_Permanent` | Key Behavior Qualifier: `KB_Permanent` indicates that the behavior describes an unalterable characteristic of the keyboard, not an XKB software-simulation of the listed behavior. |
+| `XkbKeyboard` | XKB reports one error: BadKeyboard A further reason for the error is encoded into to most significant byte of the resourceID for the error: `XkbErr_BadDevice` - the... |
 | `XkbKeycodesNameMask` | Names component mask: |
 | `XkbKeyTypesMask` | Map components masks: Those in AllMapComponentsMask: |
 | `XkbLC_ForceLatin1Lookup` | Values for XlibFlags |
@@ -169,13 +169,13 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XkbNewKeyboardNotifyMask` | Event Mask: |
 | `XkbNKN_KeycodesMask` | NewKeyboardNotify event details: |
 | `XkbNumModifiers` | Assorted constants and limits. |
-| `XkbOD_Success` | XkbOpenDisplay error codes |
+| `XkbOD_Success` | `XkbOpenDisplay` error codes |
 | `XkbOneLevelIndex` | Key Type index and mask for the four standard key types. |
 | `XkbPCF_DetectableAutoRepeatMask` | Per-Client Flags: |
-| `XkbRepeatKeysMask` | Controls detail masks: The controls specified in XkbAllControlsMask: |
+| `XkbRepeatKeysMask` | Controls detail masks: The controls specified in `XkbAllControlsMask`: |
 | `XkbSA_BreakLatch` | Specifies the key actions that clear latched groups or modifiers. |
 | `XkbSA_ClearLocks` | Action flags: Reported in the 'flags' field of most key actions. |
-| `XkbSA_IgnoreVal` | The following values apply to the SA_DeviceValuator action only. |
+| `XkbSA_IgnoreVal` | The following values apply to the `SA_DeviceValuator` action only. |
 | `XkbSA_NoAction` | Action types: specifies the type of a key action. |
 | `XkbSI_AutoRepeat` | Symbol interpretations flags: |
 | `XkbSI_LevelOneOnly` | Symbol interpretations match specification: |
@@ -191,10 +191,10 @@ Windows from `XCreateWindow` or `x_toolkit_create_simple_window` receive events 
 | `XrmoptionSkipLine` | Ignore this option and the rest of argv |
 | `XrmoptionSkipNArgs` | Ignore this option and the next OptionDescRes.value arguments in argv |
 | `XrmoptionStickyArg` | Value is characters immediately following option |
-| `XStdICCTextStyle` | STRING, else COMPOUND_TEXT |
+| `XStdICCTextStyle` | STRING, else `COMPOUND_TEXT` |
 | `XStringStyle` | STRING |
 | `XTextStyle` | text in owner's encoding (current locale) |
-| `XUTF8StringStyle` | UTF8_STRING |
+| `XUTF8StringStyle` | `UTF8_STRING` |
 | `ZoomState` | application wants to start zoomed |
 
 ## Procedures

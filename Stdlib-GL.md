@@ -53,18 +53,18 @@ glClear(GL_COLOR_BUFFER_BIT);
 | `GL_AUTO_NORMAL` | Evaluators |
 | `GL_BLEND` | Blending |
 | `GL_BYTE` | Data types |
-| `GL_CLAMP_TO_BORDER` | texture_border_clamp |
+| `GL_CLAMP_TO_BORDER` | `texture_border_clamp` |
 | `GL_CLIP_PLANE0` | User clipping planes |
-| `GL_COMBINE` | texture_env_combine |
+| `GL_COMBINE` | `texture_env_combine` |
 | `GL_COMPILE` | Display Lists |
-| `GL_COMPRESSED_ALPHA` | texture_compression |
-| `GL_CONSTANT_COLOR` | GL_ARB_imaging |
+| `GL_COMPRESSED_ALPHA` | `texture_compression` |
+| `GL_CONSTANT_COLOR` | `GL_ARB_imaging` |
 | `GL_CURRENT_BIT` | glPush/PopAttrib bits |
-| `GL_DOT3_RGB` | texture_env_dot3 |
+| `GL_DOT3_RGB` | `texture_env_dot3` |
 | `GL_FALSE` | Boolean values |
 | `GL_FEEDBACK` | Render Mode |
 | `GL_FOG` | Fog |
-| `GL_FRONT_LEFT` | GL_FRONT 0x0404 GL_BACK 0x0405 GL_FRONT_AND_BACK 0x0408 |
+| `GL_FRONT_LEFT` | `GL_FRONT` 0x0404 `GL_BACK` 0x0405 `GL_FRONT_AND_BACK` 0x0408 |
 | `GL_LIGHTING` | Lighting |
 | `GL_LINE_SMOOTH` | Lines |
 | `GL_LOGIC_OP` | Logic Ops |
@@ -75,7 +75,7 @@ glClear(GL_COLOR_BUFFER_BIT);
 | `GL_NEVER` | Depth buffer |
 | `GL_NO_ERROR` | Errors |
 | `GL_NONE` | Buffers, Pixel Drawing/Reading |
-| `GL_NORMAL_MAP` | texture_cube_map |
+| `GL_NORMAL_MAP` | `texture_cube_map` |
 | `GL_PERSPECTIVE_CORRECTION_HINT` | Hints |
 | `GL_POINT` | Polygons |
 | `GL_POINT_SMOOTH` | Points |
@@ -87,7 +87,7 @@ glClear(GL_COLOR_BUFFER_BIT);
 | `GL_STENCIL_BITS` | Stencil |
 | `GL_TEXTURE0` | multitexture |
 | `GL_TEXTURE_ENV` | Texture mapping |
-| `GL_TRANSPOSE_MODELVIEW_MATRIX` | transpose_matrix |
+| `GL_TRANSPOSE_MODELVIEW_MATRIX` | `transpose_matrix` |
 | `GL_VENDOR` | Utility |
 | `GL_VERTEX_ARRAY` | Vertex Arrays |
 

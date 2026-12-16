@@ -30,9 +30,9 @@ the formats and loaders that `Extensions/Image` does not have, such as GIF, HDR 
 | --- | --- |
 | `stbi_convert_iphone_png_to_rgb` | indicate whether we should process iphone images back to canonical format, or just pass them through "as-is" |
 | `stbi_failure_reason` | get a VERY brief reason for failure on most compilers (and ALL modern mainstream compilers) this is threadsafe |
-| `stbi_image_free` | free the loaded image -- this is just free() |
+| `stbi_image_free` | free the loaded image -- this is just `free()` |
 | `stbi_info_from_memory` | get image dimensions & components without fully decoding |
-| `stbi_is_hdr_from_callbacks` | stbi_is_hdr is always defined, but always returns false if STBI_NO_HDR |
+| `stbi_is_hdr_from_callbacks` | `stbi_is_hdr` is always defined, but always returns false if `STBI_NO_HDR` |
 | `stbi_load_16_from_memory` | 16-bits-per-channel interface |
 | `stbi_load_from_memory` | 8-bits-per-channel interface |
 | `stbi_set_flip_vertically_on_load` | flip the image vertically, so the first pixel in the output array is the bottom left |

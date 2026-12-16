@@ -17,10 +17,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 
 | Name | Summary |
 | --- | --- |
-| `SDL_AppEvent_func` | Function pointer typedef for SDL_AppEvent. |
-| `SDL_AppInit_func` | Function pointer typedef for SDL_AppInit. |
-| `SDL_AppIterate_func` | Function pointer typedef for SDL_AppIterate. |
-| `SDL_AppQuit_func` | Function pointer typedef for SDL_AppQuit. |
+| `SDL_AppEvent_func` | Function pointer typedef for `SDL_AppEvent`. |
+| `SDL_AppInit_func` | Function pointer typedef for `SDL_AppInit`. |
+| `SDL_AppIterate_func` | Function pointer typedef for `SDL_AppIterate`. |
+| `SDL_AppQuit_func` | Function pointer typedef for `SDL_AppQuit`. |
 | `SDL_AppResult` | Return values for optional main callbacks. |
 | `SDL_ArrayOrder` | Array component order, low byte -> high byte. |
 | `SDL_AssertData` | Information about an assertion failure. |
@@ -36,13 +36,13 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_AudioFormat` | Audio format. |
 | `SDL_AudioPostmixCallback` | A callback that fires when data is about to be fed to an audio device. |
 | `SDL_AudioSpec` | Format specifier for audio data. |
-| `SDL_AudioStreamCallback` | A callback that fires when data passes through an SDL_AudioStream. |
-| `SDL_AudioStreamDataCompleteCallback` | A callback that fires for completed SDL_PutAudioStreamDataNoCopy() data. |
+| `SDL_AudioStreamCallback` | A callback that fires when data passes through an `SDL_AudioStream`. |
+| `SDL_AudioStreamDataCompleteCallback` | A callback that fires for completed `SDL_PutAudioStreamDataNoCopy` data. |
 | `SDL_BitmapOrder` | Bitmap pixel order, high bit -> low bit. |
 | `SDL_BlendFactor` | The normalized factor used to multiply pixel components. |
 | `SDL_BlendMode` | A set of blend modes used in drawing operations. |
 | `SDL_BlendOperation` | The blend operation used when combining source and destination pixel components. |
-| `SDL_calloc_func` | A callback used to implement SDL_calloc(). |
+| `SDL_calloc_func` | A callback used to implement `SDL_calloc`. |
 | `SDL_CameraDeviceEvent` | Camera device event structure (event.cdevice.*) |
 | `SDL_CameraID` | This is a unique ID for a camera device for the time it is connected to the system, and is never reused for the lifetime of the application. |
 | `SDL_CameraPermissionState` | The current state of a request for camera access. |
@@ -72,7 +72,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_DisplayMode` | The structure that defines a display mode. |
 | `SDL_DisplayOrientation` | Display orientation values; the way a display is rotated. |
 | `SDL_DropEvent` | An event used to drop text or request a file open by the system (event.drop.*) |
-| `SDL_DUMMY_ENUM` | TODO: include/SDL_stdinc.h:390: error: size of array 'SDL_dummy_enum' is negative |
+| `SDL_DUMMY_ENUM` | TODO: include/SDL_stdinc.h:390: error: size of array '`SDL_dummy_enum`' is negative |
 | `SDL_EGLAttrib` | An EGL attribute, used when creating an EGL context. |
 | `SDL_EGLAttribArrayCallback` | EGL platform attribute initialization callback. |
 | `SDL_EGLConfig` | Opaque type for an EGL config. |
@@ -84,10 +84,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_EnumeratePropertiesCallback` | A callback used to enumerate all the properties in a group of properties. |
 | `SDL_EnumerationResult` | Possible results from an enumeration callback. |
 | `SDL_Event` | The structure for all events in SDL. |
-| `SDL_EventAction` | The type of action to request from SDL_PeepEvents(). |
+| `SDL_EventAction` | The type of action to request from `SDL_PeepEvents`. |
 | `SDL_EventFilter` | A function pointer used for callbacks that watch the event queue. |
 | `SDL_EventType` | The types of events that can be delivered. |
-| `SDL_FColor` | The bits of this structure can be directly reinterpreted as a float-packed color which uses the SDL_PIXELFORMAT_RGBA128_FLOAT format |
+| `SDL_FColor` | The bits of this structure can be directly reinterpreted as a float-packed color which uses the `SDL_PIXELFORMAT_RGBA128_FLOAT` format |
 | `SDL_FileDialogType` | Various types of file dialogs. |
 | `SDL_Finger` | Data about a single finger in a multitouch event. |
 | `SDL_FingerID` | A unique ID for a single finger on a touch device. |
@@ -96,7 +96,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_Folder` | The type of the OS-provided default folder for a specific purpose. |
 | `SDL_FPoint` | The structure that defines a point (using floating point values). |
 | `SDL_FRect` | A rectangle stored using floating point values. |
-| `SDL_free_func` | A callback used to implement SDL_free(). |
+| `SDL_free_func` | A callback used to implement `SDL_free`. |
 | `SDL_GamepadAxis` | The list of axes available on a gamepad |
 | `SDL_GamepadAxisEvent` | Gamepad axis motion event structure (event.gaxis.*) |
 | `SDL_GamepadBinding` | A mapping between one joystick input to a gamepad control. |
@@ -110,11 +110,11 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GamepadType` | Standard gamepad types. |
 | `SDL_GLAttr` | An enumeration of OpenGL configuration attributes. |
 | `SDL_GLContext` | An opaque handle to an OpenGL context. |
-| `SDL_GLContextFlag` | Possible flags to be set for the SDL_GL_CONTEXT_FLAGS attribute. |
-| `SDL_GLContextReleaseFlag` | Possible values to be set for the SDL_GL_CONTEXT_RELEASE_BEHAVIOR attribute. |
-| `SDL_GLContextResetNotification` | Possible values to be set SDL_GL_CONTEXT_RESET_NOTIFICATION attribute. |
+| `SDL_GLContextFlag` | Possible flags to be set for the `SDL_GL_CONTEXT_FLAGS` attribute. |
+| `SDL_GLContextReleaseFlag` | Possible values to be set for the `SDL_GL_CONTEXT_RELEASE_BEHAVIOR` attribute. |
+| `SDL_GLContextResetNotification` | Possible values to be set `SDL_GL_CONTEXT_RESET_NOTIFICATION` attribute. |
 | `SDL_GlobFlags` | Flags for path matching. |
-| `SDL_GLProfile` | Possible values to be set for the SDL_GL_CONTEXT_PROFILE_MASK attribute. |
+| `SDL_GLProfile` | Possible values to be set for the `SDL_GL_CONTEXT_PROFILE_MASK` attribute. |
 | `SDL_GPUBlendFactor` | Specifies a blending factor to be used when pixels in a render target are blended with existing pixels in the texture. |
 | `SDL_GPUBlendOp` | Specifies the operator to be used when pixels in a render target are blended with existing pixels in the texture. |
 | `SDL_GPUBlitInfo` | A structure containing parameters for a blit command. |
@@ -180,10 +180,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GPUVertexInputState` | A structure specifying the parameters of a graphics pipeline vertex input state. |
 | `SDL_GPUViewport` | A structure specifying a viewport. |
 | `SDL_GPUVulkanOptions` | A structure specifying additional options when using Vulkan. |
-| `SDL_GUID` | An SDL_GUID is a 128-bit identifier for an input device that identifies that device across runs of SDL programs on the same platform. |
+| `SDL_GUID` | An `SDL_GUID` is a 128-bit identifier for an input device that identifies that device across runs of SDL programs on the same platform. |
 | `SDL_HapticCondition` | A structure containing a template for a Condition effect. |
 | `SDL_HapticConstant` | A structure containing a template for a Constant effect. |
-| `SDL_HapticCustom` | A structure containing a template for the SDL_HAPTIC_CUSTOM effect. |
+| `SDL_HapticCustom` | A structure containing a template for the `SDL_HAPTIC_CUSTOM` effect. |
 | `SDL_HapticDirection` | Structure that represents a haptic direction. |
 | `SDL_HapticDirectionType` | Type of coordinates used for haptic direction. |
 | `SDL_HapticEffect` | The generic template for any haptic effect. |
@@ -198,14 +198,14 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HintCallback` | A callback used to send notifications of hint value changes. |
 | `SDL_HintPriority` | An enumeration of hint priorities. |
 | `SDL_HitTest` | Callback used for hit-testing. |
-| `SDL_HitTestResult` | Possible return values from the SDL_HitTest callback. |
+| `SDL_HitTestResult` | Possible return values from the `SDL_HitTest` callback. |
 | `SDL_iconv_t` | An opaque handle representing string encoding conversion state. |
-| `SDL_InitFlags` | Initialization flags for SDL_Init and/or SDL_InitSubSystem |
+| `SDL_InitFlags` | Initialization flags for `SDL_Init` and/or `SDL_InitSubSystem` |
 | `SDL_InitState` | A structure used for thread-safe initialization and shutdown. |
-| `SDL_InitStatus` | The current status of an SDL_InitState structure. |
-| `SDL_IOStatus` | SDL_IOStream status, set by a read or write operation. |
-| `SDL_IOStreamInterface` | The function pointers that drive an SDL_IOStream. |
-| `SDL_IOWhence` | Possible `whence` values for SDL_IOStream seeking. |
+| `SDL_InitStatus` | The current status of an `SDL_InitState` structure. |
+| `SDL_IOStatus` | `SDL_IOStream` status, set by a read or write operation. |
+| `SDL_IOStreamInterface` | The function pointers that drive an `SDL_IOStream`. |
+| `SDL_IOWhence` | Possible `whence` values for `SDL_IOStream` seeking. |
 | `SDL_JoyAxisEvent` | Joystick axis motion event structure (event.jaxis.*) |
 | `SDL_JoyBallEvent` | Joystick trackball motion event structure (event.jball.*) |
 | `SDL_JoyBatteryEvent` | Joystick battery level change event structure (event.jbattery.*) |
@@ -224,20 +224,20 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_LogCategory` | The predefined log categories |
 | `SDL_LogOutputFunction` | The prototype for the log output callback function. |
 | `SDL_LogPriority` | The predefined log priorities |
-| `SDL_main_func` | The prototype for the application's main() function |
+| `SDL_main_func` | The prototype for the application's `main()` function |
 | `SDL_MainThreadCallback` | Callback run on the main thread. |
-| `SDL_malloc_func` | A callback used to implement SDL_malloc(). |
+| `SDL_malloc_func` | A callback used to implement `SDL_malloc`. |
 | `SDL_MatrixCoefficients` | Colorspace matrix coefficients. |
 | `SDL_MessageBoxButtonData` | Individual button data. |
-| `SDL_MessageBoxButtonFlags` | SDL_MessageBoxButtonData flags. |
+| `SDL_MessageBoxButtonFlags` | `SDL_MessageBoxButtonData` flags. |
 | `SDL_MessageBoxColor` | RGB value used in a message box color scheme |
 | `SDL_MessageBoxColorScheme` | A set of colors to use for message box dialogs |
-| `SDL_MessageBoxColorType` | An enumeration of indices inside the colors array of SDL_MessageBoxColorScheme. |
+| `SDL_MessageBoxColorType` | An enumeration of indices inside the colors array of `SDL_MessageBoxColorScheme`. |
 | `SDL_MessageBoxData` | MessageBox structure containing title, text, window, etc. |
 | `SDL_MessageBoxFlags` | Message box flags. |
 | `SDL_MetalView` | A handle to a CAMetalLayer-backed NSView (macOS) or UIView (iOS/tvOS). |
 | `SDL_MouseButtonEvent` | Mouse button event structure (event.button.*) |
-| `SDL_MouseButtonFlags` | A bitmask of pressed mouse buttons, as reported by SDL_GetMouseState, etc. |
+| `SDL_MouseButtonFlags` | A bitmask of pressed mouse buttons, as reported by `SDL_GetMouseState`, etc. |
 | `SDL_MouseDeviceEvent` | Mouse device event structure (event.mdevice.*) |
 | `SDL_MouseID` | This is a unique ID for a mouse for the time it is connected to the system, and is never reused for the lifetime of the application. |
 | `SDL_MouseMotionEvent` | Mouse motion event structure (event.motion.*) |
@@ -270,7 +270,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_PropertiesID` | An ID that represents a properties set. |
 | `SDL_PropertyType` | SDL property type |
 | `SDL_QuitEvent` | The "quit requested" event |
-| `SDL_realloc_func` | A callback used to implement SDL_realloc(). |
+| `SDL_realloc_func` | A callback used to implement `SDL_realloc`. |
 | `SDL_Rect` | A rectangle, with the origin at the upper left (using integers). |
 | `SDL_RendererLogicalPresentation` | How the logical size is mapped to the output. |
 | `SDL_RenderEvent` | Renderer event structure (event.render.*) |
@@ -281,10 +281,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SensorID` | This is a unique ID for a sensor for the time it is connected to the system, and is never reused for the lifetime of the application. |
 | `SDL_SensorType` | The different sensors defined by SDL. |
 | `SDL_SpinLock` | An atomic spinlock. |
-| `SDL_StorageInterface` | Function interface for SDL_Storage. |
+| `SDL_StorageInterface` | Function interface for `SDL_Storage`. |
 | `SDL_Surface` | A collection of pixels used in software blitting. |
-| `SDL_SurfaceFlags` | The flags on an SDL_Surface. |
-| `SDL_SystemCursor` | Cursor types for SDL_CreateSystemCursor(). |
+| `SDL_SurfaceFlags` | The flags on an `SDL_Surface`. |
+| `SDL_SystemCursor` | Cursor types for `SDL_CreateSystemCursor`. |
 | `SDL_SystemTheme` | System theme. |
 | `SDL_TextEditingCandidatesEvent` | Keyboard IME candidates event structure (event.edit_candidates.*) |
 | `SDL_TextEditingEvent` | Keyboard text editing event structure (event.edit.*) |
@@ -292,8 +292,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_TextInputType` | Text input type. |
 | `SDL_Texture` | An efficient driver-specific representation of pixel data |
 | `SDL_TextureAccess` | The access pattern allowed for a texture. |
-| `SDL_TextureAddressMode` | The addressing mode for a texture when used in SDL_RenderGeometry(). |
-| `SDL_ThreadFunction` | The function passed to SDL_CreateThread() as the new thread's entry point. |
+| `SDL_TextureAddressMode` | The addressing mode for a texture when used in `SDL_RenderGeometry`. |
+| `SDL_ThreadFunction` | The function passed to `SDL_CreateThread()` as the new thread's entry point. |
 | `SDL_ThreadID` | A unique numeric ID that identifies a thread. |
 | `SDL_ThreadPriority` | The SDL thread priority. |
 | `SDL_ThreadState` | The SDL thread state. |
@@ -301,7 +301,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_TimeFormat` | The preferred time format of the current system locale. |
 | `SDL_TimerCallback` | Function prototype for the millisecond timer callback function. |
 | `SDL_TimerID` | Definition of the timer ID type. |
-| `SDL_TLSDestructorCallback` | The callback used to cleanup data passed to SDL_SetTLS. |
+| `SDL_TLSDestructorCallback` | The callback used to cleanup data passed to `SDL_SetTLS`. |
 | `SDL_TLSID` | Thread local storage ID. |
 | `SDL_TouchDeviceType` | An enum that describes the type of a touch device. |
 | `SDL_TouchFingerEvent` | Touch finger event structure (event.tfinger.*) |
@@ -317,8 +317,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_WindowEvent` | Window state change event data (event.window.*) |
 | `SDL_WindowFlags` | The flags on a window. |
 | `SDL_WindowID` | This is a unique ID for a window. |
-| `SDL_WindowsMessageHook` | A callback to be used with SDL_SetWindowsMessageHook. |
-| `SDL_X11EventHook` | A callback to be used with SDL_SetX11EventHook. |
+| `SDL_WindowsMessageHook` | A callback to be used with `SDL_SetWindowsMessageHook`. |
+| `SDL_X11EventHook` | A callback to be used with `SDL_SetX11EventHook`. |
 | `Sint16` | A signed 16-bit integer type. |
 | `Sint32` | A signed 32-bit integer type. |
 | `Sint64` | A signed 64-bit integer type. |
@@ -342,10 +342,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_ALPHA_TRANSPARENT_FLOAT` | A fully transparent floating point alpha value. |
 | `SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK` | A value used to request a default playback audio device. |
 | `SDL_AUDIO_DEVICE_DEFAULT_RECORDING` | A value used to request a default recording audio device. |
-| `SDL_AUDIO_MASK_BIG_ENDIAN` | Mask of bits in an SDL_AudioFormat that contain the bigendian flag. |
-| `SDL_AUDIO_MASK_BITSIZE` | Mask of bits in an SDL_AudioFormat that contains the format bit size. |
-| `SDL_AUDIO_MASK_FLOAT` | Mask of bits in an SDL_AudioFormat that contain the floating point flag. |
-| `SDL_AUDIO_MASK_SIGNED` | Mask of bits in an SDL_AudioFormat that contain the signed data flag. |
+| `SDL_AUDIO_MASK_BIG_ENDIAN` | Mask of bits in an `SDL_AudioFormat` that contain the bigendian flag. |
+| `SDL_AUDIO_MASK_BITSIZE` | Mask of bits in an `SDL_AudioFormat` that contains the format bit size. |
+| `SDL_AUDIO_MASK_FLOAT` | Mask of bits in an `SDL_AudioFormat` that contain the floating point flag. |
+| `SDL_AUDIO_MASK_SIGNED` | Mask of bits in an `SDL_AudioFormat` that contain the signed data flag. |
 | `SDL_BIG_ENDIAN` | A value to represent bigendian byteorder. |
 | `SDL_BLENDMODE_ADD` |  |
 | `SDL_BLENDMODE_ADD_PREMULTIPLIED` |  |
@@ -355,10 +355,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_BLENDMODE_MUL` |  |
 | `SDL_BLENDMODE_NONE` |  |
 | `SDL_CACHELINE_SIZE` | A guess for the cacheline size used for padding. |
-| `SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE` | The size, in pixels, of a single SDL_RenderDebugText() character. |
-| `SDL_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED` | Use this macro with SDL_ELF_NOTE_DLOPEN() to note that a dynamic shared library dependency is recommended. |
-| `SDL_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED` | Use this macro with SDL_ELF_NOTE_DLOPEN() to note that a dynamic shared library dependency is required. |
-| `SDL_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED` | Use this macro with SDL_ELF_NOTE_DLOPEN() to note that a dynamic shared library dependency is optional. |
+| `SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE` | The size, in pixels, of a single `SDL_RenderDebugText` character. |
+| `SDL_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED` | Use this macro with `SDL_ELF_NOTE_DLOPEN()` to note that a dynamic shared library dependency is recommended. |
+| `SDL_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED` | Use this macro with `SDL_ELF_NOTE_DLOPEN()` to note that a dynamic shared library dependency is required. |
+| `SDL_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED` | Use this macro with `SDL_ELF_NOTE_DLOPEN()` to note that a dynamic shared library dependency is optional. |
 | `SDL_FLOATWORDORDER` | By default, assume that floats words follow the memory system mode. |
 | `SDL_FLT_EPSILON` | 0x0.000002p0 |
 | `SDL_GL_CONTEXT_PROFILE_COMPATIBILITY` |  |
@@ -423,7 +423,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_APP_NAME` | A variable setting the application name. |
 | `SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS` | A variable controlling whether controllers used with the Apple TV generate UI events. |
 | `SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION` | A variable controlling whether the Apple TV remote's joystick axes will automatically match the rotation of the remote. |
-| `SDL_HINT_ASSERT` | A variable controlling response to SDL_assert failures. |
+| `SDL_HINT_ASSERT` | A variable controlling response to `SDL_assert` failures. |
 | `SDL_HINT_AUDIO_ALSA_DEFAULT_DEVICE` | Specify the default ALSA audio device name. |
 | `SDL_HINT_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE` | Specify the default ALSA audio playback device name. |
 | `SDL_HINT_AUDIO_ALSA_DEFAULT_RECORDING_DEVICE` | Specify the default ALSA audio recording device name. |
@@ -447,7 +447,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_BMP_SAVE_LEGACY_FORMAT` | Prevent SDL from using version 4 of the bitmap header when saving BMPs. |
 | `SDL_HINT_CAMERA_DRIVER` | A variable that decides what camera backend to use. |
 | `SDL_HINT_CPU_FEATURE_MASK` | A variable that limits what CPU features are available. |
-| `SDL_HINT_DISPLAY_USABLE_BOUNDS` | Override for SDL_GetDisplayUsableBounds(). |
+| `SDL_HINT_DISPLAY_USABLE_BOUNDS` | Override for `SDL_GetDisplayUsableBounds`. |
 | `SDL_HINT_EGL_LIBRARY` | Specify the EGL library to load. |
 | `SDL_HINT_EMSCRIPTEN_ASYNCIFY` | Disable giving back control to the browser automatically when running with asyncify. |
 | `SDL_HINT_EMSCRIPTEN_CANVAS_SELECTOR` | Specify the CSS selector used for the "default" window/canvas. |
@@ -471,8 +471,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_GDK_TEXTINPUT_SCOPE` | This variable sets the input scope of the TextInput window on GDK platforms. |
 | `SDL_HINT_GDK_TEXTINPUT_TITLE` | This variable sets the title of the TextInput window on GDK platforms. |
 | `SDL_HINT_GPU_DRIVER` | A variable that specifies a GPU backend to use. |
-| `SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS` | A variable to control whether SDL_hid_enumerate() enumerates all HID devices or only controllers. |
-| `SDL_HINT_HIDAPI_IGNORE_DEVICES` | A variable containing a list of devices to ignore in SDL_hid_enumerate(). |
+| `SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS` | A variable to control whether `SDL_hid_enumerate` enumerates all HID devices or only controllers. |
+| `SDL_HINT_HIDAPI_IGNORE_DEVICES` | A variable containing a list of devices to ignore in `SDL_hid_enumerate`. |
 | `SDL_HINT_HIDAPI_LIBUSB` | A variable to control whether HIDAPI uses libusb for device access. |
 | `SDL_HINT_HIDAPI_LIBUSB_GAMECUBE` | A variable to control whether HIDAPI uses libusb for GameCube adapters. |
 | `SDL_HINT_HIDAPI_LIBUSB_WHITELIST` | A variable to control whether HIDAPI uses libusb only for whitelisted devices. |
@@ -538,7 +538,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_JOYSTICK_IOKIT` | A variable controlling whether IOKit should be used for controller handling. |
 | `SDL_HINT_JOYSTICK_LINUX_CLASSIC` | A variable controlling whether to use the classic /dev/input/js* joystick interface or the newer /dev/input/event* joystick interface on Linux. |
 | `SDL_HINT_JOYSTICK_LINUX_DEADZONES` | A variable controlling whether joysticks on Linux adhere to their HID-defined deadzones or return unfiltered values. |
-| `SDL_HINT_JOYSTICK_LINUX_DIGITAL_HATS` | A variable controlling whether joysticks on Linux will always treat 'hat' axis inputs (ABS_HAT0X |
+| `SDL_HINT_JOYSTICK_LINUX_DIGITAL_HATS` | A variable controlling whether joysticks on Linux will always treat 'hat' axis inputs (`ABS_HAT0X` - `ABS_HAT3Y`) as 8-way digital hats without checking whether they may be analog. |
 | `SDL_HINT_JOYSTICK_LINUX_HAT_DEADZONES` | A variable controlling whether digital hats on Linux will apply deadzones to their underlying input axes or use unfiltered values. |
 | `SDL_HINT_JOYSTICK_MFI` | A variable controlling whether GCController should be used for controller handling. |
 | `SDL_HINT_JOYSTICK_RAWINPUT` | A variable controlling whether the RAWINPUT joystick drivers should be used for better handling XInput-capable devices. |
@@ -561,8 +561,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_MAC_OPENGL_ASYNC_DISPATCH` | A variable controlling whether dispatching OpenGL context updates should block the dispatching thread until the main thread finishes processing on macOS. |
 | `SDL_HINT_MAC_OPTION_AS_ALT` | A variable controlling whether the Option key on macOS should be remapped to act as the Alt key. |
 | `SDL_HINT_MAC_PRESS_AND_HOLD` | A variable controlling whether holding down a key will repeat the pressed key or open the accents menu on macOS. |
-| `SDL_HINT_MAC_SCROLL_MOMENTUM` | A variable controlling whether SDL_EVENT_MOUSE_WHEEL event values will have momentum on macOS. |
-| `SDL_HINT_MAIN_CALLBACK_RATE` | Request SDL_AppIterate() be called at a specific rate. |
+| `SDL_HINT_MAC_SCROLL_MOMENTUM` | A variable controlling whether `SDL_EVENT_MOUSE_WHEEL` event values will have momentum on macOS. |
+| `SDL_HINT_MAIN_CALLBACK_RATE` | Request `SDL_AppIterate()` be called at a specific rate. |
 | `SDL_HINT_MOUSE_AUTO_CAPTURE` | A variable controlling whether the mouse is captured while mouse buttons are pressed. |
 | `SDL_HINT_MOUSE_DEFAULT_SYSTEM_CURSOR` | A variable setting which system cursor to use as the default cursor. |
 | `SDL_HINT_MOUSE_DOUBLE_CLICK_RADIUS` | A variable setting the double click radius, in pixels. |
@@ -582,17 +582,17 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_OPENGL_ES_DRIVER` | A variable controlling what driver to use for OpenGL ES contexts. |
 | `SDL_HINT_OPENGL_FORCE_SRGB_FRAMEBUFFER` | A variable controlling whether to force an sRGB-capable OpenGL context. |
 | `SDL_HINT_OPENGL_LIBRARY` | Specify the OpenGL library to load. |
-| `SDL_HINT_OPENVR_LIBRARY` | Mechanism to specify openvr_api library location |
+| `SDL_HINT_OPENVR_LIBRARY` | Mechanism to specify `openvr_api` library location |
 | `SDL_HINT_ORIENTATIONS` | A variable controlling which orientations are allowed on iOS/Android. |
 | `SDL_HINT_PEN_MOUSE_EVENTS` | A variable controlling whether pen events should generate synthetic mouse events. |
 | `SDL_HINT_PEN_TOUCH_EVENTS` | A variable controlling whether pen events should generate synthetic touch events. |
 | `SDL_HINT_POLL_SENTINEL` | A variable controlling the use of a sentinel event when polling the event queue. |
-| `SDL_HINT_PREFERRED_LOCALES` | Override for SDL_GetPreferredLocales(). |
+| `SDL_HINT_PREFERRED_LOCALES` | Override for `SDL_GetPreferredLocales`. |
 | `SDL_HINT_PS2_GS_HEIGHT` | A variable controlling the height of the PS2's framebuffer in pixels. |
 | `SDL_HINT_PS2_GS_MODE` | A variable controlling the video mode of the console. |
 | `SDL_HINT_PS2_GS_PROGRESSIVE` | A variable controlling whether the signal is interlaced or progressive. |
 | `SDL_HINT_PS2_GS_WIDTH` | A variable controlling the width of the PS2's framebuffer in pixels. |
-| `SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE` | A variable that decides whether to send SDL_EVENT_QUIT when closing the last window. |
+| `SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE` | A variable that decides whether to send `SDL_EVENT_QUIT` when closing the last window. |
 | `SDL_HINT_RENDER_DIRECT3D11_DEBUG` | A variable controlling whether to enable Direct3D 11+'s Debug Layer. |
 | `SDL_HINT_RENDER_DIRECT3D11_WARP` | A variable controlling whether to use the Direct3D 11 WARP software rasterizer. |
 | `SDL_HINT_RENDER_DIRECT3D_THREADSAFE` | A variable controlling whether the Direct3D device is initialized for thread-safe operations. |
@@ -608,11 +608,11 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_ROG_GAMEPAD_MICE_EXCLUDED` | A variable containing a list of devices that are not ROG gamepad capable mice. |
 | `SDL_HINT_RPI_VIDEO_LAYER` | A variable controlling which Dispmanx layer to use on a Raspberry PI. |
 | `SDL_HINT_SCREENSAVER_INHIBIT_ACTIVITY_NAME` | Specify an "activity name" for screensaver inhibition. |
-| `SDL_HINT_SHUTDOWN_DBUS_ON_QUIT` | A variable controlling whether SDL calls dbus_shutdown() on quit. |
+| `SDL_HINT_SHUTDOWN_DBUS_ON_QUIT` | A variable controlling whether SDL calls `dbus_shutdown()` on quit. |
 | `SDL_HINT_STORAGE_TITLE_DRIVER` | A variable that specifies a backend to use for title storage. |
 | `SDL_HINT_STORAGE_USER_DRIVER` | A variable that specifies a backend to use for user storage. |
-| `SDL_HINT_THREAD_FORCE_REALTIME_TIME_CRITICAL` | Specifies whether SDL_THREAD_PRIORITY_TIME_CRITICAL should be treated as realtime. |
-| `SDL_HINT_THREAD_PRIORITY_POLICY` | A string specifying additional information to use with SDL_SetCurrentThreadPriority. |
+| `SDL_HINT_THREAD_FORCE_REALTIME_TIME_CRITICAL` | Specifies whether `SDL_THREAD_PRIORITY_TIME_CRITICAL` should be treated as realtime. |
+| `SDL_HINT_THREAD_PRIORITY_POLICY` | A string specifying additional information to use with `SDL_SetCurrentThreadPriority`. |
 | `SDL_HINT_TIMER_RESOLUTION` | A variable that controls the timer resolution, in milliseconds. |
 | `SDL_HINT_TOUCH_MOUSE_EVENTS` | A variable controlling whether touch events should generate synthetic mouse events. |
 | `SDL_HINT_TRACKPAD_IS_TOUCH_ONLY` | A variable controlling whether trackpads should be treated as touch devices. |
@@ -627,7 +627,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_VIDEO_MAC_FULLSCREEN_MENU_VISIBILITY` | A variable that specifies the menu visibility when a window is fullscreen in Spaces on macOS. |
 | `SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES` | A variable that specifies the policy for fullscreen Spaces on macOS. |
 | `SDL_HINT_VIDEO_MATCH_EXCLUSIVE_MODE_ON_MOVE` | A variable controlling whether SDL will attempt to automatically set the destination display to a mode most closely matching that of the previous display if an exclusive fullscreen window is moved... |
-| `SDL_HINT_VIDEO_METAL_AUTO_RESIZE_DRAWABLE` | A variable indicating whether the metal layer drawable size should be updated for the SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED event on macOS. |
+| `SDL_HINT_VIDEO_METAL_AUTO_RESIZE_DRAWABLE` | A variable indicating whether the metal layer drawable size should be updated for the `SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED` event on macOS. |
 | `SDL_HINT_VIDEO_MINIMIZE_ON_FOCUS_LOSS` | A variable controlling whether fullscreen windows are minimized when they lose focus. |
 | `SDL_HINT_VIDEO_OFFSCREEN_SAVE_FRAMES` | A variable controlling whether the offscreen video driver saves output frames. |
 | `SDL_HINT_VIDEO_SYNC_WINDOW_OPERATIONS` | A variable controlling whether all window operations will block until complete. |
@@ -638,9 +638,9 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_VIDEO_WAYLAND_SCALE_TO_DISPLAY` | A variable forcing non-DPI-aware Wayland windows to output at 1:1 scaling. |
 | `SDL_HINT_VIDEO_WIN_D3DCOMPILER` | A variable specifying which shader compiler to preload when using the Chrome ANGLE binaries. |
 | `SDL_HINT_VIDEO_X11_ENABLE_XSYNC_EXT` | A variable controlling whether the X Synchronization Extension is enabled. |
-| `SDL_HINT_VIDEO_X11_EXTERNAL_WINDOW_INPUT` | A variable controlling whether SDL should call XSelectInput() to enable input events on X11 windows wrapped by SDL windows. |
-| `SDL_HINT_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR` | A variable controlling whether the X11 _NET_WM_BYPASS_COMPOSITOR hint should be used. |
-| `SDL_HINT_VIDEO_X11_NET_WM_PING` | A variable controlling whether the X11 _NET_WM_PING protocol should be supported. |
+| `SDL_HINT_VIDEO_X11_EXTERNAL_WINDOW_INPUT` | A variable controlling whether SDL should call `XSelectInput()` to enable input events on X11 windows wrapped by SDL windows. |
+| `SDL_HINT_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR` | A variable controlling whether the X11 `_NET_WM_BYPASS_COMPOSITOR` hint should be used. |
+| `SDL_HINT_VIDEO_X11_NET_WM_PING` | A variable controlling whether the X11 `_NET_WM_PING` protocol should be supported. |
 | `SDL_HINT_VIDEO_X11_NODIRECTCOLOR` | A variable controlling whether SDL uses DirectColor visuals. |
 | `SDL_HINT_VIDEO_X11_SCALING_FACTOR` | A variable forcing the content scaling factor for X11 displays. |
 | `SDL_HINT_VIDEO_X11_VISUALID` | A variable forcing the visual ID used for X11 display modes. |
@@ -653,27 +653,27 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_VITA_PVR_OPENGL` | A variable controlling whether OpenGL should be used instead of OpenGL ES on the PlayStation Vita. |
 | `SDL_HINT_VITA_RESOLUTION` | A variable overriding the resolution reported on the PlayStation Vita. |
 | `SDL_HINT_VITA_TOUCH_MOUSE_DEVICE` | A variable controlling which touchpad should generate synthetic mouse events. |
-| `SDL_HINT_VULKAN_DISPLAY` | A variable overriding the display index used in SDL_Vulkan_CreateSurface() |
+| `SDL_HINT_VULKAN_DISPLAY` | A variable overriding the display index used in `SDL_Vulkan_CreateSurface` |
 | `SDL_HINT_VULKAN_LIBRARY` | Specify the Vulkan library to load. |
 | `SDL_HINT_WAVE_CHUNK_LIMIT` | A variable controlling the maximum number of chunks in a WAVE file. |
 | `SDL_HINT_WAVE_FACT_CHUNK` | A variable controlling how the fact chunk affects the loading of a WAVE file. |
 | `SDL_HINT_WAVE_RIFF_CHUNK_SIZE` | A variable controlling how the size of the RIFF chunk affects the loading of a WAVE file. |
 | `SDL_HINT_WAVE_TRUNCATION` | A variable controlling how a truncated WAVE file is handled. |
-| `SDL_HINT_WINDOW_ACTIVATE_WHEN_RAISED` | A variable controlling whether the window is activated when the SDL_RaiseWindow function is called. |
-| `SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN` | A variable controlling whether the window is activated when the SDL_ShowWindow function is called. |
+| `SDL_HINT_WINDOW_ACTIVATE_WHEN_RAISED` | A variable controlling whether the window is activated when the `SDL_RaiseWindow` function is called. |
+| `SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN` | A variable controlling whether the window is activated when the `SDL_ShowWindow` function is called. |
 | `SDL_HINT_WINDOW_ALLOW_TOPMOST` | If set to "0" then never set the top-most flag on an SDL Window even if the application requests it. |
 | `SDL_HINT_WINDOW_FRAME_USABLE_WHILE_CURSOR_HIDDEN` | A variable controlling whether the window frame and title bar are interactive when the cursor is hidden. |
 | `SDL_HINT_WINDOWS_CLOSE_ON_ALT_F4` | A variable controlling whether SDL generates window-close events for Alt+F4 on Windows. |
 | `SDL_HINT_WINDOWS_ENABLE_MENU_MNEMONICS` | A variable controlling whether menus can be opened with their keyboard shortcut (Alt+mnemonic). |
 | `SDL_HINT_WINDOWS_ENABLE_MESSAGELOOP` | A variable controlling whether the windows message loop is processed by SDL. |
-| `SDL_HINT_WINDOWS_ERASE_BACKGROUND_MODE` | A variable controlling whether SDL will clear the window contents when the WM_ERASEBKGND message is received. |
+| `SDL_HINT_WINDOWS_ERASE_BACKGROUND_MODE` | A variable controlling whether SDL will clear the window contents when the `WM_ERASEBKGND` message is received. |
 | `SDL_HINT_WINDOWS_FORCE_SEMAPHORE_KERNEL` | A variable controlling whether SDL uses Kernel Semaphores on Windows. |
 | `SDL_HINT_WINDOWS_GAMEINPUT` | A variable controlling whether GameInput is used for raw keyboard and mouse on Windows. |
 | `SDL_HINT_WINDOWS_INTRESOURCE_ICON` | A variable to specify custom icon resource id from RC file on Windows platform. |
 | `SDL_HINT_WINDOWS_INTRESOURCE_ICON_SMALL` | A variable to specify custom icon resource id from RC file on Windows platform. |
 | `SDL_HINT_WINDOWS_RAW_KEYBOARD` | A variable controlling whether raw keyboard events are used on Windows. |
-| `SDL_HINT_WINDOWS_RAW_KEYBOARD_EXCLUDE_HOTKEYS` | A variable controlling whether or not the RIDEV_NOHOTKEYS flag is set when enabling Windows raw keyboard events. |
-| `SDL_HINT_WINDOWS_RAW_KEYBOARD_INPUTSINK` | A variable controlling whether the RIDEV_INPUTSINK flag is set when enabling Windows raw keyboard events. |
+| `SDL_HINT_WINDOWS_RAW_KEYBOARD_EXCLUDE_HOTKEYS` | A variable controlling whether or not the `RIDEV_NOHOTKEYS` flag is set when enabling Windows raw keyboard events. |
+| `SDL_HINT_WINDOWS_RAW_KEYBOARD_INPUTSINK` | A variable controlling whether the `RIDEV_INPUTSINK` flag is set when enabling Windows raw keyboard events. |
 | `SDL_HINT_WINDOWS_USE_D3D9EX` | A variable controlling whether SDL uses the D3D9Ex API introduced in Windows Vista, instead of normal D3D9. |
 | `SDL_HINT_X11_FORCE_OVERRIDE_REDIRECT` | A variable controlling whether X11 windows are marked as override-redirect. |
 | `SDL_HINT_X11_WINDOW_TYPE` | A variable specifying the type of an X11 window. |
@@ -690,8 +690,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_INIT_SENSOR` |  |
 | `SDL_INIT_VIDEO` |  |
 | `SDL_INVALID_UNICODE_CODEPOINT` | The Unicode REPLACEMENT CHARACTER codepoint. |
-| `SDL_JOYSTICK_AXIS_MAX` | The largest value an SDL_Joystick's axis can report. |
-| `SDL_JOYSTICK_AXIS_MIN` | The smallest value an SDL_Joystick's axis can report. |
+| `SDL_JOYSTICK_AXIS_MAX` | The largest value an `SDL_Joystick`'s axis can report. |
+| `SDL_JOYSTICK_AXIS_MIN` | The smallest value an `SDL_Joystick`'s axis can report. |
 | `SDL_KMOD_ALT` |  |
 | `SDL_KMOD_CAPS` |  |
 | `SDL_KMOD_CTRL` |  |
@@ -739,7 +739,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_MIN_UINT64` | 0 |
 | `SDL_MIN_UINT8` | 0 |
 | `SDL_MINOR_VERSION` | The current minor version of the SDL headers. |
-| `SDL_MOUSE_TOUCHID` | The SDL_TouchID for touch events simulated with mouse input. |
+| `SDL_MOUSE_TOUCHID` | The `SDL_TouchID` for touch events simulated with mouse input. |
 | `SDL_MS_PER_SECOND` | Number of milliseconds in a second. |
 | `SDL_NS_PER_MS` | Number of nanoseconds in a millisecond. |
 | `SDL_NS_PER_SECOND` | Number of nanoseconds in a second. |
@@ -752,8 +752,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_PEN_INPUT_DOWN` |  |
 | `SDL_PEN_INPUT_ERASER_TIP` |  |
 | `SDL_PEN_INPUT_IN_PROXIMITY` |  |
-| `SDL_PEN_MOUSEID` | The SDL_MouseID for mouse events simulated with pen input. |
-| `SDL_PEN_TOUCHID` | The SDL_TouchID for touch events simulated with pen input. |
+| `SDL_PEN_MOUSEID` | The `SDL_MouseID` for mouse events simulated with pen input. |
+| `SDL_PEN_TOUCHID` | The `SDL_TouchID` for touch events simulated with pen input. |
 | `SDL_PI_D` |  |
 | `SDL_PI_F` |  |
 | `SDL_PLATFORM_APPLE` | A preprocessor macro that is only defined if compiling for Apple platforms. |
@@ -770,7 +770,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SURFACE_LOCKED` |  |
 | `SDL_SURFACE_PREALLOCATED` |  |
 | `SDL_SURFACE_SIMD_ALIGNED` |  |
-| `SDL_TOUCH_MOUSEID` | The SDL_MouseID for mouse events simulated with touch input. |
+| `SDL_TOUCH_MOUSEID` | The `SDL_MouseID` for mouse events simulated with touch input. |
 | `SDL_TRAYENTRY_BUTTON` |  |
 | `SDL_TRAYENTRY_CHECKBOX` |  |
 | `SDL_TRAYENTRY_CHECKED` |  |
@@ -805,9 +805,9 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_WINDOW_UTILITY` |  |
 | `SDL_WINDOW_VULKAN` |  |
 | `SDL_WINDOWPOS_CENTERED` | Used to indicate that the window position should be centered. |
-| `SDL_WINDOWPOS_CENTERED_MASK` | A magic value used with SDL_WINDOWPOS_CENTERED. |
+| `SDL_WINDOWPOS_CENTERED_MASK` | A magic value used with `SDL_WINDOWPOS_CENTERED`. |
 | `SDL_WINDOWPOS_UNDEFINED` | Used to indicate that you don't care what the window position/display is. |
-| `SDL_WINDOWPOS_UNDEFINED_MASK` | A magic value used with SDL_WINDOWPOS_UNDEFINED. |
+| `SDL_WINDOWPOS_UNDEFINED_MASK` | A magic value used with `SDL_WINDOWPOS_UNDEFINED`. |
 | `SDLK_0` |  |
 | `SDLK_1` |  |
 | `SDLK_2` |  |
@@ -1081,18 +1081,18 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_AddEventWatch` | Add a callback to be triggered when an event is added to the event queue. |
 | `SDL_AddGamepadMapping` | Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad. |
 | `SDL_AddGamepadMappingsFromFile` | Load a set of gamepad mappings from a file. |
-| `SDL_AddGamepadMappingsFromIO` | Load a set of gamepad mappings from an SDL_IOStream. |
+| `SDL_AddGamepadMappingsFromIO` | Load a set of gamepad mappings from an `SDL_IOStream`. |
 | `SDL_AddHintCallback` | Add a function to watch a particular hint. |
 | `SDL_AddSurfaceAlternateImage` | Add an alternate version of a surface. |
 | `SDL_AddTimer` | Call a callback function at a future time. |
 | `SDL_AddTimerNS` | Call a callback function at a future time. |
 | `SDL_AddVulkanRenderSemaphores` | Add a set of synchronization semaphores for the current frame. |
 | `SDL_aligned_alloc` | Allocate memory aligned to a specific alignment. |
-| `SDL_aligned_free` | Free memory allocated by SDL_aligned_alloc(). |
+| `SDL_aligned_free` | Free memory allocated by `SDL_aligned_alloc`. |
 | `SDL_asin` | Compute the arc sine of `x`. |
 | `SDL_asinf` | Compute the arc sine of `x`. |
-| `SDL_asprintf` | This works exactly like asprintf() but doesn't require access to a C runtime. |
-| `SDL_AsyncIOFromFile` | Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file. |
+| `SDL_asprintf` | This works exactly like `asprintf()` but doesn't require access to a C runtime. |
+| `SDL_AsyncIOFromFile` | Use this function to create a new `SDL_AsyncIO` object for reading from and/or writing to a named file. |
 | `SDL_atan` | Compute the arc tangent of `x`. |
 | `SDL_atan2` | Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant. |
 | `SDL_atan2f` | Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant. |
@@ -1149,11 +1149,11 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_CloseAsyncIO` | Close and free any allocated resources for an async I/O object. |
 | `SDL_CloseAudioDevice` | Close a previously-opened audio device. |
 | `SDL_CloseCamera` | Use this function to shut down camera processing and close the camera device. |
-| `SDL_CloseGamepad` | Close a gamepad previously opened with SDL_OpenGamepad(). |
-| `SDL_CloseHaptic` | Close a haptic device previously opened with SDL_OpenHaptic(). |
-| `SDL_CloseIO` | Close and free an allocated SDL_IOStream structure. |
-| `SDL_CloseJoystick` | Close a joystick previously opened with SDL_OpenJoystick(). |
-| `SDL_CloseSensor` | Close a sensor previously opened with SDL_OpenSensor(). |
+| `SDL_CloseGamepad` | Close a gamepad previously opened with `SDL_OpenGamepad`. |
+| `SDL_CloseHaptic` | Close a haptic device previously opened with `SDL_OpenHaptic`. |
+| `SDL_CloseIO` | Close and free an allocated `SDL_IOStream` structure. |
+| `SDL_CloseJoystick` | Close a joystick previously opened with `SDL_OpenJoystick`. |
+| `SDL_CloseSensor` | Close a sensor previously opened with `SDL_OpenSensor`. |
 | `SDL_CloseStorage` | Closes and frees a storage container. |
 | `SDL_CompareAndSwapAtomicInt` | Set an atomic variable to a new value if it is currently an old value. |
 | `SDL_CompareAndSwapAtomicPointer` | Set a pointer to a new value if it is currently an old value. |
@@ -1216,7 +1216,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_CreateTextureFromSurface` | Create a texture from an existing surface. |
 | `SDL_CreateTextureWithProperties` | Create a texture for a rendering context with the specified properties. |
 | `SDL_CreateThreadRuntime` | These are the actual functions exported from SDL! |
-| `SDL_CreateThreadWithPropertiesRuntime` | The actual entry point for SDL_CreateThreadWithProperties. |
+| `SDL_CreateThreadWithPropertiesRuntime` | The actual entry point for `SDL_CreateThreadWithProperties`. |
 | `SDL_CreateTray` | Create an icon to be placed in the operating system's tray, or equivalent. |
 | `SDL_CreateTrayMenu` | Create a menu for a system tray. |
 | `SDL_CreateTraySubmenu` | Create a submenu for a system tray entry. |
@@ -1224,7 +1224,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_CreateWindowAndRenderer` | Create a window and default renderer. |
 | `SDL_CreateWindowWithProperties` | Create a window with the specified properties. |
 | `SDL_CursorVisible` | Return whether the cursor is currently being shown. |
-| `SDL_DateTimeToTime` | Converts a calendar time to an SDL_Time in nanoseconds since the epoch. |
+| `SDL_DateTimeToTime` | Converts a calendar time to an `SDL_Time` in nanoseconds since the epoch. |
 | `SDL_Delay` | Wait a specified number of milliseconds before returning. |
 | `SDL_DelayNS` | Wait a specified number of nanoseconds before returning. |
 | `SDL_DelayPrecise` | Wait a specified number of nanoseconds before returning. |
@@ -1233,15 +1233,15 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_DestroyCondition` | Destroy a condition variable. |
 | `SDL_DestroyCursor` | Free a previously-created cursor. |
 | `SDL_DestroyEnvironment` | Destroy a set of environment variables. |
-| `SDL_DestroyGPUDevice` | Destroys a GPU context previously returned by SDL_CreateGPUDevice. |
+| `SDL_DestroyGPUDevice` | Destroys a GPU context previously returned by `SDL_CreateGPUDevice`. |
 | `SDL_DestroyGPURenderState` | Destroy custom GPU render state. |
 | `SDL_DestroyHapticEffect` | Destroy a haptic effect on the device. |
-| `SDL_DestroyMutex` | Destroy a mutex created with SDL_CreateMutex(). |
-| `SDL_DestroyPalette` | Free a palette created with SDL_CreatePalette(). |
+| `SDL_DestroyMutex` | Destroy a mutex created with `SDL_CreateMutex`. |
+| `SDL_DestroyPalette` | Free a palette created with `SDL_CreatePalette`. |
 | `SDL_DestroyProcess` | Destroy a previously created process object. |
 | `SDL_DestroyProperties` | Destroy a group of properties. |
 | `SDL_DestroyRenderer` | Destroy the rendering context for a window and free all associated textures. |
-| `SDL_DestroyRWLock` | Destroy a read/write lock created with SDL_CreateRWLock(). |
+| `SDL_DestroyRWLock` | Destroy a read/write lock created with `SDL_CreateRWLock`. |
 | `SDL_DestroySemaphore` | Destroy a semaphore. |
 | `SDL_DestroySurface` | Free a surface. |
 | `SDL_DestroyTexture` | Destroy the specified texture. |
@@ -1269,7 +1269,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_EndGPUComputePass` | Ends the current compute pass. |
 | `SDL_EndGPUCopyPass` | Ends the current copy pass. |
 | `SDL_EndGPURenderPass` | Ends the given render pass. |
-| `SDL_EnterAppMainCallbacks` | An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS. |
+| `SDL_EnterAppMainCallbacks` | An entry point for SDL's use in `SDL_MAIN_USE_CALLBACKS`. |
 | `SDL_EnumerateDirectory` | Enumerate a directory through a callback function. |
 | `SDL_EnumerateProperties` | Enumerate the properties contained in a group of properties. |
 | `SDL_EnumerateStorageDirectory` | Enumerate a directory in a storage container through a callback function. |
@@ -1305,7 +1305,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetAssertionHandler` | Get the current assertion handler. |
 | `SDL_GetAssertionReport` | Get a list of all assertion failures. |
 | `SDL_GetAsyncIOResult` | Query an async I/O task queue for completed tasks. |
-| `SDL_GetAsyncIOSize` | Use this function to get the size of the data stream in an SDL_AsyncIO. |
+| `SDL_GetAsyncIOSize` | Use this function to get the size of the data stream in an `SDL_AsyncIO`. |
 | `SDL_GetAtomicInt` | Get the value of an atomic variable. |
 | `SDL_GetAtomicPointer` | Get the value of a pointer atomically. |
 | `SDL_GetAtomicU32` | Get the value of an atomic variable. |
@@ -1386,16 +1386,16 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetGamepadAppleSFSymbolsNameForAxis` | Return the sfSymbolsName for a given axis on a gamepad on Apple platforms. |
 | `SDL_GetGamepadAppleSFSymbolsNameForButton` | Return the sfSymbolsName for a given button on a gamepad on Apple platforms. |
 | `SDL_GetGamepadAxis` | Get the current state of an axis control on a gamepad. |
-| `SDL_GetGamepadAxisFromString` | Convert a string into SDL_GamepadAxis enum. |
+| `SDL_GetGamepadAxisFromString` | Convert a string into `SDL_GamepadAxis` enum. |
 | `SDL_GetGamepadBindings` | Get the SDL joystick layer bindings for a gamepad. |
 | `SDL_GetGamepadButton` | Get the current state of a button on a gamepad. |
-| `SDL_GetGamepadButtonFromString` | Convert a string into an SDL_GamepadButton enum. |
+| `SDL_GetGamepadButtonFromString` | Convert a string into an `SDL_GamepadButton` enum. |
 | `SDL_GetGamepadButtonLabel` | Get the label of a button on a gamepad. |
 | `SDL_GetGamepadButtonLabelForType` | Get the label of a button on a gamepad. |
 | `SDL_GetGamepadConnectionState` | Get the connection state of a gamepad. |
 | `SDL_GetGamepadFirmwareVersion` | Get the firmware version of an opened gamepad, if available. |
-| `SDL_GetGamepadFromID` | Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened. |
-| `SDL_GetGamepadFromPlayerIndex` | Get the SDL_Gamepad associated with a player index. |
+| `SDL_GetGamepadFromID` | Get the `SDL_Gamepad` associated with a joystick instance ID, if it has been opened. |
+| `SDL_GetGamepadFromPlayerIndex` | Get the `SDL_Gamepad` associated with a player index. |
 | `SDL_GetGamepadGUIDForID` | Get the implementation-dependent GUID of a gamepad. |
 | `SDL_GetGamepadID` | Get the instance ID of an opened gamepad. |
 | `SDL_GetGamepadJoystick` | Get the underlying joystick from a gamepad. |
@@ -1420,13 +1420,13 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetGamepadSensorDataRate` | Get the data rate (number of events per second) of a gamepad sensor. |
 | `SDL_GetGamepadSerial` | Get the serial number of an opened gamepad, if available. |
 | `SDL_GetGamepadSteamHandle` | Get the Steam Input handle of an opened gamepad, if available. |
-| `SDL_GetGamepadStringForAxis` | Convert from an SDL_GamepadAxis enum to a string. |
-| `SDL_GetGamepadStringForButton` | Convert from an SDL_GamepadButton enum to a string. |
-| `SDL_GetGamepadStringForType` | Convert from an SDL_GamepadType enum to a string. |
+| `SDL_GetGamepadStringForAxis` | Convert from an `SDL_GamepadAxis` enum to a string. |
+| `SDL_GetGamepadStringForButton` | Convert from an `SDL_GamepadButton` enum to a string. |
+| `SDL_GetGamepadStringForType` | Convert from an `SDL_GamepadType` enum to a string. |
 | `SDL_GetGamepadTouchpadFinger` | Get the current state of a finger on a touchpad on a gamepad. |
 | `SDL_GetGamepadType` | Get the type of an opened gamepad. |
 | `SDL_GetGamepadTypeForID` | Get the type of a gamepad. |
-| `SDL_GetGamepadTypeFromString` | Convert a string into SDL_GamepadType enum. |
+| `SDL_GetGamepadTypeFromString` | Convert a string into `SDL_GamepadType` enum. |
 | `SDL_GetGamepadVendor` | Get the USB vendor ID of an opened gamepad, if available. |
 | `SDL_GetGamepadVendorForID` | Get the USB vendor ID of a gamepad, if available. |
 | `SDL_GetGlobalMouseState` | Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position. |
@@ -1441,27 +1441,27 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetGrabbedWindow` | Get the window that currently has an input grab enabled. |
 | `SDL_GetHapticEffectStatus` | Get the status of the current effect on the specified haptic device. |
 | `SDL_GetHapticFeatures` | Get the haptic device's supported features in bitwise manner. |
-| `SDL_GetHapticFromID` | Get the SDL_Haptic associated with an instance ID, if it has been opened. |
+| `SDL_GetHapticFromID` | Get the `SDL_Haptic` associated with an instance ID, if it has been opened. |
 | `SDL_GetHapticID` | Get the instance ID of an opened haptic device. |
 | `SDL_GetHapticName` | Get the implementation dependent name of a haptic device. |
 | `SDL_GetHapticNameForID` | Get the implementation dependent name of a haptic device. |
 | `SDL_GetHaptics` | Get a list of currently connected haptic devices. |
 | `SDL_GetHint` | Get the value of a hint. |
 | `SDL_GetHintBoolean` | Get the boolean value of a hint variable. |
-| `SDL_GetIOProperties` | Get the properties associated with an SDL_IOStream. |
-| `SDL_GetIOSize` | Use this function to get the size of the data stream in an SDL_IOStream. |
-| `SDL_GetIOStatus` | Query the stream status of an SDL_IOStream. |
+| `SDL_GetIOProperties` | Get the properties associated with an `SDL_IOStream`. |
+| `SDL_GetIOSize` | Use this function to get the size of the data stream in an `SDL_IOStream`. |
+| `SDL_GetIOStatus` | Query the stream status of an `SDL_IOStream`. |
 | `SDL_GetJoystickAxis` | Get the current state of an axis control on a joystick. |
 | `SDL_GetJoystickAxisInitialState` | Get the initial state of an axis control on a joystick. |
 | `SDL_GetJoystickBall` | Get the ball axis change since the last poll. |
 | `SDL_GetJoystickButton` | Get the current state of a button on a joystick. |
 | `SDL_GetJoystickConnectionState` | Get the connection state of a joystick. |
 | `SDL_GetJoystickFirmwareVersion` | Get the firmware version of an opened joystick, if available. |
-| `SDL_GetJoystickFromID` | Get the SDL_Joystick associated with an instance ID, if it has been opened. |
-| `SDL_GetJoystickFromPlayerIndex` | Get the SDL_Joystick associated with a player index. |
+| `SDL_GetJoystickFromID` | Get the `SDL_Joystick` associated with an instance ID, if it has been opened. |
+| `SDL_GetJoystickFromPlayerIndex` | Get the `SDL_Joystick` associated with a player index. |
 | `SDL_GetJoystickGUID` | Get the implementation-dependent GUID for the joystick. |
 | `SDL_GetJoystickGUIDForID` | Get the implementation-dependent GUID of a joystick. |
-| `SDL_GetJoystickGUIDInfo` | Get the device information encoded in a SDL_GUID structure. |
+| `SDL_GetJoystickGUIDInfo` | Get the device information encoded in a `SDL_GUID` structure. |
 | `SDL_GetJoystickHat` | Get the current state of a POV hat on a joystick. |
 | `SDL_GetJoystickID` | Get the instance ID of an opened joystick. |
 | `SDL_GetJoystickName` | Get the implementation dependent name of a joystick. |
@@ -1521,7 +1521,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetPenDeviceType` | Get the device type of the given pen. |
 | `SDL_GetPerformanceCounter` | Get the current value of the high resolution counter. |
 | `SDL_GetPerformanceFrequency` | Get the count per second of the high resolution counter. |
-| `SDL_GetPixelFormatDetails` | Create an SDL_PixelFormatDetails structure corresponding to a pixel format. |
+| `SDL_GetPixelFormatDetails` | Create an `SDL_PixelFormatDetails` structure corresponding to a pixel format. |
 | `SDL_GetPixelFormatForMasks` | Convert a bpp value and RGBA masks to an enumerated pixel format. |
 | `SDL_GetPixelFormatFromGPUTextureFormat` | Get the SDL pixel format corresponding to a GPU texture format. |
 | `SDL_GetPixelFormatName` | Get the human readable name of a pixel format. |
@@ -1532,8 +1532,8 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetPrefPath` | Get the user-and-app-specific path where files can be written. |
 | `SDL_GetPrimaryDisplay` | Return the primary display. |
 | `SDL_GetPrimarySelectionText` | Get UTF-8 text from the primary selection. |
-| `SDL_GetProcessInput` | Get the SDL_IOStream associated with process standard input. |
-| `SDL_GetProcessOutput` | Get the SDL_IOStream associated with process standard output. |
+| `SDL_GetProcessInput` | Get the `SDL_IOStream` associated with process standard input. |
+| `SDL_GetProcessOutput` | Get the `SDL_IOStream` associated with process standard output. |
 | `SDL_GetProcessProperties` | Get the properties associated with a process. |
 | `SDL_GetPropertyType` | Get the type of a property in a group of properties. |
 | `SDL_GetRealGamepadType` | Get the type of an opened gamepad, ignoring any mapping override. |
@@ -1554,7 +1554,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetRenderDrawColorFloat` | Get the color used for drawing operations (Rect, Line and Clear). |
 | `SDL_GetRenderDriver` | Use this function to get the name of a built in 2D rendering driver. |
 | `SDL_GetRenderer` | Get the renderer associated with a window. |
-| `SDL_GetRendererFromTexture` | Get the renderer that created an SDL_Texture. |
+| `SDL_GetRendererFromTexture` | Get the renderer that created an `SDL_Texture`. |
 | `SDL_GetRendererName` | Get the name of a renderer. |
 | `SDL_GetRendererProperties` | Get the properties associated with a renderer. |
 | `SDL_GetRenderLogicalPresentation` | Get device independent resolution and presentation mode for rendering. |
@@ -1565,7 +1565,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetRenderSafeArea` | Get the safe area for rendering within the current viewport. |
 | `SDL_GetRenderScale` | Get the drawing scale for the current target. |
 | `SDL_GetRenderTarget` | Get the current render target. |
-| `SDL_GetRenderTextureAddressMode` | Get the texture addressing mode used in SDL_RenderGeometry(). |
+| `SDL_GetRenderTextureAddressMode` | Get the texture addressing mode used in `SDL_RenderGeometry`. |
 | `SDL_GetRenderViewport` | Get the drawing area for the current target. |
 | `SDL_GetRenderVSync` | Get VSync of the given renderer. |
 | `SDL_GetRenderWindow` | Get the window associated with a renderer. |
@@ -1578,7 +1578,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetScancodeName` | Get a human-readable name for a scancode. |
 | `SDL_GetSemaphoreValue` | Get the current value of a semaphore. |
 | `SDL_GetSensorData` | Get the current state of an opened sensor. |
-| `SDL_GetSensorFromID` | Return the SDL_Sensor associated with an instance ID. |
+| `SDL_GetSensorFromID` | Return the `SDL_Sensor` associated with an instance ID. |
 | `SDL_GetSensorID` | Get the instance ID of a sensor. |
 | `SDL_GetSensorName` | Get the implementation dependent name of a sensor. |
 | `SDL_GetSensorNameForID` | Get the implementation dependent name of a sensor. |
@@ -1617,7 +1617,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GetTextureScaleMode` | Get the scale mode used for texture scale operations. |
 | `SDL_GetTextureSize` | Get the size of a texture, as floating point values. |
 | `SDL_GetThreadID` | Get the thread identifier for the specified thread. |
-| `SDL_GetThreadName` | Get the thread name as it was specified in SDL_CreateThread(). |
+| `SDL_GetThreadName` | Get the thread name as it was specified in `SDL_CreateThread()`. |
 | `SDL_GetThreadState` | Get the current state of a thread. |
 | `SDL_GetTicks` | Get the number of milliseconds that have elapsed since the SDL library initialization. |
 | `SDL_GetTicksNS` | Get the number of nanoseconds since SDL library initialization. |
@@ -1682,7 +1682,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GL_SetAttribute` | Set an OpenGL window attribute before window creation. |
 | `SDL_GL_SetSwapInterval` | Set the swap interval for the current OpenGL context. |
 | `SDL_GL_SwapWindow` | Update a window with OpenGL rendering. |
-| `SDL_GL_UnloadLibrary` | Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary(). |
+| `SDL_GL_UnloadLibrary` | Unload the OpenGL library previously loaded by `SDL_GL_LoadLibrary`. |
 | `SDL_GlobDirectory` | Enumerate a directory tree, filtered by pattern, and return a list. |
 | `SDL_GlobStorageDirectory` | Enumerate a directory tree, filtered by pattern, and return a list. |
 | `SDL_GPUSupportsProperties` | Checks for GPU runtime support. |
@@ -1690,7 +1690,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_GPUTextureFormatTexelBlockSize` | Obtains the texel block size for a texture format. |
 | `SDL_GPUTextureSupportsFormat` | Determines whether a texture format is supported for a given type and usage. |
 | `SDL_GPUTextureSupportsSampleCount` | Determines if a sample count for a texture format is supported. |
-| `SDL_GUIDToString` | Get an ASCII string representation for a given SDL_GUID. |
+| `SDL_GUIDToString` | Get an ASCII string representation for a given `SDL_GUID`. |
 | `SDL_HapticEffectSupported` | Check to see if an effect is supported by a haptic device. |
 | `SDL_HapticRumbleSupported` | Check whether rumble is supported on a haptic device. |
 | `SDL_HasAltiVec` | Determine whether the CPU has AltiVec features. |
@@ -1733,7 +1733,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_hid_get_input_report` | Get an input report from a HID device. |
 | `SDL_hid_get_manufacturer_string` | Get The Manufacturer String from a HID device. |
 | `SDL_hid_get_product_string` | Get The Product String from a HID device. |
-| `SDL_hid_get_properties` | Get the properties associated with an SDL_hid_device. |
+| `SDL_hid_get_properties` | Get the properties associated with an `SDL_hid_device`. |
 | `SDL_hid_get_report_descriptor` | Get a report descriptor from a HID device. |
 | `SDL_hid_get_serial_number_string` | Get The Serial Number String from a HID device. |
 | `SDL_hid_init` | Initialize the HIDAPI library. |
@@ -1756,11 +1756,11 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_InitSubSystem` | Compatibility function to initialize the SDL library. |
 | `SDL_InsertGPUDebugLabel` | Inserts an arbitrary string label into the command buffer callstream. |
 | `SDL_InsertTrayEntryAt` | Insert a tray entry at a given position. |
-| `SDL_IOFromConstMem` | Use this function to prepare a read-only memory buffer for use with SDL_IOStream. |
-| `SDL_IOFromDynamicMem` | Use this function to create an SDL_IOStream that is backed by dynamically allocated memory. |
-| `SDL_IOFromFile` | Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file. |
-| `SDL_IOFromMem` | Use this function to prepare a read-write memory buffer for use with SDL_IOStream. |
-| `SDL_IOprintf` | Print to an SDL_IOStream data stream. |
+| `SDL_IOFromConstMem` | Use this function to prepare a read-only memory buffer for use with `SDL_IOStream`. |
+| `SDL_IOFromDynamicMem` | Use this function to create an `SDL_IOStream` that is backed by dynamically allocated memory. |
+| `SDL_IOFromFile` | Use this function to create a new `SDL_IOStream` structure for reading from and/or writing to a named file. |
+| `SDL_IOFromMem` | Use this function to prepare a read-write memory buffer for use with `SDL_IOStream`. |
+| `SDL_IOprintf` | Print to an `SDL_IOStream` data stream. |
 | `SDL_isalnum` | Query if a character is alphabetic (a letter) or a number. |
 | `SDL_isalpha` | Query if a character is alphabetic (a letter). |
 | `SDL_IsAudioDevicePhysical` | Determine if an audio device is physical (instead of logical). |
@@ -1815,18 +1815,18 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_LockTexture` | Lock a portion of the texture for **write-only** pixel access. |
 | `SDL_LockTextureToSurface` | Lock a portion of the texture for **write-only** pixel access, and expose it as a SDL surface. |
 | `SDL_log` | Compute the natural logarithm of `x`. |
-| `SDL_Log` | Log a message with SDL_LOG_CATEGORY_APPLICATION and SDL_LOG_PRIORITY_INFO. |
+| `SDL_Log` | Log a message with `SDL_LOG_CATEGORY_APPLICATION` and `SDL_LOG_PRIORITY_INFO`. |
 | `SDL_log10` | Compute the base-10 logarithm of `x`. |
 | `SDL_log10f` | Compute the base-10 logarithm of `x`. |
-| `SDL_LogCritical` | Log a message with SDL_LOG_PRIORITY_CRITICAL. |
-| `SDL_LogDebug` | Log a message with SDL_LOG_PRIORITY_DEBUG. |
-| `SDL_LogError` | Log a message with SDL_LOG_PRIORITY_ERROR. |
+| `SDL_LogCritical` | Log a message with `SDL_LOG_PRIORITY_CRITICAL`. |
+| `SDL_LogDebug` | Log a message with `SDL_LOG_PRIORITY_DEBUG`. |
+| `SDL_LogError` | Log a message with `SDL_LOG_PRIORITY_ERROR`. |
 | `SDL_logf` | Compute the natural logarithm of `x`. |
-| `SDL_LogInfo` | Log a message with SDL_LOG_PRIORITY_INFO. |
+| `SDL_LogInfo` | Log a message with `SDL_LOG_PRIORITY_INFO`. |
 | `SDL_LogMessage` | Log a message with the specified category and priority. |
-| `SDL_LogTrace` | Log a message with SDL_LOG_PRIORITY_TRACE. |
-| `SDL_LogVerbose` | Log a message with SDL_LOG_PRIORITY_VERBOSE. |
-| `SDL_LogWarn` | Log a message with SDL_LOG_PRIORITY_WARN. |
+| `SDL_LogTrace` | Log a message with `SDL_LOG_PRIORITY_TRACE`. |
+| `SDL_LogVerbose` | Log a message with `SDL_LOG_PRIORITY_VERBOSE`. |
+| `SDL_LogWarn` | Log a message with `SDL_LOG_PRIORITY_WARN`. |
 | `SDL_lround` | Round `x` to the nearest integer representable as a long |
 | `SDL_lroundf` | Round `x` to the nearest integer representable as a long |
 | `SDL_ltoa` | Convert a long integer into a string. |
@@ -1845,7 +1845,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_memset` | Initialize all bytes of buffer of memory to a specific value. |
 | `SDL_memset4` | Initialize all 32-bit words of buffer of memory to a specific value. |
 | `SDL_Metal_CreateView` | Create a CAMetalLayer-backed NSView/UIView and attach it to the specified window. |
-| `SDL_Metal_DestroyView` | Destroy an existing SDL_MetalView object. |
+| `SDL_Metal_DestroyView` | Destroy an existing `SDL_MetalView` object. |
 | `SDL_Metal_GetLayer` | Get a pointer to the backing CAMetalLayer for the given view. |
 | `SDL_MinimizeWindow` | Request that the window be minimized to an iconic representation. |
 | `SDL_MixAudio` | Mix audio data in a specified format. |
@@ -1867,7 +1867,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_OpenHaptic` | Open a haptic device for use. |
 | `SDL_OpenHapticFromJoystick` | Open a haptic device for use from a joystick device. |
 | `SDL_OpenHapticFromMouse` | Try to open a haptic device from the current mouse. |
-| `SDL_OpenIO` | Create a custom SDL_IOStream. |
+| `SDL_OpenIO` | Create a custom `SDL_IOStream`. |
 | `SDL_OpenJoystick` | Open a joystick for use. |
 | `SDL_OpenSensor` | Open a sensor for use. |
 | `SDL_OpenStorage` | Opens up a container using a client-provided storage interface. |
@@ -1912,36 +1912,36 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_ReadAsyncIO` | Start an async read. |
 | `SDL_ReadIO` | Read from a data source. |
 | `SDL_ReadProcess` | Read all the output from a process. |
-| `SDL_ReadS16BE` | Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadS16LE` | Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadS32BE` | Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadS32LE` | Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadS64BE` | Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadS64LE` | Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadS8` | Use this function to read a signed byte from an SDL_IOStream. |
+| `SDL_ReadS16BE` | Use this function to read 16 bits of big-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadS16LE` | Use this function to read 16 bits of little-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadS32BE` | Use this function to read 32 bits of big-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadS32LE` | Use this function to read 32 bits of little-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadS64BE` | Use this function to read 64 bits of big-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadS64LE` | Use this function to read 64 bits of little-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadS8` | Use this function to read a signed byte from an `SDL_IOStream`. |
 | `SDL_ReadStorageFile` | Synchronously read a file from a storage container into a client-provided buffer. |
 | `SDL_ReadSurfacePixel` | Retrieves a single pixel from a surface. |
 | `SDL_ReadSurfacePixelFloat` | Retrieves a single pixel from a surface. |
-| `SDL_ReadU16BE` | Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadU16LE` | Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadU32BE` | Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadU32LE` | Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadU64BE` | Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadU64LE` | Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format. |
-| `SDL_ReadU8` | Use this function to read a byte from an SDL_IOStream. |
+| `SDL_ReadU16BE` | Use this function to read 16 bits of big-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadU16LE` | Use this function to read 16 bits of little-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadU32BE` | Use this function to read 32 bits of big-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadU32LE` | Use this function to read 32 bits of little-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadU64BE` | Use this function to read 64 bits of big-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadU64LE` | Use this function to read 64 bits of little-endian data from an `SDL_IOStream` and return in native format. |
+| `SDL_ReadU8` | Use this function to read a byte from an `SDL_IOStream`. |
 | `SDL_realloc` | Change the size of allocated memory. |
 | `SDL_RectEmpty` | Determine whether a rectangle has no area. |
 | `SDL_RectEmptyFloat` | Determine whether a floating point rectangle takes no space. |
 | `SDL_RectsEqual` | Determine whether two rectangles are equal. |
 | `SDL_RectsEqualEpsilon` | Determine whether two floating point rectangles are equal, within some given epsilon. |
 | `SDL_RectsEqualFloat` | Determine whether two floating point rectangles are equal, within a default epsilon. |
-| `SDL_RectToFRect` | Convert an SDL_Rect to SDL_FRect |
+| `SDL_RectToFRect` | Convert an `SDL_Rect` to `SDL_FRect` |
 | `SDL_RegisterApp` | Register a win32 window class for SDL's use. |
 | `SDL_RegisterEvents` | Allocate a set of user-defined events, and return the beginning event number for that set of events. |
 | `SDL_ReleaseCameraFrame` | Release a frame of video acquired from a camera. |
 | `SDL_ReleaseGPUBuffer` | Frees the given buffer as soon as it is safe to do so. |
 | `SDL_ReleaseGPUComputePipeline` | Frees the given compute pipeline as soon as it is safe to do so. |
-| `SDL_ReleaseGPUFence` | Releases a fence obtained from SDL_SubmitGPUCommandBufferAndAcquireFence. |
+| `SDL_ReleaseGPUFence` | Releases a fence obtained from `SDL_SubmitGPUCommandBufferAndAcquireFence`. |
 | `SDL_ReleaseGPUGraphicsPipeline` | Frees the given graphics pipeline as soon as it is safe to do so. |
 | `SDL_ReleaseGPUSampler` | Frees the given sampler as soon as it is safe to do so. |
 | `SDL_ReleaseGPUShader` | Frees the given shader as soon as it is safe to do so. |
@@ -1949,12 +1949,12 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_ReleaseGPUTransferBuffer` | Frees the given transfer buffer as soon as it is safe to do so. |
 | `SDL_ReleaseWindowFromGPUDevice` | Unclaims a window, destroying its swapchain structure. |
 | `SDL_ReloadGamepadMappings` | Reinitialize the SDL mapping database to its initial state. |
-| `SDL_RemoveEventWatch` | Remove an event watch callback added with SDL_AddEventWatch(). |
+| `SDL_RemoveEventWatch` | Remove an event watch callback added with `SDL_AddEventWatch`. |
 | `SDL_RemoveHintCallback` | Remove a function watching a particular hint. |
 | `SDL_RemovePath` | Remove a file or an empty directory. |
 | `SDL_RemoveStoragePath` | Remove a file or an empty directory in a writable storage container. |
 | `SDL_RemoveSurfaceAlternateImages` | Remove all alternate versions of a surface. |
-| `SDL_RemoveTimer` | Remove a timer created with SDL_AddTimer(). |
+| `SDL_RemoveTimer` | Remove a timer created with `SDL_AddTimer`. |
 | `SDL_RemoveTrayEntry` | Removes a tray entry. |
 | `SDL_RenamePath` | Rename a file or directory. |
 | `SDL_RenameStoragePath` | Rename a file or directory in a writable storage container. |
@@ -1962,12 +1962,12 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_RenderClipEnabled` | Get whether clipping is enabled on the given render target. |
 | `SDL_RenderCoordinatesFromWindow` | Get a point in render coordinates when given a point in window coordinates. |
 | `SDL_RenderCoordinatesToWindow` | Get a point in window coordinates when given a point in render coordinates. |
-| `SDL_RenderDebugText` | Draw debug text to an SDL_Renderer. |
-| `SDL_RenderDebugTextFormat` | Draw debug text to an SDL_Renderer. |
+| `SDL_RenderDebugText` | Draw debug text to an `SDL_Renderer`. |
+| `SDL_RenderDebugTextFormat` | Draw debug text to an `SDL_Renderer`. |
 | `SDL_RenderFillRect` | Fill a rectangle on the current rendering target with the drawing color at subpixel precision. |
 | `SDL_RenderFillRects` | Fill some number of rectangles on the current rendering target with the drawing color at subpixel precision. |
-| `SDL_RenderGeometry` | Render a list of triangles, optionally using a texture and indices into the vertex array Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored). |
-| `SDL_RenderGeometryRaw` | Render a list of triangles, optionally using a texture and indices into the vertex arrays Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored). |
+| `SDL_RenderGeometry` | Render a list of triangles, optionally using a texture and indices into the vertex array Color and alpha modulation is done per vertex... |
+| `SDL_RenderGeometryRaw` | Render a list of triangles, optionally using a texture and indices into the vertex arrays Color and alpha modulation is done per vertex... |
 | `SDL_RenderLine` | Draw a line on the current rendering target at subpixel precision. |
 | `SDL_RenderLines` | Draw a series of connected lines on the current rendering target at subpixel precision. |
 | `SDL_RenderPoint` | Draw a point on the current rendering target at subpixel precision. |
@@ -2014,12 +2014,11 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_ScaleSurface` | Creates a new surface identical to the existing surface, scaled to the desired size. |
 | `SDL_ScreenKeyboardShown` | Check whether the screen keyboard is shown for given window. |
 | `SDL_ScreenSaverEnabled` | Check whether the screensaver is currently enabled. |
-| `SDL_SeekIO` | Seek within an SDL_IOStream data stream. |
+| `SDL_SeekIO` | Seek within an `SDL_IOStream` data stream. |
 | `SDL_SendGamepadEffect` | Send a gamepad specific effect packet. |
 | `SDL_SendJoystickEffect` | Send a joystick specific effect packet. |
 | `SDL_SendJoystickVirtualSensorData` | Send a sensor update for an opened virtual joystick. |
 | `SDL_SetAppMetadata` | Specify basic metadata about your app. |
-| `SDL_SetAppMetadataProperty` | Specify metadata about your app through a set of properties. |
 | `SDL_SetAssertionHandler` | Set an application-defined assertion handler. |
 | `SDL_SetAtomicInt` | Set an atomic variable to a value. |
 | `SDL_SetAtomicPointer` | Set a pointer to a value atomically. |
@@ -2079,7 +2078,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SetLogPriorities` | Set the priority of all log categories. |
 | `SDL_SetLogPriority` | Set the priority of a particular log category. |
 | `SDL_SetLogPriorityPrefix` | Set the text prepended to log messages of a given priority. |
-| `SDL_SetMainReady` | Circumvent failure of SDL_Init() when not using SDL_main() as an entry point. |
+| `SDL_SetMainReady` | Circumvent failure of `SDL_Init` when not using `SDL_main()` as an entry point. |
 | `SDL_SetMemoryFunctions` | Replace SDL's memory allocation functions with a custom set. |
 | `SDL_SetModState` | Set the current key modifier state for the keyboard. |
 | `SDL_SetNumberProperty` | Set an integer property in a group of properties. |
@@ -2096,7 +2095,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SetRenderLogicalPresentation` | Set a device-independent resolution and presentation mode for rendering. |
 | `SDL_SetRenderScale` | Set the drawing scale for rendering on the current target. |
 | `SDL_SetRenderTarget` | Set a texture as the current rendering target. |
-| `SDL_SetRenderTextureAddressMode` | Set the texture addressing mode used in SDL_RenderGeometry(). |
+| `SDL_SetRenderTextureAddressMode` | Set the texture addressing mode used in `SDL_RenderGeometry`. |
 | `SDL_SetRenderViewport` | Set the drawing area for rendering on the current target. |
 | `SDL_SetRenderVSync` | Toggle VSync of the given renderer. |
 | `SDL_SetScancodeName` | Set a human-readable name for a scancode. |
@@ -2112,7 +2111,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SetTextInputArea` | Set the area used to type Unicode text input. |
 | `SDL_SetTextureAlphaMod` | Set an additional alpha value multiplied into render copy operations. |
 | `SDL_SetTextureAlphaModFloat` | Set an additional alpha value multiplied into render copy operations. |
-| `SDL_SetTextureBlendMode` | Set the blend mode for a texture, used by SDL_RenderTexture(). |
+| `SDL_SetTextureBlendMode` | Set the blend mode for a texture, used by `SDL_RenderTexture`. |
 | `SDL_SetTextureColorMod` | Set an additional color value multiplied into render copy operations. |
 | `SDL_SetTextureColorModFloat` | Set an additional color value multiplied into render copy operations. |
 | `SDL_SetTexturePalette` | Set the palette used by a texture. |
@@ -2148,7 +2147,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SetWindowResizable` | Set the user-resizable state of a window. |
 | `SDL_SetWindowShape` | Set the shape of a transparent window. |
 | `SDL_SetWindowSize` | Request that the size of a window's client area be set. |
-| `SDL_SetWindowsMessageHook` | Set a callback for every Windows message, run before TranslateMessage(). |
+| `SDL_SetWindowsMessageHook` | Set a callback for every Windows message, run before `TranslateMessage()`. |
 | `SDL_SetWindowSurfaceVSync` | Toggle VSync for the window surface. |
 | `SDL_SetWindowTitle` | Set the title of a window. |
 | `SDL_SetX11EventHook` | Set a callback for every X11 event. |
@@ -2163,20 +2162,20 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_ShowSimpleMessageBox` | Display a simple modal message box. |
 | `SDL_ShowWindow` | Show a window. |
 | `SDL_ShowWindowSystemMenu` | Display the system-level window menu. |
-| `SDL_SignalAsyncIOQueue` | Wake up any threads that are blocking in SDL_WaitAsyncIOResult(). |
+| `SDL_SignalAsyncIOQueue` | Wake up any threads that are blocking in `SDL_WaitAsyncIOResult`. |
 | `SDL_SignalCondition` | Restart one of the threads that are waiting on the condition variable. |
 | `SDL_SignalSemaphore` | Atomically increment a semaphore's value and wake waiting threads. |
 | `SDL_sin` | Compute the sine of `x`. |
 | `SDL_sinf` | Compute the sine of `x`. |
 | `SDL_size_add_check_overflow` | Add two integers, checking for overflow. |
-| `SDL_size_add_check_overflow_builtin` | This needs to be wrapped in an inline rather than being a direct #define, the same as the call to __builtin_mul_overflow() above. |
+| `SDL_size_add_check_overflow_builtin` | This needs to be wrapped in an inline rather than being a direct #define, the same as the call to `__builtin_mul_overflow()` above. |
 | `SDL_size_mul_check_overflow` | Multiply two integers, checking for overflow. |
-| `SDL_size_mul_check_overflow_builtin` | This needs to be wrapped in an inline rather than being a direct #define, because __builtin_mul_overflow() is type-generic, but we want to be consistent about interpreting a and b as size_t. |
-| `SDL_snprintf` | This works exactly like snprintf() but doesn't require access to a C runtime. |
+| `SDL_size_mul_check_overflow_builtin` | This needs to be wrapped in an inline rather than being a direct #define, because `__builtin_mul_overflow()` is type-generic, but we want to be consistent about interpreting a and b as `size_t`. |
+| `SDL_snprintf` | This works exactly like `snprintf()` but doesn't require access to a C runtime. |
 | `SDL_sqrt` | Compute the square root of `x`. |
 | `SDL_sqrtf` | Compute the square root of `x`. |
 | `SDL_srand` | Seeds the pseudo-random number generator. |
-| `SDL_sscanf` | This works exactly like sscanf() but doesn't require access to a C runtime. |
+| `SDL_sscanf` | This works exactly like `sscanf()` but doesn't require access to a C runtime. |
 | `SDL_StartTextInput` | Start accepting Unicode text input events in a window. |
 | `SDL_StartTextInputWithProperties` | Start accepting Unicode text input events in a window, with properties describing the input. |
 | `SDL_StepBackUTF8` | Decode a UTF-8 string in reverse, one Unicode codepoint at a time. |
@@ -2192,22 +2191,22 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_strcmp` | Compare two null-terminated UTF-8 strings. |
 | `SDL_strdup` | Allocate a copy of a string. |
 | `SDL_StretchSurface` | Perform a stretched pixel copy from one surface to another. |
-| `SDL_StringToGUID` | Convert a GUID string into a SDL_GUID structure. |
+| `SDL_StringToGUID` | Convert a GUID string into a `SDL_GUID` structure. |
 | `SDL_strlcat` | Concatenate strings. |
 | `SDL_strlcpy` | Copy a string. |
-| `SDL_strlen` | This works exactly like strlen() but doesn't require access to a C runtime. |
+| `SDL_strlen` | This works exactly like `strlen()` but doesn't require access to a C runtime. |
 | `SDL_strlwr` | Convert a string to lowercase. |
 | `SDL_strncasecmp` | Compare two UTF-8 strings, case-insensitively, up to a number of bytes. |
 | `SDL_strncmp` | Compare two UTF-8 strings up to a number of bytes. |
 | `SDL_strndup` | Allocate a copy of a string, up to n characters. |
-| `SDL_strnlen` | This works exactly like strnlen() but doesn't require access to a C runtime. |
+| `SDL_strnlen` | This works exactly like `strnlen()` but doesn't require access to a C runtime. |
 | `SDL_strnstr` | Search a string, up to n bytes, for the first instance of a specific substring. |
 | `SDL_strpbrk` | Searches a string for the first occurrence of any character contained in a breakset, and returns a pointer from the string to that character. |
 | `SDL_strrchr` | Search a string for the last instance of a specific byte. |
 | `SDL_strrev` | Reverse a string's contents. |
 | `SDL_strstr` | Search a string for the first instance of a specific substring. |
 | `SDL_strtod` | Parse a `double` from a string. |
-| `SDL_strtok_r` | This works exactly like strtok_r() but doesn't require access to a C runtime. |
+| `SDL_strtok_r` | This works exactly like `strtok_r()` but doesn't require access to a C runtime. |
 | `SDL_strtol` | Parse a `long` from a string. |
 | `SDL_strtoll` | Parse a `long long` from a string. |
 | `SDL_strtoul` | Parse an `unsigned long` from a string. |
@@ -2219,14 +2218,14 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_SurfaceHasColorKey` | Returns whether the surface has a color key. |
 | `SDL_SurfaceHasRLE` | Returns whether the surface is RLE enabled. |
 | `SDL_SwapFloat` | Byte-swap a floating point number. |
-| `SDL_swprintf` | This works exactly like swprintf() but doesn't require access to a C runtime. |
+| `SDL_swprintf` | This works exactly like `swprintf()` but doesn't require access to a C runtime. |
 | `SDL_SyncWindow` | Block until any pending window state is finalized. |
 | `SDL_tan` | Compute the tangent of `x`. |
 | `SDL_tanf` | Compute the tangent of `x`. |
-| `SDL_TellIO` | Determine the current read/write offset in an SDL_IOStream data stream. |
+| `SDL_TellIO` | Determine the current read/write offset in an `SDL_IOStream` data stream. |
 | `SDL_TextInputActive` | Check whether or not Unicode text input events are enabled for a window. |
 | `SDL_TimeFromWindows` | Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time. |
-| `SDL_TimeToDateTime` | Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the SDL_DateTime format. |
+| `SDL_TimeToDateTime` | Converts an `SDL_Time` in nanoseconds since the epoch to a calendar time in the `SDL_DateTime` format. |
 | `SDL_TimeToWindows` | Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601). |
 | `SDL_tolower` | Convert low-ASCII English letters to lowercase. |
 | `SDL_toupper` | Convert low-ASCII English letters to uppercase. |
@@ -2253,7 +2252,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_UnlockSurface` | Release a surface after directly accessing the pixels. |
 | `SDL_UnlockTexture` | Unlock a texture, uploading the changes to video memory, if needed. |
 | `SDL_UnmapGPUTransferBuffer` | Unmaps a previously mapped transfer buffer. |
-| `SDL_UnregisterApp` | Deregister the win32 window class from an SDL_RegisterApp call. |
+| `SDL_UnregisterApp` | Deregister the win32 window class from an `SDL_RegisterApp` call. |
 | `SDL_unsetenv_unsafe` | Clear a variable from the environment. |
 | `SDL_UnsetEnvironmentVariable` | Clear a variable from the environment. |
 | `SDL_UpdateGamepads` | Manually pump gamepad updates if not using the loop. |
@@ -2277,7 +2276,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_Vulkan_GetPresentationSupport` | Query support for presentation via a given physical device and queue family. |
 | `SDL_Vulkan_GetVkGetInstanceProcAddr` | Get the address of the `vkGetInstanceProcAddr` function. |
 | `SDL_Vulkan_LoadLibrary` | Dynamically load the Vulkan loader library. |
-| `SDL_Vulkan_UnloadLibrary` | Unload the Vulkan library previously loaded by SDL_Vulkan_LoadLibrary(). |
+| `SDL_Vulkan_UnloadLibrary` | Unload the Vulkan library previously loaded by `SDL_Vulkan_LoadLibrary`. |
 | `SDL_WaitAndAcquireGPUSwapchainTexture` | Blocks the thread until a swapchain texture is available to be acquired, and then acquires it. |
 | `SDL_WaitAsyncIOResult` | Block until an async I/O task queue has a completed task. |
 | `SDL_WaitCondition` | Wait until a condition variable is signaled. |
@@ -2299,10 +2298,10 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_wcsdup` | Allocate a copy of a wide string. |
 | `SDL_wcslcat` | Concatenate wide strings. |
 | `SDL_wcslcpy` | Copy a wide string. |
-| `SDL_wcslen` | This works exactly like wcslen() but doesn't require access to a C runtime. |
-| `SDL_wcsncasecmp` | Compare two wide strings, case-insensitively, up to a number of wchar_t. |
-| `SDL_wcsncmp` | Compare two wide strings up to a number of wchar_t values. |
-| `SDL_wcsnlen` | This works exactly like wcsnlen() but doesn't require access to a C runtime. |
+| `SDL_wcslen` | This works exactly like `wcslen()` but doesn't require access to a C runtime. |
+| `SDL_wcsncasecmp` | Compare two wide strings, case-insensitively, up to a number of `wchar_t`. |
+| `SDL_wcsncmp` | Compare two wide strings up to a number of `wchar_t` values. |
+| `SDL_wcsnlen` | This works exactly like `wcsnlen()` but doesn't require access to a C runtime. |
 | `SDL_wcsnstr` | Search a wide string, up to n wide chars, for the first instance of a specific substring. |
 | `SDL_wcsstr` | Search a wide string for the first instance of a specific substring. |
 | `SDL_wcstol` | Parse a `long` from a wide string. |
@@ -2310,26 +2309,26 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_WindowSupportsGPUPresentMode` | Determines whether a presentation mode is supported by the window. |
 | `SDL_WindowSupportsGPUSwapchainComposition` | Determines whether a swapchain composition is supported by the window. |
 | `SDL_WriteAsyncIO` | Start an async write. |
-| `SDL_WriteIO` | Write to an SDL_IOStream data stream. |
-| `SDL_WriteS16BE` | Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data. |
-| `SDL_WriteS16LE` | Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data. |
-| `SDL_WriteS32BE` | Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data. |
-| `SDL_WriteS32LE` | Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data. |
-| `SDL_WriteS64BE` | Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data. |
-| `SDL_WriteS64LE` | Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data. |
-| `SDL_WriteS8` | Use this function to write a signed byte to an SDL_IOStream. |
+| `SDL_WriteIO` | Write to an `SDL_IOStream` data stream. |
+| `SDL_WriteS16BE` | Use this function to write 16 bits in native format to an `SDL_IOStream` as big-endian data. |
+| `SDL_WriteS16LE` | Use this function to write 16 bits in native format to an `SDL_IOStream` as little-endian data. |
+| `SDL_WriteS32BE` | Use this function to write 32 bits in native format to an `SDL_IOStream` as big-endian data. |
+| `SDL_WriteS32LE` | Use this function to write 32 bits in native format to an `SDL_IOStream` as little-endian data. |
+| `SDL_WriteS64BE` | Use this function to write 64 bits in native format to an `SDL_IOStream` as big-endian data. |
+| `SDL_WriteS64LE` | Use this function to write 64 bits in native format to an `SDL_IOStream` as little-endian data. |
+| `SDL_WriteS8` | Use this function to write a signed byte to an `SDL_IOStream`. |
 | `SDL_WriteStorageFile` | Synchronously write a file from client memory into a storage container. |
 | `SDL_WriteSurfacePixel` | Writes a single pixel to a surface. |
 | `SDL_WriteSurfacePixelFloat` | Writes a single pixel to a surface. |
-| `SDL_WriteU16BE` | Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data. |
-| `SDL_WriteU16LE` | Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data. |
-| `SDL_WriteU32BE` | Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data. |
-| `SDL_WriteU32LE` | Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data. |
-| `SDL_WriteU64BE` | Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data. |
-| `SDL_WriteU64LE` | Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data. |
-| `SDL_WriteU8` | Use this function to write a byte to an SDL_IOStream. |
+| `SDL_WriteU16BE` | Use this function to write 16 bits in native format to an `SDL_IOStream` as big-endian data. |
+| `SDL_WriteU16LE` | Use this function to write 16 bits in native format to an `SDL_IOStream` as little-endian data. |
+| `SDL_WriteU32BE` | Use this function to write 32 bits in native format to an `SDL_IOStream` as big-endian data. |
+| `SDL_WriteU32LE` | Use this function to write 32 bits in native format to an `SDL_IOStream` as little-endian data. |
+| `SDL_WriteU64BE` | Use this function to write 64 bits in native format to an `SDL_IOStream` as big-endian data. |
+| `SDL_WriteU64LE` | Use this function to write 64 bits in native format to an `SDL_IOStream` as little-endian data. |
+| `SDL_WriteU8` | Use this function to write a byte to an `SDL_IOStream`. |
 
-The docs site also lists 1662 declarations that have no description.
+The docs site also lists 1663 declarations that have no description.
 
 ---
 

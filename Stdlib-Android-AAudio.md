@@ -23,12 +23,12 @@ Create a stream builder with `AAudio_createStreamBuilder`, configure it, open it
 | `AAUDIO_ALLOW_CAPTURE_BY` | Specifying if audio may or may not be captured by other apps or the system. |
 | `AAUDIO_CALLBACK_RESULT` | Return one of these values from the data callback function. |
 | `AAUDIO_CHANNEL` | Defines the audio channel mask. |
-| `AAUDIO_CONTENT_TYPE` | The CONTENT_TYPE attribute describes "what" you are playing. |
+| `AAUDIO_CONTENT_TYPE` | The `CONTENT_TYPE` attribute describes "what" you are playing. |
 | `AAUDIO_INPUT_PRESET` | Defines the audio source. |
-| `AAUDIO_SESSION_ID` | These may be used with AAudioStreamBuilder_setSessionId(). |
-| `AAUDIO_STREAM_STATE` | AAudio Stream states, for details, refer to <a href="/ndk/guides/audio/aaudio/aaudio#using-streams">Using an Audio Stream</a> |
-| `AAudioStream_dataCallback` | Prototype for the data function that is passed to AAudioStreamBuilder_setDataCallback(). |
-| `AAudioStream_errorCallback` | Prototype for the callback function that is passed to AAudioStreamBuilder_setErrorCallback(). |
+| `AAUDIO_SESSION_ID` | These may be used with `AAudioStreamBuilder_setSessionId`. |
+| `AAUDIO_STREAM_STATE` | AAudio Stream states, for details, refer to Using an Audio Stream |
+| `AAudioStream_dataCallback` | Prototype for the data function that is passed to `AAudioStreamBuilder_setDataCallback`. |
+| `AAudioStream_errorCallback` | Prototype for the callback function that is passed to `AAudioStreamBuilder_setErrorCallback`. |
 
 ## Constants
 
@@ -43,7 +43,7 @@ Create a stream builder with `AAudio_createStreamBuilder`, configure it, open it
 | `AAudio_convertResultToText` | The text is the ASCII symbol corresponding to the returnCode, or an English message saying the returnCode is unrecognized. |
 | `AAudio_convertStreamStateToText` | The text is the ASCII symbol corresponding to the stream state, or an English message saying the state is unrecognized. |
 | `AAudio_createStreamBuilder` | Create a StreamBuilder that can be used to open a Stream. |
-| `AAudioStream_close` | Delete the internal data structures associated with the stream created by AAudioStreamBuilder_openStream(). |
+| `AAudioStream_close` | Delete the internal data structures associated with the stream created by `AAudioStreamBuilder_openStream`. |
 | `AAudioStream_getAllowedCapturePolicy` | Return the policy that determines whether the audio may or may not be captured by other apps or the system. |
 | `AAudioStream_getBufferCapacityInFrames` | Query maximum buffer capacity in frames. |
 | `AAudioStream_getBufferSizeInFrames` | Query the maximum number of frames that can be filled without blocking. |
@@ -63,18 +63,18 @@ Create a stream builder with `AAudio_createStreamBuilder`, configure it, open it
 | `AAudioStream_getInputPreset` | Return the input preset for the stream. |
 | `AAudioStream_getPerformanceMode` | Get the performance mode used by the stream. |
 | `AAudioStream_getSampleRate` | Available since API level 26. |
-| `AAudioStream_getSamplesPerFrame` | Identical to AAudioStream_getChannelCount(). |
+| `AAudioStream_getSamplesPerFrame` | Identical to `AAudioStream_getChannelCount`. |
 | `AAudioStream_getSessionId` | Passes back the session ID associated with this stream. |
 | `AAudioStream_getSharingMode` | Provide actual sharing mode. |
 | `AAudioStream_getSpatializationBehavior` | Return the spatialization behavior for the stream. |
-| `AAudioStream_getState` | Query the current state of the client, eg. {@link #AAUDIO_STREAM_STATE_PAUSING} |
+| `AAudioStream_getState` | Query the current state of the client, eg. |
 | `AAudioStream_getTimestamp` | Passes back the time at which a particular frame was presented. |
 | `AAudioStream_getUsage` | Return the use case for the stream. |
 | `AAudioStream_getXRunCount` | An XRun is an Underrun or an Overrun. |
 | `AAudioStream_isContentSpatialized` | Return whether the content of the stream is spatialized. |
 | `AAudioStream_isPrivacySensitive` | Return whether this input stream is marked as privacy sensitive or not. |
 | `AAudioStream_read` | Read data from the stream. |
-| `AAudioStream_release` | Free the audio resources associated with a stream created by AAudioStreamBuilder_openStream(). |
+| `AAudioStream_release` | Free the audio resources associated with a stream created by `AAudioStreamBuilder_openStream`. |
 | `AAudioStream_requestFlush` | Asynchronous request for the stream to flush. |
 | `AAudioStream_requestPause` | Asynchronous request for the stream to pause. |
 | `AAudioStream_requestStart` | Asynchronously request to start playing the stream. |
@@ -94,7 +94,7 @@ Create a stream builder with `AAudio_createStreamBuilder`, configure it, open it
 | `AAudioStreamBuilder_setDeviceId` | Request an audio device identified by an ID. |
 | `AAudioStreamBuilder_setDirection` | Request the direction for a stream. |
 | `AAudioStreamBuilder_setErrorCallback` | Request that AAudio call this function if any error occurs or the stream is disconnected. |
-| `AAudioStreamBuilder_setFormat` | Request a sample data format, for example {@link #AAUDIO_FORMAT_PCM_I16}. |
+| `AAudioStreamBuilder_setFormat` | Request a sample data format, for example `AAUDIO_FORMAT_PCM_I16`. |
 | `AAudioStreamBuilder_setFramesPerDataCallback` | Set the requested data callback buffer size in frames. |
 | `AAudioStreamBuilder_setInputPreset` | Set the input (capture) preset for the stream. |
 | `AAudioStreamBuilder_setIsContentSpatialized` | Specifies whether the audio data of this output stream has already been processed for spatialization. |
@@ -102,7 +102,7 @@ Create a stream builder with `AAudio_createStreamBuilder`, configure it, open it
 | `AAudioStreamBuilder_setPerformanceMode` | Set the requested performance mode. |
 | `AAudioStreamBuilder_setPrivacySensitive` | Indicates whether this input stream must be marked as privacy sensitive or not. |
 | `AAudioStreamBuilder_setSampleRate` | Request a sample rate in Hertz. |
-| `AAudioStreamBuilder_setSamplesPerFrame` | Identical to AAudioStreamBuilder_setChannelCount(). |
+| `AAudioStreamBuilder_setSamplesPerFrame` | Identical to `AAudioStreamBuilder_setChannelCount`. |
 | `AAudioStreamBuilder_setSessionId` | Set the requested session ID. |
 | `AAudioStreamBuilder_setSharingMode` | Request a mode for sharing the device. |
 | `AAudioStreamBuilder_setSpatializationBehavior` | Sets the behavior affecting whether spatialization will be used. |

@@ -57,7 +57,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | --- | --- |
 | `__msfilterreq` | The following structure is private; do not use it from user applications. |
 | `gaicb` | Structure used as control block for asynchronous lookup. |
-| `ifaddrs` | The `getifaddrs' function generates a linked list of these structures. |
+| `ifaddrs` | The `getifaddrs` function generates a linked list of these structures. |
 | `ifconf` | Structure used in SIOCGIFCONF request. |
 | `IFF` | Standard interface flags. |
 | `ifmap` | Device mapping structure. |
@@ -71,11 +71,11 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `so_np_extensions` | Structure to control non-portable Sockets extension to POSIX |
 | `Socket` | A socket handle: Winsock's `SOCKET` here, an `s32` file descriptor on Unix. |
 | `tcp6hdr` | TCP header. |
-| `TCP_1` | Queue to repair, for TCP_REPAIR_QUEUE. |
-| `tcp_ca_state` | Values for tcpi_state. |
+| `TCP_1` | Queue to repair, for `TCP_REPAIR_QUEUE`. |
+| `tcp_ca_state` | Values for `tcpi_state`. |
 | `tcp_repair_opt` | For socket repair options. |
-| `tcp_repair_window` | For use with TCP_REPAIR_WINDOW. |
-| `tcp_zerocopy_receive` | For use with TCP_ZEROCOPY_RECEIVE. |
+| `tcp_repair_window` | For use with `TCP_REPAIR_WINDOW`. |
+| `tcp_zerocopy_receive` | For use with `TCP_ZEROCOPY_RECEIVE`. |
 | `tcphdr` | TCP header. |
 
 ## Constants

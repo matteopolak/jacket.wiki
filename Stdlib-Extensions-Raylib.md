@@ -44,17 +44,17 @@ CloseWindow();
 | `CameraMode` | Camera system modes |
 | `CameraProjection` | Camera projection |
 | `Color` | Color, 4 components, R8G8B8A8 (32bit) |
-| `ConfigFlags` | Enumerators Definition System/Window config flags NOTE: Every bit registers one state (use it with bit masks) By default all flags are set to 0 |
+| `ConfigFlags` | Enumerators Definition System/Window config flags |
 | `CubemapLayout` | Cubemap layouts |
 | `FilePathList` | File path list |
-| `Font` | Font, font texture and GlyphInfo array data |
+| `Font` | Font, font texture and `GlyphInfo` array data |
 | `FontType` | Font type, defines generation method |
 | `GamepadAxis` | Gamepad axes |
 | `GamepadButton` | Gamepad buttons |
-| `Gesture` | Gesture NOTE: Provided as bit-wise flags to enable only desired gestures |
+| `Gesture` | Gesture |
 | `GlyphInfo` | GlyphInfo, font characters glyphs info |
 | `Image` | Image, pixel data stored in CPU memory (RAM) |
-| `KeyboardKey` | Keyboard keys (US keyboard layout) NOTE: Use GetKeyPressed() to allow redefining required keys for alternative layouts |
+| `KeyboardKey` | Keyboard keys (US keyboard layout) |
 | `Material` | Material, includes shader and maps |
 | `MaterialMap` | MaterialMap |
 | `MaterialMapIndex` | Material map index |
@@ -69,39 +69,39 @@ CloseWindow();
 | `Music` | Music, audio stream, anything longer than ~10 seconds should be streamed |
 | `NPatchInfo` | NPatchInfo, n-patch layout info |
 | `NPatchLayout` | N-patch layout |
-| `PixelFormat` | Pixel formats NOTE: Support depends on OpenGL version and platform |
+| `PixelFormat` | Pixel formats |
 | `Quaternion` | Quaternion, 4 components (Vector4 alias) |
 | `Ray` | Ray, ray for raycasting |
 | `RayCollision` | RayCollision, ray hit information |
 | `Rectangle` | Rectangle, 4 components |
 | `RenderTexture` | RenderTexture, fbo for texture rendering |
-| `RenderTexture2D` | RenderTexture2D, same as RenderTexture |
+| `RenderTexture2D` | RenderTexture2D, same as `RenderTexture` |
 | `rlBlendMode` | Color blending modes (pre-defined) |
 | `rlCullMode` | Face culling mode |
-| `rlDrawCall` | Draw call type NOTE: Only texture changes register a new draw, other state-change-related elements are not used at this moment (vaoId, shaderId, matrices), raylib forces a batch draw call if any of... |
+| `rlDrawCall` | Draw call type |
 | `rlFramebufferAttachTextureType` | Framebuffer texture attachment type |
-| `rlFramebufferAttachType` | Framebuffer attachment type NOTE: By default up to 8 color channels defined, but it can be more |
+| `rlFramebufferAttachType` | Framebuffer attachment type |
 | `rlGlVersion` | OpenGL version |
-| `rlPixelFormat` | Texture pixel formats NOTE: Support depends on OpenGL version |
+| `rlPixelFormat` | Texture pixel formats |
 | `rlRenderBatch` | rlRenderBatch type |
 | `rlShaderAttributeDataType` | Shader attribute data types |
 | `rlShaderLocationIndex` | Shader location point type |
 | `rlShaderUniformDataType` | Shader uniform data type |
-| `rlTextureFilter` | Texture parameters: filter mode NOTE 1: Filtering considers mipmaps if available in the texture NOTE 2: Filter is accordingly set for minification and magnification |
-| `rlTraceLogLevel` | Trace log level NOTE: Organized by priority level |
+| `rlTextureFilter` | Texture parameters: filter mode |
+| `rlTraceLogLevel` | Trace log level |
 | `rlVertexBuffer` | Dynamic vertex buffers (position + texcoords + colors + indices arrays) |
 | `Shader` | Shader |
 | `ShaderAttributeDataType` | Shader attribute data types |
-| `ShaderLocationIndex` | Shader location index NOTE: Some locations are tried to be set automatically on shader loading, but only if default attributes/uniforms names are found, check config.h for names |
+| `ShaderLocationIndex` | Shader location index |
 | `ShaderUniformDataType` | Shader uniform data type |
 | `Sound` | Sound |
 | `Texture` | Texture, tex data stored in GPU memory (VRAM) |
 | `Texture2D` | Texture2D, same as Texture |
 | `TextureCubemap` | TextureCubemap, same as Texture |
-| `TextureFilter` | Texture parameters: filter mode NOTE 1: Filtering considers mipmaps if available in the texture NOTE 2: Filter is accordingly set for minification and magnification |
+| `TextureFilter` | Texture parameters: filter mode |
 | `TextureWrap` | Texture parameters: wrap mode |
-| `TraceLogCallback` | Callbacks to hook some internal functions WARNING: These callbacks are intended for advanced users |
-| `TraceLogLevel` | Trace log level NOTE: Organized by priority level |
+| `TraceLogCallback` | Callbacks to hook some internal functions |
+| `TraceLogLevel` | Trace log level |
 | `Transform` | Transform, vertex transformation data |
 | `Vector2` | Vector2, 2 components |
 | `Vector3` | Vector3, 3 components |
@@ -118,11 +118,11 @@ CloseWindow();
 | `BLEND_ADDITIVE` | Blend textures adding colors |
 | `BLEND_ALPHA` | Blend textures considering alpha (default) |
 | `BLEND_ALPHA_PREMULTIPLY` | Blend premultiplied textures considering alpha |
-| `BLEND_CUSTOM` | Blend textures using custom src/dst factors (use rlSetBlendFactors()) |
-| `BLEND_CUSTOM_SEPARATE` | Blend textures using custom rgb/alpha separate src/dst factors (use rlSetBlendFactorsSeparate()) |
+| `BLEND_CUSTOM` | Blend textures using custom src/dst factors (use `rlSetBlendFactors`) |
+| `BLEND_CUSTOM_SEPARATE` | Blend textures using custom rgb/alpha separate src/dst factors (use `rlSetBlendFactorsSeparate`) |
 | `BLEND_MULTIPLIED` | Blend textures multiplying colors |
 | `BLEND_SUBTRACT_COLORS` | Blend textures subtracting colors (alternative) |
-| `CAMERA_CUSTOM` | Camera custom, controlled by user (UpdateCamera() does nothing) |
+| `CAMERA_CUSTOM` | Camera custom, controlled by user (`UpdateCamera` does nothing) |
 | `CAMERA_FIRST_PERSON` | Camera first person |
 | `CAMERA_FREE` | Camera free mode |
 | `CAMERA_ORBITAL` | Camera orbital, around target, zoom supported |
@@ -144,7 +144,7 @@ CloseWindow();
 | `FLAG_WINDOW_HIGHDPI` | Set to support HighDPI |
 | `FLAG_WINDOW_MAXIMIZED` | Set to maximize window (expanded to monitor) |
 | `FLAG_WINDOW_MINIMIZED` | Set to minimize window (iconify) |
-| `FLAG_WINDOW_MOUSE_PASSTHROUGH` | Set to support mouse passthrough, only supported when FLAG_WINDOW_UNDECORATED |
+| `FLAG_WINDOW_MOUSE_PASSTHROUGH` | Set to support mouse passthrough, only supported when `FLAG_WINDOW_UNDECORATED` |
 | `FLAG_WINDOW_RESIZABLE` | Set to allow resizable window |
 | `FLAG_WINDOW_TOPMOST` | Set to window always on top |
 | `FLAG_WINDOW_TRANSPARENT` | Set to allow transparent framebuffer |
@@ -304,21 +304,21 @@ CloseWindow();
 | `LOG_ALL` | Display all logs |
 | `LOG_DEBUG` | Debug logging, used for internal debugging, it should be disabled on release builds |
 | `LOG_ERROR` | Error logging, used on unrecoverable failures |
-| `LOG_FATAL` | Fatal logging, used to abort program: exit(EXIT_FAILURE) |
+| `LOG_FATAL` | Fatal logging, used to abort program: exit(`EXIT_FAILURE`) |
 | `LOG_INFO` | Info logging, used for program execution info |
 | `LOG_NONE` | Disable logging |
 | `LOG_TRACE` | Trace logging, intended for internal use only |
 | `LOG_WARNING` | Warning logging, used on recoverable failures |
-| `MATERIAL_MAP_ALBEDO` | Albedo material (same as: MATERIAL_MAP_DIFFUSE) |
+| `MATERIAL_MAP_ALBEDO` | Albedo material (same as: `MATERIAL_MAP_DIFFUSE`) |
 | `MATERIAL_MAP_BRDF` | Brdf material |
-| `MATERIAL_MAP_CUBEMAP` | Cubemap material (NOTE: Uses GL_TEXTURE_CUBE_MAP) |
+| `MATERIAL_MAP_CUBEMAP` | Cubemap material (NOTE: Uses `GL_TEXTURE_CUBE_MAP`) |
 | `MATERIAL_MAP_EMISSION` | Emission material |
 | `MATERIAL_MAP_HEIGHT` | Heightmap material |
-| `MATERIAL_MAP_IRRADIANCE` | Irradiance material (NOTE: Uses GL_TEXTURE_CUBE_MAP) |
-| `MATERIAL_MAP_METALNESS` | Metalness material (same as: MATERIAL_MAP_SPECULAR) |
+| `MATERIAL_MAP_IRRADIANCE` | Irradiance material (NOTE: Uses `GL_TEXTURE_CUBE_MAP`) |
+| `MATERIAL_MAP_METALNESS` | Metalness material (same as: `MATERIAL_MAP_SPECULAR`) |
 | `MATERIAL_MAP_NORMAL` | Normal material |
 | `MATERIAL_MAP_OCCLUSION` | Ambient occlusion material |
-| `MATERIAL_MAP_PREFILTER` | Prefilter material (NOTE: Uses GL_TEXTURE_CUBE_MAP) |
+| `MATERIAL_MAP_PREFILTER` | Prefilter material (NOTE: Uses `GL_TEXTURE_CUBE_MAP`) |
 | `MATERIAL_MAP_ROUGHNESS` | Roughness material |
 | `MOUSE_BUTTON_BACK` | Mouse button back (advanced mouse device) |
 | `MOUSE_BUTTON_EXTRA` | Mouse button extra (advanced mouse device) |
@@ -388,59 +388,59 @@ CloseWindow();
 | `RL_BLEND_ADDITIVE` | Blend textures adding colors |
 | `RL_BLEND_ALPHA` | Blend textures considering alpha (default) |
 | `RL_BLEND_ALPHA_PREMULTIPLY` | Blend premultiplied textures considering alpha |
-| `RL_BLEND_COLOR` | GL_BLEND_COLOR |
-| `RL_BLEND_CUSTOM` | Blend textures using custom src/dst factors (use rlSetBlendFactors()) |
-| `RL_BLEND_CUSTOM_SEPARATE` | Blend textures using custom src/dst factors (use rlSetBlendFactorsSeparate()) |
-| `RL_BLEND_DST_ALPHA` | GL_BLEND_DST_ALPHA |
-| `RL_BLEND_DST_RGB` | GL_BLEND_DST_RGB |
-| `RL_BLEND_EQUATION` | GL_BLEND_EQUATION |
-| `RL_BLEND_EQUATION_ALPHA` | GL_BLEND_EQUATION_ALPHA |
-| `RL_BLEND_EQUATION_RGB` | GL_BLEND_EQUATION_RGB // (Same as BLEND_EQUATION) |
+| `RL_BLEND_COLOR` | `GL_BLEND_COLOR` |
+| `RL_BLEND_CUSTOM` | Blend textures using custom src/dst factors (use `rlSetBlendFactors`) |
+| `RL_BLEND_CUSTOM_SEPARATE` | Blend textures using custom src/dst factors (use `rlSetBlendFactorsSeparate`) |
+| `RL_BLEND_DST_ALPHA` | `GL_BLEND_DST_ALPHA` |
+| `RL_BLEND_DST_RGB` | `GL_BLEND_DST_RGB` |
+| `RL_BLEND_EQUATION` | `GL_BLEND_EQUATION` |
+| `RL_BLEND_EQUATION_ALPHA` | `GL_BLEND_EQUATION_ALPHA` |
+| `RL_BLEND_EQUATION_RGB` | `GL_BLEND_EQUATION_RGB` // (Same as `BLEND_EQUATION`) |
 | `RL_BLEND_MULTIPLIED` | Blend textures multiplying colors |
-| `RL_BLEND_SRC_ALPHA` | GL_BLEND_SRC_ALPHA |
-| `RL_BLEND_SRC_RGB` | GL_BLEND_SRC_RGB |
+| `RL_BLEND_SRC_ALPHA` | `GL_BLEND_SRC_ALPHA` |
+| `RL_BLEND_SRC_RGB` | `GL_BLEND_SRC_RGB` |
 | `RL_BLEND_SUBTRACT_COLORS` | Blend textures subtracting colors (alternative) |
-| `RL_COMPUTE_SHADER` | GL_COMPUTE_SHADER |
-| `RL_CONSTANT_ALPHA` | GL_CONSTANT_ALPHA |
-| `RL_CONSTANT_COLOR` | GL_CONSTANT_COLOR |
+| `RL_COMPUTE_SHADER` | `GL_COMPUTE_SHADER` |
+| `RL_CONSTANT_ALPHA` | `GL_CONSTANT_ALPHA` |
+| `RL_CONSTANT_COLOR` | `GL_CONSTANT_COLOR` |
 | `RL_CULL_DISTANCE_FAR` | Default far cull distance |
 | `RL_CULL_DISTANCE_NEAR` | Default near cull distance |
-| `RL_DEFAULT_BATCH_BUFFER_ELEMENTS` | This is the maximum amount of elements (quads) per batch NOTE: Be careful with text, every letter maps to a quad |
+| `RL_DEFAULT_BATCH_BUFFER_ELEMENTS` | This is the maximum amount of elements (quads) per batch |
 | `RL_DEFAULT_BATCH_BUFFERS` | Default number of batch buffers (multi-buffering) |
 | `RL_DEFAULT_BATCH_DRAWCALLS` | Default number of batch draw calls (by state changes: mode, texture) |
-| `RL_DEFAULT_BATCH_MAX_TEXTURE_UNITS` | Maximum number of textures units that can be activated on batch drawing (SetShaderValueTexture()) |
-| `RL_DRAW_FRAMEBUFFER` | GL_DRAW_FRAMEBUFFER |
-| `RL_DST_ALPHA` | GL_DST_ALPHA |
-| `RL_DST_COLOR` | GL_DST_COLOR |
-| `RL_DYNAMIC_COPY` | GL_DYNAMIC_COPY |
-| `RL_DYNAMIC_DRAW` | GL_DYNAMIC_DRAW |
-| `RL_DYNAMIC_READ` | GL_DYNAMIC_READ |
-| `RL_FLOAT` | GL_FLOAT |
-| `RL_FRAGMENT_SHADER` | GL_FRAGMENT_SHADER |
-| `RL_FUNC_ADD` | GL_FUNC_ADD |
-| `RL_FUNC_REVERSE_SUBTRACT` | GL_FUNC_REVERSE_SUBTRACT |
-| `RL_FUNC_SUBTRACT` | GL_FUNC_SUBTRACT |
-| `RL_LINES` | GL_LINES |
+| `RL_DEFAULT_BATCH_MAX_TEXTURE_UNITS` | Maximum number of textures units that can be activated on batch drawing (`SetShaderValueTexture`) |
+| `RL_DRAW_FRAMEBUFFER` | `GL_DRAW_FRAMEBUFFER` |
+| `RL_DST_ALPHA` | `GL_DST_ALPHA` |
+| `RL_DST_COLOR` | `GL_DST_COLOR` |
+| `RL_DYNAMIC_COPY` | `GL_DYNAMIC_COPY` |
+| `RL_DYNAMIC_DRAW` | `GL_DYNAMIC_DRAW` |
+| `RL_DYNAMIC_READ` | `GL_DYNAMIC_READ` |
+| `RL_FLOAT` | `GL_FLOAT` |
+| `RL_FRAGMENT_SHADER` | `GL_FRAGMENT_SHADER` |
+| `RL_FUNC_ADD` | `GL_FUNC_ADD` |
+| `RL_FUNC_REVERSE_SUBTRACT` | `GL_FUNC_REVERSE_SUBTRACT` |
+| `RL_FUNC_SUBTRACT` | `GL_FUNC_SUBTRACT` |
+| `RL_LINES` | `GL_LINES` |
 | `RL_LOG_ALL` | Display all logs |
 | `RL_LOG_DEBUG` | Debug logging, used for internal debugging, it should be disabled on release builds |
 | `RL_LOG_ERROR` | Error logging, used on unrecoverable failures |
-| `RL_LOG_FATAL` | Fatal logging, used to abort program: exit(EXIT_FAILURE) |
+| `RL_LOG_FATAL` | Fatal logging, used to abort program: exit(`EXIT_FAILURE`) |
 | `RL_LOG_INFO` | Info logging, used for program execution info |
 | `RL_LOG_NONE` | Disable logging |
 | `RL_LOG_TRACE` | Trace logging, intended for internal use only |
 | `RL_LOG_WARNING` | Warning logging, used on recoverable failures |
-| `RL_MAX` | GL_MAX |
+| `RL_MAX` | `GL_MAX` |
 | `RL_MAX_MATRIX_STACK_SIZE` | Maximum size of Matrix stack |
 | `RL_MAX_SHADER_LOCATIONS` | Maximum number of shader locations supported |
-| `RL_MIN` | GL_MIN |
-| `RL_MODELVIEW` | GL_MODELVIEW |
-| `RL_ONE` | GL_ONE |
-| `RL_ONE_MINUS_CONSTANT_ALPHA` | GL_ONE_MINUS_CONSTANT_ALPHA |
-| `RL_ONE_MINUS_CONSTANT_COLOR` | GL_ONE_MINUS_CONSTANT_COLOR |
-| `RL_ONE_MINUS_DST_ALPHA` | GL_ONE_MINUS_DST_ALPHA |
-| `RL_ONE_MINUS_DST_COLOR` | GL_ONE_MINUS_DST_COLOR |
-| `RL_ONE_MINUS_SRC_ALPHA` | GL_ONE_MINUS_SRC_ALPHA |
-| `RL_ONE_MINUS_SRC_COLOR` | GL_ONE_MINUS_SRC_COLOR |
+| `RL_MIN` | `GL_MIN` |
+| `RL_MODELVIEW` | `GL_MODELVIEW` |
+| `RL_ONE` | `GL_ONE` |
+| `RL_ONE_MINUS_CONSTANT_ALPHA` | `GL_ONE_MINUS_CONSTANT_ALPHA` |
+| `RL_ONE_MINUS_CONSTANT_COLOR` | `GL_ONE_MINUS_CONSTANT_COLOR` |
+| `RL_ONE_MINUS_DST_ALPHA` | `GL_ONE_MINUS_DST_ALPHA` |
+| `RL_ONE_MINUS_DST_COLOR` | `GL_ONE_MINUS_DST_COLOR` |
+| `RL_ONE_MINUS_SRC_ALPHA` | `GL_ONE_MINUS_SRC_ALPHA` |
+| `RL_ONE_MINUS_SRC_COLOR` | `GL_ONE_MINUS_SRC_COLOR` |
 | `RL_OPENGL_11` | OpenGL 1.1 |
 | `RL_OPENGL_21` | OpenGL 2.1 (GLSL 120) |
 | `RL_OPENGL_33` | OpenGL 3.3 (GLSL 330) |
@@ -472,9 +472,9 @@ CloseWindow();
 | `RL_PIXELFORMAT_UNCOMPRESSED_R5G6B5` | 16 bpp |
 | `RL_PIXELFORMAT_UNCOMPRESSED_R8G8B8` | 24 bpp |
 | `RL_PIXELFORMAT_UNCOMPRESSED_R8G8B8A8` | 32 bpp |
-| `RL_PROJECTION` | GL_PROJECTION |
-| `RL_QUADS` | GL_QUADS |
-| `RL_READ_FRAMEBUFFER` | GL_READ_FRAMEBUFFER |
+| `RL_PROJECTION` | `GL_PROJECTION` |
+| `RL_QUADS` | `GL_QUADS` |
+| `RL_READ_FRAMEBUFFER` | `GL_READ_FRAMEBUFFER` |
 | `RL_SHADER_ATTRIB_FLOAT` | Shader attribute type: float |
 | `RL_SHADER_ATTRIB_VEC2` | Shader attribute type: vec2 (2 float) |
 | `RL_SHADER_ATTRIB_VEC3` | Shader attribute type: vec3 (3 float) |
@@ -482,13 +482,13 @@ CloseWindow();
 | `RL_SHADER_LOC_COLOR_AMBIENT` | Shader location: vector uniform: ambient color |
 | `RL_SHADER_LOC_COLOR_DIFFUSE` | Shader location: vector uniform: diffuse color |
 | `RL_SHADER_LOC_COLOR_SPECULAR` | Shader location: vector uniform: specular color |
-| `RL_SHADER_LOC_MAP_ALBEDO` | Shader location: sampler2d texture: albedo (same as: RL_SHADER_LOC_MAP_DIFFUSE) |
+| `RL_SHADER_LOC_MAP_ALBEDO` | Shader location: sampler2d texture: albedo (same as: `RL_SHADER_LOC_MAP_DIFFUSE`) |
 | `RL_SHADER_LOC_MAP_BRDF` | Shader location: sampler2d texture: brdf |
 | `RL_SHADER_LOC_MAP_CUBEMAP` | Shader location: samplerCube texture: cubemap |
 | `RL_SHADER_LOC_MAP_EMISSION` | Shader location: sampler2d texture: emission |
 | `RL_SHADER_LOC_MAP_HEIGHT` | Shader location: sampler2d texture: height |
 | `RL_SHADER_LOC_MAP_IRRADIANCE` | Shader location: samplerCube texture: irradiance |
-| `RL_SHADER_LOC_MAP_METALNESS` | Shader location: sampler2d texture: metalness (same as: RL_SHADER_LOC_MAP_SPECULAR) |
+| `RL_SHADER_LOC_MAP_METALNESS` | Shader location: sampler2d texture: metalness (same as: `RL_SHADER_LOC_MAP_SPECULAR`) |
 | `RL_SHADER_LOC_MAP_NORMAL` | Shader location: sampler2d texture: normal |
 | `RL_SHADER_LOC_MAP_OCCLUSION` | Shader location: sampler2d texture: occlusion |
 | `RL_SHADER_LOC_MAP_PREFILTER` | Shader location: samplerCube texture: prefilter |
@@ -518,42 +518,42 @@ CloseWindow();
 | `RL_SHADER_UNIFORM_VEC2` | Shader uniform type: vec2 (2 float) |
 | `RL_SHADER_UNIFORM_VEC3` | Shader uniform type: vec3 (3 float) |
 | `RL_SHADER_UNIFORM_VEC4` | Shader uniform type: vec4 (4 float) |
-| `RL_SRC_ALPHA` | GL_SRC_ALPHA |
-| `RL_SRC_ALPHA_SATURATE` | GL_SRC_ALPHA_SATURATE |
-| `RL_SRC_COLOR` | GL_SRC_COLOR |
-| `RL_STATIC_COPY` | GL_STATIC_COPY |
-| `RL_STATIC_DRAW` | GL_STATIC_DRAW |
-| `RL_STATIC_READ` | GL_STATIC_READ |
-| `RL_STREAM_COPY` | GL_STREAM_COPY |
-| `RL_STREAM_DRAW` | GL_STREAM_DRAW |
-| `RL_STREAM_READ` | GL_STREAM_READ |
-| `RL_TEXTURE` | GL_TEXTURE |
+| `RL_SRC_ALPHA` | `GL_SRC_ALPHA` |
+| `RL_SRC_ALPHA_SATURATE` | `GL_SRC_ALPHA_SATURATE` |
+| `RL_SRC_COLOR` | `GL_SRC_COLOR` |
+| `RL_STATIC_COPY` | `GL_STATIC_COPY` |
+| `RL_STATIC_DRAW` | `GL_STATIC_DRAW` |
+| `RL_STATIC_READ` | `GL_STATIC_READ` |
+| `RL_STREAM_COPY` | `GL_STREAM_COPY` |
+| `RL_STREAM_DRAW` | `GL_STREAM_DRAW` |
+| `RL_STREAM_READ` | `GL_STREAM_READ` |
+| `RL_TEXTURE` | `GL_TEXTURE` |
 | `RL_TEXTURE_FILTER_ANISOTROPIC` | Anisotropic filter (custom identifier) |
 | `RL_TEXTURE_FILTER_ANISOTROPIC_16X` | Anisotropic filtering 16x |
 | `RL_TEXTURE_FILTER_ANISOTROPIC_4X` | Anisotropic filtering 4x |
 | `RL_TEXTURE_FILTER_ANISOTROPIC_8X` | Anisotropic filtering 8x |
 | `RL_TEXTURE_FILTER_BILINEAR` | Linear filtering |
-| `RL_TEXTURE_FILTER_LINEAR` | GL_LINEAR |
-| `RL_TEXTURE_FILTER_LINEAR_MIP_NEAREST` | GL_LINEAR_MIPMAP_NEAREST |
-| `RL_TEXTURE_FILTER_MIP_LINEAR` | GL_LINEAR_MIPMAP_LINEAR |
-| `RL_TEXTURE_FILTER_MIP_NEAREST` | GL_NEAREST_MIPMAP_NEAREST |
-| `RL_TEXTURE_FILTER_NEAREST` | GL_NEAREST |
-| `RL_TEXTURE_FILTER_NEAREST_MIP_LINEAR` | GL_NEAREST_MIPMAP_LINEAR |
+| `RL_TEXTURE_FILTER_LINEAR` | `GL_LINEAR` |
+| `RL_TEXTURE_FILTER_LINEAR_MIP_NEAREST` | `GL_LINEAR_MIPMAP_NEAREST` |
+| `RL_TEXTURE_FILTER_MIP_LINEAR` | `GL_LINEAR_MIPMAP_LINEAR` |
+| `RL_TEXTURE_FILTER_MIP_NEAREST` | `GL_NEAREST_MIPMAP_NEAREST` |
+| `RL_TEXTURE_FILTER_NEAREST` | `GL_NEAREST` |
+| `RL_TEXTURE_FILTER_NEAREST_MIP_LINEAR` | `GL_NEAREST_MIPMAP_LINEAR` |
 | `RL_TEXTURE_FILTER_POINT` | No filter, pixel approximation |
 | `RL_TEXTURE_FILTER_TRILINEAR` | Trilinear filtering (linear with mipmaps) |
-| `RL_TEXTURE_MAG_FILTER` | GL_TEXTURE_MAG_FILTER |
-| `RL_TEXTURE_MIN_FILTER` | GL_TEXTURE_MIN_FILTER |
+| `RL_TEXTURE_MAG_FILTER` | `GL_TEXTURE_MAG_FILTER` |
+| `RL_TEXTURE_MIN_FILTER` | `GL_TEXTURE_MIN_FILTER` |
 | `RL_TEXTURE_MIPMAP_BIAS_RATIO` | Texture mipmap bias, percentage ratio (custom identifier) |
-| `RL_TEXTURE_WRAP_CLAMP` | GL_CLAMP_TO_EDGE |
-| `RL_TEXTURE_WRAP_MIRROR_CLAMP` | GL_MIRROR_CLAMP_EXT |
-| `RL_TEXTURE_WRAP_MIRROR_REPEAT` | GL_MIRRORED_REPEAT |
-| `RL_TEXTURE_WRAP_REPEAT` | GL_REPEAT |
-| `RL_TEXTURE_WRAP_S` | GL_TEXTURE_WRAP_S |
-| `RL_TEXTURE_WRAP_T` | GL_TEXTURE_WRAP_T |
-| `RL_TRIANGLES` | GL_TRIANGLES |
-| `RL_UNSIGNED_BYTE` | GL_UNSIGNED_BYTE |
-| `RL_VERTEX_SHADER` | GL_VERTEX_SHADER |
-| `RL_ZERO` | GL_ZERO |
+| `RL_TEXTURE_WRAP_CLAMP` | `GL_CLAMP_TO_EDGE` |
+| `RL_TEXTURE_WRAP_MIRROR_CLAMP` | `GL_MIRROR_CLAMP_EXT` |
+| `RL_TEXTURE_WRAP_MIRROR_REPEAT` | `GL_MIRRORED_REPEAT` |
+| `RL_TEXTURE_WRAP_REPEAT` | `GL_REPEAT` |
+| `RL_TEXTURE_WRAP_S` | `GL_TEXTURE_WRAP_S` |
+| `RL_TEXTURE_WRAP_T` | `GL_TEXTURE_WRAP_T` |
+| `RL_TRIANGLES` | `GL_TRIANGLES` |
+| `RL_UNSIGNED_BYTE` | `GL_UNSIGNED_BYTE` |
+| `RL_VERTEX_SHADER` | `GL_VERTEX_SHADER` |
+| `RL_ZERO` | `GL_ZERO` |
 | `SHADER_ATTRIB_FLOAT` | Shader attribute type: float |
 | `SHADER_ATTRIB_VEC2` | Shader attribute type: vec2 (2 float) |
 | `SHADER_ATTRIB_VEC3` | Shader attribute type: vec3 (3 float) |
@@ -561,13 +561,13 @@ CloseWindow();
 | `SHADER_LOC_COLOR_AMBIENT` | Shader location: vector uniform: ambient color |
 | `SHADER_LOC_COLOR_DIFFUSE` | Shader location: vector uniform: diffuse color |
 | `SHADER_LOC_COLOR_SPECULAR` | Shader location: vector uniform: specular color |
-| `SHADER_LOC_MAP_ALBEDO` | Shader location: sampler2d texture: albedo (same as: SHADER_LOC_MAP_DIFFUSE) |
+| `SHADER_LOC_MAP_ALBEDO` | Shader location: sampler2d texture: albedo (same as: `SHADER_LOC_MAP_DIFFUSE`) |
 | `SHADER_LOC_MAP_BRDF` | Shader location: sampler2d texture: brdf |
 | `SHADER_LOC_MAP_CUBEMAP` | Shader location: samplerCube texture: cubemap |
 | `SHADER_LOC_MAP_EMISSION` | Shader location: sampler2d texture: emission |
 | `SHADER_LOC_MAP_HEIGHT` | Shader location: sampler2d texture: heightmap |
 | `SHADER_LOC_MAP_IRRADIANCE` | Shader location: samplerCube texture: irradiance |
-| `SHADER_LOC_MAP_METALNESS` | Shader location: sampler2d texture: metalness (same as: SHADER_LOC_MAP_SPECULAR) |
+| `SHADER_LOC_MAP_METALNESS` | Shader location: sampler2d texture: metalness (same as: `SHADER_LOC_MAP_SPECULAR`) |
 | `SHADER_LOC_MAP_NORMAL` | Shader location: sampler2d texture: normal |
 | `SHADER_LOC_MAP_OCCLUSION` | Shader location: sampler2d texture: occlusion |
 | `SHADER_LOC_MAP_PREFILTER` | Shader location: samplerCube texture: prefilter |
@@ -634,24 +634,24 @@ CloseWindow();
 | `GetScreenToWorldRay` | Screen-space-related functions |
 | `GetSplinePointLinear` | Spline segment point evaluation functions, for a provided t [0.0f .. 1.0f] |
 | `GetTouchX` | Input-related functions: touch |
-| `ImageClearBackground` | Image drawing functions NOTE: Image software-rendering functions (CPU) |
+| `ImageClearBackground` | Image drawing functions |
 | `ImageCopy` | Image manipulation functions |
 | `InitAudioDevice` | Audio device management functions |
 | `InitWindow` | Window-related functions |
 | `IsGamepadAvailable` | Input-related functions: gamepads |
 | `IsKeyPressed` | Input-related functions: keyboard |
 | `IsMouseButtonPressed` | Input-related functions: mouse |
-| `LoadAudioStream` | AudioStream management functions |
+| `LoadAudioStream` | `AudioStream` management functions |
 | `LoadAutomationEventList` | Automation events functionality |
 | `LoadFileData` | File system management functions |
-| `LoadImage` | Image loading functions NOTE: These functions do not require GPU access |
+| `LoadImage` | Image loading functions |
 | `LoadMaterials` | Material loading/unloading functions |
 | `LoadModel` | Model management functions |
 | `LoadModelAnimations` | Model animations loading/unloading functions |
 | `LoadMusicStream` | Music management functions |
-| `LoadShader` | Shader management functions NOTE: Shader functionality is not available on OpenGL 1.1 |
-| `LoadTextLines` | Text strings management functions (no UTF-8 strings, only byte chars) WARNING 1: Most of these functions use internal static buffers[], it's recommended to store returned data on user-side for re-use... |
-| `LoadTexture` | Texture loading functions NOTE: These functions require GPU access |
+| `LoadShader` | Shader management functions |
+| `LoadTextLines` | Text strings management functions (no UTF-8 strings, only byte chars) |
+| `LoadTexture` | Texture loading functions |
 | `LoadUTF8` | Text codepoints management functions (unicode characters) |
 | `LoadVrStereoConfig` | VR stereo config functions for VR simulator |
 | `LoadWave` | Wave/Sound loading/unloading functions |
@@ -661,7 +661,7 @@ CloseWindow();
 | `rlBegin` | Functions Declaration - Vertex level operations |
 | `rlBindImageTexture` | Buffer management |
 | `rlComputeShaderDispatch` | Compute shader management |
-| `rlCopyFramebuffer` | WARNING: Copy and resize framebuffer functionality only defined for software backend |
+| `rlCopyFramebuffer` | **Warning:** Copy and resize framebuffer functionality only defined for software backend |
 | `rlEnableColorBlend` | General render state |
 | `rlEnableFramebuffer` | Framebuffer state |
 | `rlEnableShader` | Shader state |
@@ -670,20 +670,20 @@ CloseWindow();
 | `rlglInit` | Functions Declaration - rlgl functionality rlgl initialization functions |
 | `rlLoadDrawCube` | Quick and dirty cube/quad buffers load->draw->unload |
 | `rlLoadFramebuffer` | Framebuffer management (fbo) |
-| `rlLoadRenderBatch` | Render batch management NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode but this render batch API is exposed in case of custom batches are required |
+| `rlLoadRenderBatch` | Render batch management |
 | `rlLoadShader` | Shaders management |
 | `rlLoadShaderBuffer` | Shader buffer storage object management (ssbo) |
 | `rlLoadTexture` | Textures management |
 | `rlLoadVertexArray` | Vertex buffers management |
 | `SetGesturesEnabled` | Gestures and Touch Handling Functions (Module: rgestures) |
-| `SetLoadFileDataCallback` | File access custom callbacks WARNING: Callbacks setup is intended for advanced users |
+| `SetLoadFileDataCallback` | File access custom callbacks |
 | `SetRandomSeed` | Random values generation functions |
-| `SetShapesTexture` | Basic Shapes Drawing Functions (Module: shapes) Set texture and rectangle to be used on shapes drawing NOTE: It can be useful when using basic shapes and one single font, defining a font char white... |
+| `SetShapesTexture` | Basic Shapes Drawing Functions (Module: shapes) Set texture and rectangle to be used on shapes drawing |
 | `SetTargetFPS` | Timing-related functions |
 | `SetTextLineSpacing` | Text font info functions |
 | `SetTraceLogLevel` | Logging system |
 | `ShowCursor` | Cursor-related functions |
-| `SwapScreenBuffer` | Custom frame control functions NOTE: Those functions are intended for advanced users that want full control over the frame processing By default EndDrawing() does this job: draws everything +... |
+| `SwapScreenBuffer` | Custom frame control functions |
 | `TakeScreenshot` | Misc. functions |
 | `UpdateCamera` | Camera System Functions (Module: rcamera) |
 | `UploadMesh` | Mesh management functions |
