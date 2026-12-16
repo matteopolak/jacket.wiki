@@ -31,6 +31,7 @@
 - [VS Code](Tools-VS-Code): The Visual Studio Code extension (ID `matteopolak.jacket`) gives VS Code Jai support.
 - [Neovim](Tools-Neovim): `editors/nvim/` is the Neovim 0.11+ plugin for Jai.
 - [Emacs](Tools-Emacs): `editors/emacs/` is the Emacs 29+ package for Jai.
+- [Zed](Tools-Zed): [jacket-zed](https://github.com/matteopolak/jacket-zed) is the Zed extension for Jai.
 - [Workspace trust](Tools-Workspace-trust): `jailsp` has an untrusted mode, so opening a folder you don't trust never runs its code.
 - [jacket.toml in the editor](Tools-jacket.toml-in-the-editor): `jailsp` checks an open `jacket.toml`, completes its keys and paths, describes them on hover and shows where each dependency is pinned.
 

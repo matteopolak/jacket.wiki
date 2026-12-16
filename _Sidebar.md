@@ -142,6 +142,7 @@
 - [VS Code](Tools-VS-Code)
 - [Neovim](Tools-Neovim)
 - [Emacs](Tools-Emacs)
+- [Zed](Tools-Zed)
 - [Workspace trust](Tools-Workspace-trust)
 - [jacket.toml in the editor](Tools-jacket.toml-in-the-editor)
 
