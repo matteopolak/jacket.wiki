@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 12:29 UTC (commit `b83773c90`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 13:33 UTC (commit `17a999fee`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50044397985) | compare shard 4/4, whole projects, compare shard 3/4, compare shard 1/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| discover upstreams | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49857985076) |  |
+| discover upstreams | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50062249022) |  |
 | float corpus | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50036797569) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | protobuf conformance | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50037052853) |  |
@@ -53,7 +53,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | postgresql-17 | `17.11` | `17.12` |
 | postgresql-18 | `18.6` | `18.7` |
 | websockets | `15.0.1` | `17.4` |
-| simdjson | `f46c7b0df` | `878a62bf5` |
+| simdjson | `f46c7b0df` | `b0fcd0ca1` |
 
 ## Corpus updates
 
@@ -61,8 +61,8 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 6 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...4d4ab2bfb589) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 11 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...deb4614db748) |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 3 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...f8397e2e6884) |
 | [Sam-Hedges/Advent-of-Code-2026](https://github.com/Sam-Hedges/Advent-of-Code-2026) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Sam-Hedges/Advent-of-Code-2026/compare/4a852d995ce9...d77db86f7e82) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 1 | 1 | 2026-12-17 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...a9e882f78854) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 1 | 15 | 2026-12-17 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...2dcef4f55788) |
@@ -74,12 +74,10 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-16 (partial: GitHub's rate limit ended the code search early): 5 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-17 (partial: GitHub's rate limit ended the code search early): 3 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
-| [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 0 | 2026-12-16 | 312 |
-| [MarkRebane/learn-jai-docs](https://github.com/MarkRebane/learn-jai-docs) | 0 | 2026-12-16 | 8 |
 | [DemonKingSwarn/smoothlife](https://github.com/DemonKingSwarn/smoothlife) | 0 | 2026-12-16 | 1 |
 | [qiekn/advent-of-code](https://github.com/qiekn/advent-of-code) | 0 | 2026-12-15 | 2 |
 | [aceinetx/dinojair](https://github.com/aceinetx/dinojair) | 0 | 2026-12-15 | 1 |
