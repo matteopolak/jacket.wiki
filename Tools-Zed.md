@@ -1,4 +1,4 @@
-[jacket-zed](https://github.com/matteopolak/jacket-zed) is the Zed extension for Jai. It registers the Jai language for `.jai` files, highlights them with its Tree-sitter grammar, and starts the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md) language server.
+[jacket-zed](https://github.com/matteopolak/jacket-zed) is the Zed extension for Jai. It registers the Jai language for `.jai` files, highlights them with its Tree-sitter grammar, and starts the [`jailsp`](Tools-Language-server) language server.
 
 ## Install
 

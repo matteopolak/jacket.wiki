@@ -1,6 +1,6 @@
 # Neovim plugin
 
-`editors/nvim/` is the Neovim 0.11+ plugin for Jai. It gives you the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md) language server, `jaifmt` formatting, a Vim syntax file, a `:Jai` command and a toolchain downloader. It mirrors the [VS Code extension](Tools-VS-Code). Install steps and settings are in [`editors/nvim/README.md`](https://github.com/matteopolak/jacket/blob/main/editors/nvim/README.md).
+`editors/nvim/` is the Neovim 0.11+ plugin for Jai. It gives you the [`jailsp`](Tools-Language-server) language server, `jaifmt` formatting, a Vim syntax file, a `:Jai` command and a toolchain downloader. It mirrors the [VS Code extension](Tools-VS-Code). Install steps and settings are in [`editors/nvim/README.md`](https://github.com/matteopolak/jacket/blob/main/editors/nvim/README.md).
 
 ```lua
 require('jai').setup({

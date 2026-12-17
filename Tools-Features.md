@@ -12,7 +12,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`Any` and type info](Language-Type-information-and-reflection): inspect any type at run time or compile time.
 - [Foreign code](Language-Foreign-procedures-and-C-calls): call C libraries, export procedures and link statically or dynamically.
 - [SIMD, intrinsics and `#asm`](Language-Intrinsics-atomics-and-assembly): `#asm` covers SSE through AVX2, FMA, AES, SHA, F16C, GFNI and common AVX-512, and runs the same on every CPU, in the interpreter and in the browser.
-- Runtime checks for overflow, array bounds, narrowing casts and missed `#complete` cases. A failure prints a call stack and the line.
+- [Runtime checks](Tools-Diagnostics) for overflow, array bounds, narrowing casts and missed `#complete` cases. A failure prints a call stack and the line.
 - [Untyped float constants](https://github.com/matteopolak/jacket/blob/main/docs/extensions/float-locals.md) and [distinct types built from integers](https://github.com/matteopolak/jacket/blob/main/docs/extensions/distinct-from.md).
 
 ## Compile-time programming
@@ -20,14 +20,14 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`#run`](Language-run), [`#insert`](Language-insert-and-body-text) and [`#if`](Language-Static-if): compute values, generate code and branch on constants while compiling.
 - [The compiler interface](Language-The-Compiler-module-interface): [metaprograms](Language-The-metaprogram) with [workspaces](Language-Workspaces), compiler [messages](Language-The-compiler-message-loop), [syntax trees](Language-Syntax-trees-and-code-nodes) and [plugins](Language-Plugins-and-test-runners).
 - [Build programs](Language-The-build-system): a `build.jai` sets the output, the optimization level and which files make up the program. [Build recipes](Learn-Build-recipes) show the common jobs.
-- Compile-time code can call C libraries, and C can call back into Jai, even from its own threads.
+- [Compile-time execution](Language-Compile-time-execution) can call C libraries, and C can call back into Jai, even from its own threads.
 - [Compile-time limits](https://github.com/matteopolak/jacket/blob/main/docs/tools/compile-time-limits.md): a step budget and a deadline stop a runaway `#run`, and `-profile_runs` finds the slow one.
 - [Services](https://github.com/matteopolak/jacket/blob/main/docs/extensions/service.md): long-lived helper programs that compile-time code can ask questions.
 
 ## The compiler, `jaic`
 
 - [A command line](Tools-jaic-command-line) that builds, type-checks (`-check`) or runs a program in the interpreter (`-interp`). Every flag is in the [reference](Tools-Command-line-reference#compiling).
-- Native executables, shared libraries and static libraries for macOS, Linux and Windows on x86-64 and arm64, through LLVM.
+- [Native builds](Tools-Targets): executables, shared libraries and static libraries for macOS, Linux and Windows on x86-64 and arm64.
 - [Code generators](Tools-Targets#code-generators): LLVM for optimized builds, Cranelift for fast unoptimized ones, and an experimental TPDE backend.
 - [Cross compiling](Learn-Other-targets): `-os` and `-cpu` pick the target, and [`jacket toolchain`](Tools-Toolchain-discovery) says what a target still needs.
 - [Windows](Tools-Windows): natively with the Microsoft toolchain, or from macOS and Linux with MinGW-w64.

@@ -45,7 +45,7 @@ Tools are found next to the `jacket` executable (symlinks followed), else on `PA
 
 Every flag is in the [tools reference](Tools-Command-line-reference).
 
-`jacket explain` prints what a diagnostic code means; see [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/diagnostics.md). `build`, `check` and `run` show jaic's [build status](Tools-jaic-command-line#output). `jacket run` adds a `running` row after the build.
+`jacket explain` prints what a diagnostic code means; see [diagnostics](Tools-Diagnostics). `build`, `check` and `run` show jaic's [build status](Tools-jaic-command-line#output). `jacket run` adds a `running` row after the build.
 
 `jacket run` and `jacket test` start the executable that jaic reports writing through `JAIC_REPORT_EXE`. A metaprogram can rename that executable. A build that reports none fails with `jaic did not report the executable it wrote`.
 

@@ -1,4 +1,4 @@
-`editors/emacs/` is the Emacs 29+ package for Jai. `jai-mode` claims `.jai` files, highlights them from the shared [keyword list](https://github.com/matteopolak/jacket/blob/main/editors/lexicon.json), handles comments, indentation and `imenu`, and registers the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md) language server with Eglot, so `M-x eglot` works with no configuration. lsp-mode is supported as an option.
+`editors/emacs/` is the Emacs 29+ package for Jai. `jai-mode` claims `.jai` files, highlights them from the shared [keyword list](https://github.com/matteopolak/jacket/blob/main/editors/lexicon.json), handles comments, indentation and `imenu`, and registers the [`jailsp`](Tools-Language-server) language server with Eglot, so `M-x eglot` works with no configuration. lsp-mode is supported as an option.
 
 ## Install
 

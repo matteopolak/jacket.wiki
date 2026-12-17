@@ -111,11 +111,11 @@ The rows do not overlap, so the shares add up to 100%:
 | 120 | `JAIC_MEMORY_LIMIT` reached |
 | 121 | native code crashed under the interpreter |
 
-With `-interp`, a program that runs to the end exits with its own status. See [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/diagnostics.md#exit-status).
+With `-interp`, a program that runs to the end exits with its own status. See [diagnostics](Tools-Diagnostics#exit-status).
 
 ## Environment variables and completions
 
-Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Language-Workspaces), [build options](Language-The-build-system) and the [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/diagnostics.md) renderer.
+Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Language-Workspaces), [build options](Language-The-build-system) and the [diagnostics](Tools-Diagnostics) renderer.
 
 ---
 
