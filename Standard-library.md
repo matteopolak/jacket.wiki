@@ -194,10 +194,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Memory and allocators
 
-- [Extensions/Frame_Arena](Stdlib-Extensions-Frame_Arena): Arenas for per-frame data: a fixed block of memory that allocation walks through and `reset` rewinds.
-- [Extensions/Mimalloc](Stdlib-Extensions-Mimalloc): mimalloc as a `context.allocator`.
-- [Extensions/Stack_Allocator](Stdlib-Extensions-Stack_Allocator): A last-in, first-out allocator over a fixed block of memory.
-- [Extensions/Tlsf](Stdlib-Extensions-Tlsf): A two-level segregated fit allocator: allocation and free take constant time, whatever the pool holds.
+- [Extensions/Allocators](Stdlib-Extensions-Allocators): Allocators for memory you size yourself: per-frame arenas, a stack, a constant-time general allocator, and mimalloc.
 
 ## Extensions: Data structures and sorting
 
@@ -227,7 +224,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Extensions/Assets](Stdlib-Extensions-Assets): Load a file a program ships with (a texture, a sound, a level) by a relative path, from disk natively and over fetch() in the browser playground.
 - [Extensions/File](Stdlib-Extensions-File): Files, folders and paths in one module.
 - [Extensions/Pty](Stdlib-Extensions-Pty): Nonblocking pseudoterminal sessions for macOS and Linux.
-- [Extensions/Simple_Package](Stdlib-Extensions-Simple_Package): Releasing a package that `Simple_Package` read.
 - [Extensions/System](Stdlib-Extensions-System): The program's surroundings: its environment variables, other programs it starts, and the machine it runs on.
 
 ## Extensions: Threads and concurrency
@@ -256,9 +252,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Audio and video
 
-- [Extensions/Audio_Device](Stdlib-Extensions-Audio_Device): Plays an [Audio_Output](jaidoc:Extensions/Audio_Output/Audio_Output) on the system's default audio device, through SDL3's audio streams.
-- [Extensions/Audio_Output](Stdlib-Extensions-Audio_Output): Audio output with a producer callback or a ring buffer, and pause and seek that take effect at once.
-- [Extensions/Audio_Stream](Stdlib-Extensions-Audio_Stream): Bounded, seekable decoding of WAV PCM/IMA ADPCM and Ogg Vorbis files.
+- [Extensions/Audio](Stdlib-Extensions-Audio): Audio output with a producer callback or a ring buffer, and pause and seek that take effect at once, a device that plays it on SDL3, and bounded decoding of WAV and Ogg Vorbis files.
 
 ## Extensions: Compression and hashing
 

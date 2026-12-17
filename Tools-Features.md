@@ -130,12 +130,12 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`Image`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/image.md): decode and encode common formats, resize, crop and rotate.
 - [`Linear`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/linear.md), [`Geometry`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/geometry.md) and [`Spatial`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/spatial.md): vector math, shape queries and spatial indexes.
 - [`Color`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/color.md), [`Ease`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/ease.md), [`Noise`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/noise.md) and [`Pack`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/pack.md): color spaces, easing and springs, procedural noise, and packed GPU formats.
-- [`Audio_Stream`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/audio-stream.md) and [`Audio_Output`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/audio-output.md): WAV and Ogg Vorbis decoding, and buffered playback.
+- [`Audio`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/audio.md): WAV and Ogg Vorbis decoding, buffered playback and an SDL3 device.
 - [`SIMD`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/simd.md): portable vector types.
 
 ### Memory and performance
 
-- [`Mimalloc`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/mimalloc.md), [`Tlsf`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/tlsf.md), [`Frame_Arena`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/frame-arena.md) and [`Stack_Allocator`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/stack-allocator.md): allocators for different jobs.
+- [`Allocators`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/allocators.md): frame arenas, a stack allocator, `Tlsf` and mimalloc, for different jobs.
 - [`Iprof_Trace`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/iprof-trace.md): per-frame profiling timelines.
 
 ### Testing and tooling
@@ -143,7 +143,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`Testing`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/testing.md): `@test` procedures, checks, subtests and a leak-checking allocator.
 - [`Fuzz`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/fuzz.md): argument generators and fuzz runners.
 - [`Jai_Format`](Tools-jaifmt): the formatter as a library.
-- [`Build_Profile`](Tools-Build-profiles-in-a-metaprogram), [`Simple_Package`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/simple-package.md) and [`String_Literal`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/string-literal.md): helpers for build programs and compile-time errors.
+- [`Build_Profile`](Tools-Build-profiles-in-a-metaprogram) and [`String_Literal`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/string-literal.md): helpers for build programs and compile-time errors.
 
 ### Embedded, WebAssembly and Android
 

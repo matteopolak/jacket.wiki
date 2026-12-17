@@ -9,7 +9,7 @@ The program's surroundings: its environment variables, other programs it starts,
 - `output_directory`, `output_path` find where the repository's tools keep generated data.
 - `run` starts a program, feeds it input, and returns how it ended with its output; every result is released with one
   call, `free_run`. Not on wasm.
-- `host_name`, `user_name` name the machine and the user. Not on wasm. For the processor count see `Extensions/Io`.
+- `host_name`, `user_name` name the machine and the user, and `process_id` the running program. Not on wasm. For the processor count see `Extensions/Io`.
 
 ```jai,skip_on(wasm)
 assert(has_environment_variable("PATH"));
@@ -39,6 +39,7 @@ assert(!has_environment_variable("JAI_DOC_SURELY_UNSET_VARIABLE"));
 | `host_name` | The machine's name, in temporary storage, or "" when the system will not say. |
 | `output_directory` | The directory the repository's tools write generated test and benchmark data to, which tests and benches read it from: `JACKET_OUTPUT_DIR` when that is set and not empty, else the `target` folder of... |
 | `output_path` | `relative` below `output_directory`, joined with `/`, in temporary storage. |
+| `process_id` | The number the system gave the running program, which names it among the programs running now. |
 | `resolve_output_directory` | The output directory for a `JACKET_OUTPUT_DIR` value of `over`: an absolute one as it is, a relative one below the checkout the standard library is in, and the `target` folder of that checkout for "". |
 | `run` | Runs a program to its end and returns how it ended, with everything it wrote to its standard output and error. |
 | `succeeded` | Whether the program ran to its end and exited with code 0. |

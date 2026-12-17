@@ -18,6 +18,8 @@ base URL it was set up with; without that host function (a page with no asset ba
 command) the path is read from the program's file system instead. The bytes are allocated with
 context.allocator.
 
+`free_package` releases a package read with `Simple_Package` (`Load_Package` has no deinitializer).
+
 ## Import
 
 ```jai
@@ -29,6 +31,7 @@ context.allocator.
 | Name | Summary |
 | --- | --- |
 | `asset_path_is_relative` | A relative path that stays inside the asset folder: no leading '/', no drive or URL scheme, no '..' component and no backslashes. load_asset refuses anything else on every platform, so a program... |
+| `free_package` | Frees what reading `package` allocated: its entries, its lookup table and, for a package read by `init_from_file`, the bytes in `package.data`. |
 | `load_asset` | Returns the bytes of the file at `path`, relative to the program, and true; or false when `path` is absolute or the file is missing. |
 
 ---

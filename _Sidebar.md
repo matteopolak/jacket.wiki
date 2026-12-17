@@ -412,12 +412,9 @@
 </details>
 
 <details>
-<summary>Memory and allocators (4)</summary>
+<summary>Memory and allocators (1)</summary>
 
-- [Extensions/Frame_Arena](Stdlib-Extensions-Frame_Arena)
-- [Extensions/Mimalloc](Stdlib-Extensions-Mimalloc)
-- [Extensions/Stack_Allocator](Stdlib-Extensions-Stack_Allocator)
-- [Extensions/Tlsf](Stdlib-Extensions-Tlsf)
+- [Extensions/Allocators](Stdlib-Extensions-Allocators)
 
 </details>
 
@@ -450,13 +447,12 @@
 </details>
 
 <details>
-<summary>Files and OS (6)</summary>
+<summary>Files and OS (5)</summary>
 
 - [Extensions/Args](Stdlib-Extensions-Args)
 - [Extensions/Assets](Stdlib-Extensions-Assets)
 - [Extensions/File](Stdlib-Extensions-File)
 - [Extensions/Pty](Stdlib-Extensions-Pty)
-- [Extensions/Simple_Package](Stdlib-Extensions-Simple_Package)
 - [Extensions/System](Stdlib-Extensions-System)
 
 </details>
@@ -495,11 +491,9 @@
 </details>
 
 <details>
-<summary>Audio and video (3)</summary>
+<summary>Audio and video (1)</summary>
 
-- [Extensions/Audio_Device](Stdlib-Extensions-Audio_Device)
-- [Extensions/Audio_Output](Stdlib-Extensions-Audio_Output)
-- [Extensions/Audio_Stream](Stdlib-Extensions-Audio_Stream)
+- [Extensions/Audio](Stdlib-Extensions-Audio)
 
 </details>
 

@@ -59,7 +59,7 @@ items: [3] Bvh_Item(3, float32, int);
 for scene.triangles items[it_index] = .{ it_index, bounds(it) };
 bvh: Bvh(3, float32, int);
 build(*bvh, items);
-defer deinit(*bvh);
+defer free(*bvh);
 
 // A ray from the camera down the -Z axis meets the first two triangles.
 ray := Ray3.{ origin = Vec3.{ 0, 0, 10 }, direction = Vec3.NEG_Z };
@@ -116,8 +116,8 @@ To cull by the camera, build `frustum_zo(Frustum, projection * view)` and call `
 | `clear` | Takes every item out and keeps the memory for reuse. |
 | `contains` | Whether the grid holds `handle`. |
 | `cost` | How costly the tree is to search: the total surface area (perimeter in 2D) of its inner boxes. |
-| `deinit` | Frees everything the grid holds. |
 | `delete` | Takes the item out. |
+| `free` | Frees everything the grid holds. |
 | `init` | Makes the grid empty, with square cells of side `cell_size`, which allocates through `allocator` from now on (`context.allocator` by default). |
 | `insert` | Adds the item `handle` with the box `box`. |
 | `move` | Gives the item a new box. |

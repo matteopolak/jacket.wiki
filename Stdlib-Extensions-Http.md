@@ -151,6 +151,7 @@ assert(parser.head.target == "/users?id=7");
 | `created` | `value` as JSON with status 201 and, when `location` is given, a `Location` header: the answer to a request that made something. |
 | `default_port` | The port a URL without one means. |
 | `delete` | Adds a `DELETE` route; the template, handler and `max_body` work as for `get`. |
+| `download` | Saves the body of a `GET` to the file `path`, replacing it, in one call. |
 | `end_failure_capture` | Ends a `begin_failure_capture` and returns the failure text collected since, in the temporary allocator, and how many expectations failed. |
 | `error_for_status` | A non-2xx response as an error, for code that treats those as failures: `.NONE` for a 2xx. |
 | `error_response` | The response for an error: what `app.on_error` returns, or the problem document. |

@@ -1,10 +1,12 @@
-# Extensions/Audio_Output
+# Extensions/Audio
 
-> **API reference:** [Extensions/Audio_Output on the docs site](https://jacket.matteopolak.com/api/Extensions/Audio_Output) has every declaration with its signature, examples and source link.
+> **API reference:** [Extensions/Audio on the docs site](https://jacket.matteopolak.com/api/Extensions/Audio) has every declaration with its signature, examples and source link.
 
 Audio output with a producer callback or a ring buffer, and pause and seek that take effect at
-once. This module is the controller: it holds no device. A `Audio_Sink` is whatever plays frames
-(`Extensions/Audio_Device` is one, on SDL3), so the logic runs, and is tested, without hardware.
+once, a device that plays it on SDL3, and bounded decoding of WAV and Ogg Vorbis files.
+
+Output: The controller holds no device. A `Audio_Sink` is whatever plays frames (the
+`Audio_Device` of this module is one, on SDL3), so the logic runs, and is tested, without hardware.
 
 - `Audio_Producer` fills interleaved `s16` frames on request; the output pulls from it in `feed`.
 - Or write frames yourself with `write` when there is no producer.
@@ -66,34 +68,69 @@ Everything on an `Audio_Output` belongs to one thread; call `feed` every few mil
 as often as the latency you want to hold. A `Audio_Ring` alone is safe between one writing and one
 reading thread.
 
+Device: `Audio_Device` plays an `Audio_Output` on the system's default audio device, through SDL3's audio streams, on macOS,
+Linux and Windows. After `pause` the device stops pulling at once. `seek` clears the stream's queue; what the device itself
+already took (a buffer of a few milliseconds, set by the driver) may still sound. `position` counts frames still queued in
+the stream as unplayed, so it can run ahead of what is audible by that device buffer.
+
+```jai,no_run
+#import "Extensions/Audio";
+
+fill :: (data: *void, out: [] s16) -> s64 {
+    for *out it.* = 0;
+    return out.count;
+}
+
+device: Audio_Device;
+if open_device(*device, 48000, 2, .{ null, fill, null }) {
+    defer close_device(*device);
+    feed(*device.output); // call this every few milliseconds
+    pause(*device.output);
+}
+```
+
+Stream: a `Reader` decodes WAV (PCM and IMA ADPCM) and Ogg Vorbis files without loading them whole, and seeks. It owns its
+file and a scratch block, and reads tags from Vorbis comments and from a WAV file's RIFF INFO list. Ogg Vorbis is not
+available on wasm. @experimental
+
 ## Import
 
 ```jai
-#import "Extensions/Audio_Output";
+#import "Extensions/Audio";
 ```
 
 ## Types
 
 | Name | Summary |
 | --- | --- |
+| `Audio_Device` | An open playback device and the output feeding it. |
+| `Audio_Output` | An output being played: its sink and producer, the ring between them, and the pause and seek state. |
 | `Audio_Output_Options` | Sizes in frames; 0 picks a default for the sample rate. |
 | `Audio_Producer` | Where audio comes from. |
 | `Audio_Ring` | A queue of whole frames. |
 | `Audio_Sink` | What plays the audio. |
+| `Reader` | An open decoder. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
+| `close` | Releases file handles, comments and block buffers. |
+| `close_device` | Stops the device and frees everything. |
 | `close_output` | Closes the sink (if it has `close`) and frees the buffers. |
 | `feed` | Moves audio along: fills the ring from the producer, then tops the sink up to its target. |
+| `free_ring` | Frees the ring's buffer and empties it. |
 | `has_failed` | True after a sink or producer failure; the output does nothing more until it is closed. |
 | `is_finished` | True once the producer has ended and everything it gave has been played. |
+| `is_paused` | Whether the output is paused: after `pause` and before `resume`. |
 | `make_output` | An output for `rate` frames a second of `channels` interleaved channels. |
 | `make_ring` | A ring that holds `frames` frames of `channels` samples. |
+| `open` | Opens a file and copies its tags: Vorbis ARTIST, ALBUM, TITLE, GENRE, DATE, TRACKNUMBER and COMMENT comments, or the matching items (IART, IPRD, INAM, IGNR, ICRD, ITRK, ICMT) of a WAV file's... |
+| `open_device` | Opens the default playback device for `rate` frames a second of `channels` interleaved 16-bit channels (SDL converts to what the hardware wants) and starts it. |
 | `pause` | Stops playing now: the sink is paused before this returns, so nothing already queued is heard. |
 | `position` | The source frame being heard: where the last seek started plus what the sink has played since. |
 | `queued_limit` | The most frames the sink holds unplayed. |
+| `read` | Reads interleaved signed 16-bit samples into caller storage. |
 | `resume` | Plays on from exactly where `pause` stopped. |
 | `ring_clear` | Drops everything in the ring. |
 | `ring_read` | Moves up to `output.count / channels` frames out of the ring and returns how many. |
@@ -103,8 +140,6 @@ reading thread.
 | `seek` | Moves to source frame `frame` (below 0 means 0). |
 | `write` | Appends frames for a caller that is its own producer. |
 
-The docs site also lists 3 declarations that have no description.
-
 ---
 
-Generated from [`stdlib/Extensions/Audio_Output/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Audio_Output/module.jai) and its doc comments.
+Generated from [`stdlib/Extensions/Audio/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Audio/module.jai) and its doc comments.

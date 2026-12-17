@@ -54,6 +54,7 @@ Not here yet: Unicode case mapping and normalization (`Unicode_Text`), and float
 | `format_int` | `value` written in `base` (2 to 36) with small letters for digits above 9 and a `-` for a negative number, as a new string the caller frees. |
 | `format_uint` | `value` written in `base` (2 to 36), as `format_int` does. |
 | `free_parts` | Frees the array that `split` or `split_lines` returned. |
+| `hex_digit` | The value of the hexadecimal digit `c`, 0 to 15, for `0`-`9`, `a`-`f` and `A`-`F`; -1 for any other byte. |
 | `is_ascii` | Whether every byte of `bytes` is below 128. |
 | `is_scalar` | Whether `code` is a Unicode scalar value: at most U+10FFFF and not a surrogate. |
 | `is_space` | Whether `c` is ASCII white space: space, tab, line feed, vertical tab, form feed or carriage return. |
