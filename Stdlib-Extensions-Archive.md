@@ -58,7 +58,7 @@ assert(a.entries.count == 1 && a.entries[0].name == "a.txt");
 | `copy_entry` | Writes the payload of the entry called `name` to `writer`. |
 | `encode_archive` | Writes `items` as an archive into a new buffer, which the caller frees. |
 | `error_text` | One line describing `error`: the message, led by the entry name when there is one. |
-| `extract` | Writes the files and directories of `a` under the existing folder `dest_dir`. |
+| `extract` | Writes the files, folders and links of `a` under the existing folder `dest_dir`. |
 | `find_entry` | Returns the index of the entry called `name`, or -1 when there is none. |
 | `for_expansion` | `for entry, index: archive {...}` visits every entry in order; `for *entry: archive` gives pointers. |
 | `free` | Frees the entry index of `a` and, for `.TAR_GZIP`, the inflated bytes, then clears it. |

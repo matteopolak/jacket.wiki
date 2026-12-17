@@ -38,6 +38,7 @@ storage reset first.
 | `Matcher` | What a value should be. |
 | `Matcher_Kind` | What a `Matcher` checks. |
 | `Rng` | A source of pseudo-random numbers (splitmix64). |
+| `Tally` | Counts kept by `tally_proc`: the blocks not freed yet, every block allocated, and the largest size asked for. |
 | `Test` | The test that is running. |
 | `Test_Case` | One entry of the table `run_tests` takes: a test's name, procedure, source location and flags. |
 | `Test_Flags` | How a test is run. |
@@ -118,6 +119,7 @@ storage reset first.
 | `start_timer` | Starts the clock and the allocation count: `for b` does it at its first iteration. |
 | `starts_with` | A string begins with `prefix`; an array begins with the elements of the array `prefix`. |
 | `stop_timer` | Stops the clock and the allocation count, and records the time the bench took. |
+| `tally_proc` | An allocator procedure that counts into the `Tally` given as its data. |
 | `temp_dir` | A directory for this test's files. |
 
 The docs site also lists 3 declarations that have no description.
