@@ -10,7 +10,7 @@ Only admins create channels, bots and custom emoji.
 
 ## Code blocks
 
-The default code-block language is `jai`. Zulip's code playgrounds for `jai` and `jacket` add a button that opens `https://jacket.matteopolak.com/playground?code={code}`. The [playground](https://github.com/matteopolak/jacket/blob/main/docs/browser/playground.md) reads the raw `?code=` query and opens it as `main.jai`.
+The default code-block language is `jai`. Zulip's code playgrounds for `jai` and `jacket` add a button that opens `https://jacket.matteopolak.com/playground?code={code}`. The [playground](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/browser-bundle.md) reads the raw `?code=` query and opens it as `main.jai`.
 
 ## Release announcements
 

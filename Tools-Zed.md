@@ -1,10 +1,10 @@
-[jacket-zed](https://github.com/matteopolak/jacket-zed) is the Zed extension for Jai. It registers the Jai language for `.jai` files, highlights them with its Tree-sitter grammar, and starts the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md) language server.
+[jacket-zed](https://github.com/matteopolak/jacket-zed) is the Zed extension for Jai. It registers the Jai language for `.jai` files, highlights them with its Tree-sitter grammar, and starts the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md) language server.
 
 ## Install
 
 The extension is not in Zed's extension list yet. Install it as a dev extension.
 
-1. Install Rust with `rustup` (Zed builds the extension itself), and make sure `jailsp` is on your `PATH` (a [normal install](https://github.com/matteopolak/jacket/blob/main/docs/tools/releases.md) does this).
+1. Install Rust with `rustup` (Zed builds the extension itself), and make sure `jailsp` is on your `PATH` (a [normal install](Tools-Install) does this).
 2. Clone the extension: `git clone https://github.com/matteopolak/jacket-zed`.
 3. In Zed, run `zed: install dev extension` and pick that folder.
 
@@ -33,4 +33,4 @@ The grammar, its tests and the extension's own checks live in the jacket-zed rep
 
 ---
 
-Generated from [`docs/tools/zed-extension.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/zed-extension.md).
+Generated from [`docs/editors/zed-extension.md`](https://github.com/matteopolak/jacket/blob/main/docs/editors/zed-extension.md).

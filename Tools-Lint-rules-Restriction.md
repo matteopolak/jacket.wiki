@@ -825,7 +825,7 @@ main :: () {
 }
 ```
 
-Off by default. A note counts as read when compile-time code of the check loaded, copied or compared equal its text ([note readers](https://github.com/matteopolak/jacket/blob/main/docs/compiler/note-readers.md)). These notes are not reported:
+Off by default. A note counts as read when compile-time code of the check loaded, copied or compared equal its text ([note readers](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/note-readers.md)). These notes are not reported:
 
 - notes the compiler reads;
 - the [declaration notes](Tools-jailint#declaration-notes);

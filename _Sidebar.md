@@ -116,9 +116,11 @@
 **The toolchain**
 
 - [Features](Tools-Features)
+- [Install](Tools-Install)
 - [Prerequisites](Tools-Prerequisites)
 - [jacket](Tools-jacket)
 - [jaic command line](Tools-jaic-command-line)
+- [Diagnostics](Tools-Diagnostics)
 - [jacket test](Tools-jacket-test)
 - [jacket bench](Tools-jacket-bench)
 - [jacket doc](Tools-jacket-doc)
@@ -128,6 +130,19 @@
 - [Build profiles in a metaprogram](Tools-Build-profiles-in-a-metaprogram)
 - [Output folder](Tools-Output-folder)
 - [Update notice](Tools-Update-notice)
+- [Playground](Tools-Playground)
+
+**Targets**
+
+- [Targets](Tools-Targets)
+- [Windows](Tools-Windows)
+- [Android](Tools-Android)
+- [WebAssembly](Tools-WebAssembly)
+- [Embedded](Tools-Embedded)
+- [Toolchain discovery](Tools-Toolchain-discovery)
+- [Sanitizers](Tools-Sanitizers)
+- [Debug information](Tools-Debug-information)
+- [Debugger visualizers](Tools-Debugger-visualizers)
 
 **Formatting and linting**
 
@@ -135,10 +150,10 @@
 - [Format rules](Tools-Format-rules)
 - [jailint](Tools-jailint)
 - [Lint rules](Tools-Lint-rules)
-- [argdef](Tools-argdef)
 
 **Editors**
 
+- [Language server](Tools-Language-server)
 - [VS Code](Tools-VS-Code)
 - [Neovim](Tools-Neovim)
 - [Emacs](Tools-Emacs)

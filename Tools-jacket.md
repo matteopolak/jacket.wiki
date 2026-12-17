@@ -45,13 +45,13 @@ Tools are found next to the `jacket` executable (symlinks followed), else on `PA
 
 Every flag is in the [tools reference](Tools-Command-line-reference).
 
-`jacket explain` prints what a diagnostic code means; see [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/compiler/diagnostics.md). `build`, `check` and `run` show jaic's [build status](Tools-jaic-command-line#output). `jacket run` adds a `running` row after the build.
+`jacket explain` prints what a diagnostic code means; see [diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/diagnostics.md). `build`, `check` and `run` show jaic's [build status](Tools-jaic-command-line#output). `jacket run` adds a `running` row after the build.
 
 `jacket run` and `jacket test` start the executable that jaic reports writing through `JAIC_REPORT_EXE`. A metaprogram can rename that executable. A build that reports none fails with `jaic did not report the executable it wrote`.
 
 ### Targets
 
-`jacket build --target android` builds an APK; see [Android](https://github.com/matteopolak/jacket/blob/main/docs/tools/android.md).
+`jacket build --target android` builds an APK; see [Android](Tools-Android).
 
 `jacket build|check|run --target NAME` (also `-target NAME`) builds for a named target. `NAME` is a `[target.NAME]` table of `jacket.toml` or a built-in board. An LLVM triple still goes to jaic unchanged.
 
@@ -130,7 +130,7 @@ jacket upgrade --yes            # no prompt
 
 ## jacket.toml
 
-The project is the nearest directory above the working directory that holds a `jacket.toml`. For `jailsp` it is the nearest one above the open file. Every key is optional. Editors apply config changes on save ([saved configuration](https://github.com/matteopolak/jacket/blob/main/docs/compiler/saved-configuration.md)).
+The project is the nearest directory above the working directory that holds a `jacket.toml`. For `jailsp` it is the nearest one above the open file. Every key is optional. Editors apply config changes on save ([saved configuration](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/saved-configuration.md)).
 
 In VS Code, Even Better TOML gives completion and validation through the schema the extension ships. `node editors/vscode/scripts/build.ts schemas` writes `jacket.schema.json` into the `schemas` folder of the extension, and other editors can point Taplo at that file.
 

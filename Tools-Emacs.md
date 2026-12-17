@@ -1,4 +1,4 @@
-`editors/emacs/` is the Emacs 29+ package for Jai. `jai-mode` claims `.jai` files, highlights them from the shared [keyword list](https://github.com/matteopolak/jacket/blob/main/editors/lexicon.json), handles comments, indentation and `imenu`, and registers the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md) language server with Eglot, so `M-x eglot` works with no configuration. lsp-mode is supported as an option.
+`editors/emacs/` is the Emacs 29+ package for Jai. `jai-mode` claims `.jai` files, highlights them from the shared [keyword list](https://github.com/matteopolak/jacket/blob/main/editors/lexicon.json), handles comments, indentation and `imenu`, and registers the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md) language server with Eglot, so `M-x eglot` works with no configuration. lsp-mode is supported as an option.
 
 ## Install
 
@@ -17,7 +17,7 @@ Without `use-package`, run `M-x package-vc-install` with the same URL, or load a
 (require 'jai-mode)
 ```
 
-`jailsp` must be on `exec-path`, as `jacket` and `jaic` are after a [normal install](https://github.com/matteopolak/jacket/blob/main/docs/tools/releases.md). To use another binary, set `jai-server-program` (and `jai-server-arguments`).
+`jailsp` must be on `exec-path`, as `jacket` and `jaic` are after a [normal install](Tools-Install). To use another binary, set `jai-server-program` (and `jai-server-arguments`).
 
 ## What you get
 
@@ -48,4 +48,4 @@ Turn on `lsp-semantic-tokens-enable` to draw `jailsp`'s semantic tokens with lsp
 
 ---
 
-Generated from [`docs/tools/emacs.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/emacs.md).
+Generated from [`docs/editors/emacs.md`](https://github.com/matteopolak/jacket/blob/main/docs/editors/emacs.md).

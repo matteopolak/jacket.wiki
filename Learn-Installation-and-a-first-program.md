@@ -25,7 +25,7 @@ scoop bucket add jacket https://github.com/matteopolak/scoop-bucket
 scoop install jacket/jacket
 ```
 
-Building a native program also needs a linker and the system libraries, which most development machines already have. [Prerequisites](Tools-Prerequisites) lists them per system, and [install channels](https://github.com/matteopolak/jacket/blob/main/docs/tools/releases.md#install-channels) lists every other way to install, Nix and the editor extensions among them.
+Building a native program also needs a linker and the system libraries, which most development machines already have. [Prerequisites](Tools-Prerequisites) lists them per system, and [install channels](Tools-Install) lists every other way to install, Nix and the editor extensions among them.
 
 Check that the tools are on your `PATH`:
 

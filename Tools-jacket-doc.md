@@ -341,7 +341,7 @@ Relative paths are read from the current folder. Every `jaic` run of the build t
 
 ### Item pages
 
-- What a page says comes from the doc comment ([doc comments](https://github.com/matteopolak/jacket/blob/main/docs/compiler/doc-comments.md)).
+- What a page says comes from the doc comment ([doc comments](https://github.com/matteopolak/jacket/blob/main/docs/tools/doc-comments.md)).
 - The signature (or a constant's value) comes first, then the description.
 - **Procedures.** A procedure card is its signature, description and examples. There are no Parameters or Returns sections. Docs for a parameter or result are listed under the signature, only for those with text. Document parameters with `- name: text` or a comment on the parameter.
   - A procedure's doc comment belongs to its overload, so the item's own `docs` are empty in the model. Only an alias (`twice :: scale;`) keeps a comment of its own, shown as the page's lead.
@@ -438,7 +438,7 @@ The last code and options are kept in `localStorage` (`jacket-playground`) and u
 
 ### The browser compiler
 
-`runtime.json` names the files of the browser compiler: `engine`, `wasm`, `formatter` (the jaifmt driver) and `examples` (the playground's index). They come from the bundle that `tools/browser/build_scripting_wasm.py --release --output <dir>` writes ([browser build](https://github.com/matteopolak/jacket/blob/main/docs/browser/playground.md)).
+`runtime.json` names the files of the browser compiler: `engine`, `wasm`, `formatter` (the jaifmt driver) and `examples` (the playground's index). They come from the bundle that `tools/browser/build_scripting_wasm.py --release --output <dir>` writes ([browser build](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/browser-bundle.md)).
 
 `--runtime <dir>` copies `jai_wasm.wasm`, `engine.mjs`, `jaifmt-playground.jai`, `examples.json` and every example file the index lists into `runtime/`. It fails with the build command when one is missing. A site that already hosts the compiler can drop the copy and edit `runtime.json`. The site never loads the compiler from another host.
 

@@ -1,6 +1,6 @@
 # Jacket
 
-Jacket is a toolchain for the Jai language. `jaic` is the compiler (lexer, parser, type checker, interpreter, LLVM backend for native code and WebAssembly, metaprogramming API). `jailsp`, `jaifmt` and `jailint` share its front end, and `jacket` runs them all from one `jacket.toml`. The standard library in `stdlib/` is written in Jai. The API reference is at https://jacket.matteopolak.com.
+Jacket is a toolchain for the Jai language: the compiler `jaic`, the build tool `jacket`, the language server `jailsp`, the formatter `jaifmt`, the linter `jailint`, and a standard library written in Jai. The API reference is at https://jacket.matteopolak.com.
 
 ## [Learn](Learn)
 

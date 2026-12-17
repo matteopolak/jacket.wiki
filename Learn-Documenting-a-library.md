@@ -134,7 +134,7 @@ Platform limits go after a comma: `jai,skip_on(wasm)`, `jai,only(linux, macos)`,
 #import "Basic";
 ```
 
-On the site every example has Copy and, when the site is built with a browser compiler, Run and an editor: change the code in place and press Run (or Ctrl/Cmd+Enter). Give `--runtime DIR` a [browser bundle](https://github.com/matteopolak/jacket/blob/main/docs/browser/playground.md) to enable it; the site then has its own [playground](Tools-jacket-doc#playground), and examples get an "Open in playground" link (`playground` in `[doc]` points them elsewhere). Without a bundle the Run button is disabled and says why.
+On the site every example has Copy and, when the site is built with a browser compiler, Run and an editor: change the code in place and press Run (or Ctrl/Cmd+Enter). Give `--runtime DIR` a [browser bundle](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/browser-bundle.md) to enable it; the site then has its own [playground](Tools-jacket-doc#playground), and examples get an "Open in playground" link (`playground` in `[doc]` points them elsewhere). Without a bundle the Run button is disabled and says why.
 
 Don't indent code to show it. An indented block is never run, and `jacket doc` warns about it.
 
@@ -227,7 +227,7 @@ The output is static files. Upload `target/out/doc` to any host, for example Git
 ## Related
 
 - [Testing](Learn-Testing) for how examples run as tests.
-- [Doc comments](https://github.com/matteopolak/jacket/blob/main/docs/compiler/doc-comments.md) for how the editor reads them.
+- [Doc comments](https://github.com/matteopolak/jacket/blob/main/docs/tools/doc-comments.md) for how the editor reads them.
 - [jacket doc](Tools-jacket-doc) for how the site is built and themed.
 
 ---

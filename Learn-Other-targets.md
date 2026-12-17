@@ -18,7 +18,7 @@ Jacket builds for 32-bit WebAssembly, 32-bit x86 and ARM Linux, big-endian Linux
 | Cortex-M33 board | `Mps2_An505` | 4 bytes | `qemu-system-arm` |
 | AArch64 bare metal | `Qemu_Virt_Aarch64` | 8 bytes | `qemu-system-aarch64` |
 
-The Windows `jaic` can't build for AVR, s390x or PowerPC64, because the LLVM it links has no backend for them ([backends](https://github.com/matteopolak/jacket/blob/main/docs/tools/llvm-setup.md#backends)).
+The Windows `jaic` can't build for AVR, s390x or PowerPC64, because the LLVM it links has no backend for them ([backends](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/llvm-setup.md#backends)).
 
 ## A 32-bit program in WebAssembly
 
@@ -338,11 +338,11 @@ A path that doesn't exist is an error, never a reason to look elsewhere.
 ## Where to go next
 
 - [Extensions/Embedded](https://github.com/matteopolak/jacket/blob/main/docs/extensions/embedded.md): the runtime, memory maps, `volatile_load` and `volatile_store`, interrupts, flash images (`.bin`, `.hex`, `.uf2`) and how to add your own board.
-- [Embedded and freestanding targets](https://github.com/matteopolak/jacket/blob/main/docs/native/embedded.md): how linking works with no OS, and every setting.
-- [WebAssembly](https://github.com/matteopolak/jacket/blob/main/docs/native/wasm-target.md): imports, exports and running in a browser.
-- [Targets](https://github.com/matteopolak/jacket/blob/main/docs/compiler/targets.md): the exact layout and calling convention of each target.
+- [Embedded and freestanding targets](Tools-Embedded): how linking works with no OS, and every setting.
+- [WebAssembly](Tools-WebAssembly): imports, exports and running in a browser.
+- [Targets](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/targets.md): the exact layout and calling convention of each target.
 - [Tests on a board](Tools-jacket-test#tests-on-a-board).
-- [Toolchain discovery](https://github.com/matteopolak/jacket/blob/main/docs/native/toolchain-discovery.md): the full lookup order, how the downloads are pinned, and how to change it.
+- [Toolchain discovery](Tools-Toolchain-discovery): the full lookup order, how the downloads are pinned, and how to change it.
 - [Tools](Tools-Command-line-reference#compiling): the `jacket toolchain` flags.
 
 ---

@@ -10,7 +10,7 @@ Where `File` opens and reads single files, this module looks at the file system 
 `path_contains` and `path_to_string` work on without touching the disk. The procedures that take a path
 answer `false` for one with a NUL byte in it. Strings that a procedure returns come from `context.allocator` and
 are the caller's to free. On wasm only the directories the host pre-opened can be reached, and files have no owners or
-permissions (see `docs/native/wasm-target.md`).
+permissions (see `docs/targets/wasm-target.md`).
 
 ```jai
 Files :: #import "Extensions/File";

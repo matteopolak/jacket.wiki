@@ -47,4 +47,4 @@ Switching modes clears the compile cache and republishes diagnostics, so open fi
 
 ---
 
-Generated from [`docs/tools/workspace-trust.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/workspace-trust.md).
+Generated from [`docs/editors/workspace-trust.md`](https://github.com/matteopolak/jacket/blob/main/docs/editors/workspace-trust.md).

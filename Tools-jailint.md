@@ -696,7 +696,7 @@ Ranges include their end, so `0..n-1` visits the `n` indices below `n`. With an 
 Unnamed imports count as used when any lookup went through them, or (as a guard for unchecked code) when the module's files mention a name it exports.
 
 ### unused_note
-Off by default. A note counts as read when compile-time code of the check loaded, copied or compared equal its text ([note readers](https://github.com/matteopolak/jacket/blob/main/docs/compiler/note-readers.md)). These notes are not reported:
+Off by default. A note counts as read when compile-time code of the check loaded, copied or compared equal its text ([note readers](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/note-readers.md)). These notes are not reported:
 
 - notes the compiler reads;
 - the [declaration notes](#declaration-notes);
@@ -752,7 +752,7 @@ Only `cast(*T) 0` (also `0x0`) without cast modifiers.
 
 ## In editors
 
-Diagnostics carry the rule as `code` and link to its `### <rule>` section above. `deny` rules are errors. Settings come from the `[lint]` table of the nearest `jacket.toml` ([language server](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md#lints-and-quick-fixes)).
+Diagnostics carry the rule as `code` and link to its `### <rule>` section above. `deny` rules are errors. Settings come from the `[lint]` table of the nearest `jacket.toml` ([language server](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md#lints-and-quick-fixes)).
 
 ---
 

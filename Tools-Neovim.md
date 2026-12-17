@@ -1,6 +1,6 @@
 # Neovim plugin
 
-`editors/nvim/` is the Neovim 0.11+ plugin for Jai. It gives you the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md) language server, `jaifmt` formatting, a Vim syntax file, a `:Jai` command and a toolchain downloader. It mirrors the [VS Code extension](Tools-VS-Code). Install steps and settings are in [`editors/nvim/README.md`](https://github.com/matteopolak/jacket/blob/main/editors/nvim/README.md).
+`editors/nvim/` is the Neovim 0.11+ plugin for Jai. It gives you the [`jailsp`](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md) language server, `jaifmt` formatting, a Vim syntax file, a `:Jai` command and a toolchain downloader. It mirrors the [VS Code extension](Tools-VS-Code). Install steps and settings are in [`editors/nvim/README.md`](https://github.com/matteopolak/jacket/blob/main/editors/nvim/README.md).
 
 ```lua
 require('jai').setup({
@@ -20,8 +20,8 @@ require('jai').setup({
   - `run`, `build`, `check`, `install` and `restart`.
 - **Generated code.** When a build metaprogram generates code (`add_build_string`), definitions and related notes can point into it. The plugin opens that code in a read-only buffer.
 - **Updates.** A newer release shows a notice. For a toolchain from `PATH` or `server.path` it tells you to run `jacket upgrade`. For the downloaded toolchain it says to update the plugin ([update notice](Tools-Update-notice#in-editors)).
-- **Compile-time limits.** The `compile_time.*` settings go to `jailsp`, like the VS Code `jacket.compileTime.*` settings. `jai/compileTimeLimit` notices are shown ([limits](https://github.com/matteopolak/jacket/blob/main/docs/compiler/compile-time-limits.md)).
-- **Notes' places.** `jailsp` publishes each place a diagnostic's note points to as a hint with `data.related` (see [the language server](https://github.com/matteopolak/jacket/blob/main/docs/compiler/language-server.md#diagnostics-notes)). `lua/jai/related.lua` undercurls them in `JaiRelatedDiagnostic` on `DiagnosticChanged`; `diagnostics.underline_related = false` turns it off.
+- **Compile-time limits.** The `compile_time.*` settings go to `jailsp`, like the VS Code `jacket.compileTime.*` settings. `jai/compileTimeLimit` notices are shown ([limits](https://github.com/matteopolak/jacket/blob/main/docs/tools/compile-time-limits.md)).
+- **Notes' places.** `jailsp` publishes each place a diagnostic's note points to as a hint with `data.related` (see [the language server](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/language-server.md#diagnostics-notes)). `lua/jai/related.lua` undercurls them in `JaiRelatedDiagnostic` on `DiagnosticChanged`; `diagnostics.underline_related = false` turns it off.
 - **Trust.** `trusted` (default `true`) is sent to `jailsp` and gates `:Jai run`, `build` and `check` ([workspace trust](Tools-Workspace-trust)).
 
 ## Requirements
@@ -30,4 +30,4 @@ Neovim 0.11+, `curl` and `tar` for `:Jai install`, `sha256sum`, `shasum` or `ope
 
 ---
 
-Generated from [`docs/tools/neovim-plugin.md`](https://github.com/matteopolak/jacket/blob/main/docs/tools/neovim-plugin.md).
+Generated from [`docs/editors/neovim-plugin.md`](https://github.com/matteopolak/jacket/blob/main/docs/editors/neovim-plugin.md).
