@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 10:35 UTC (commit `4c8ad25e3`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 10:46 UTC (commit `9a7d7ecb8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,11 +11,11 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49835457421) | whole projects |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| websocket interop | running | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50031845259) |  |
 | discover upstreams | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49857985076) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
 | upstream corpus | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50025998623) |  |
+| websocket interop | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50031845259) |  |
 | float corpus | not run yet | | |
 | protobuf conformance | not run yet | | |
 
@@ -61,7 +61,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 2 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...f15c730c6f65) |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 3 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...f8397e2e6884) |
 | [Sam-Hedges/Advent-of-Code-2026](https://github.com/Sam-Hedges/Advent-of-Code-2026) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Sam-Hedges/Advent-of-Code-2026/compare/4a852d995ce9...d77db86f7e82) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 7 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...220fb22b881c) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 1 | 1 | 2026-12-17 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...a9e882f78854) |
