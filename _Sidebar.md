@@ -518,11 +518,10 @@
 </details>
 
 <details>
-<summary>Compiler and metaprogramming (4)</summary>
+<summary>Compiler and metaprogramming (3)</summary>
 
 - [Extensions/Build_Profile](Stdlib-Extensions-Build_Profile)
 - [Extensions/Build_Settings](Stdlib-Extensions-Build_Settings)
-- [Extensions/Member_Overlays](Stdlib-Extensions-Member_Overlays)
 - [Extensions/Service](Stdlib-Extensions-Service)
 
 </details>

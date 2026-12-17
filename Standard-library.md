@@ -272,7 +272,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 - [Extensions/Build_Profile](Stdlib-Extensions-Build_Profile): The build's settings (the profile `jacket build --release` chose, or jaic's own flags) and the procedures a build program needs...
 - [Extensions/Build_Settings](Stdlib-Extensions-Build_Settings): The build's settings (the profile `jacket build --release` chose, or jaic's own flags) and the procedures that put them into `Build_Options`.
-- [Extensions/Member_Overlays](Stdlib-Extensions-Member_Overlays): Extra members for the records that Bindings_Generator writes.
 - [Extensions/Service](Stdlib-Extensions-Service): Compile-time services.
 
 ## Extensions: Platform bindings
