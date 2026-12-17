@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 12:14 UTC (commit `8b7772d16`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 12:29 UTC (commit `b83773c90`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -9,8 +9,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17
 | differential | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50040298498) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50026317771) | fuzz interp, fuzz parser, fuzz lsp_typing, fuzz jailint_fix, fuzz jacket_dep and 24 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
+| lsp-compare | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50044397985) | compare shard 4/4, whole projects, compare shard 3/4, compare shard 1/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| lsp-compare | running | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50044397985) |  |
 | discover upstreams | passed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49857985076) |  |
 | float corpus | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50036797569) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
