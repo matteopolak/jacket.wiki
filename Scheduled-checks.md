@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 16:26 UTC (commit `7923971a2`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 17:55 UTC (commit `f816df013`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | --- | --- | --- |
 | freetype | `28c9638df` | `e90773409` |
 | imgui | `23d6ea121` | `8dde37568` |
+| win32metadata | `v71.0.45-preview` | `v71.0.52-preview` |
 
 ## Test data
 
@@ -57,12 +58,14 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-678 followed repositories (49 more held at a consumer's submodule commit): 11 moved, 11 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+678 followed repositories (49 more held at a consumer's submodule commit): 13 moved, 13 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [spanzeri/jai-vulkan-bindings-generator](https://github.com/spanzeri/jai-vulkan-bindings-generator) | 1 | 2 | 2026-12-17 | [compare](https://github.com/spanzeri/jai-vulkan-bindings-generator/compare/f66a90517e0a...8b02c336ec5d) |
+| [rluba/uniform](https://github.com/rluba/uniform) | 1 | 1 | 2026-12-17 | [compare](https://github.com/rluba/uniform/compare/9059cd1dd192...ffb1ed6de288) |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 2 | 11 | 2026-12-17 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...161821a893c8) |
 | [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 3 | 3 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/66b70d13970b...d899f762e009) |
-| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 10 | 2026-12-17 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...4c07e797a642) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 6 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...4d4ab2bfb589) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 11 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...deb4614db748) |
 | [Sam-Hedges/Advent-of-Code-2026](https://github.com/Sam-Hedges/Advent-of-Code-2026) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Sam-Hedges/Advent-of-Code-2026/compare/4a852d995ce9...d77db86f7e82) |
