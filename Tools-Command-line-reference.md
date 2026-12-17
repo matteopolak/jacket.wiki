@@ -140,7 +140,7 @@ By default jaic builds a native executable. Options may come before or after the
 | `JAIC_DIAGNOSTICS=plain\|ascii\|unicode` | diagnostic layout (default: by terminal) |
 | `NO_COLOR, FORCE_COLOR, CLICOLOR_FORCE` | turn colour off or on |
 
-Exit status: 0 success, 1 the program failed to compile, an input file cannot be read or a runtime error stopped it (`-interp` otherwise exits with the program's own status), 2 a command-line mistake, 3 a build found no `main` to make an executable from, 120 the memory limit, 121 native code crashed under the interpreter, 101 an internal compiler error
+Exit status: 0 success, 1 the program failed to compile, an input file cannot be read or a runtime error stopped it (`-interp` otherwise exits with the program's own status), 2 a command-line mistake, 3 a build found no `main` to make an executable from, 4 a native build with a jaic that has no native backend, 120 the memory limit, 121 native code crashed under the interpreter, 101 an internal compiler error
 
 `--target NAME` builds for a `[target.NAME]` of `jacket.toml` or a built-in board; `jacket toolchain` lists them and what each needs ([toolchains](Learn-Other-targets#toolchains)).
 
