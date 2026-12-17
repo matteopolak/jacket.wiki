@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 15:24 UTC (commit `8918e2288`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 16:26 UTC (commit `7923971a2`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50068468583) | replay fuzz regressions, scripting interpreter (LLVM-free WebAssembly), dependency hygiene, independent gRPC interoperability (windows-x64), third-party projects (macos-arm64) and 60 more |
 | determinism | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50076145798) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 1/3), determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50040298498) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50026317771) | fuzz interp, fuzz parser, fuzz lsp_typing, fuzz jailint_fix, fuzz jacket_dep and 24 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50044397985) | compare shard 4/4, whole projects, compare shard 3/4, compare shard 1/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| compiler checks | running | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50068468583) |  |
 | discover upstreams | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50062249022) |  |
 | float corpus | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50036797569) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
@@ -61,6 +61,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 3 | 3 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/66b70d13970b...d899f762e009) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 10 | 2026-12-17 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...4c07e797a642) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 6 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...4d4ab2bfb589) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 11 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...deb4614db748) |
@@ -68,7 +69,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 1 | 1 | 2026-12-17 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...a9e882f78854) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 1 | 15 | 2026-12-17 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...2dcef4f55788) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 6 | 38 | 2026-12-17 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...50e67a82121e) |
-| [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 2 | 3 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/66b70d13970b...4ff605b597fa) |
 | [loochio/wheel](https://github.com/loochio/wheel) | 4 | 8 | 2026-12-17 | [compare](https://github.com/loochio/wheel/compare/581f29a81ee1...84dae1d1b821) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 15 | 25 | 2026-12-17 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...1d538dd92e61) |
 | [Stuart-Mouse/jai-code-format](https://github.com/Stuart-Mouse/jai-code-format) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-code-format/compare/a88408dfdd09...eeeecb26eea6) |
