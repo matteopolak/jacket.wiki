@@ -37,11 +37,13 @@ assert(checksum(.CRC32, "123456789") == 0xCBF43926);
 
 | Name | Summary |
 | --- | --- |
+| `adler32` | The Adler-32 of `data`, as `checksum(.ADLER32, data, value)` gives it, without the code of a hasher. |
 | `begin` | A running computation for `A`, empty so far. |
 | `block_size` | The input block size of `algorithm` in bytes, as HMAC needs it; `0` for the algorithms that read their input a byte at a time. |
 | `checksum` | A checksum or fast hash as one integer, for the algorithms of 32 or 64 bits (`CRC32`, `CRC32C`, `ADLER32`, `XXH32`, `XXH64`, `FNV1A_32`, `FNV1A_64`). |
 | `combine` | Mixes two hashes into one, for a key with several parts. |
 | `copy` | A snapshot of a running computation, to hash a shared prefix once and continue two ways. |
+| `crc32` | The CRC-32 of `data`, as `checksum(.CRC32, data, value)` gives it, without the code that a hasher of any algorithm carries: a program that only takes CRCs checks far less. |
 | `digest` | The result of `A` over `data`, a `string` or a `[] u8`. |
 | `digest_file` | The result of `A` over the whole file at `path`, read in blocks so a large file is never held in memory. |
 | `digest_size` | The size of the result of `algorithm` in bytes. |
