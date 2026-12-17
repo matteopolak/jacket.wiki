@@ -170,8 +170,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Toolchains/iOS](Stdlib-Toolchains-iOS): The target triple and SDK a build for iOS, or its simulator, hands to clang.
 - [Toolchains/macOS](Stdlib-Toolchains-macOS): The target triple and SDK a build for macOS hands to clang.
 - [Vulkan](Stdlib-Vulkan): Bindings to the Vulkan graphics API: the core types, constants and procedures from the system's Vulkan library.
-- [Wasi_Numeric_Runtime](Stdlib-Wasi_Numeric_Runtime): C numeric conversion support for the compiler's WASI command runtime.
-- [Wasi_Runtime](Stdlib-Wasi_Runtime): The C library and `_start` of a wasm program that runs as a WASI command, which jaic adds to `-os wasm` builds.
 - [Windows](Stdlib-Windows): Bindings to the Win32 API: kernel32, user32, gdi32 and other system libraries, with their types and constants.
 - [Windows_Registry](Stdlib-Windows_Registry): The Windows registry functions and their constants are part of the `Windows` module, generated from `winreg.h`: `RegOpenKeyExW`, `RegGetValueA`, `KEY_READ`, `RRF_RT_REG_SZ`, `HKEY_CURRENT_USER` and...
 - [Windows_Resources](Stdlib-Windows_Resources): Windows executable resources and toolchain discovery: set an icon, embed an application manifest, build a GUI program without a console, and find the Windows SDK and the Visual C++ tools.
@@ -272,7 +270,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 ## Extensions: Compiler and metaprogramming
 
 - [Extensions/Build_Profile](Stdlib-Extensions-Build_Profile): The build's settings (the profile `jacket build --release` chose, or jaic's own flags) and the procedures a build program needs...
-- [Extensions/Build_Settings](Stdlib-Extensions-Build_Settings): The build's settings (the profile `jacket build --release` chose, or jaic's own flags) and the procedures that put them into `Build_Options`.
 - [Extensions/Service](Stdlib-Extensions-Service): Compile-time services.
 
 ## Extensions: Embedded and bare metal

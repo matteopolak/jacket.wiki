@@ -347,7 +347,7 @@
 </details>
 
 <details>
-<summary>Platform bindings (37)</summary>
+<summary>Platform bindings (35)</summary>
 
 - [Android](Stdlib-Android)
 - [Android/AAudio](Stdlib-Android-AAudio)
@@ -379,8 +379,6 @@
 - [Toolchains/iOS](Stdlib-Toolchains-iOS)
 - [Toolchains/macOS](Stdlib-Toolchains-macOS)
 - [Vulkan](Stdlib-Vulkan)
-- [Wasi_Numeric_Runtime](Stdlib-Wasi_Numeric_Runtime)
-- [Wasi_Runtime](Stdlib-Wasi_Runtime)
 - [Windows](Stdlib-Windows)
 - [Windows_Registry](Stdlib-Windows_Registry)
 - [Windows_Resources](Stdlib-Windows_Resources)
@@ -519,10 +517,9 @@
 </details>
 
 <details>
-<summary>Compiler and metaprogramming (3)</summary>
+<summary>Compiler and metaprogramming (2)</summary>
 
 - [Extensions/Build_Profile](Stdlib-Extensions-Build_Profile)
-- [Extensions/Build_Settings](Stdlib-Extensions-Build_Settings)
 - [Extensions/Service](Stdlib-Extensions-Service)
 
 </details>
