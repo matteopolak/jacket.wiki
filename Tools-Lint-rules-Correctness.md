@@ -782,6 +782,69 @@ main :: () {
 
 Literals are read-only and equal literals share storage, so the write is a runtime error (interpreter) or a crash (native).
 
+## unconditional_recursion
+
+Finds a procedure that calls itself on every path, so it never returns.
+
+Category `correctness`, `deny` by default.
+
+*Example*
+
+```jai
+#import "Basic";
+
+Pool :: struct {
+    slots: [..] int;
+}
+
+free :: (pool: *Pool) {
+    array_free(pool.slots);
+    free(pool);
+}
+
+main :: () {
+    pool := New(Pool);
+    free(pool);
+}
+```
+
+*Diagnostic*
+
+```text
+error[unconditional_recursion]: `free` calls itself on every path, so it never returns
+  --> example.jai:9:5
+   |
+ 9 |     free(pool);
+   |     ^^^^
+   |
+   = help: if a different procedure was meant, give the call an argument that selects it (`free(cast(*void) p)`); otherwise end the recursion with a condition
+   = note: `unconditional_recursion` is `deny` by default
+```
+
+*Fixed*
+
+```jai
+#import "Basic";
+
+Pool :: struct {
+    slots: [..] int;
+}
+
+free :: (pool: *Pool) {
+    array_free(pool.slots);
+    free(cast(*void) pool);
+}
+
+main :: () {
+    pool := New(Pool);
+    free(pool);
+}
+```
+
+A named procedure whose body reaches a call to itself on every path, so it never returns. The usual cause is a rename: `free :: (pool: *Pool)` ending in `free(pool)` calls itself, where `free(cast(*void) pool)` calls the library's `free`. Which procedure a call reaches is decided by overload resolution, so a call that picks another overload is not recursion.
+
+Reported when the first statement that can matter calls the procedure in a place that always runs: nothing before it returns, and for an `if` both branches do. A call under `&&`, `||`, an `ifx` branch, a loop body or a `switch` case is not counted. Polymorphic procedures and macros are not checked.
+
 ## uninit_read
 
 Finds a variable declared `= ---` read before anything is written to it.

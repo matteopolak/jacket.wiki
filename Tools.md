@@ -38,7 +38,7 @@
 - [jaifmt](Tools-jaifmt): `jaifmt` formats Jai source.
 - [Format rules](Tools-Format-rules): Every change `jaifmt` (and `jacket fmt`) makes, with the code before and after.
 - [jailint](Tools-jailint): `jailint` reports mistakes and unidiomatic code in Jai programs and fixes the ones it safely can.
-- [Lint rules](Tools-Lint-rules): The 112 rules `jailint` and `jaic` check, by category.
+- [Lint rules](Tools-Lint-rules): The 113 rules `jailint` and `jaic` check, by category.
 
 ## Editors
 

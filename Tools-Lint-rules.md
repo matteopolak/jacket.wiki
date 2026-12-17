@@ -1,4 +1,4 @@
-The 112 rules `jailint` and `jaic` check, by category. [jailint](Tools-jailint) says how to run it, configure rules and silence a finding.
+The 113 rules `jailint` and `jaic` check, by category. [jailint](Tools-jailint) says how to run it, configure rules and silence a finding.
 
 A rule's category sets its default level. Name a category wherever a rule name works (`[lint.rules]`, `-W`, `// jailint: allow(...)`). The compiler's warnings are reported too and take levels and `// jailint: allow(...)` comments the same way, by code (`format-extra-argument`, `deprecated_use`), or all at once as `compiler`. A rule that an editor fades or strikes through says so on its page.
 
