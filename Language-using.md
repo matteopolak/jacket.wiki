@@ -55,6 +55,18 @@ foo_1 :: (using foo: Foo) -> int {
 }
 ```
 
+## Enum bodies
+
+An enum body may begin a line with `using` and the name of another enum, as in `using Scancode;`. The other enum's names are then reachable through this enum with the values they have there. They do not become members of this enum, so they add nothing to its member list and do not shift the values of the members written after them. The `,only(...)` and `,except(...)` modifiers choose which names come in, and constants declared in the body can refer to the names that came in. <sup>[1](https://github.com/fda0/treasure/blob/e7e62864ced43500690593d22734f61292d49dcf/src/game/game_key.jai#L7 "fda0/treasure, src/game/game_key.jai:7") [2](https://github.com/electro593/just-an-idea/blob/16c8ca5af54ae9a752494a9224a40255624d9492/server/src/modules/Sqlite.jai#L38 "electro593/just-an-idea, server/src/modules/Sqlite.jai:38")</sup>
+
+```jai
+Key :: enum u32 {
+    using,except(COUNT) Scancode;
+    MOUSE;
+    COUNT;
+}
+```
+
 ## Imports
 
 A `using` declaration on a named import can carry the `,only` and `,except` modifiers. `,only` restricts the import to the listed names, and `,except` keeps the listed names from being used automatically while other names remain usable. Each kind of modifier can appear only once on one `using` declaration. The following declaration selects only `getenv` from the `POSIX` module. <sup>[1](https://www.youtube.com/watch?v=0CU_f43ETD8&t=3250s "jblow-stream-2025-03-19-macrodata-refinement, 0:54:10") [2](https://www.youtube.com/watch?v=t9XQ-d3chmo&t=6807s "jblow-stream-2022-10-21-finishing-documenting-compiler-stuff-starbucks, 1:53:27") [3](https://www.youtube.com/watch?v=t9XQ-d3chmo&t=7505s "jblow-stream-2022-10-21-finishing-documenting-compiler-stuff-starbucks, 2:05:05")</sup>
@@ -73,7 +85,7 @@ A `using` pulls names through namespaces. A `using` can also bring members from 
 
 ## Errors
 
-A `using` declaration cannot appear inside an enum. An expression that cannot take a `using` prefix causes the compiler to emit an error when `using` precedes it. A `using` statement that imports a field whose name is already declared is an error. A `using` applied to a context outside an imperative scope is an error. <sup>[1](https://www.youtube.com/watch?v=DbXNMKFLVzE&t=2054s "jblow-stream-2020-12-04-compiler-bug-reduction-production, 0:34:14") [2](https://www.youtube.com/watch?v=_YoS6DXR8DU&t=842s "jblow-stream-2019-09-04-compiler-cleanups-restructurings, 0:14:02") [3](https://www.youtube.com/watch?v=iKFXywDL5og&t=6208s "jblow-stream-2021-07-31-harvey-dent-can-we-trust-him-ikfxywdl5og, 1:43:28") [4](https://www.youtube.com/watch?v=VdCVyB9QESI&t=2893s "jblow-stream-2025-07-24-maybe-few-chill-compiler-things-i, 0:48:13")</sup>
+Inside an enum body, `using` takes only the name of another enum, so a member declaration such as `using pt: Pt;` is an error. An expression that cannot take a `using` prefix causes the compiler to emit an error when `using` precedes it. A `using` statement that imports a field whose name is already declared is an error. A `using` applied to a context outside an imperative scope is an error. <sup>[1](https://www.youtube.com/watch?v=_YoS6DXR8DU&t=842s "jblow-stream-2019-09-04-compiler-cleanups-restructurings, 0:14:02") [2](https://www.youtube.com/watch?v=iKFXywDL5og&t=6208s "jblow-stream-2021-07-31-harvey-dent-can-we-trust-him-ikfxywdl5og, 1:43:28") [3](https://www.youtube.com/watch?v=VdCVyB9QESI&t=2893s "jblow-stream-2025-07-24-maybe-few-chill-compiler-things-i, 0:48:13")</sup>
 
 When multiple `using` declarations bring fields sharing one name, or conflicting names, into one scope, the compiler reports an error and rejects the program. At file scope, the compiler expects a declaration to follow `using`, so a bare `using` cannot appear there. <sup>[1](https://www.youtube.com/watch?v=_YoS6DXR8DU&t=8722s "jblow-stream-2019-09-04-compiler-cleanups-restructurings, 2:25:22") [2](https://www.youtube.com/watch?v=hx8laU_uyB4&t=905s "jblow-stream-2021-03-22-sidney-coleman-tuesdays-2, 0:15:05") [3](https://www.youtube.com/watch?v=DTU8jtgUq3Y&t=765s "jblow-2017-02-06-game-engine-programming-drop-down-console, 0:12:45")</sup>
 

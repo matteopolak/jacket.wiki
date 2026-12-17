@@ -2,11 +2,15 @@ Explicit casts, `xx`, implicit conversions and numeric conversions.
 
 ## Cast syntax
 
-A cast takes the form `cast(DestinationType, expression)`, where the first argument names the destination type and the second is the value to convert. `cast` is dedicated syntax, not an intrinsic procedure. Cast has high operator precedence. The general form of a cast is shown in the following block. <sup>[1](https://www.reddit.com/r/Jai/comments/1rs6z4u/how_would_you_describe_or_compare_jais_complexity/oa6a9hu/ "reddit-2026-03-13-how-would-you-describe-compare-jais-oa6a9hu") [2](https://www.youtube.com/watch?v=eQfxHKBs_cs&t=10430s "jblow-stream-2021-03-21-morning-compiler-programming, 2:53:50") [3](https://www.youtube.com/watch?v=TQGvM273dog&t=6163s "jblow-stream-2022-03-14-ui-situation, 1:42:43")</sup>
+A cast takes the form `cast(DestinationType, expression)`, where the first argument names the destination type and the second is the value to convert. `cast` is dedicated syntax, not an intrinsic procedure. The general form of a cast is shown in the following block. <sup>[1](https://www.reddit.com/r/Jai/comments/1rs6z4u/how_would_you_describe_or_compare_jais_complexity/oa6a9hu/ "reddit-2026-03-13-how-would-you-describe-compare-jais-oa6a9hu") [2](https://www.youtube.com/watch?v=eQfxHKBs_cs&t=10430s "jblow-stream-2021-03-21-morning-compiler-programming, 2:53:50") [3](https://www.youtube.com/watch?v=TQGvM273dog&t=6163s "jblow-stream-2022-03-14-ui-situation, 1:42:43")</sup>
 
 ```jai
 cast(DestinationType, expression)
 ```
+
+### Precedence
+
+A prefix `cast(T)` or `xx` binds looser than the bitwise and shift operators and tighter than arithmetic. The bit operators `&`, `|`, `^`, `<<` and `>>` that follow its operand belong to the value being converted, and `+`, `-`, `*`, `/`, `%`, comparisons and the logical operators apply to the converted result. Postfix operators (`.`, `[]` and calls) bind before the cast. In `cast(u64) hi << 32` with a `u32` `hi`, the shift happens in `u32` and the high word is lost, so a conversion that must come first is parenthesized: `(cast(u64) hi) << 32`. <sup>[1](https://www.reddit.com/r/Jai/comments/1ac8mym/leftassociative_exponentiation/ "reddit-2024-01-27-leftassociative-exponentiation-1ac8mym") [2](https://www.youtube.com/watch?v=BFSemTDX9Go&t=2313s "understanding-types-time-2026-11-20-learning-jai-programming-episode-4, 0:38:33") [3](https://github.com/jdiaz97/bombjai/blob/ff24ff801b748b46ffcce721b430d9554f795980/src/core/assets.jai#L27 "jdiaz97/bombjai, src/core/assets.jai:27")</sup>
 
 ## Cast modifiers
 
