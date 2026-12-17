@@ -70,6 +70,14 @@ A constructor call may resolve among overloads. Resolution among constructor ove
 
 A constructor directive may name an overloaded procedure, and the entity pointer passed in first position selects the matching overload. A constructor may also resolve by its arguments when an overload has a struct pointer in first position. <sup>[1](https://www.youtube.com/watch?v=HVxM4-i_vZc&t=2733s "jblow-stream-2019-01-29-demo-constructors-destructors, 0:45:33") [2](https://www.youtube.com/watch?v=8C6zuDDGU2w&t=1409s "jblow-2017-07-10-constructors-destructors, 0:23:29")</sup>
 
+## Integer constants next to a float overload
+
+An argument made of integer literals and constant names (`SCALE * 2`) stays an integer when one candidate takes a float and another takes integers, so the integer candidate can match it. An argument with a float literal in it (`n * 14.0`) still asks for the float type.
+
+## `#code` arguments and procedure-typed candidates
+
+A `#code` literal fits only a `Code` parameter. A candidate that takes a procedure type at that position is skipped, wherever it is declared among the overloads.
+
 ---
 
 Generated from [`docs/language/overloading.md`](https://github.com/matteopolak/jacket/blob/main/docs/language/overloading.md).
