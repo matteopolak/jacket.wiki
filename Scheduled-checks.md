@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 13:33 UTC (commit `17a999fee`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-17 15:24 UTC (commit `8918e2288`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49861738744) | scripting interpreter (LLVM-free WebAssembly), native tests under ASan and UBSan (ubuntu-24.04, 1/4), native tests under ASan and UBSan (macos-15, 1/2, O0), native tests under ASan and UBSan (macos-15, 2/2, O0), native tests under ASan and UBSan (ubuntu-24.04, 4/4) and 14 more |
-| determinism | failed | [2026-12-16](https://github.com/matteopolak/jacket/actions/runs/49868111082) | determinism (ubuntu-24.04, 1/3), determinism (ubuntu-24.04, 3/3), determinism (ubuntu-24.04, 2/3) |
+| determinism | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50076145798) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 1/3), determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50040298498) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50026317771) | fuzz interp, fuzz parser, fuzz lsp_typing, fuzz jailint_fix, fuzz jacket_dep and 24 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50044397985) | compare shard 4/4, whole projects, compare shard 3/4, compare shard 1/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
+| compiler checks | running | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50068468583) |  |
 | discover upstreams | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50062249022) |  |
 | float corpus | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50036797569) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
@@ -57,10 +57,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-678 followed repositories (49 more held at a consumer's submodule commit): 10 moved, 10 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+678 followed repositories (49 more held at a consumer's submodule commit): 11 moved, 11 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 10 | 2026-12-17 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...4c07e797a642) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 6 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...4d4ab2bfb589) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 11 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...deb4614db748) |
 | [Sam-Hedges/Advent-of-Code-2026](https://github.com/Sam-Hedges/Advent-of-Code-2026) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Sam-Hedges/Advent-of-Code-2026/compare/4a852d995ce9...d77db86f7e82) |
