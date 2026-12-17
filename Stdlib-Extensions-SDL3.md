@@ -72,7 +72,7 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_DisplayMode` | The structure that defines a display mode. |
 | `SDL_DisplayOrientation` | Display orientation values; the way a display is rotated. |
 | `SDL_DropEvent` | An event used to drop text or request a file open by the system (event.drop.*) |
-| `SDL_DUMMY_ENUM` | TODO: include/SDL_stdinc.h:390: error: size of array '`SDL_dummy_enum`' is negative |
+| `SDL_DUMMY_ENUM` | **To do:** include/SDL_stdinc.h:390: error: size of array '`SDL_dummy_enum`' is negative |
 | `SDL_EGLAttrib` | An EGL attribute, used when creating an EGL context. |
 | `SDL_EGLAttribArrayCallback` | EGL platform attribute initialization callback. |
 | `SDL_EGLConfig` | Opaque type for an EGL config. |
@@ -347,13 +347,13 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_AUDIO_MASK_FLOAT` | Mask of bits in an `SDL_AudioFormat` that contain the floating point flag. |
 | `SDL_AUDIO_MASK_SIGNED` | Mask of bits in an `SDL_AudioFormat` that contain the signed data flag. |
 | `SDL_BIG_ENDIAN` | A value to represent bigendian byteorder. |
-| `SDL_BLENDMODE_ADD` |  |
-| `SDL_BLENDMODE_ADD_PREMULTIPLIED` |  |
-| `SDL_BLENDMODE_BLEND` |  |
-| `SDL_BLENDMODE_BLEND_PREMULTIPLIED` |  |
-| `SDL_BLENDMODE_MOD` |  |
-| `SDL_BLENDMODE_MUL` |  |
-| `SDL_BLENDMODE_NONE` |  |
+| `SDL_BLENDMODE_ADD` | additive blending: dstRGB = (srcRGB * srcA) + dstRGB, dstA = dstA |
+| `SDL_BLENDMODE_ADD_PREMULTIPLIED` | pre-multiplied additive blending: dstRGB = srcRGB + dstRGB, dstA = dstA |
+| `SDL_BLENDMODE_BLEND` | alpha blending: dstRGB = (srcRGB * srcA) + (dstRGB * (1-srcA)), dstA = srcA + (dstA * (1-srcA)) |
+| `SDL_BLENDMODE_BLEND_PREMULTIPLIED` | pre-multiplied alpha blending: dstRGBA = srcRGBA + (dstRGBA * (1-srcA)) |
+| `SDL_BLENDMODE_MOD` | color modulate: dstRGB = srcRGB * dstRGB, dstA = dstA |
+| `SDL_BLENDMODE_MUL` | color multiply: dstRGB = (srcRGB * dstRGB) + (dstRGB * (1-srcA)), dstA = dstA |
+| `SDL_BLENDMODE_NONE` | no blending: dstRGBA = srcRGBA |
 | `SDL_CACHELINE_SIZE` | A guess for the cacheline size used for padding. |
 | `SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE` | The size, in pixels, of a single `SDL_RenderDebugText` character. |
 | `SDL_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED` | Use this macro with `SDL_ELF_NOTE_DLOPEN()` to note that a dynamic shared library dependency is recommended. |
@@ -361,33 +361,33 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED` | Use this macro with `SDL_ELF_NOTE_DLOPEN()` to note that a dynamic shared library dependency is optional. |
 | `SDL_FLOATWORDORDER` | By default, assume that floats words follow the memory system mode. |
 | `SDL_FLT_EPSILON` | 0x0.000002p0 |
-| `SDL_GL_CONTEXT_PROFILE_COMPATIBILITY` |  |
-| `SDL_GL_CONTEXT_PROFILE_CORE` |  |
-| `SDL_GL_CONTEXT_PROFILE_ES` |  |
-| `SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ` |  |
-| `SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE` |  |
-| `SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ` |  |
-| `SDL_GPU_BUFFERUSAGE_INDEX` |  |
-| `SDL_GPU_BUFFERUSAGE_INDIRECT` |  |
-| `SDL_GPU_BUFFERUSAGE_VERTEX` |  |
-| `SDL_GPU_COLORCOMPONENT_A` |  |
-| `SDL_GPU_COLORCOMPONENT_B` |  |
-| `SDL_GPU_COLORCOMPONENT_G` |  |
-| `SDL_GPU_COLORCOMPONENT_R` |  |
+| `SDL_GL_CONTEXT_PROFILE_COMPATIBILITY` | OpenGL Compatibility Profile context |
+| `SDL_GL_CONTEXT_PROFILE_CORE` | OpenGL Core Profile context |
+| `SDL_GL_CONTEXT_PROFILE_ES` | `GLX_CONTEXT_ES2_PROFILE_BIT_EXT` |
+| `SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ` | Buffer supports storage reads in the compute stage. |
+| `SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE` | Buffer supports storage writes in the compute stage. |
+| `SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ` | Buffer supports storage reads in graphics stages. |
+| `SDL_GPU_BUFFERUSAGE_INDEX` | Buffer is an index buffer. |
+| `SDL_GPU_BUFFERUSAGE_INDIRECT` | Buffer is an indirect buffer. |
+| `SDL_GPU_BUFFERUSAGE_VERTEX` | Buffer is a vertex buffer. |
+| `SDL_GPU_COLORCOMPONENT_A` | the alpha component |
+| `SDL_GPU_COLORCOMPONENT_B` | the blue component |
+| `SDL_GPU_COLORCOMPONENT_G` | the green component |
+| `SDL_GPU_COLORCOMPONENT_R` | the red component |
 | `SDL_GPU_RENDERER` | The name of the GPU renderer. |
-| `SDL_GPU_SHADERFORMAT_DXBC` |  |
-| `SDL_GPU_SHADERFORMAT_DXIL` |  |
-| `SDL_GPU_SHADERFORMAT_METALLIB` |  |
-| `SDL_GPU_SHADERFORMAT_MSL` |  |
-| `SDL_GPU_SHADERFORMAT_PRIVATE` |  |
-| `SDL_GPU_SHADERFORMAT_SPIRV` |  |
-| `SDL_GPU_TEXTUREUSAGE_COLOR_TARGET` |  |
-| `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ` |  |
-| `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE` |  |
-| `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_WRITE` |  |
-| `SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET` |  |
-| `SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ` |  |
-| `SDL_GPU_TEXTUREUSAGE_SAMPLER` |  |
+| `SDL_GPU_SHADERFORMAT_DXBC` | DXBC `SM5_1` shaders for D3D12. |
+| `SDL_GPU_SHADERFORMAT_DXIL` | DXIL `SM6_0` shaders for D3D12. |
+| `SDL_GPU_SHADERFORMAT_METALLIB` | Precompiled metallib shaders for Metal. |
+| `SDL_GPU_SHADERFORMAT_MSL` | MSL shaders for Metal. |
+| `SDL_GPU_SHADERFORMAT_PRIVATE` | Shaders for NDA'd platforms. |
+| `SDL_GPU_SHADERFORMAT_SPIRV` | SPIR-V shaders for Vulkan. |
+| `SDL_GPU_TEXTUREUSAGE_COLOR_TARGET` | Texture is a color render target. |
+| `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ` | Texture supports storage reads in the compute stage. |
+| `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE` | Texture supports reads and writes in the same compute shader. |
+| `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_WRITE` | Texture supports storage writes in the compute stage. |
+| `SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET` | Texture is a depth stencil target. |
+| `SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ` | Texture supports storage reads in graphics stages. |
+| `SDL_GPU_TEXTUREUSAGE_SAMPLER` | Texture supports sampling. |
 | `SDL_HAPTIC_AUTOCENTER` | Device can set autocenter. |
 | `SDL_HAPTIC_CARTESIAN` | Uses cartesian coordinates for the direction. |
 | `SDL_HAPTIC_CONSTANT` | Constant effect supported. |
@@ -680,37 +680,37 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_HINT_X11_WINDOW_TYPE` | A variable specifying the type of an X11 window. |
 | `SDL_HINT_X11_XCB_LIBRARY` | Specify the XCB library to load for the X11 driver. |
 | `SDL_HINT_XINPUT_ENABLED` | A variable controlling whether XInput should be used for controller handling. |
-| `SDL_ICONV_E2BIG` |  |
-| `SDL_ICONV_EILSEQ` |  |
-| `SDL_ICONV_EINVAL` |  |
-| `SDL_ICONV_ERROR` |  |
-| `SDL_INIT_AUDIO` |  |
-| `SDL_INIT_CAMERA` |  |
-| `SDL_INIT_GAMEPAD` |  |
-| `SDL_INIT_JOYSTICK` |  |
-| `SDL_INIT_SENSOR` |  |
-| `SDL_INIT_VIDEO` |  |
+| `SDL_ICONV_E2BIG` | Output buffer was too small. |
+| `SDL_ICONV_EILSEQ` | Invalid input sequence was encountered. |
+| `SDL_ICONV_EINVAL` | Incomplete input sequence was encountered. |
+| `SDL_ICONV_ERROR` | Generic error. |
+| `SDL_INIT_AUDIO` | `SDL_INIT_AUDIO` implies `SDL_INIT_EVENTS` |
+| `SDL_INIT_CAMERA` | `SDL_INIT_CAMERA` implies `SDL_INIT_EVENTS` |
+| `SDL_INIT_GAMEPAD` | `SDL_INIT_GAMEPAD` implies `SDL_INIT_JOYSTICK` |
+| `SDL_INIT_JOYSTICK` | `SDL_INIT_JOYSTICK` implies `SDL_INIT_EVENTS` |
+| `SDL_INIT_SENSOR` | `SDL_INIT_SENSOR` implies `SDL_INIT_EVENTS` |
+| `SDL_INIT_VIDEO` | `SDL_INIT_VIDEO` implies `SDL_INIT_EVENTS`, should be initialized on the main thread |
 | `SDL_INVALID_UNICODE_CODEPOINT` | The Unicode REPLACEMENT CHARACTER codepoint. |
 | `SDL_JOYSTICK_AXIS_MAX` | The largest value an `SDL_Joystick`'s axis can report. |
 | `SDL_JOYSTICK_AXIS_MIN` | The smallest value an `SDL_Joystick`'s axis can report. |
-| `SDL_KMOD_ALT` |  |
-| `SDL_KMOD_CAPS` |  |
-| `SDL_KMOD_CTRL` |  |
-| `SDL_KMOD_GUI` |  |
-| `SDL_KMOD_LALT` |  |
-| `SDL_KMOD_LCTRL` |  |
-| `SDL_KMOD_LEVEL5` |  |
-| `SDL_KMOD_LGUI` |  |
-| `SDL_KMOD_LSHIFT` |  |
-| `SDL_KMOD_MODE` |  |
-| `SDL_KMOD_NONE` |  |
-| `SDL_KMOD_NUM` |  |
-| `SDL_KMOD_RALT` |  |
-| `SDL_KMOD_RCTRL` |  |
-| `SDL_KMOD_RGUI` |  |
-| `SDL_KMOD_RSHIFT` |  |
-| `SDL_KMOD_SCROLL` |  |
-| `SDL_KMOD_SHIFT` |  |
+| `SDL_KMOD_ALT` | Any Alt key is down. |
+| `SDL_KMOD_CAPS` | the Caps Lock key is down. |
+| `SDL_KMOD_CTRL` | Any Ctrl key is down. |
+| `SDL_KMOD_GUI` | Any GUI key is down. |
+| `SDL_KMOD_LALT` | the left Alt key is down. |
+| `SDL_KMOD_LCTRL` | the left Ctrl (Control) key is down. |
+| `SDL_KMOD_LEVEL5` | the Level 5 Shift key is down. |
+| `SDL_KMOD_LGUI` | the left GUI key (often the Windows key) is down. |
+| `SDL_KMOD_LSHIFT` | the left Shift key is down. |
+| `SDL_KMOD_MODE` | the !AltGr key is down. |
+| `SDL_KMOD_NONE` | no modifier is applicable. |
+| `SDL_KMOD_NUM` | the Num Lock key (may be located on an extended keypad) is down. |
+| `SDL_KMOD_RALT` | the right Alt key is down. |
+| `SDL_KMOD_RCTRL` | the right Ctrl (Control) key is down. |
+| `SDL_KMOD_RGUI` | the right GUI key (often the Windows key) is down. |
+| `SDL_KMOD_RSHIFT` | the right Shift key is down. |
+| `SDL_KMOD_SCROLL` | the Scroll Lock key is down. |
+| `SDL_KMOD_SHIFT` | Any Shift key is down. |
 | `SDL_LIL_ENDIAN` | A value to represent littleendian byteorder. |
 | `SDL_MAJOR_VERSION` | The current major version of SDL headers. |
 | `SDL_MAX_SINT16` | 32767 |
@@ -722,13 +722,13 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_MAX_UINT32` | 4294967295 |
 | `SDL_MAX_UINT64` | 18446744073709551615 |
 | `SDL_MAX_UINT8` | 255 |
-| `SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT` |  |
-| `SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT` |  |
-| `SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT` |  |
-| `SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT` |  |
-| `SDL_MESSAGEBOX_ERROR` |  |
-| `SDL_MESSAGEBOX_INFORMATION` |  |
-| `SDL_MESSAGEBOX_WARNING` |  |
+| `SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT` | Marks the default button when escape is hit |
+| `SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT` | Marks the default button when return is hit |
+| `SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT` | buttons placed left to right |
+| `SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT` | buttons placed right to left |
+| `SDL_MESSAGEBOX_ERROR` | error dialog |
+| `SDL_MESSAGEBOX_INFORMATION` | informational dialog |
+| `SDL_MESSAGEBOX_WARNING` | warning dialog |
 | `SDL_MICRO_VERSION` | The current micro (or patchlevel) version of the SDL headers. |
 | `SDL_MIN_SINT16` | -32768 |
 | `SDL_MIN_SINT32` | -2147483648 |
@@ -745,18 +745,18 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_NS_PER_MS` | Number of nanoseconds in a millisecond. |
 | `SDL_NS_PER_SECOND` | Number of nanoseconds in a second. |
 | `SDL_NS_PER_US` | Number of nanoseconds in a microsecond. |
-| `SDL_PEN_INPUT_BUTTON_1` |  |
-| `SDL_PEN_INPUT_BUTTON_2` |  |
-| `SDL_PEN_INPUT_BUTTON_3` |  |
-| `SDL_PEN_INPUT_BUTTON_4` |  |
-| `SDL_PEN_INPUT_BUTTON_5` |  |
-| `SDL_PEN_INPUT_DOWN` |  |
-| `SDL_PEN_INPUT_ERASER_TIP` |  |
-| `SDL_PEN_INPUT_IN_PROXIMITY` |  |
+| `SDL_PEN_INPUT_BUTTON_1` | button 1 is pressed |
+| `SDL_PEN_INPUT_BUTTON_2` | button 2 is pressed |
+| `SDL_PEN_INPUT_BUTTON_3` | button 3 is pressed |
+| `SDL_PEN_INPUT_BUTTON_4` | button 4 is pressed |
+| `SDL_PEN_INPUT_BUTTON_5` | button 5 is pressed |
+| `SDL_PEN_INPUT_DOWN` | pen is pressed down |
+| `SDL_PEN_INPUT_ERASER_TIP` | eraser tip is used |
+| `SDL_PEN_INPUT_IN_PROXIMITY` | pen is in proximity (since SDL 3.4.0) |
 | `SDL_PEN_MOUSEID` | The `SDL_MouseID` for mouse events simulated with pen input. |
 | `SDL_PEN_TOUCHID` | The `SDL_TouchID` for touch events simulated with pen input. |
-| `SDL_PI_D` |  |
-| `SDL_PI_F` |  |
+| `SDL_PI_D` | pi (double) |
+| `SDL_PI_F` | pi (float) |
 | `SDL_PLATFORM_APPLE` | A preprocessor macro that is only defined if compiling for Apple platforms. |
 | `SDL_PLATFORM_LINUX` | A preprocessor macro that is only defined if compiling for Linux. |
 | `SDL_PLATFORM_MACOS` | A preprocessor macro that is only defined if compiling for macOS. |
@@ -767,305 +767,305 @@ documentation describes each procedure. SDL's copyright and zlib license are in 
 | `SDL_PROP_NAME_STRING` | A generic property for naming things. |
 | `SDL_SOFTWARE_RENDERER` | The name of the software renderer. |
 | `SDL_STANDARD_GRAVITY` | A constant to represent standard gravity for accelerometer sensors. |
-| `SDL_SURFACE_LOCK_NEEDED` |  |
-| `SDL_SURFACE_LOCKED` |  |
-| `SDL_SURFACE_PREALLOCATED` |  |
-| `SDL_SURFACE_SIMD_ALIGNED` |  |
+| `SDL_SURFACE_LOCK_NEEDED` | Surface needs to be locked to access pixels |
+| `SDL_SURFACE_LOCKED` | Surface is currently locked |
+| `SDL_SURFACE_PREALLOCATED` | Surface uses preallocated pixel memory |
+| `SDL_SURFACE_SIMD_ALIGNED` | Surface uses pixel memory allocated with `SDL_aligned_alloc` |
 | `SDL_TOUCH_MOUSEID` | The `SDL_MouseID` for mouse events simulated with touch input. |
-| `SDL_TRAYENTRY_BUTTON` |  |
-| `SDL_TRAYENTRY_CHECKBOX` |  |
-| `SDL_TRAYENTRY_CHECKED` |  |
-| `SDL_TRAYENTRY_DISABLED` |  |
-| `SDL_TRAYENTRY_SUBMENU` |  |
+| `SDL_TRAYENTRY_BUTTON` | Make the entry a simple button. |
+| `SDL_TRAYENTRY_CHECKBOX` | Make the entry a checkbox. |
+| `SDL_TRAYENTRY_CHECKED` | Make the entry checked. |
+| `SDL_TRAYENTRY_DISABLED` | Make the entry disabled. |
+| `SDL_TRAYENTRY_SUBMENU` | Prepare the entry to have a submenu. |
 | `SDL_US_PER_SECOND` | Number of microseconds in a second. |
 | `SDL_VERSION` | This is the version number macro for the current SDL version. |
-| `SDL_WINDOW_ALWAYS_ON_TOP` |  |
-| `SDL_WINDOW_BORDERLESS` |  |
-| `SDL_WINDOW_EXTERNAL` |  |
-| `SDL_WINDOW_FILL_DOCUMENT` |  |
-| `SDL_WINDOW_FULLSCREEN` |  |
-| `SDL_WINDOW_HIDDEN` |  |
-| `SDL_WINDOW_HIGH_PIXEL_DENSITY` |  |
-| `SDL_WINDOW_INPUT_FOCUS` |  |
-| `SDL_WINDOW_KEYBOARD_GRABBED` |  |
-| `SDL_WINDOW_MAXIMIZED` |  |
-| `SDL_WINDOW_METAL` |  |
-| `SDL_WINDOW_MINIMIZED` |  |
-| `SDL_WINDOW_MODAL` |  |
-| `SDL_WINDOW_MOUSE_CAPTURE` |  |
-| `SDL_WINDOW_MOUSE_FOCUS` |  |
-| `SDL_WINDOW_MOUSE_GRABBED` |  |
-| `SDL_WINDOW_MOUSE_RELATIVE_MODE` |  |
-| `SDL_WINDOW_NOT_FOCUSABLE` |  |
-| `SDL_WINDOW_OCCLUDED` |  |
-| `SDL_WINDOW_OPENGL` |  |
-| `SDL_WINDOW_POPUP_MENU` |  |
-| `SDL_WINDOW_RESIZABLE` |  |
-| `SDL_WINDOW_TOOLTIP` |  |
-| `SDL_WINDOW_TRANSPARENT` |  |
-| `SDL_WINDOW_UTILITY` |  |
-| `SDL_WINDOW_VULKAN` |  |
+| `SDL_WINDOW_ALWAYS_ON_TOP` | window should always be above others |
+| `SDL_WINDOW_BORDERLESS` | no window decoration |
+| `SDL_WINDOW_EXTERNAL` | window not created by SDL |
+| `SDL_WINDOW_FILL_DOCUMENT` | window is in fill-document mode (Emscripten only), since SDL 3.4.0 |
+| `SDL_WINDOW_FULLSCREEN` | window is in fullscreen mode |
+| `SDL_WINDOW_HIDDEN` | window is neither mapped onto the desktop nor shown in the taskbar/dock/window list; `SDL_ShowWindow` is required for it to become visible |
+| `SDL_WINDOW_HIGH_PIXEL_DENSITY` | window uses high pixel density back buffer if possible |
+| `SDL_WINDOW_INPUT_FOCUS` | window has input focus |
+| `SDL_WINDOW_KEYBOARD_GRABBED` | window has grabbed keyboard input |
+| `SDL_WINDOW_MAXIMIZED` | window is maximized |
+| `SDL_WINDOW_METAL` | window usable for Metal view |
+| `SDL_WINDOW_MINIMIZED` | window is minimized |
+| `SDL_WINDOW_MODAL` | window is modal |
+| `SDL_WINDOW_MOUSE_CAPTURE` | window has mouse captured (unrelated to `MOUSE_GRABBED`) |
+| `SDL_WINDOW_MOUSE_FOCUS` | window has mouse focus |
+| `SDL_WINDOW_MOUSE_GRABBED` | window has grabbed mouse input |
+| `SDL_WINDOW_MOUSE_RELATIVE_MODE` | window has relative mode enabled |
+| `SDL_WINDOW_NOT_FOCUSABLE` | window should not be focusable |
+| `SDL_WINDOW_OCCLUDED` | window is occluded |
+| `SDL_WINDOW_OPENGL` | window usable with OpenGL context |
+| `SDL_WINDOW_POPUP_MENU` | window should be treated as a popup menu, requires a parent window |
+| `SDL_WINDOW_RESIZABLE` | window can be resized |
+| `SDL_WINDOW_TOOLTIP` | window should be treated as a tooltip and does not get mouse or keyboard focus, requires a parent window |
+| `SDL_WINDOW_TRANSPARENT` | window with transparent buffer |
+| `SDL_WINDOW_UTILITY` | window should be treated as a utility window, not showing in the task bar and window list |
+| `SDL_WINDOW_VULKAN` | window usable for Vulkan surface |
 | `SDL_WINDOWPOS_CENTERED` | Used to indicate that the window position should be centered. |
 | `SDL_WINDOWPOS_CENTERED_MASK` | A magic value used with `SDL_WINDOWPOS_CENTERED`. |
 | `SDL_WINDOWPOS_UNDEFINED` | Used to indicate that you don't care what the window position/display is. |
 | `SDL_WINDOWPOS_UNDEFINED_MASK` | A magic value used with `SDL_WINDOWPOS_UNDEFINED`. |
-| `SDLK_0` |  |
-| `SDLK_1` |  |
-| `SDLK_2` |  |
-| `SDLK_3` |  |
-| `SDLK_4` |  |
-| `SDLK_5` |  |
-| `SDLK_6` |  |
-| `SDLK_7` |  |
-| `SDLK_8` |  |
-| `SDLK_9` |  |
-| `SDLK_A` |  |
-| `SDLK_AC_BACK` |  |
-| `SDLK_AC_BOOKMARKS` |  |
-| `SDLK_AC_CLOSE` |  |
-| `SDLK_AC_EXIT` |  |
-| `SDLK_AC_FORWARD` |  |
-| `SDLK_AC_HOME` |  |
-| `SDLK_AC_NEW` |  |
-| `SDLK_AC_OPEN` |  |
-| `SDLK_AC_PRINT` |  |
-| `SDLK_AC_PROPERTIES` |  |
-| `SDLK_AC_REFRESH` |  |
-| `SDLK_AC_SAVE` |  |
-| `SDLK_AC_SEARCH` |  |
-| `SDLK_AC_STOP` |  |
-| `SDLK_AGAIN` |  |
-| `SDLK_ALTERASE` |  |
-| `SDLK_AMPERSAND` |  |
-| `SDLK_APOSTROPHE` |  |
-| `SDLK_APPLICATION` |  |
-| `SDLK_ASTERISK` |  |
-| `SDLK_AT` |  |
-| `SDLK_B` |  |
-| `SDLK_BACKSLASH` |  |
-| `SDLK_BACKSPACE` |  |
-| `SDLK_C` |  |
-| `SDLK_CALL` |  |
-| `SDLK_CANCEL` |  |
-| `SDLK_CAPSLOCK` |  |
-| `SDLK_CARET` |  |
-| `SDLK_CHANNEL_DECREMENT` |  |
-| `SDLK_CHANNEL_INCREMENT` |  |
-| `SDLK_CLEAR` |  |
-| `SDLK_CLEARAGAIN` |  |
-| `SDLK_COLON` |  |
-| `SDLK_COMMA` |  |
-| `SDLK_COPY` |  |
-| `SDLK_CRSEL` |  |
-| `SDLK_CURRENCYSUBUNIT` |  |
-| `SDLK_CURRENCYUNIT` |  |
-| `SDLK_CUT` |  |
-| `SDLK_D` |  |
-| `SDLK_DBLAPOSTROPHE` |  |
-| `SDLK_DECIMALSEPARATOR` |  |
-| `SDLK_DELETE` |  |
-| `SDLK_DOLLAR` |  |
-| `SDLK_DOWN` |  |
-| `SDLK_E` |  |
-| `SDLK_END` |  |
-| `SDLK_ENDCALL` |  |
-| `SDLK_EQUALS` |  |
-| `SDLK_ESCAPE` |  |
-| `SDLK_EXCLAIM` |  |
-| `SDLK_EXECUTE` |  |
-| `SDLK_EXSEL` |  |
-| `SDLK_F` |  |
-| `SDLK_F1` |  |
-| `SDLK_F10` |  |
-| `SDLK_F11` |  |
-| `SDLK_F12` |  |
-| `SDLK_F13` |  |
-| `SDLK_F14` |  |
-| `SDLK_F15` |  |
-| `SDLK_F16` |  |
-| `SDLK_F17` |  |
-| `SDLK_F18` |  |
-| `SDLK_F19` |  |
-| `SDLK_F2` |  |
-| `SDLK_F20` |  |
-| `SDLK_F21` |  |
-| `SDLK_F22` |  |
-| `SDLK_F23` |  |
-| `SDLK_F24` |  |
-| `SDLK_F3` |  |
-| `SDLK_F4` |  |
-| `SDLK_F5` |  |
-| `SDLK_F6` |  |
-| `SDLK_F7` |  |
-| `SDLK_F8` |  |
-| `SDLK_F9` |  |
-| `SDLK_FIND` |  |
-| `SDLK_FRONT` |  |
-| `SDLK_G` |  |
-| `SDLK_GRAVE` |  |
-| `SDLK_GREATER` |  |
-| `SDLK_H` |  |
-| `SDLK_HASH` |  |
-| `SDLK_HELP` |  |
-| `SDLK_HOME` |  |
-| `SDLK_I` |  |
-| `SDLK_INSERT` |  |
-| `SDLK_J` |  |
-| `SDLK_K` |  |
-| `SDLK_KP_0` |  |
-| `SDLK_KP_00` |  |
-| `SDLK_KP_000` |  |
-| `SDLK_KP_1` |  |
-| `SDLK_KP_2` |  |
-| `SDLK_KP_3` |  |
-| `SDLK_KP_4` |  |
-| `SDLK_KP_5` |  |
-| `SDLK_KP_6` |  |
-| `SDLK_KP_7` |  |
-| `SDLK_KP_8` |  |
-| `SDLK_KP_9` |  |
-| `SDLK_KP_A` |  |
-| `SDLK_KP_AMPERSAND` |  |
-| `SDLK_KP_AT` |  |
-| `SDLK_KP_B` |  |
-| `SDLK_KP_BACKSPACE` |  |
-| `SDLK_KP_BINARY` |  |
-| `SDLK_KP_C` |  |
-| `SDLK_KP_CLEAR` |  |
-| `SDLK_KP_CLEARENTRY` |  |
-| `SDLK_KP_COLON` |  |
-| `SDLK_KP_COMMA` |  |
-| `SDLK_KP_D` |  |
-| `SDLK_KP_DBLAMPERSAND` |  |
-| `SDLK_KP_DBLVERTICALBAR` |  |
-| `SDLK_KP_DECIMAL` |  |
-| `SDLK_KP_DIVIDE` |  |
-| `SDLK_KP_E` |  |
-| `SDLK_KP_ENTER` |  |
-| `SDLK_KP_EQUALS` |  |
-| `SDLK_KP_EQUALSAS400` |  |
-| `SDLK_KP_EXCLAM` |  |
-| `SDLK_KP_F` |  |
-| `SDLK_KP_GREATER` |  |
-| `SDLK_KP_HASH` |  |
-| `SDLK_KP_HEXADECIMAL` |  |
-| `SDLK_KP_LEFTBRACE` |  |
-| `SDLK_KP_LEFTPAREN` |  |
-| `SDLK_KP_LESS` |  |
-| `SDLK_KP_MEMADD` |  |
-| `SDLK_KP_MEMCLEAR` |  |
-| `SDLK_KP_MEMDIVIDE` |  |
-| `SDLK_KP_MEMMULTIPLY` |  |
-| `SDLK_KP_MEMRECALL` |  |
-| `SDLK_KP_MEMSTORE` |  |
-| `SDLK_KP_MEMSUBTRACT` |  |
-| `SDLK_KP_MINUS` |  |
-| `SDLK_KP_MULTIPLY` |  |
-| `SDLK_KP_OCTAL` |  |
-| `SDLK_KP_PERCENT` |  |
-| `SDLK_KP_PERIOD` |  |
-| `SDLK_KP_PLUS` |  |
-| `SDLK_KP_PLUSMINUS` |  |
-| `SDLK_KP_POWER` |  |
-| `SDLK_KP_RIGHTBRACE` |  |
-| `SDLK_KP_RIGHTPAREN` |  |
-| `SDLK_KP_SPACE` |  |
-| `SDLK_KP_TAB` |  |
-| `SDLK_KP_VERTICALBAR` |  |
-| `SDLK_KP_XOR` |  |
-| `SDLK_L` |  |
-| `SDLK_LALT` |  |
-| `SDLK_LCTRL` |  |
-| `SDLK_LEFT` |  |
-| `SDLK_LEFT_TAB` |  |
-| `SDLK_LEFTBRACE` |  |
-| `SDLK_LEFTBRACKET` |  |
-| `SDLK_LEFTPAREN` |  |
-| `SDLK_LESS` |  |
-| `SDLK_LEVEL5_SHIFT` |  |
-| `SDLK_LGUI` |  |
-| `SDLK_LHYPER` |  |
-| `SDLK_LMETA` |  |
-| `SDLK_LSHIFT` |  |
-| `SDLK_M` |  |
-| `SDLK_MEDIA_EJECT` |  |
-| `SDLK_MEDIA_FAST_FORWARD` |  |
-| `SDLK_MEDIA_NEXT_TRACK` |  |
-| `SDLK_MEDIA_PAUSE` |  |
-| `SDLK_MEDIA_PLAY` |  |
-| `SDLK_MEDIA_PLAY_PAUSE` |  |
-| `SDLK_MEDIA_PREVIOUS_TRACK` |  |
-| `SDLK_MEDIA_RECORD` |  |
-| `SDLK_MEDIA_REWIND` |  |
-| `SDLK_MEDIA_SELECT` |  |
-| `SDLK_MEDIA_STOP` |  |
-| `SDLK_MENU` |  |
-| `SDLK_MINUS` |  |
-| `SDLK_MODE` |  |
-| `SDLK_MULTI_KEY_COMPOSE` |  |
-| `SDLK_MUTE` |  |
-| `SDLK_N` |  |
-| `SDLK_NUMLOCKCLEAR` |  |
-| `SDLK_O` |  |
-| `SDLK_OPER` |  |
-| `SDLK_OUT` |  |
-| `SDLK_P` |  |
-| `SDLK_PAGEDOWN` |  |
-| `SDLK_PAGEUP` |  |
-| `SDLK_PASTE` |  |
-| `SDLK_PAUSE` |  |
-| `SDLK_PERCENT` |  |
-| `SDLK_PERIOD` |  |
-| `SDLK_PIPE` |  |
-| `SDLK_PLUS` |  |
-| `SDLK_PLUSMINUS` |  |
-| `SDLK_POWER` |  |
-| `SDLK_PRINTSCREEN` |  |
-| `SDLK_PRIOR` |  |
-| `SDLK_Q` |  |
-| `SDLK_QUESTION` |  |
-| `SDLK_R` |  |
-| `SDLK_RALT` |  |
-| `SDLK_RCTRL` |  |
-| `SDLK_RETURN` |  |
-| `SDLK_RETURN2` |  |
-| `SDLK_RGUI` |  |
-| `SDLK_RHYPER` |  |
-| `SDLK_RIGHT` |  |
-| `SDLK_RIGHTBRACE` |  |
-| `SDLK_RIGHTBRACKET` |  |
-| `SDLK_RIGHTPAREN` |  |
-| `SDLK_RMETA` |  |
-| `SDLK_RSHIFT` |  |
-| `SDLK_S` |  |
-| `SDLK_SCROLLLOCK` |  |
-| `SDLK_SELECT` |  |
-| `SDLK_SEMICOLON` |  |
-| `SDLK_SEPARATOR` |  |
-| `SDLK_SLASH` |  |
-| `SDLK_SLEEP` |  |
-| `SDLK_SOFTLEFT` |  |
-| `SDLK_SOFTRIGHT` |  |
-| `SDLK_SPACE` |  |
-| `SDLK_STOP` |  |
-| `SDLK_SYSREQ` |  |
-| `SDLK_T` |  |
-| `SDLK_TAB` |  |
-| `SDLK_THOUSANDSSEPARATOR` |  |
-| `SDLK_TILDE` |  |
-| `SDLK_U` |  |
-| `SDLK_UNDERSCORE` |  |
-| `SDLK_UNDO` |  |
-| `SDLK_UNKNOWN` |  |
-| `SDLK_UP` |  |
-| `SDLK_V` |  |
-| `SDLK_VOLUMEDOWN` |  |
-| `SDLK_VOLUMEUP` |  |
-| `SDLK_W` |  |
-| `SDLK_WAKE` |  |
-| `SDLK_X` |  |
-| `SDLK_Y` |  |
-| `SDLK_Z` |  |
+| `SDLK_0` | '0' |
+| `SDLK_1` | '1' |
+| `SDLK_2` | '2' |
+| `SDLK_3` | '3' |
+| `SDLK_4` | '4' |
+| `SDLK_5` | '5' |
+| `SDLK_6` | '6' |
+| `SDLK_7` | '7' |
+| `SDLK_8` | '8' |
+| `SDLK_9` | '9' |
+| `SDLK_A` | 'a' |
+| `SDLK_AC_BACK` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_BACK`) |
+| `SDLK_AC_BOOKMARKS` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_BOOKMARKS`) |
+| `SDLK_AC_CLOSE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_CLOSE`) |
+| `SDLK_AC_EXIT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_EXIT`) |
+| `SDLK_AC_FORWARD` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_FORWARD`) |
+| `SDLK_AC_HOME` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_HOME`) |
+| `SDLK_AC_NEW` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_NEW`) |
+| `SDLK_AC_OPEN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_OPEN`) |
+| `SDLK_AC_PRINT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_PRINT`) |
+| `SDLK_AC_PROPERTIES` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_PROPERTIES`) |
+| `SDLK_AC_REFRESH` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_REFRESH`) |
+| `SDLK_AC_SAVE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_SAVE`) |
+| `SDLK_AC_SEARCH` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_SEARCH`) |
+| `SDLK_AC_STOP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AC_STOP`) |
+| `SDLK_AGAIN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_AGAIN`) |
+| `SDLK_ALTERASE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_ALTERASE`) |
+| `SDLK_AMPERSAND` | '&' |
+| `SDLK_APOSTROPHE` | '\'' |
+| `SDLK_APPLICATION` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_APPLICATION`) |
+| `SDLK_ASTERISK` | '*' |
+| `SDLK_AT` | '@' |
+| `SDLK_B` | 'b' |
+| `SDLK_BACKSLASH` | '\' |
+| `SDLK_BACKSPACE` | '\b' |
+| `SDLK_C` | 'c' |
+| `SDLK_CALL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CALL`) |
+| `SDLK_CANCEL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CANCEL`) |
+| `SDLK_CAPSLOCK` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CAPSLOCK`) |
+| `SDLK_CARET` | '^' |
+| `SDLK_CHANNEL_DECREMENT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CHANNEL_DECREMENT`) |
+| `SDLK_CHANNEL_INCREMENT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CHANNEL_INCREMENT`) |
+| `SDLK_CLEAR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CLEAR`) |
+| `SDLK_CLEARAGAIN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CLEARAGAIN`) |
+| `SDLK_COLON` | ':' |
+| `SDLK_COMMA` | ',' |
+| `SDLK_COPY` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_COPY`) |
+| `SDLK_CRSEL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CRSEL`) |
+| `SDLK_CURRENCYSUBUNIT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CURRENCYSUBUNIT`) |
+| `SDLK_CURRENCYUNIT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CURRENCYUNIT`) |
+| `SDLK_CUT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_CUT`) |
+| `SDLK_D` | 'd' |
+| `SDLK_DBLAPOSTROPHE` | '"' |
+| `SDLK_DECIMALSEPARATOR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_DECIMALSEPARATOR`) |
+| `SDLK_DELETE` | '\x7F' |
+| `SDLK_DOLLAR` | '$' |
+| `SDLK_DOWN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_DOWN`) |
+| `SDLK_E` | 'e' |
+| `SDLK_END` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_END`) |
+| `SDLK_ENDCALL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_ENDCALL`) |
+| `SDLK_EQUALS` | '=' |
+| `SDLK_ESCAPE` | '\x1B' |
+| `SDLK_EXCLAIM` | '!' |
+| `SDLK_EXECUTE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_EXECUTE`) |
+| `SDLK_EXSEL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_EXSEL`) |
+| `SDLK_F` | 'f' |
+| `SDLK_F1` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F1`) |
+| `SDLK_F10` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F10`) |
+| `SDLK_F11` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F11`) |
+| `SDLK_F12` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F12`) |
+| `SDLK_F13` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F13`) |
+| `SDLK_F14` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F14`) |
+| `SDLK_F15` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F15`) |
+| `SDLK_F16` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F16`) |
+| `SDLK_F17` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F17`) |
+| `SDLK_F18` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F18`) |
+| `SDLK_F19` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F19`) |
+| `SDLK_F2` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F2`) |
+| `SDLK_F20` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F20`) |
+| `SDLK_F21` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F21`) |
+| `SDLK_F22` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F22`) |
+| `SDLK_F23` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F23`) |
+| `SDLK_F24` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F24`) |
+| `SDLK_F3` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F3`) |
+| `SDLK_F4` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F4`) |
+| `SDLK_F5` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F5`) |
+| `SDLK_F6` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F6`) |
+| `SDLK_F7` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F7`) |
+| `SDLK_F8` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F8`) |
+| `SDLK_F9` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_F9`) |
+| `SDLK_FIND` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_FIND`) |
+| `SDLK_FRONT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_FRONT`) |
+| `SDLK_G` | 'g' |
+| `SDLK_GRAVE` | '`' |
+| `SDLK_GREATER` | '>' |
+| `SDLK_H` | 'h' |
+| `SDLK_HASH` | '#' |
+| `SDLK_HELP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_HELP`) |
+| `SDLK_HOME` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_HOME`) |
+| `SDLK_I` | 'i' |
+| `SDLK_INSERT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_INSERT`) |
+| `SDLK_J` | 'j' |
+| `SDLK_K` | 'k' |
+| `SDLK_KP_0` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_0`) |
+| `SDLK_KP_00` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_00`) |
+| `SDLK_KP_000` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_000`) |
+| `SDLK_KP_1` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_1`) |
+| `SDLK_KP_2` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_2`) |
+| `SDLK_KP_3` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_3`) |
+| `SDLK_KP_4` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_4`) |
+| `SDLK_KP_5` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_5`) |
+| `SDLK_KP_6` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_6`) |
+| `SDLK_KP_7` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_7`) |
+| `SDLK_KP_8` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_8`) |
+| `SDLK_KP_9` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_9`) |
+| `SDLK_KP_A` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_A`) |
+| `SDLK_KP_AMPERSAND` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_AMPERSAND`) |
+| `SDLK_KP_AT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_AT`) |
+| `SDLK_KP_B` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_B`) |
+| `SDLK_KP_BACKSPACE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_BACKSPACE`) |
+| `SDLK_KP_BINARY` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_BINARY`) |
+| `SDLK_KP_C` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_C`) |
+| `SDLK_KP_CLEAR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_CLEAR`) |
+| `SDLK_KP_CLEARENTRY` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_CLEARENTRY`) |
+| `SDLK_KP_COLON` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_COLON`) |
+| `SDLK_KP_COMMA` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_COMMA`) |
+| `SDLK_KP_D` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_D`) |
+| `SDLK_KP_DBLAMPERSAND` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_DBLAMPERSAND`) |
+| `SDLK_KP_DBLVERTICALBAR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_DBLVERTICALBAR`) |
+| `SDLK_KP_DECIMAL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_DECIMAL`) |
+| `SDLK_KP_DIVIDE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_DIVIDE`) |
+| `SDLK_KP_E` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_E`) |
+| `SDLK_KP_ENTER` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_ENTER`) |
+| `SDLK_KP_EQUALS` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_EQUALS`) |
+| `SDLK_KP_EQUALSAS400` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_EQUALSAS400`) |
+| `SDLK_KP_EXCLAM` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_EXCLAM`) |
+| `SDLK_KP_F` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_F`) |
+| `SDLK_KP_GREATER` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_GREATER`) |
+| `SDLK_KP_HASH` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_HASH`) |
+| `SDLK_KP_HEXADECIMAL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_HEXADECIMAL`) |
+| `SDLK_KP_LEFTBRACE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_LEFTBRACE`) |
+| `SDLK_KP_LEFTPAREN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_LEFTPAREN`) |
+| `SDLK_KP_LESS` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_LESS`) |
+| `SDLK_KP_MEMADD` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMADD`) |
+| `SDLK_KP_MEMCLEAR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMCLEAR`) |
+| `SDLK_KP_MEMDIVIDE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMDIVIDE`) |
+| `SDLK_KP_MEMMULTIPLY` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMMULTIPLY`) |
+| `SDLK_KP_MEMRECALL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMRECALL`) |
+| `SDLK_KP_MEMSTORE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMSTORE`) |
+| `SDLK_KP_MEMSUBTRACT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MEMSUBTRACT`) |
+| `SDLK_KP_MINUS` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MINUS`) |
+| `SDLK_KP_MULTIPLY` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_MULTIPLY`) |
+| `SDLK_KP_OCTAL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_OCTAL`) |
+| `SDLK_KP_PERCENT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_PERCENT`) |
+| `SDLK_KP_PERIOD` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_PERIOD`) |
+| `SDLK_KP_PLUS` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_PLUS`) |
+| `SDLK_KP_PLUSMINUS` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_PLUSMINUS`) |
+| `SDLK_KP_POWER` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_POWER`) |
+| `SDLK_KP_RIGHTBRACE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_RIGHTBRACE`) |
+| `SDLK_KP_RIGHTPAREN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_RIGHTPAREN`) |
+| `SDLK_KP_SPACE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_SPACE`) |
+| `SDLK_KP_TAB` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_TAB`) |
+| `SDLK_KP_VERTICALBAR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_VERTICALBAR`) |
+| `SDLK_KP_XOR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_KP_XOR`) |
+| `SDLK_L` | 'l' |
+| `SDLK_LALT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_LALT`) |
+| `SDLK_LCTRL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_LCTRL`) |
+| `SDLK_LEFT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_LEFT`) |
+| `SDLK_LEFT_TAB` | Extended key Left Tab |
+| `SDLK_LEFTBRACE` | '{' |
+| `SDLK_LEFTBRACKET` | '[' |
+| `SDLK_LEFTPAREN` | '(' |
+| `SDLK_LESS` | '<' |
+| `SDLK_LEVEL5_SHIFT` | Extended key Level 5 Shift |
+| `SDLK_LGUI` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_LGUI`) |
+| `SDLK_LHYPER` | Extended key Left Hyper |
+| `SDLK_LMETA` | Extended key Left Meta |
+| `SDLK_LSHIFT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_LSHIFT`) |
+| `SDLK_M` | 'm' |
+| `SDLK_MEDIA_EJECT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_EJECT`) |
+| `SDLK_MEDIA_FAST_FORWARD` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_FAST_FORWARD`) |
+| `SDLK_MEDIA_NEXT_TRACK` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_NEXT_TRACK`) |
+| `SDLK_MEDIA_PAUSE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_PAUSE`) |
+| `SDLK_MEDIA_PLAY` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_PLAY`) |
+| `SDLK_MEDIA_PLAY_PAUSE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_PLAY_PAUSE`) |
+| `SDLK_MEDIA_PREVIOUS_TRACK` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_PREVIOUS_TRACK`) |
+| `SDLK_MEDIA_RECORD` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_RECORD`) |
+| `SDLK_MEDIA_REWIND` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_REWIND`) |
+| `SDLK_MEDIA_SELECT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_SELECT`) |
+| `SDLK_MEDIA_STOP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MEDIA_STOP`) |
+| `SDLK_MENU` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MENU`) |
+| `SDLK_MINUS` | '-' |
+| `SDLK_MODE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MODE`) |
+| `SDLK_MULTI_KEY_COMPOSE` | Extended key Multi-key Compose |
+| `SDLK_MUTE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_MUTE`) |
+| `SDLK_N` | 'n' |
+| `SDLK_NUMLOCKCLEAR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_NUMLOCKCLEAR`) |
+| `SDLK_O` | 'o' |
+| `SDLK_OPER` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_OPER`) |
+| `SDLK_OUT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_OUT`) |
+| `SDLK_P` | 'p' |
+| `SDLK_PAGEDOWN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_PAGEDOWN`) |
+| `SDLK_PAGEUP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_PAGEUP`) |
+| `SDLK_PASTE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_PASTE`) |
+| `SDLK_PAUSE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_PAUSE`) |
+| `SDLK_PERCENT` | '%' |
+| `SDLK_PERIOD` | '.' |
+| `SDLK_PIPE` | '\|' |
+| `SDLK_PLUS` | '+' |
+| `SDLK_PLUSMINUS` | '\xB1' |
+| `SDLK_POWER` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_POWER`) |
+| `SDLK_PRINTSCREEN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_PRINTSCREEN`) |
+| `SDLK_PRIOR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_PRIOR`) |
+| `SDLK_Q` | 'q' |
+| `SDLK_QUESTION` | '?' |
+| `SDLK_R` | 'r' |
+| `SDLK_RALT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_RALT`) |
+| `SDLK_RCTRL` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_RCTRL`) |
+| `SDLK_RETURN` | '\r' |
+| `SDLK_RETURN2` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_RETURN2`) |
+| `SDLK_RGUI` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_RGUI`) |
+| `SDLK_RHYPER` | Extended key Right Hyper |
+| `SDLK_RIGHT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_RIGHT`) |
+| `SDLK_RIGHTBRACE` | '}' |
+| `SDLK_RIGHTBRACKET` | ']' |
+| `SDLK_RIGHTPAREN` | ')' |
+| `SDLK_RMETA` | Extended key Right Meta |
+| `SDLK_RSHIFT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_RSHIFT`) |
+| `SDLK_S` | 's' |
+| `SDLK_SCROLLLOCK` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SCROLLLOCK`) |
+| `SDLK_SELECT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SELECT`) |
+| `SDLK_SEMICOLON` | ';' |
+| `SDLK_SEPARATOR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SEPARATOR`) |
+| `SDLK_SLASH` | '/' |
+| `SDLK_SLEEP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SLEEP`) |
+| `SDLK_SOFTLEFT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SOFTLEFT`) |
+| `SDLK_SOFTRIGHT` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SOFTRIGHT`) |
+| `SDLK_SPACE` | ' ' |
+| `SDLK_STOP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_STOP`) |
+| `SDLK_SYSREQ` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_SYSREQ`) |
+| `SDLK_T` | 't' |
+| `SDLK_TAB` | '\t' |
+| `SDLK_THOUSANDSSEPARATOR` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_THOUSANDSSEPARATOR`) |
+| `SDLK_TILDE` | '~' |
+| `SDLK_U` | 'u' |
+| `SDLK_UNDERSCORE` | '_' |
+| `SDLK_UNDO` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_UNDO`) |
+| `SDLK_UNKNOWN` | 0 |
+| `SDLK_UP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_UP`) |
+| `SDLK_V` | 'v' |
+| `SDLK_VOLUMEDOWN` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_VOLUMEDOWN`) |
+| `SDLK_VOLUMEUP` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_VOLUMEUP`) |
+| `SDLK_W` | 'w' |
+| `SDLK_WAKE` | `SDL_SCANCODE_TO_KEYCODE`(`SDL_SCANCODE_WAKE`) |
+| `SDLK_X` | 'x' |
+| `SDLK_Y` | 'y' |
+| `SDLK_Z` | 'z' |
 
 ## Procedures
 
