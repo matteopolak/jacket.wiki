@@ -41,12 +41,11 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `refresh_enabled` | Runs the predicates, so the entries a menu shows, or a shortcut would run, are enabled as the program says. |
 | `set_menu_item_checked` | Shows or hides the check mark of an entry. |
 | `set_text_input_rect` | Enables composition and positions candidate UI at a caret in top-left window points. |
+| `show_checked` | Shows the entry's check mark; a no-op on Linux. |
 | `translate_accelerator` | Called before TranslateMessage; consumed accelerators must not also become keyboard/text input. |
 | `update_events` | Pumps Input while enabling this extension's menu shortcuts and IME decoding. |
 | `valid_menu` | Checks IDs, titles, menu paths and shortcut uniqueness without contacting a window server. |
 | `watch_pixel_scale` | Starts reporting scale changes of `window` through `scale_events`. |
-
-The docs site also lists 1 declaration that has no description.
 
 ---
 

@@ -66,10 +66,9 @@ assert(checksum(.CRC32, "123456789") == 0xCBF43926);
 | `update` | Feeds `data`, a `string` or a `[] u8`. |
 | `write_hex` | Hex into your buffer; `false` if it does not fit (`2 * N` bytes are needed). |
 | `xxh3` | XXH3, 64 bits, with seed 0: fast on long strings, and the value other programs get from XXH3. |
-| `xxh3_fold` | The high and low halves of a 64 by 64 bit product, xored together. |
 | `xxh64` | XXH64 of the key, so a string gives the value other programs get from XXH64 with seed 0. |
 
-The docs site also lists 30 declarations that have no description.
+The docs site also lists 15 declarations that have no description.
 
 ---
 

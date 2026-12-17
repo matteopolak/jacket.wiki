@@ -76,6 +76,7 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `describe` | A line for a log or a message, in temporary storage: `"NOT_FOUND: /tmp/x (system code 2)"`, or `"ok"`. |
 | `disk_space` | How much room the volume holding `path` has, in bytes, for a file or a folder. |
 | `erase` | Erases the file or link `path`, or the empty folder `path`. |
+| `executable_path` | The path of the running program's own file, in temporary storage, or "" when the system does not say. |
 | `exists` | Whether something is at `path` (a link to nothing counts as nothing). |
 | `extension` | The extension of the last name, without the dot: `extension("a/b.tar.gz")` is `gz`. "" when there is none. |
 | `failed` | Whether `failure` holds an error. |
@@ -123,6 +124,7 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `resolve_temp_root` | The temporary folder for given `TMPDIR` and `TEMP` values: the first that is not empty, else the platform default, without a trailing `/` or `\` (a bare root stays as it is). |
 | `same_file` | Whether `a` and `b` name the same file: the same path, or a hard link, or a path through a link. |
 | `seek` | Moves the position by `offset` counted `from` the start, the current position or the end, and returns the new position. |
+| `set_modified` | Sets when the content of `path` was last changed, in nanoseconds since 1970-01-01 UTC, the unit of `Info.modified_ns`. |
 | `set_permissions` | Sets the permission bits of `path`, as `chmod` writes them, in hex because Jai has no octal literal: `0x1A4` is `0o644`, `0x1ED` is `0o755`. |
 | `size` | The length of the file, counting bytes written but not yet flushed. |
 | `stat` | What the system knows about `path`. |
@@ -143,8 +145,6 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `write_builder` | Writes the content of `builder` to `path` as `write_all` does, and resets the builder. |
 | `write_string` | Writes all of `text`. |
 | `write_text` | As `write_all`, for text. |
-
-The docs site also lists 2 declarations that have no description.
 
 ---
 
