@@ -37,6 +37,7 @@ while true {
 | `Event_Type` | What kind of thing an `Event` reports. |
 | `Key_Code` | Keys, mouse buttons and gamepad buttons. |
 | `Key_Current_State` | The state of a key or button this frame. |
+| `Wheel_Delta` | How far the mouse wheel turned along each axis, in the units of `Event.wheel_delta`. |
 | `Window_Event_Type` | What happened to the window, for events of type `.WINDOW`. |
 | `Window_Move_Record` | A window's new position, from `get_window_moves`. |
 | `Window_Resize_Record` | A window's new size, from `get_window_resizes`. |
