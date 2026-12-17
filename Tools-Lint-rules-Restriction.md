@@ -780,6 +780,8 @@ Finds a note that no compile-time code read.
 
 Category `restriction`, `allow` by default.
 
+An editor fades the code it marks.
+
 Off by default; the example is shown with the rule enabled.
 
 *Example*

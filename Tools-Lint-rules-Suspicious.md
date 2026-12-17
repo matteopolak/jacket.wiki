@@ -1308,6 +1308,8 @@ Finds a `#scope_file` declaration that nothing in its file uses.
 
 Category `suspicious`, `warn` by default.
 
+An editor fades the code it marks.
+
 *Example*
 
 ```jai
@@ -1406,6 +1408,8 @@ Procedures declared with `@UseResult` (many in `Basic`, `String` and `Math`). A 
 Finds a name in a `// jailint: allow(...)` comment or `@jailint_allow` note that silences nothing.
 
 Category `suspicious`, `warn` by default.
+
+An editor fades the code it marks.
 
 *Example*
 

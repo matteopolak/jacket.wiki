@@ -1122,6 +1122,8 @@ Finds a top-level declaration that nothing reachable from the program's roots us
 
 Category `pedantic`, `allow` by default.
 
+An editor fades the code it marks.
+
 Off by default; the example is shown with the rule enabled.
 
 *Example*

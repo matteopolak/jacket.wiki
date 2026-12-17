@@ -616,6 +616,8 @@ Finds an `#import` nothing in its scope uses.
 
 Category `style`, `warn` by default.
 
+An editor fades the code it marks.
+
 *Example*
 
 ```jai
@@ -661,6 +663,8 @@ Finds a parameter the procedure never uses.
 
 Category `style`, `warn` by default.
 
+An editor fades the code it marks.
+
 *Example*
 
 ```jai
@@ -705,6 +709,8 @@ main :: () {
 }
 ```
 
+`jaic` reports this rule too, from what its own compile recorded; `jailint` runs the same check.
+
 Only for procedures whose every caller is in view: named, only called (never taken as a value), called at least once, not overloaded or exported, and with no `#c_call`, `#foreign`, `#expand` or notes.
 
 ## unused_variable
@@ -712,6 +718,8 @@ Only for procedures whose every caller is in view: named, only called (never tak
 Finds a local variable that is never used.
 
 Category `style`, `warn` by default.
+
+An editor fades the code it marks.
 
 *Example*
 
@@ -749,6 +757,8 @@ main :: () {
     print("hello\n");
 }
 ```
+
+`jaic` reports this rule too, from what its own compile recorded; `jailint` runs the same check.
 
 A name that appears anywhere else in its block is never reported (this covers `#if`-excluded code and `#asm`).
 
