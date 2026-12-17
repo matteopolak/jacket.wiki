@@ -7,7 +7,7 @@ library.
 
 Start from `vkCreateInstance`; `vkGetInstanceProcAddr` looks up the other procedures by name.
 
-`#import "Vulkan"()(VK_NO_PROTOTYPES = true)` leaves out the procedures, as defining `VK_NO_PROTOTYPES` does for the C
+`#import "Vulkan"(VK_NO_PROTOTYPES = true)` leaves out the procedures, as defining `VK_NO_PROTOTYPES` does for the C
 header: the types, constants and `PFN_` procedure types stay, the program does not link the Vulkan library, and it
 loads every procedure itself, starting with `vkGetInstanceProcAddr` from a library it opens.
 

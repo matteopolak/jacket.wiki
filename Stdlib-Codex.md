@@ -34,7 +34,7 @@ assert(!ok && error.count > 0);
 | `Header_Record` | Start of the file: describes the build and counts the records that follow. |
 | `Metrics` | Code metrics for one procedure body: branch points and their depth, loop depth, call counts, allocations, and global reads and writes. |
 | `Module_Record` | A module the build imported. |
-| `Procedure_Record` | A typechecked procedure body: where it is, how large it is and its `Metrics`. |
+| `Procedure_Record` | A typechecked procedure body: where it is, how large it is, its `Metrics`, its name and its signature. |
 | `Revision_Control_Type` | The version control system the build came from. |
 | `Usage_Mode` | What an importer uses the module for: `READ` to read a recorded build, `WRITE` to record one. |
 
