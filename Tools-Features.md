@@ -148,7 +148,6 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 ### Embedded, WebAssembly and Android
 
 - [`Embedded`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/embedded.md): runtime, memory maps and boards for programs with no operating system.
-- [`Wasi_Runtime`](Tools-WebAssembly): the C library entry points that `-os wasm` adds itself.
 - [`Android_App`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/android-app.md): an Android native activity's window, assets and log.
 
 ## Installing
