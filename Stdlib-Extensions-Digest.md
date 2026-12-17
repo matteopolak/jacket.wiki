@@ -58,6 +58,7 @@ assert(checksum(.CRC32, "123456789") == 0xCBF43926);
 | `is_cryptographic` | Whether `algorithm` is meant to resist an attacker who wants two inputs with one result. |
 | `meow` | Meow, folded to 64 bits (the two lanes xor-ed): for large byte views. |
 | `meow_lanes` | The two little-endian 64-bit lanes of the Meow hash of `bytes`, as the reference writes them. |
+| `pbkdf2_hmac` | Derives `output.count` bytes of key from a `password` and a `salt` by repeating HMAC `iterations` times (PBKDF2, RFC 8018), for storing password verifiers and for protocols that ask for it, such as... |
 | `reset` | Starts over with the same algorithm and seed. |
 | `to_hex` | The result as lowercase hex (`upper` for capitals), in temporary storage. |
 | `update` | Feeds `data`, a `string` or a `[] u8`. |
