@@ -36,10 +36,18 @@ constants.
 | Name | Summary |
 | --- | --- |
 | `BATTERY_DEVTYPE_GAMEPAD` | Defines the status of the battery if one is used in the attached joystick. |
+| `D2DERR_WRONG_STATE` | may be defined from d2derr.h |
+| `ERROR_IPSEC_IKE_QM_LIMIT` |  |
+| `EXCEPTION_NONCONTINUABLE` | http://www.nynaeve.net/?p=99 |
 | `GUID_DEVINTERFACE_HID` | The HID device interface class, {4D1E55B2-F16F-11CF-88CB-001111000030}. |
 | `IDC_ARROW` | winuser.h: MAKEINTRESOURCEW of the cursor identifiers. |
+| `SUBLANG_HAUSA_NIGERIA` | `SUBLANG_HAUSA_NIGERIA_LATIN` is what MS defines |
+| `SUBLANG_LAO_LAO_PDR` | `SUBLANG_LAO_LAO` is what MS defines |
+| `SUBLANG_ROMANSH_SWITZERLAND` | ??? #define `SUBLANG_ROMANIAN_MOLDOVA` 0x01 ??? |
+| `SUBLANG_SYRIAC_SYRIA` | `SUBLANG_SYRIAC_SYRIA` is what MSDN mentions |
 | `VK_PAD_A` | Defines the codes which are returned by `XInputGetKeystroke` |
 | `WIN_TIMEOUT_INFINITE` | `WIN_TIMEOUT_INFINITE` is the timeout that never ends, `INFINITE`, for waits such as `GetQueuedCompletionStatus`. |
+| `WOW64_CONTEXT_i386` | Field Names From (See _fields_ section) |
 | `XBOX_GUID` | The identifier of an Xbox controller's device interface, as the controller's driver publishes it. |
 | `XINPUT_CAPS_VOICE_SUPPORTED` | These are used with the `XInputGetCapabilities` function to determine the abilities to the joystick which has been plugged in. |
 | `XINPUT_DEVTYPE_GAMEPAD` | Defines what type of abilities the type of joystick has `DEVTYPE_GAMEPAD` is available for all joysticks, however there may be more specific identifiers for other joysticks which are being used. |
@@ -57,7 +65,7 @@ constants.
 | `operator==` | guiddef.h: two GUIDs are equal when all 16 bytes are, as its C++ `operator==` compares them. |
 | `uid` | The GUID that `text` spells in registry form, `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX` in hex digits of either case, with or without the surrounding braces. |
 
-The docs site also lists 28026 declarations that have no description.
+The docs site also lists 28018 declarations that have no description.
 
 ---
 

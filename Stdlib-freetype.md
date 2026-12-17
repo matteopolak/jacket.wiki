@@ -62,7 +62,7 @@ Open the library with `FT_Init_FreeType`, load a font with `FT_New_Face`, choose
 | `FT_Kerning_Mode_` | An enumeration to specify the format of kerning values returned by `FT_Get_Kerning`. |
 | `FT_Library` | A handle to a FreeType library instance. |
 | `FT_List` | A handle to a list record (see `FT_ListRec`). |
-| `FT_ListNode` | Many elements and objects in FreeType are listed through an `FT_List` record (see `FT_ListRec`). |
+| `FT_ListNode` |  |
 | `FT_ListNodeRec` | A structure used to hold a single list element. |
 | `FT_ListNodeRec_` | A structure used to hold a single list element. |
 | `FT_ListRec` | A structure used to hold a simple doubly-linked list. |
@@ -265,7 +265,7 @@ Open the library with `FT_Init_FreeType`, load a font with `FT_New_Face`, choose
 | `FT_Sfnt_Table_Info` | Return information on an SFNT table. |
 | `FT_Vector_Transform` | Transform a single vector through a 2x2 matrix. |
 
-The docs site also lists 155 declarations that have no description.
+The docs site also lists 156 declarations that have no description.
 
 ---
 
