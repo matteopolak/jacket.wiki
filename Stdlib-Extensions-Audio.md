@@ -73,7 +73,7 @@ Linux and Windows. After `pause` the device stops pulling at once. `seek` clears
 already took (a buffer of a few milliseconds, set by the driver) may still sound. `position` counts frames still queued in
 the stream as unplayed, so it can run ahead of what is audible by that device buffer.
 
-```jai,no_run
+```jai,no_run,only(linux, macos, windows)
 #import "Extensions/Audio";
 
 fill :: (data: *void, out: [] s16) -> s64 {
