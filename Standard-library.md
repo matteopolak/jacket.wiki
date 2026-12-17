@@ -223,7 +223,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Extensions/Args](Stdlib-Extensions-Args): Command-line parsing from a struct: each field is an option, notes like `@short=c` refine it.
 - [Extensions/Assets](Stdlib-Extensions-Assets): Load a file a program ships with (a texture, a sound, a level) by a relative path, from disk natively and over fetch() in the browser playground.
 - [Extensions/File](Stdlib-Extensions-File): Files, folders and paths in one module.
-- [Extensions/Pty](Stdlib-Extensions-Pty): Nonblocking pseudoterminal sessions for macOS and Linux.
+- [Extensions/Pty](Stdlib-Extensions-Pty): Nonblocking pseudoterminal sessions: a child process on a PTY on macOS and Linux, and on a pseudoconsole (ConPTY) on Windows 10 version 1809 and later.
 - [Extensions/System](Stdlib-Extensions-System): The program's surroundings: its environment variables, other programs it starts, and the machine it runs on.
 
 ## Extensions: Threads and concurrency
