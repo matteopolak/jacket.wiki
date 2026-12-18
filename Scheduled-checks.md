@@ -1,11 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 13:07 UTC (commit `71062abad`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 15:01 UTC (commit `6cd6508a7`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50068468583) | replay fuzz regressions, scripting interpreter (LLVM-free WebAssembly), dependency hygiene, independent gRPC interoperability (windows-x64), third-party projects (macos-arm64) and 60 more |
-| determinism | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50076145798) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 1/3), determinism (ubuntu-24.04, 3/3) |
+| determinism | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50311901727) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50279728771) | metamorphic (4/4), metamorphic (3/4), metamorphic (1/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50269349534) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 7 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
@@ -13,6 +12,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50268848829) | corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4) |
 | websocket interop | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50271596290) | autobahn, interop |
+| compiler checks | running | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50305091791) |  |
 | discover upstreams | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50299687883) |  |
 | float corpus | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50276937315) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
@@ -63,9 +63,10 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 11 | 2026-12-18 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...1daf0d433e61) |
+| [NullDonut/img_proc](https://github.com/NullDonut/img_proc) | 4 | 3 | 2026-12-18 | [compare](https://github.com/NullDonut/img_proc/compare/4efc771bd689...314ac53ab54f) |
 | [rluba/hyperserve](https://github.com/rluba/hyperserve) | 2 | 1 | 2026-12-18 | [compare](https://github.com/rluba/hyperserve/compare/91ad7651cabd...c1644e2bd5e7) |
 | [apilatosba/jai_stable_index_array](https://github.com/apilatosba/jai_stable_index_array) | 1 | 1 | 2026-12-18 | [compare](https://github.com/apilatosba/jai_stable_index_array/compare/b2599acfa9b7...956f570a95fb) |
-| [NullDonut/img_proc](https://github.com/NullDonut/img_proc) | 1 | 3 | 2026-12-18 | [compare](https://github.com/NullDonut/img_proc/compare/4efc771bd689...fafa00ba91a0) |
 | [OrangeLightning219/jai-format](https://github.com/OrangeLightning219/jai-format) | 1 | 1 | 2026-12-18 | [compare](https://github.com/OrangeLightning219/jai-format/compare/fadd46813b3d...6985335fb8ff) |
 | [rluba/stubborn](https://github.com/rluba/stubborn) | 1 | 1 | 2026-12-18 | [compare](https://github.com/rluba/stubborn/compare/a74d422f6290...a18db9254626) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 7 | 53 | 2026-12-18 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...6b3d7183937a) |
@@ -74,7 +75,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 4 | 49 | 2026-12-17 | [compare](https://github.com/4iwen/raytracing/compare/5ae086a16f7f...86d8dc94b628) |
 | [spanzeri/jai-vulkan-bindings-generator](https://github.com/spanzeri/jai-vulkan-bindings-generator) | 1 | 2 | 2026-12-17 | [compare](https://github.com/spanzeri/jai-vulkan-bindings-generator/compare/f66a90517e0a...8b02c336ec5d) |
 | [rluba/uniform](https://github.com/rluba/uniform) | 1 | 1 | 2026-12-17 | [compare](https://github.com/rluba/uniform/compare/9059cd1dd192...ffb1ed6de288) |
-| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 2 | 11 | 2026-12-17 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...161821a893c8) |
 | [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 3 | 3 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/66b70d13970b...d899f762e009) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 6 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...4d4ab2bfb589) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 11 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...deb4614db748) |
