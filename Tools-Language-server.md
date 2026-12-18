@@ -55,6 +55,12 @@ The server reads these settings. Each editor page shows where to set them.
 
 Environment variables are in the [reference](Tools-Environment-variables).
 
+## Indexing progress
+
+During its background checks the server shows what it is doing, for example `checking 3,410/9,800 procedures`, `parsing 212/480 files` or `running #run build() (first.jai:18)`. A build metaprogram that creates workspaces shows as `compiling workspace 2 (name, from build)`. The percentage counts files read and procedures checked out of those found so far, so it can move in uneven steps. It never goes back, and it is left out when compile-time code runs, since nothing says how long that takes. Nothing shows for work that ends within half a second, and updates come at most ten times a second.
+
+VS Code shows this in the status bar item and its tooltip. Editors that show work-done progress, such as Neovim, show it in their own progress area.
+
 ## Updates
 
 `jailsp` shows a notice in the editor when a newer release exists ([update notice](Tools-Update-notice)).
