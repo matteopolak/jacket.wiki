@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 15:01 UTC (commit `6cd6508a7`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 17:43 UTC (commit `c7225f5ee`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | freetype | `28c9638df` | `08398e32e` |
-| imgui | `23d6ea121` | `8dde37568` |
+| imgui | `23d6ea121` | `4ae4a14e1` |
 | vulkan_headers | `v1.4.371` | `v1.4.372` |
 | win32metadata | `v71.0.45-preview` | `v71.0.52-preview` |
 
@@ -59,10 +59,13 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-678 followed repositories (49 more held at a consumer's submodule commit): 20 moved, 19 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+678 followed repositories (49 more held at a consumer's submodule commit): 22 moved, 21 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 11 | 3 | 2026-12-18 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...8ecfe2980284) |
+| [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 9 | 10 | 2026-12-18 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/42dcd4b79b7b...40716018d82e) |
+| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-18 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...f3f48487e84b) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 11 | 2026-12-18 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...1daf0d433e61) |
 | [NullDonut/img_proc](https://github.com/NullDonut/img_proc) | 4 | 3 | 2026-12-18 | [compare](https://github.com/NullDonut/img_proc/compare/4efc771bd689...314ac53ab54f) |
 | [rluba/hyperserve](https://github.com/rluba/hyperserve) | 2 | 1 | 2026-12-18 | [compare](https://github.com/rluba/hyperserve/compare/91ad7651cabd...c1644e2bd5e7) |
@@ -76,7 +79,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [spanzeri/jai-vulkan-bindings-generator](https://github.com/spanzeri/jai-vulkan-bindings-generator) | 1 | 2 | 2026-12-17 | [compare](https://github.com/spanzeri/jai-vulkan-bindings-generator/compare/f66a90517e0a...8b02c336ec5d) |
 | [rluba/uniform](https://github.com/rluba/uniform) | 1 | 1 | 2026-12-17 | [compare](https://github.com/rluba/uniform/compare/9059cd1dd192...ffb1ed6de288) |
 | [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 3 | 3 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/66b70d13970b...d899f762e009) |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 6 | 1 | 2026-12-17 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...4d4ab2bfb589) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 11 | 2 | 2026-12-17 | [compare](https://github.com/gabrielmfern/forbear/compare/3edd06847503...deb4614db748) |
 | [Sam-Hedges/Advent-of-Code-2026](https://github.com/Sam-Hedges/Advent-of-Code-2026) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Sam-Hedges/Advent-of-Code-2026/compare/4a852d995ce9...d77db86f7e82) |
 | [loochio/wheel](https://github.com/loochio/wheel) | 4 | 8 | 2026-12-17 | [compare](https://github.com/loochio/wheel/compare/581f29a81ee1...84dae1d1b821) |
