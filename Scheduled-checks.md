@@ -1,18 +1,18 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 10:43 UTC (commit `c798d62ad`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 11:29 UTC (commit `e5a29f1a9`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50068468583) | replay fuzz regressions, scripting interpreter (LLVM-free WebAssembly), dependency hygiene, independent gRPC interoperability (windows-x64), third-party projects (macos-arm64) and 60 more |
 | determinism | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50076145798) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 1/3), determinism (ubuntu-24.04, 3/3) |
-| differential | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50040298498) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
+| differential | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50279728771) | metamorphic (4/4), metamorphic (3/4), metamorphic (1/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50269349534) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 7 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
-| lsp-compare | failed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50044397985) | compare shard 4/4, whole projects, compare shard 3/4, compare shard 1/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50268848829) | corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4) |
 | websocket interop | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50271596290) | autobahn, interop |
+| lsp-compare | running | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50284298885) |  |
 | discover upstreams | passed | [2026-12-17](https://github.com/matteopolak/jacket/actions/runs/50062249022) |  |
 | float corpus | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50276937315) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
