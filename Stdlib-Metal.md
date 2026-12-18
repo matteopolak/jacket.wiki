@@ -18,6 +18,13 @@ Bindings to Metal, Apple's GPU API. Metal's types are Objective-C classes used t
 | --- | --- |
 | `CAMetalDrawable` | CAMetalDrawable represents a displayable buffer that vends an object that conforms to the `MTLTexture` protocol that may be used to create a render target for Metal. |
 
+## Constants
+
+| Name | Summary |
+| --- | --- |
+| `MTL_TENSOR_MAX_RANK` | The largest rank a tensor can have. |
+| `MTLResourceCPUCacheModeShift` | A set of optional arguments to influence the creation of a `MTLResource` (`MTLTexture` or `MTLBuffer`) |
+
 ## Procedures
 
 | Name | Summary |
@@ -37,7 +44,7 @@ Bindings to Metal, Apple's GPU API. Metal's types are Objective-C classes used t
 | `MTLSizeMake` | The C function `MTLSizeMake`, which the header defines. |
 | `MTLTextureSwizzleChannelsMake` | The C function `MTLTextureSwizzleChannelsMake`, which the header defines. |
 
-The docs site also lists 454 declarations that have no description.
+The docs site also lists 452 declarations that have no description.
 
 ---
 

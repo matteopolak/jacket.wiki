@@ -292,11 +292,49 @@ is on.
 
 | Name | Summary |
 | --- | --- |
+| `__ANDROID_API_FUTURE__` | Magic version number for an Android OS build which has not yet turned into an official release, for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_G__` | Names the Gingerbread API level (9), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_I__` | Names the Ice-Cream Sandwich API level (14), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_J__` | Names the Jellybean API level (16), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_J_MR1__` | Names the Jellybean MR1 API level (17), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_J_MR2__` | Names the Jellybean MR2 API level (18), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_K__` | Names the KitKat API level (19), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_L__` | Names the Lollipop API level (21), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_L_MR1__` | Names the Lollipop MR1 API level (22), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_M__` | Names the Marshmallow API level (23), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_N__` | Names the Nougat API level (24), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_N_MR1__` | Names the Nougat MR1 API level (25), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_O__` | Names the Oreo API level (26), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_O_MR1__` | Names the Oreo MR1 API level (27), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_P__` | Names the Pie API level (28), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_Q__` | Names the Android 10 (aka "Q" or "Quince Tart") API level (29), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_R__` | Names the Android 11 (aka "R" or "Red Velvet Cake") API level (30), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_S__` | Names the Android 12 (aka "S" or "Snowcone") API level (31), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_T__` | Names the Android 13 (aka "T" or "Tiramisu") API level (33), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_U__` | Names the Android 14 (aka "U" or "UpsideDownCake") API level (34), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_API_V__` | Names the Android 15 (aka "V" or "VanillaIceCream") API level (35), for comparison against `__ANDROID_API__`. |
+| `__ANDROID_NDK__` | Set to 1 if this is an NDK, unset otherwise. |
+| `__NDK_BETA__` | Set to 0 if this is a release build, or 1 for beta 1, 2 for beta 2, and so on. |
+| `__NDK_BUILD__` | Build number for this NDK. |
+| `__NDK_CANARY__` | Set to 1 if this is a canary build, 0 if not. |
+| `__NDK_MAJOR__` | Major version of this NDK. |
+| `__NDK_MINOR__` | Minor version of this NDK. |
+| `AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT` | Bit shift for the action bits holding the pointer index as defined by |
 | `ANDROID_BITMAP_RESUT_SUCCESS` | Backward compatibility: this macro used to be misspelled. |
 | `ASENSOR_DELAY_INVALID` | The smallest `s32`, -2147483648. |
 | `ASENSOR_MAGNETIC_FIELD_EARTH_MAX` | Maximum magnetic field on Earth's surface in uT |
 | `ASENSOR_MAGNETIC_FIELD_EARTH_MIN` | Minimum magnetic field on Earth's surface in uT |
 | `ASENSOR_STANDARD_GRAVITY` | Earth's gravity in m/s^2 |
+| `JNI_ABORT` | free buffer w/o copying back |
+| `JNI_COMMIT` | copy content, do not free buffer |
+| `JNI_EDETACHED` | thread detached from the VM |
+| `JNI_EEXIST` | VM already created |
+| `JNI_EINVAL` | Invalid argument |
+| `JNI_ENOMEM` | Out of memory |
+| `JNI_ERR` | generic error |
+| `JNI_EVERSION` | JNI version error |
+| `JNI_FALSE` | Manifest constants. |
+| `JNI_OK` | no error |
 | `PROPERTY_ALGORITHMS` | String property name: a comma-separated list of cipher and mac algorithms supported by CryptoSession. |
 | `PROPERTY_DESCRIPTION` | String property name: describes the DRM engine plugin |
 | `PROPERTY_DEVICE_UNIQUE_ID` | Byte array property name: the device unique identifier is established during device provisioning and provides a means of uniquely identifying each device. |
@@ -641,7 +679,7 @@ is on.
 | `ATrace_isEnabled` | Returns true if tracing is enabled. |
 | `ATrace_setCounter` | Writes trace message to indicate the value of a given counter. |
 
-The docs site also lists 377 declarations that have no description.
+The docs site also lists 339 declarations that have no description.
 
 ---
 

@@ -28,8 +28,12 @@ Bindings to CoreFoundation and the CoreServices file-system events API on macOS.
 
 | Name | Summary |
 | --- | --- |
+| `__kCFStringInlineBufferLength` | The next two functions allow fast access to the contents of a string, assuming you are doing sequential or localized accesses. |
 | `CGFLOAT_MAX` | The largest finite `float64`, about 1.7976931348623157e308. |
 | `CGFLOAT_MIN` | The smallest positive normal `float64`, about 2.2250738585072014e-308. |
+| `CGVECTOR_DEFINED` | Vectors. |
+| `kCFCoreFoundationVersionNumber10_1_2` | Note the next three do not follow the usual numbering policy from the base release |
+| `kCFStringEncodingInvalidId` | Platform-independent built-in encodings; always available on all platforms. |
 | `kFSEventStreamCreateDeviceState` | Return fsevents archive info for device only applicable to `FSEventStreamCreateRelativeToDevice` |
 | `kFSEventStreamCreateFlagFileEvents` | Request file-level notifications. |
 | `kFSEventStreamCreateFlagFullHistory` | When requesting historical events it is possible that some events may get skipped due to the way they are stored. |
@@ -93,7 +97,7 @@ Bindings to CoreFoundation and the CoreServices file-system events API on macOS.
 | `FSEventStreamStop` | `FSEventStreamStop()` |
 | `FSEventStreamUnscheduleFromRunLoop` | `FSEventStreamUnscheduleFromRunLoop()` |
 
-The docs site also lists 1870 declarations that have no description.
+The docs site also lists 1866 declarations that have no description.
 
 ---
 

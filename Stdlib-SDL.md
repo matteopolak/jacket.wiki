@@ -53,7 +53,7 @@ finish with `SDL_Quit`.
 | `SDL_DisplayOrientation` | Display orientation |
 | `SDL_DollarGestureEvent` | Dollar Gesture Event (event.dgesture.*) |
 | `SDL_DropEvent` | An event used to request a file open by the system (event.drop.*) |
-| `SDL_DUMMY_ENUM` | TODO: include/SDL_stdinc.h:422: error: size of array '`SDL_dummy_enum`' is negative |
+| `SDL_DUMMY_ENUM` | **To do:** include/SDL_stdinc.h:422: error: size of array '`SDL_dummy_enum`' is negative |
 | `SDL_Event` | General event structure |
 | `SDL_EventFilter` | A function pointer used for callbacks that watch the event queue. |
 | `SDL_EventType` | The types of events that can be delivered. |
@@ -187,35 +187,35 @@ finish with `SDL_Quit`.
 
 | Name | Summary |
 | --- | --- |
-| `AUDIO_F32` |  |
-| `AUDIO_F32LSB` |  |
-| `AUDIO_F32MSB` |  |
-| `AUDIO_F32SYS` |  |
-| `AUDIO_S16` |  |
-| `AUDIO_S16LSB` |  |
-| `AUDIO_S16MSB` |  |
-| `AUDIO_S16SYS` |  |
-| `AUDIO_S32` |  |
-| `AUDIO_S32LSB` |  |
-| `AUDIO_S32MSB` |  |
-| `AUDIO_S32SYS` |  |
-| `AUDIO_S8` |  |
-| `AUDIO_U16` |  |
-| `AUDIO_U16LSB` |  |
-| `AUDIO_U16MSB` |  |
-| `AUDIO_U16SYS` |  |
-| `AUDIO_U8` |  |
+| `AUDIO_F32` | 32-bit floating point samples |
+| `AUDIO_F32LSB` | 32-bit floating point samples |
+| `AUDIO_F32MSB` | As above, but big-endian byte order |
+| `AUDIO_F32SYS` | 32-bit floating point samples |
+| `AUDIO_S16` | Signed 16-bit samples |
+| `AUDIO_S16LSB` | Signed 16-bit samples |
+| `AUDIO_S16MSB` | As above, but big-endian byte order |
+| `AUDIO_S16SYS` | Signed 16-bit samples |
+| `AUDIO_S32` | 32-bit integer samples |
+| `AUDIO_S32LSB` | 32-bit integer samples |
+| `AUDIO_S32MSB` | As above, but big-endian byte order |
+| `AUDIO_S32SYS` | 32-bit integer samples |
+| `AUDIO_S8` | Signed 8-bit samples |
+| `AUDIO_U16` | Unsigned 16-bit samples |
+| `AUDIO_U16LSB` | Unsigned 16-bit samples |
+| `AUDIO_U16MSB` | As above, but big-endian byte order |
+| `AUDIO_U16SYS` | Unsigned 16-bit samples |
+| `AUDIO_U8` | Unsigned 8-bit samples |
 | `HAVE_DLOPEN` | C library functions |
-| `RW_SEEK_CUR` |  |
-| `RW_SEEK_END` |  |
-| `RW_SEEK_SET` |  |
+| `RW_SEEK_CUR` | Seek relative to current read point |
+| `RW_SEEK_END` | Seek relative to the end of data |
+| `RW_SEEK_SET` | Seek from the beginning of data |
 | `SDL_ALPHA_OPAQUE` | These define alpha as the opacity of a surface. |
 | `SDL_AUDIO_ALLOW_FREQUENCY_CHANGE` | Which audio format changes are allowed when opening a device. |
 | `SDL_AUDIO_DRIVER_COREAUDIO` | Enable various audio drivers |
 | `SDL_AUDIOCVT_MAX_FILTERS` | Upper limit of filters in `SDL_AudioCVT` |
 | `SDL_CACHELINE_SIZE` | This is a guess for the cacheline size used for padding. |
 | `SDL_COMPILEDVERSION` | This is the version number macro for the current SDL version. |
-| `SDL_DONTFREE` |  |
+| `SDL_DONTFREE` | Surface is referenced internally |
 | `SDL_FILESYSTEM_COCOA` | enable filesystem support |
 | `SDL_FLOATWORDORDER` | By default, assume that floats words follow the memory system mode. |
 | `SDL_HAPTIC_AUTOCENTER` | Device can set autocenter. |
@@ -443,11 +443,11 @@ finish with `SDL_Quit`.
 | `SDL_HINT_XINPUT_ENABLED` | A variable that lets you disable the detection and use of Xinput gamepad devices |
 | `SDL_HINT_XINPUT_USE_OLD_JOYSTICK_MAPPING` | A variable that causes SDL to use the old axis and button mapping for XInput devices. |
 | `SDL_ICONV_ERROR` | The SDL implementation of `iconv()` returns these error codes |
-| `SDL_INIT_GAMECONTROLLER` |  |
-| `SDL_INIT_JOYSTICK` |  |
-| `SDL_INIT_NOPARACHUTE` |  |
+| `SDL_INIT_GAMECONTROLLER` | `SDL_INIT_GAMECONTROLLER` implies `SDL_INIT_JOYSTICK` |
+| `SDL_INIT_JOYSTICK` | `SDL_INIT_JOYSTICK` implies `SDL_INIT_EVENTS` |
+| `SDL_INIT_NOPARACHUTE` | compatibility; this flag is ignored. |
 | `SDL_INIT_TIMER` | These are the flags which may be passed to `SDL_Init`. |
-| `SDL_INIT_VIDEO` |  |
+| `SDL_INIT_VIDEO` | `SDL_INIT_VIDEO` implies `SDL_INIT_EVENTS` |
 | `SDL_IPHONE_MAX_GFORCE` | Set max recognized G-force from accelerometer See src/joystick/uikit/SDL_sysjoystick.m for notes on why this is needed |
 | `SDL_JOYSTICK_AXIS_MAX` | Limits for joystick axes... |
 | `SDL_JOYSTICK_HIDAPI` | Enable various input drivers |
@@ -476,19 +476,19 @@ finish with `SDL_Quit`.
 | `SDL_MUTEX_TIMEDOUT` | Synchronization functions which can time out return this value if they time out. |
 | `SDL_NONSHAPEABLE_WINDOW` | Header file for the shaped window API. |
 | `SDL_POWER_MACOSX` | Enable system power support |
-| `SDL_PREALLOC` |  |
+| `SDL_PREALLOC` | Surface uses preallocated memory |
 | `SDL_RELEASED` | General keyboard/mouse state definitions |
-| `SDL_RLEACCEL` |  |
-| `SDL_RWOPS_JNIFILE` |  |
-| `SDL_RWOPS_MEMORY` |  |
-| `SDL_RWOPS_MEMORY_RO` |  |
-| `SDL_RWOPS_STDFILE` |  |
-| `SDL_RWOPS_UNKNOWN` |  |
-| `SDL_RWOPS_WINFILE` |  |
+| `SDL_RLEACCEL` | Surface is RLE encoded |
+| `SDL_RWOPS_JNIFILE` | Android asset |
+| `SDL_RWOPS_MEMORY` | Memory stream |
+| `SDL_RWOPS_MEMORY_RO` | Read-Only memory stream |
+| `SDL_RWOPS_STDFILE` | Stdio file |
+| `SDL_RWOPS_UNKNOWN` | Unknown stream type |
+| `SDL_RWOPS_WINFILE` | Win32 file |
 | `SDL_SENSOR_DUMMY` | Enable the dummy sensor driver |
-| `SDL_SIMD_ALIGNED` |  |
+| `SDL_SIMD_ALIGNED` | Surface uses aligned memory |
 | `SDL_STANDARD_GRAVITY` | A constant to represent standard gravity for accelerometer sensors. |
-| `SDL_SWSURFACE` |  |
+| `SDL_SWSURFACE` | Just here for compatibility |
 | `SDL_TEXTINPUTEVENT_TEXT_SIZE` | The maximum bytes of text that can be supplied in an `SDL_TextInputEvent`. |
 | `SDL_THREAD_PTHREAD` | Enable various threading systems |
 | `SDL_TIMER_UNIX` | Enable various timer systems |

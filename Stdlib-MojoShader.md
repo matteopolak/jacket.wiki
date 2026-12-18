@@ -86,7 +86,7 @@ for an output profile named by a string.
 | Name | Summary |
 | --- | --- |
 | `MOJOSHADER_assemble` | This function is optional. |
-| `MOJOSHADER_changeset` | For determining the revision control changeset of MojoShader you are using: const char *`compiled_against` = `MOJOSHADER_CHANGESET`; const char... |
+| `MOJOSHADER_changeset` | For determining the revision control changeset of MojoShader you are using: |
 | `MOJOSHADER_compile` | This function is optional. |
 | `MOJOSHADER_d3d11BindShaders` | This binds individual shaders together, to be linked into a single working program once `MOJOSHADER_d3d11ProgramReady` is called. |
 | `MOJOSHADER_d3d11CompileShader` | Compile a buffer of Direct3D 9 shader bytecode into a Direct3D 11 shader. |
@@ -169,7 +169,7 @@ for an output profile named by a string.
 | `MOJOSHADER_sdlShaderAddRef` | Increments a shader's internal refcount. |
 | `MOJOSHADER_sdlUnmapUniformBufferMemory` | Tells the context that you are done with the memory mapped by `MOJOSHADER_sdlMapUniformBufferMemory`. |
 | `MOJOSHADER_sdlUpdateUniformBuffers` | Pushes the uniform buffer updates for the currently bound program. |
-| `MOJOSHADER_version` | For determining the version of MojoShader you are using: const int `compiled_against` = `MOJOSHADER_VERSION`; const int `linked_against` = `MOJOSHADER_version()`; |
+| `MOJOSHADER_version` | For determining the version of MojoShader you are using: |
 
 The docs site also lists 112 declarations that have no description.
 
