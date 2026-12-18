@@ -43,7 +43,7 @@ What changes:
 
 Switching modes clears the compile cache and republishes diagnostics, so open files re-analyse at once.
 
-**Trusted mode still has a budget.** Trusted compile-time code runs in the editor's `SandboxHost` with a block budget per analysis and no real file or process access. Trust removes the refusal, not the sandbox. It adds read-only `getenv`, and lets [compile-time services](https://github.com/matteopolak/jacket/blob/main/docs/extensions/service.md) answer from separate `jaic -interp` workers.
+**Trusted mode still has a budget.** Trusted compile-time code runs in the editor's `SandboxHost` with a block budget per analysis and no real file access. Trust removes the refusal, not the sandbox. It adds read-only `getenv`, the real clock, and lets [compile-time services](https://github.com/matteopolak/jacket/blob/main/docs/extensions/service.md) answer from separate `jaic -interp` workers. The `compileTime.runInEditor` setting (`jacket.compileTime.runInEditor` in VS Code) turns the environment and services off: a `#run` that needs them then shows `(needs the build)` instead of a value. [What compile-time code can do in the editor](Tools-Language-server#compile-time-code-in-the-editor) lists each effect.
 
 ---
 
