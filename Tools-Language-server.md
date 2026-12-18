@@ -65,7 +65,7 @@ In a trusted workspace the server runs your `#run` code to show its value as an 
 - **Environment.** With `compileTime.runInEditor` on, `getenv` reads the real environment. Off, the sandbox hides it, and a `#run` that reads a variable shows `(needs the build: reads the environment)`. "Replace #run with its value" is not offered for a value that needed the build or read the clock.
 - **Files.** Reads see your open buffers and the files on disk. Writes stay in memory and never reach the disk, and the editor produces no executables or objects.
 - **Network.** Not available; the code fails at its place.
-- **Edits.** Changing a `#run` block, or a procedure it calls, runs it again, as a fresh check would. An edit inside the body of another procedure leaves its value alone; an edit outside any body is a fresh check and runs every `#run` again, programs included. Edits made in quick succession are one check, started when typing pauses.
+- **Edits.** Changing a `#run` block, or a procedure it calls, runs it again, as a fresh check would. A `#run` that started a program keeps its value across every other edit: a comment, or a declaration its code does not name directly or through the declarations it names, does not start the program again. Edits made in quick succession are one check, started when typing pauses.
 
 An untrusted workspace runs none of this ([workspace trust](Tools-Workspace-trust)).
 
