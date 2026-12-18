@@ -23,7 +23,7 @@ Start it with `jacket lsp` or by running `jailsp`; it talks to the editor over s
   - a cast, or a value that does not fit its type.
 
   Lint rules with a fix include the unused ones: *Delete* or *Export* an unused private declaration, remove an unused variable, parameter, import, note or suppression. A fix that changes what the program means is offered but never preferred.
-- **Code lenses.** *Run test* and *Debug test* above `@test` procedures, and *Run* and *Debug* above a program's `main`.
+- **Code lenses.** *Run test* and *Debug test* above `@test` procedures in any file, beside the code they test or in `tests/`, and *Run* and *Debug* above a program's `main`.
 - **Formatting.** Whole file, a range, or as you type, through [`jaifmt`](Tools-jaifmt) with the project's `[format]` settings.
 - **Linked editing.** Edits a local variable, parameter or loop name together with its uses.
 - **Expansions.** The `jai.showExpansion` command shows what an `#insert`, `#run` or macro produced.

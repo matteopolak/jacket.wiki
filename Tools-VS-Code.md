@@ -5,6 +5,7 @@ The Visual Studio Code extension (ID `matteopolak.jacket`) gives VS Code Jai sup
 ## What the extension does
 
 - **Highlighting.** The TextMate grammar is refined by `jailsp` semantic tokens.
+  - `@test` and `@bench` notes carry the `test` modifier, so a theme can style them (`decorator.test`), and hovering one says which command runs it.
   - A here-string whose terminator names a language (`#string WGSL ... WGSL`, also GLSL, SQL, JSON, HTML, ...) is highlighted as that language if its grammar is installed.
   - A here-string's name may sit on a later line, after comments. TextMate reads one line at a time and cannot see it, so only `#string` and its flags are scoped there, and the body shows as code. Neovim's syntax file follows the later line.
   - Code in a comment's ```` ```jai ```` block is highlighted as Jai by both the grammar (`jai-doc-comments.tmLanguage.json`) and `jailsp`, which marks those tokens with the `documentation` modifier. The extension's default settings draw those tokens in the theme's comment colour, not italic, so they do not read as live code. Your own `editor.semanticTokenColorCustomizations` replaces the defaults.

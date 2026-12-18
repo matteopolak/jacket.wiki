@@ -7,7 +7,7 @@ It collects the program's procedures with a `@test` or `@bench` note, then adds 
 the tests and an entry point, `__jacket_test_main`, that runs them (Testing's `run_tests`).
 The program's own `main`, if it has one, stays as it is and does not run.
 
-Its one option, `list`, is for a program that is only listed (`jacket test --list`): the
+Its option `list` is for a program that is only listed (`jacket test --list`): the
 `@compile_time` tests are named but not run, since nothing will replay what they report.
 It prints what it found on standard output as records, the framing the
 test program's own records use (`\x02`, the kind, each field after `\x1f`, then `\x03`):
@@ -18,8 +18,10 @@ test program's own records use (`\x02`, the kind, each field after `\x1f`, then 
     discovered  last: everything above is out
 Printing works for a target whose compile-time code cannot write files (`-os wasm`).
 
-Only procedures of the main program are collected, and only those at file level outside
-`#scope_file`, since the table is added at the top level and has to name them.
+Procedures of the main program are collected, and those of the modules named with `module=NAME`
+(a library whose files hold tests next to its code). Only those at file level outside
+`#scope_file` count, since the table is added at the top level and has to name them; the program
+imports each named module, so the table reaches them.
 
 ## Import
 
