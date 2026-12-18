@@ -1,9 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 17:43 UTC (commit `c7225f5ee`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18 20:25 UTC (commit `b42e07328`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50305091791) | scripting interpreter (LLVM-free WebAssembly), dependency hygiene, Generated bindings are current (macos-arm64), Tools scripts, jaic on Windows arm64 (MSVC, programs) and 12 more |
 | determinism | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50311901727) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50279728771) | metamorphic (4/4), metamorphic (3/4), metamorphic (1/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50269349534) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 7 more |
@@ -12,7 +13,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-18
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50268848829) | corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 3/4), corpus (ubuntu-24.04, shard 2/4) |
 | websocket interop | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50271596290) | autobahn, interop |
-| compiler checks | running | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50305091791) |  |
 | discover upstreams | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50299687883) |  |
 | float corpus | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50276937315) |  |
 | mutants | passed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49009935382) |  |
@@ -63,7 +63,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 11 | 3 | 2026-12-18 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...8ecfe2980284) |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 13 | 3 | 2026-12-18 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...720c9680e9ad) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 9 | 10 | 2026-12-18 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/42dcd4b79b7b...40716018d82e) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-18 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...f3f48487e84b) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 11 | 2026-12-18 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...1daf0d433e61) |
