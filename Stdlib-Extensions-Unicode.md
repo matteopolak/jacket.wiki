@@ -1,6 +1,6 @@
-# Extensions/Unicode_Text
+# Extensions/Unicode
 
-> **API reference:** [Extensions/Unicode_Text on the docs site](https://jacket.matteopolak.com/api/Extensions/Unicode_Text) has every declaration with its signature, examples and source link.
+> **API reference:** [Extensions/Unicode on the docs site](https://jacket.matteopolak.com/api/Extensions/Unicode) has every declaration with its signature, examples and source link.
 
 Unicode normalization and text boundaries (UCD 17.0.0).
 
@@ -22,12 +22,12 @@ assert(text == "\xc3\xa9t\xc3\xa9");
 
 Offsets are bytes, and every procedure borrows its input. Nothing allocates except `normalize`,
 which appends to the caller's builder. Inputs and outputs are bounded by
-`Unicode_Text_Options`; error messages are static.
+`Unicode_Options`; error messages are static.
 
 ## Import
 
 ```jai
-#import "Extensions/Unicode_Text";
+#import "Extensions/Unicode";
 ```
 
 ## Types
@@ -37,9 +37,9 @@ which appends to the caller's builder. Inputs and outputs are bounded by
 | `Normalization_Form` | A Unicode normalization form: canonical composition (`NFC`) or decomposition (`NFD`), or the compatibility variants (`NFKC`, `NFKD`). |
 | `Segment_Iterator` | Borrows its text and allocates nothing. |
 | `Segmentation` | Which Unicode boundaries `segments` finds: extended grapheme clusters, words or sentences. |
-| `Unicode_Text_Error` | The outcome of a text operation; `kind` is `.NONE` on success. |
-| `Unicode_Text_Error_Kind` | Why a text operation failed. |
-| `Unicode_Text_Options` | Limits for normalization and segmentation. |
+| `Unicode_Error` | The outcome of a text operation; `kind` is `.NONE` on success. |
+| `Unicode_Error_Kind` | Why a text operation failed. |
+| `Unicode_Options` | Limits for normalization and segmentation. |
 
 ## Procedures
 
@@ -57,4 +57,4 @@ which appends to the caller's builder. Inputs and outputs are bounded by
 
 ---
 
-Generated from [`stdlib/Extensions/Unicode_Text/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Unicode_Text/module.jai) and its doc comments.
+Generated from [`stdlib/Extensions/Unicode/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Unicode/module.jai) and its doc comments.

@@ -25,7 +25,7 @@ struct, so passing the wrong one is a compile error:
 | Type | Channels | What it is for |
 | --- | --- | --- |
 | `Srgb8`, `Srgba8` | `u8` each | What image files, hex codes and color pickers hold. Storage and input. |
-| `Linear_Rgb`, `Linear_Rgba` | `float32`, 0..1 | Light intensity. All blending and lighting math. |
+| `Linear_Rgb`, `Linear_Rgba` = `Color` | `float32`, 0..1 | Light intensity. All blending and lighting math. `Color` is the default. |
 | `Premultiplied_Rgba` | `float32`, linear | Linear color already multiplied by its alpha. Compositing and GPU blending. |
 | `Oklab`, `Oklch` | `float32` | Perceptual space: equal steps look equal. Gradients, palettes, lighten and darken. |
 | `Hsv`, `Hsl` | `float32`, hue in degrees | Color pickers and hand-tuned variations. |
@@ -131,6 +131,7 @@ web-platform-tests carry their licenses in `tests/`.
 
 | Name | Summary |
 | --- | --- |
+| `Color` | The default color type: straight alpha, linear float, ready for maths and GPUs. |
 | `Hsl` | Hue, saturation and lightness on encoded sRGB: hue in degrees (0 to 360), saturation and lightness 0 to 1. |
 | `Hsv` | Hue, saturation and value on encoded sRGB: hue in degrees (0 to 360), saturation and value 0 to 1. |
 | `Linear_Rgb` | Light intensity per channel, 0 to 1, with the sRGB primaries. |

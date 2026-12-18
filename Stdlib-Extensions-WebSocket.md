@@ -31,6 +31,8 @@ assert(event.data.count == 2);
 
 | Name | Summary |
 | --- | --- |
+| `Ws_Client` | A connection through the browser's WebSocket. |
+| `Ws_Client_State` | Where a `Ws_Client` is in its life. |
 | `Ws_Codec` | An incremental frame parser for one direction of a connection. |
 | `Ws_Connection` | Connection values must not be copied after first use. |
 | `Ws_Deflate` | The negotiated permessage-deflate settings. |
@@ -57,6 +59,12 @@ assert(event.data.count == 2);
 | `read` | Waits for the next message or close, answering pings and skipping pongs on the way. |
 | `write` | Sends one text or binary message, split into frames of `limits.max_frame_size`, or a ping or pong. |
 | `ws_accept_key` | Returns the `Sec-WebSocket-Accept` value for a client's `Sec-WebSocket-Key`: the base64 SHA-1 of the key and the protocol's fixed GUID. |
+| `ws_client_available` | Whether the page provides WebSocket host calls at all. |
+| `ws_client_close` | Closes a live connection with the normal close code 1000: the peer is told and the state goes to `.CLOSING`, then `.CLOSED`. |
+| `ws_client_connect` | Starts connecting to a `ws://` or `wss://` URL and returns at once; poll `ws_client_state` to see when it opens. |
+| `ws_client_receive` | Takes the next received message without waiting. |
+| `ws_client_send` | Sends `data` as one binary message. |
+| `ws_client_state` | The state of the connection; `.CLOSED` for a client that never connected or was freed. |
 | `ws_connect` | Opens a client connection to a `ws://` or `wss://` URL, using `options.client` (or a default `Http.Client`) for the transport and TLS. |
 | `ws_deflate` | Compresses one message for sending as `role`, with the window that role negotiated (`client_max_window_bits` for a client, `server_max_window_bits` for a server). |
 | `ws_frame` | Appends one frame to `out`. |

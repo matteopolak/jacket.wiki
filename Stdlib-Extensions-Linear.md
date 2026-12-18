@@ -46,8 +46,8 @@ build a value take its type first, which is also how a `float64` version is aske
 
 `#import "Extensions/Linear"` is enough for game math, with no `Math` beside it:
 
-- Constants: `PI`, `TAU`, `HALF_PI` and `EPSILON` are `float32`; `DPI`, `DTAU`, `DHALF_PI` and
-  `DEPSILON` are `float64`.
+- Constants: `PI`, `TAU`, `HALF_PI`, `EPSILON` and `FLOAT_MAX` are `float32`; `DPI`, `DTAU`,
+  `DHALF_PI`, `DEPSILON` and `DFLOAT_MAX` are `float64`.
 - Functions of a `float32` or `float64`: `sin` `cos` `tan` `asin` `acos` `atan` `atan2` `sqrt` `exp`
   `log` `pow` `floor` `ceil` `round` `trunc` `fract` `abs`.
 - Of any number, integers too, giving the argument's own type: `abs` (signed types only; an
@@ -171,7 +171,9 @@ and `euler.jai` are translated from glam's tests.
 
 | Name | Summary |
 | --- | --- |
+| `DFLOAT_MAX` | The largest finite `float64`: `FLOAT_MAX` for the double precision bounds of a search or an empty box. |
 | `EPSILON` | The gap between 1 and the next larger float: a tolerance for `float32` values near 1, as in `approx_equal(a, b, EPSILON * 8)`. |
+| `FLOAT_MAX` | The largest finite `float32`, the starting value of a search for a minimum and the bound of an empty box. |
 | `HALF_PI` | A quarter turn in radians: `PI / 2`. |
 | `PI` | Half a turn in radians, as a `float32`: the nearest `float32` to pi. |
 | `TAU` | A full turn in radians: `2 * PI`. |

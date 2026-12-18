@@ -3,10 +3,10 @@
 > **API reference:** [Extensions/Audio on the docs site](https://jacket.matteopolak.com/api/Extensions/Audio) has every declaration with its signature, examples and source link.
 
 Audio output with a producer callback or a ring buffer, and pause and seek that take effect at
-once, a device that plays it on SDL3, and bounded decoding of WAV and Ogg Vorbis files.
+once, a device that plays it on the system's audio, and bounded decoding of WAV and Ogg Vorbis files.
 
 Output: The controller holds no device. A `Audio_Sink` is whatever plays frames (the
-`Audio_Device` of this module is one, on SDL3), so the logic runs, and is tested, without hardware.
+`Audio_Device` of this module is one), so the logic runs, and is tested, without hardware.
 
 - `Audio_Producer` fills interleaved `s16` frames on request; the output pulls from it in `feed`.
 - Or write frames yourself with `write` when there is no producer.
@@ -68,10 +68,12 @@ Everything on an `Audio_Output` belongs to one thread; call `feed` every few mil
 as often as the latency you want to hold. A `Audio_Ring` alone is safe between one writing and one
 reading thread.
 
-Device: `Audio_Device` plays an `Audio_Output` on the system's default audio device, through SDL3's audio streams, on macOS,
-Linux and Windows. After `pause` the device stops pulling at once. `seek` clears the stream's queue; what the device itself
-already took (a buffer of a few milliseconds, set by the driver) may still sound. `position` counts frames still queued in
-the stream as unplayed, so it can run ahead of what is audible by that device buffer.
+Device: `Audio_Device` plays an `Audio_Output` on the system's default audio device: the system's own audio API on macOS
+(an AudioQueue), Linux (PulseAudio, which PipeWire also serves, else ALSA) and Windows (WASAPI), and WebAudio in the
+browser. A program that already uses SDL3 can play through it instead with `#import "Extensions/Audio"(SDL3 = true);`.
+After `pause` the device stops pulling at once. `seek` clears what is queued; what the system already handed to the
+hardware (a few milliseconds) may still sound. `position` counts frames still queued as unplayed, so it can run ahead of
+what is audible by that hardware buffer.
 
 ```jai,no_run,only(linux, macos, windows)
 #import "Extensions/Audio";
@@ -98,6 +100,12 @@ available on wasm. @experimental
 ```jai
 #import "Extensions/Audio";
 ```
+
+## Parameters
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `SDL3` | `false` | SDL3: play through SDL3's audio instead of the system's own API, for programs that already use SDL3. |
 
 ## Types
 
@@ -126,7 +134,7 @@ available on wasm. @experimental
 | `make_output` | An output for `rate` frames a second of `channels` interleaved channels. |
 | `make_ring` | A ring that holds `frames` frames of `channels` samples. |
 | `open` | Opens a file and copies its tags: Vorbis ARTIST, ALBUM, TITLE, GENRE, DATE, TRACKNUMBER and COMMENT comments, or the matching items (IART, IPRD, INAM, IGNR, ICRD, ITRK, ICMT) of a WAV file's... |
-| `open_device` | Opens the default playback device for `rate` frames a second of `channels` interleaved 16-bit channels (SDL converts to what the hardware wants) and starts it. |
+| `open_device` | Opens the page's default playback device for `rate` frames a second of `channels` interleaved 16-bit channels and starts it. |
 | `pause` | Stops playing now: the sink is paused before this returns, so nothing already queued is heard. |
 | `position` | The source frame being heard: where the last seek started plus what the sink has played since. |
 | `queued_limit` | The most frames the sink holds unplayed. |

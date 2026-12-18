@@ -438,7 +438,7 @@
 - [Extensions/Text_Buffer](Stdlib-Extensions-Text_Buffer)
 - [Extensions/Time](Stdlib-Extensions-Time)
 - [Extensions/Toml](Stdlib-Extensions-Toml)
-- [Extensions/Unicode_Text](Stdlib-Extensions-Unicode_Text)
+- [Extensions/Unicode](Stdlib-Extensions-Unicode)
 - [Extensions/Uuid](Stdlib-Extensions-Uuid)
 - [Extensions/Vt](Stdlib-Extensions-Vt)
 - [Extensions/Web](Stdlib-Extensions-Web)
@@ -465,12 +465,13 @@
 </details>
 
 <details>
-<summary>Networking (5)</summary>
+<summary>Networking (6)</summary>
 
 - [Extensions/Grpc](Stdlib-Extensions-Grpc)
 - [Extensions/Http](Stdlib-Extensions-Http)
 - [Extensions/Postgres](Stdlib-Extensions-Postgres)
 - [Extensions/Tls](Stdlib-Extensions-Tls)
+- [Extensions/Udp](Stdlib-Extensions-Udp)
 - [Extensions/WebSocket](Stdlib-Extensions-WebSocket)
 
 </details>

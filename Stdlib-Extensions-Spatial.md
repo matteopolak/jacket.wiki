@@ -26,6 +26,7 @@ keep no global state.
 - `query_frustum` on a `Bvh` adds the items whose boxes may be in a camera's view.
 - `raycast` on a `Bvh` gives the nearest item along a ray, using your exact test; `raycast_boxes`
   uses the boxes alone.
+- `visit_boxes` on a `Bvh` walks the boxes of the tree itself, to draw it.
 
 `results` is an array you own: queries only append to it, so clear it with `results.count = 0`
 between calls to reuse its memory. Results come in no particular order, each once.
@@ -105,6 +106,7 @@ To cull by the camera, build `frustum_zo(Frustum, projection * view)` and call `
 
 | Name | Summary |
 | --- | --- |
+| `Bvh_Gpu_Node` | A node of the flat tree `export_gpu` writes, 32 bytes, laid out the same for std430 and on the CPU: the box (`min`, `max`; the z of a 2D tree is 0), then one of... |
 | `Bvh_Options` | How `build` splits the items. |
 
 ## Procedures
@@ -113,10 +115,11 @@ To cull by the camera, build `frustum_zo(Frustum, projection * view)` and call `
 | --- | --- |
 | `box_of` | The box stored for `handle`, and whether the grid holds it. |
 | `build` | Builds the tree over `items`, copying them, with `allocator` as the allocator for everything it holds from now on (`context.allocator` by default). |
-| `clear` | Takes every item out and keeps the memory for reuse. |
+| `clear` | Takes every item out and keeps the memory for reuse: filling the grid again with no more items, in no more cells, than it held before allocates nothing. |
 | `contains` | Whether the grid holds `handle`. |
 | `cost` | How costly the tree is to search: the total surface area (perimeter in 2D) of its inner boxes. |
 | `delete` | Takes the item out. |
+| `export_gpu` | Writes the tree as two flat arrays for a GPU buffer, replacing what they hold and keeping their memory. |
 | `free` | Frees everything the grid holds. |
 | `init` | Makes the grid empty, with square cells of side `cell_size`, which allocates through `allocator` from now on (`context.allocator` by default). |
 | `insert` | Adds the item `handle` with the box `box`. |
@@ -127,6 +130,7 @@ To cull by the camera, build `frustum_zo(Frustum, projection * view)` and call `
 | `raycast` | The nearest item along the ray, as `(handle, distance, found)`, decided by your exact test. |
 | `raycast_boxes` | The nearest item along the ray, by its box alone: the same search as `raycast` with the item boxes as their exact shape. |
 | `rebuild` | Builds the tree again over the items it holds, with their current boxes. |
+| `visit_boxes` | Calls `callback` with the box of every node of the tree, to draw it or measure it: each item's own box as a leaf (`leaf` true), and the box around each group of nodes below it. |
 
 ---
 

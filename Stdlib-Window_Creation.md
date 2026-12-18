@@ -2,7 +2,8 @@
 
 > **API reference:** [Window_Creation on the docs site](https://jacket.matteopolak.com/api/Window_Creation) has every declaration with its signature, examples and source link.
 
-Opens native windows (Cocoa, Win32 or X11) with an OpenGL surface.
+Opens native windows (Cocoa, Win32 or X11) with an OpenGL surface. In a browser only
+`get_mouse_pointer_position` exists, and it reads the page's canvas.
 
 `create_window` makes one; `get_dimensions`, `get_mouse_pointer_position` and `toggle_fullscreen`
 query and change it. Read input with the `Input` module.

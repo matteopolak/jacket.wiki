@@ -212,7 +212,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Extensions/Text_Buffer](Stdlib-Extensions-Text_Buffer): An editable UTF-8 text buffer with undo, for editors.
 - [Extensions/Time](Stdlib-Extensions-Time): Exact instants, civil values, explicit zones and calendar-aware spans.
 - [Extensions/Toml](Stdlib-Extensions-Toml): General TOML 1.1 values, parsing and semantic writing.
-- [Extensions/Unicode_Text](Stdlib-Extensions-Unicode_Text): Unicode normalization and text boundaries (UCD 17.0.0).
+- [Extensions/Unicode](Stdlib-Extensions-Unicode): Unicode normalization and text boundaries (UCD 17.0.0).
 - [Extensions/Uuid](Stdlib-Extensions-Uuid): UUIDs as defined by RFC 9562: parsing, formatting, comparing and generating versions 3, 4, 5 and 7.
 - [Extensions/Vt](Stdlib-Extensions-Vt): A sans-IO parser for terminal output: the DEC ANSI state machine behind escape sequences.
 - [Extensions/Web](Stdlib-Extensions-Web): Compile-time HTML components and a concurrent static-site writer.
@@ -236,6 +236,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Extensions/Http](Stdlib-Extensions-Http): HTTP for fibers: a server, a client, in-memory test tools, and the message codecs under them.
 - [Extensions/Postgres](Stdlib-Extensions-Postgres): A PostgreSQL client over Io fibers.
 - [Extensions/Tls](Stdlib-Extensions-Tls): TLS 1.2 and 1.3 over Io readers and writers, on a bundled mbedTLS.
+- [Extensions/Udp](Stdlib-Extensions-Udp): Non-blocking UDP datagram sockets over IPv4, a thin layer on `Socket` for games and discovery protocols.
 - [Extensions/WebSocket](Stdlib-Extensions-WebSocket): WebSocket (RFC 6455) framing and messages with bounded permessage-deflate (RFC 7692), plus a connection type for servers (`ws_upgrade`) and clients (`ws_connect`).
 
 ## Extensions: Graphics and windows
@@ -251,7 +252,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Audio and video
 
-- [Extensions/Audio](Stdlib-Extensions-Audio): Audio output with a producer callback or a ring buffer, and pause and seek that take effect at once, a device that plays it on SDL3, and bounded decoding of WAV and Ogg Vorbis files.
+- [Extensions/Audio](Stdlib-Extensions-Audio): Audio output with a producer callback or a ring buffer, and pause and seek that take effect at once, a device that plays it on the system's audio, and bounded decoding of WAV and Ogg Vorbis files.
 
 ## Extensions: Compression and hashing
 

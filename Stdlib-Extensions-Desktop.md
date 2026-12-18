@@ -21,6 +21,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `Enabled_Proc` | Whether an item can be chosen right now. |
 | `Item_State` | What a menu remembers about one entry after creation. |
 | `Menu_Item` | A flat native menu entry. |
+| `Monitor` | One monitor. |
 | `Native_Menu` | An owned menu installation, used on the window's thread. macOS allows one installation per application; Windows allows one per window. |
 | `Scale_Event` | A window whose pixel scale changed, for example because it moved to a display with another scale or the desktop's text DPI was edited. |
 
@@ -33,14 +34,18 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `destroy_native_menu` | Releases a menu; a no-op on Linux. |
 | `detach_text_input` | Restores the original native view class/window procedure before destroying the window. |
 | `discard_menus` | Destroys the menus a failed creation made: those inside the menu bar go with it, the others one by one. |
+| `get_monitors` | The monitors that are on, the primary one first. |
 | `get_pixel_scale` | The desktop pixel scale of a window, as a multiple of 96 DPI (2 on a Retina display, 1.25 at 120 DPI). |
+| `get_window_rect` | Where a window's drawing area is on the screen: `x, y, width, height, ok`. |
 | `is_menu_item_checked` | Whether the entry at `action` shows a check mark. |
 | `menu_command` | WM_COMMAND carries a menu/accelerator ID in LOWORD; controls have a nonzero lParam. |
+| `monitor_at` | The monitor that contains a point, or null when it is off every monitor. |
 | `native_file_dialog` | Linux returns UNSUPPORTED without opening a dialog. |
 | `poll_native_menu` | Takes the next selected action ID, or zero when empty. |
 | `refresh_enabled` | Runs the predicates, so the entries a menu shows, or a shortcut would run, are enabled as the program says. |
 | `set_menu_item_checked` | Shows or hides the check mark of an entry. |
 | `set_text_input_rect` | Enables composition and positions candidate UI at a caret in top-left window points. |
+| `set_window_rect` | Move and resize a window's drawing area, as the window system allows. |
 | `show_checked` | Shows the entry's check mark; a no-op on Linux. |
 | `translate_accelerator` | Called before TranslateMessage; consumed accelerators must not also become keyboard/text input. |
 | `update_events` | Pumps Input while enabling this extension's menu shortcuts and IME decoding. |

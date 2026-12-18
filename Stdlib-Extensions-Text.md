@@ -20,7 +20,7 @@ value, ok := Text.parse_int(Text.trim(parts[1]));
 assert(ok && value == 42 && Text.trim(parts[0]) == "width");
 ```
 
-Not here yet: Unicode case mapping and normalization (`Unicode_Text`), and floating-point parsing and formatting.
+Not here yet: Unicode case mapping and normalization (`Unicode`), and floating-point parsing and formatting.
 
 ## Import
 

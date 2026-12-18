@@ -57,28 +57,52 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | Name | Summary |
 | --- | --- |
 | `App_Options` | Options for `run_app`. |
-| `App_Window` | What `run_app` can tell the app about the window. |
 | `Button_Options` | Options for `button`. |
 | `Button_Variant` | How a button looks. |
-| `Color` | A colour with straight (not premultiplied) alpha, each channel 0 to 1. |
+| `Close_Handler` | What to do when the user closes a window with its OS frame. |
+| `Color` | The library's colour: `Color` from `Extensions/Color`, linear light with straight (not premultiplied) alpha. |
+| `Color_Picker_Options` | Options for `color_picker` and `color_picker_popup`. |
 | `Cursor_Kind` | The mouse cursor shapes widgets ask for. |
+| `Dock` | The docking layout of a UI. |
+| `Dock_Zone` | Where a pane goes relative to a group: into its tabs, or beside it. |
+| `Drag_Payload` | What a drag carries: a kind that targets filter on, a number and a pointer for the app's use, and the text shown in the ghost. |
+| `Drag_Source` | A drag source. |
+| `Drag_State` | The drag in progress. |
 | `Draw_Cmd` | One display list entry. |
 | `Draw_Kind` | What a display list entry draws. |
 | `Draw_List` | The display list of a frame plus the clip stack used while building it. |
+| `Drop_Check` | A procedure that says whether a target would take a payload of the kind it accepts, such as a slot that wants one component type. |
+| `Drop_Handler` | A procedure that is told about a drag over or onto a target. |
+| `Drop_Info` | Where a drop or a hover happened, for the target to decide what it means. |
+| `Drop_Target` | A drop target. |
+| `Dropdown_Options` | Options for `dropdown`. |
 | `Each_Item` | One row of an `each`, as its row procedure sees it. |
 | `Edit_Unit` | What a movement or deletion covers. |
 | `Editor_Options` | Options for `text_editor` and `text_field`. |
 | `Effect` | A procedure that runs again when what it read changes. |
+| `Embedding_Level` | How far the font's license lets it be embedded in another program, from the `fsType` field of its OS/2 table. |
 | `Find_Query` | How `find` picks a node: every field that is set must match. |
+| `Font_Catalog` | The fonts found by a scan, by family name. |
+| `Font_Embedding` | The embedding permission of one font. |
+| `Font_Face` | One face of a font file. |
+| `Font_Family` | The installed faces of one family, lightest first, upright before italic. |
+| `Font_Id` | Names a font in a `Text_System`. |
 | `Font_Metrics` | Vertical metrics in points. |
-| `Font_Slot` | Which font a piece of text uses. |
 | `Frame_Stats` | What a frame did, counted since the last `reset_stats`. |
+| `Gpu` | An instance, adapter, device and queue. |
+| `Gpu_Input_Handler` | A procedure called with a pane's input. |
+| `Gpu_Resize_Handler` | A procedure called when a pane's size in pixels changes. |
+| `Gpu_View_Event` | One input event for a `gpu_view` pane. |
+| `Gpu_View_Event_Kind` | What happened to a `gpu_view` pane. |
+| `Gpu_View_Options` | Options for `gpu_view`. |
 | `Handler` | A procedure and the data it is called with. |
 | `Headless_Options` | Options for `headless`. |
 | `Highlight_Proc` | A procedure that colours one line of text by appending spans (unlisted text uses the default colour). |
 | `Highlight_Span` | A coloured range of one line, produced by an editor's highlight procedure. |
+| `Icon` | The icons. |
+| `Icon_Options` | Options for the `icon` widget. |
 | `Input_Event` | A queued input event. |
-| `Input_Handler` | A handler for the input events routed to a node: keys, text, composition and commands while the node is focused, and mouse events while it is pressed or, for scrolls, under the pointer. |
+| `Input_Handler` | A handler for the input events routed to a node: keys, text, composition and commands while the node is focused, and mouse events while it is pressed. |
 | `Input_Kind` | What an input event is. |
 | `Input_State` | The queued events, the pointer and the modifiers. |
 | `Interaction` | What the pointer and keyboard are doing to a node. |
@@ -89,20 +113,33 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Layout_Justify` | How a container places children along its axis when none of them grow. |
 | `List_Item_Options` | Options for `list_item`. |
 | `Measure_Proc` | A procedure that gives a LEAF's natural size. |
+| `Menu_Bar_Menu` | One menu of a menu bar: a title and its items, fixed or filled in each time the menu opens. |
+| `Menu_Entry` | One entry of a menu. |
+| `Menu_Options` | Options for `open_menu` and `context_menu`. |
 | `Modifiers` | Which modifier keys are held. |
 | `Mouse_Button` | Mouse buttons. |
 | `Node` | One widget in the tree. |
 | `Node_Kind` | How a node lays out and paints. |
 | `Node_Role` | What a widget is, kept on its node for tests, for tools and for a later accessibility export. |
 | `Node_Style` | Layout and paint options for a container or widget. |
+| `Overlay` | One open popup. |
+| `Overlay_Keys` | A key handler of an overlay. |
+| `Overlay_Kind` | What an overlay is for. |
 | `Paint_Proc` | A procedure that records a node's drawing. |
+| `Popup` | A handle to an open popup. |
+| `Popup_Options` | Options for `popup`. |
+| `Popup_Placement` | Where a popup goes relative to its anchor rectangle. |
 | `Reactive` | The reactive graph of one UI, or of a test. |
 | `Reactive_Error` | One reported mistake. |
 | `Reactive_Error_Kind` | What a mistake in the reactive graph was. |
 | `Rendered_Image` | Pixels read back from an offscreen render: rows top to bottom, 4 bytes per pixel (R, G, B, A). |
 | `Renderer` | A renderer bound to one window or to an offscreen target. |
+| `Renderer_Stats` | What the renderer did, counted since the last `reset_stats`. |
 | `Scope` | Owns what is created while it is current. |
+| `Sdf_Glyph` | A glyph as a signed distance field in the SDF atlas. |
 | `Selection_Span` | The selected range of a `Text_Edit`, as byte offsets. |
+| `Shadow` | A soft shadow behind a node. |
+| `Slider_Options` | Options for `slider`. |
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
 | `Tab_Options` | Options for `tab`. |
@@ -111,40 +148,63 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Text_Options` | What a text widget needs beyond its string. |
 | `Text_Style` | How text is drawn. |
 | `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
-| `Theme` | The look of the library's widgets. |
-| `Theme_Mode` | Light or dark defaults for `default_theme`. |
+| `Theme` | The look of the library's widgets: every colour, size and space they use. |
+| `Theme_Mode` | The built-in palettes for `default_theme`. |
 | `Timer` | A handler waiting to run once `due` passes, made by `after`. |
+| `Tooltip_State` | The tooltip that is pending or shown. |
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
 | `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
 | `UI_State` | All the state of one UI: its tree, fonts, input and display list. |
+| `UI_Window` | One window of a UI: the `UI_State` that draws it and the OS side, if there is one. |
 | `Virtual_Options` | How a `virtual_list` sizes and builds its rows. |
 | `Widget_Container` | An open container, returned by `row`, `column` and the other containers so `for` can close it. |
+| `Window_Id` | Names one window of a UI. |
+| `Window_Options` | Options for `open_window`. |
 
 ## Constants
 
 | Name | Summary |
 | --- | --- |
+| `MAIN_WINDOW` | The window a UI starts with. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
+| `SDF_PIXELS` | The size in pixels at which SDF glyphs are made. |
+| `SDF_SPREAD_PIXELS` | The distance in pixels a SDF glyph stores around its outline. |
+| `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
+| `add_fallback` | Search `font` for glyphs that the requested font lacks, after the fallbacks added before it. |
 | `after` | Run `handler` once the UI's clock has passed `seconds` from now. |
+| `animating` | Whether any animation is still running: the platform loop keeps drawing frames while it is. |
+| `any_needs_frame` | Whether any window has work for `frame`. |
+| `app_focused` | Whether one of the app's windows has keyboard focus. |
 | `begin_container` | Open a container as the current parent; `end_container` closes it. |
 | `bind` | Run `proc(data, node)` as an effect: it runs now and again whenever a signal or memo it read changes. |
 | `button` | A push button. |
+| `cancel_drag` | Stop a drag without dropping. |
 | `caret_of` | The caret's byte offset. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
 | `checkbox` | A check box with an optional caption, over a boolean signal. |
 | `clear_errors` | Forget the reported errors. |
 | `click` | Move the pointer to the centre of `node` and click it. |
 | `click_at` | Click at a point in the window. |
-| `close` | Release the renderer and its GPU objects. |
+| `close` | Release the GPU objects. |
+| `close_all_popups` | Close every popup that a click outside would close. |
+| `close_handler` | A `Close_Handler` that calls `proc(data, ui, window)`. |
+| `close_popup` | Close a popup, and the popups that belong to it. |
+| `color_hex` | A colour as `#RRGGBB`, or `#RRGGBBAA` when it is not opaque. |
+| `color_picker` | A colour picker, built where it is called. |
+| `color_picker_popup` | Opens the picker in a popup below `anchor` (a swatch's `rect`). |
+| `color_to_hsv` | The hue, saturation and value of a colour, each 0 to 1, measured on its encoded sRGB values. |
 | `column` | A container that lays its children out top to bottom. |
 | `contains` | Whether the point lies inside `rect`. |
 | `contents` | The whole text, as a copy in temporary storage. |
+| `context_menu` | Open a menu with its top left at the pointer, which is how a right click shows one. |
 | `copy_selection` | Copy the selection to the clipboard. |
+| `create_dock` | Make the dock of a UI. |
+| `create_gpu` | Make the GPU objects. |
 | `create_offscreen_renderer` | Create a renderer drawing into an offscreen texture of `width` by `height` pixels, for tests and screenshots. |
 | `create_window_renderer` | Create a renderer drawing into `window`'s surface. |
 | `current_ui` | The UI being built (`context.ui`). |
@@ -153,32 +213,80 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `delete_by` | Delete one `unit` before (`direction` -1) or after (1) the caret, or the selection if there is one. |
 | `delete_selection` | Delete the selection. |
 | `divider` | The draggable bar between the two panes of a split. |
+| `dock_close_pane` | Close a pane's tab. |
+| `dock_detach` | Move a pane into a window of its own, with its content's top left at a point on the screen. |
+| `dock_is_open` | Whether a pane with this id is registered and shown in a window. |
+| `dock_load` | Replace the layout with one written by `dock_save`. |
+| `dock_move` | Move a pane next to another pane's group: into its tabs, or splitting it on one side. |
+| `dock_pane` | Add a pane, or change the title and builder of the pane with this id. |
+| `dock_redock` | Put every pane of a window the dock opened back into the main window, and close the window. |
+| `dock_remove_pane` | Take a pane away for good: its tab closes and its id is forgotten, so a later `dock_pane` with the same id makes a new pane at the end of the main window's first group. |
+| `dock_save` | The layout as JSON: the splits and tab groups of the main window and of each window the dock opened, with the ids of their panes. |
+| `dock_select` | Make a pane the selected tab of its group. |
+| `dock_selected` | Whether a pane is the selected tab of its group. |
+| `dock_view` | Show the dock in the current window. |
+| `dock_window` | The window a pane is shown in, or no window (`Window_Id.{}`) if it is closed. |
+| `drag_source` | Let a node be dragged, carrying a payload. |
+| `dragging` | The payload being dragged, or null when no drag is under way. |
+| `draw_arc` | Stroke part of a circle, with round ends. |
+| `draw_checkbox` | Draw the box of a check box, as `checkbox` does, for widgets that paint their own: a faint fill and a soft edge when off; the accent with a crisp tick when on, or a dash when `mixed`. |
+| `draw_checkerboard` | Draw a checkerboard, the backdrop that shows a colour's transparency. |
+| `draw_circle` | Fill a circle. |
+| `draw_circle_outline` | Outline a circle: the line is `width` points thick and lies inside `radius`. |
+| `draw_ellipse` | Fill an ellipse, or outline it when `outline` is above zero (the line lies inside the radii). |
+| `draw_gpu_view` | Draw a texture the app rendered on the UI's GPU, stretched into `rect` and shown opaque. |
+| `draw_icon` | Draw an icon into the middle of `rect`, as large as fits. |
 | `draw_image` | Draw borrowed, straight-alpha RGBA8 pixels stretched into `rect`. |
+| `draw_input_box` | Draw the box of an input with the shared input look, for widgets that paint their own. |
+| `draw_line` | Draw a straight line of `width` points with round ends. |
+| `draw_polygon` | Fill a convex polygon in one piece, so a translucent fill has no seams. |
+| `draw_polyline` | Draw connected lines through `points`, each `width` points thick, with round joints. |
 | `draw_rect` | Fill `rect` with `color`; `radius` rounds the corners and `border` draws an outline inside. |
+| `draw_rect_gradient` | Fill `rect` with a gradient from `from` to `to`. |
+| `draw_shadow` | Draw a soft shadow of a rounded rectangle: it fades from the rectangle's edge outwards over `blur` points. |
 | `draw_text` | Draw one line of `text` with its top left at (`x`, `y`) and return its width in points. |
 | `draw_text_baseline` | Draw one line of `text` with its baseline at `baseline`, returning its width in points. |
+| `draw_triangle` | Fill a triangle. |
+| `drop_check` | A `Drop_Check` that calls `proc(data, payload)`. |
+| `drop_handler` | A `Drop_Handler` that calls `proc(data, payload, info)`. |
+| `drop_refused_under_pointer` | The drop target the pointer is over that would not take the payload: it is of another kind, or its `can_drop` said no. |
+| `drop_target` | Let a node receive drops of one kind of payload. |
+| `drop_target_under_pointer` | The node that would take the drop if the pointer were released now, or null. |
+| `dropdown` | A drop-down list: shows the chosen string and opens a menu of the choices below it. |
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
 | `effect` | A new effect, owned by the current scope. |
+| `embedding_from_flags` | The embedding permission an OS/2 `fsType` value grants. |
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
 | `find` | The first node matching `query`, in tree order, or null. |
 | `find_label` | The first node with this label. |
 | `find_role` | The nth node with this role. |
+| `fit_text` | `text` shortened with a trailing "…" so it fits the room `node` has: its own width, and no further than the right edge of its parent. |
 | `flush` | Run every effect that is stale, shallowest first, until none is. |
 | `focus_node` | Give keyboard focus to `node`. |
-| `font_metrics` | Ascent, descent and line height of a font slot at `size` points. |
+| `font_info` | What a font file says about its face `face_index`, read without adding the font to a text system. |
+| `font_info_data` | `font_info` for a font file already in memory. |
+| `font_metrics` | Ascent, descent and line height of a font at `size` points. |
 | `for_expansion` | Close the container when its `for` body is done. |
 | `frame` | Run one frame: apply queued input, run due timers, run the effects that signals made stale, then lay out and paint what changed. |
+| `frame_all` | Run a frame on every open window, repeating while one window's work made more for another, then release the windows that were closed. |
 | `free` | Dispose everything in `reactive` and release it. |
 | `get` | The signal's value. |
+| `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
+| `gpu_input_handler` | A `Gpu_Input_Handler` that calls `proc(data, event)`. |
+| `gpu_resize_handler` | A `Gpu_Resize_Handler` that calls `proc(data, width, height)`. |
+| `gpu_view` | Show a texture view the app renders into, stretched over the pane and drawn opaque. |
+| `gpu_view_size` | The size in pixels the pane last told its `on_resize` handler: its rectangle times the window's scale. |
 | `handle_key` | Apply one KEY or TEXT input event to `edit`. |
 | `handler` | A `Handler` that calls `proc(data)`. |
 | `has_selection` | Whether any text is selected. |
 | `has_selection_of` | Whether anything is selected, as a tracked read. |
 | `headless` | A UI that is not attached to a window. |
-| `hex` | A colour from a `0xRRGGBB` number. |
+| `hsv_to_color` | A colour from hue, saturation and value, which are measured on the encoded sRGB values as in every colour picker. |
+| `icon` | A small icon. |
 | `index_at_x` | The byte offset in `string_to_measure` of the grapheme boundary nearest to horizontal position `x`. |
+| `input_appearance` | The look every input shares (text fields, drop-downs and the like): a soft fill a shade deeper than the panel with no visible border, a little lighter under the pointer, and a ring only while the... |
 | `insert_filtered` | Insert `text` in place of the selection, without its line breaks when `single_line`. |
 | `insert_newline` | Insert a line break, repeating the current line's leading blanks. |
 | `insert_tab` | Insert spaces up to the next multiple of `width` columns. |
@@ -186,13 +294,17 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `inset` | `rect` shrunk by `amount` on every side. |
 | `interaction_of` | The node's pointer and keyboard state. |
 | `intersect` | The overlap of two rectangles (zero-sized when they do not touch). |
+| `is_open` | Whether the popup is still open. |
 | `label` | One line of text. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
 | `list_item` | A row of text that is never selected. |
-| `load_font` | Open the font file at `path` into the next slot. |
+| `load_font` | Open the font file at `path` and return its id. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
-| `load_system_fonts` | Load the platform's usual fonts: a sans font into slot 0, a monospace font into slot 1, then a few fallbacks for symbols and CJK. |
+| `load_system_fonts` | Load the platform's usual fonts: a sans font for `.SANS`, a monospace font for `.MONO`, then a few fallbacks for symbols and CJK. |
+| `may_package` | Whether a game may ship the font file, and when it may not, why. |
 | `memo` | A new memo, owned by the current scope. |
+| `menu_bar` | A row of menu titles along the top of a window. |
+| `menu_separator` | A rule between groups of items: `.[ item, menu_separator(), other ]`. |
 | `mount` | Build the app's widgets: run `build(app)` once, inside the UI's root scope. |
 | `move_by` | Move the caret one `unit` left or right. |
 | `move_caret` | Put the caret at `offset` (clamped), selecting from the old anchor when `extend` is set. |
@@ -201,15 +313,27 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `next_wake` | The time of the earliest timer, or 0 when there is none. |
 | `offset_by` | Offset one `unit` to the left (`direction` -1) or right (1) of `from`. |
 | `on_cleanup` | Run `proc(data)` when the current scope or effect run is disposed or runs again. |
+| `open_menu` | Open a menu against a rectangle, below it unless `options.placement` says otherwise. |
+| `open_menu_bar_menu` | Open the menu of a menu bar by index, as a click on its title does. |
+| `open_popup_count` | How many popups and menus are open. |
+| `open_window` | Open another window on `ui`, and build its widgets with `build(app)`. |
+| `operator==` | Whether two ids name the same window. |
 | `pair_kerning` | Pair adjustment in points. |
 | `panel` | A column on the theme's surface colour. |
+| `parse_color` | A colour from `#RRGGBB` or `#RRGGBBAA`. |
+| `parse_hex_color` | A colour from `#RRGGBB`, `#RRGGBBAA` or the same without the `#`. |
 | `paste_clipboard` | Replace the selection with the clipboard's text. |
 | `peek` | The signal's value, without making the reader depend on it. |
 | `pending` | Whether any effect is waiting to run. |
+| `pick_face` | The face of `family` closest to `weight` and `italic`. |
+| `pixel_rect` | `rect` with its edges moved to the nearest whole device pixels. |
+| `place_window` | Move and resize a window: its content's rectangle on the screen, in points. |
 | `pop_clip` | End the innermost `push_clip`. |
 | `pop_reactive` | Restore the `Reactive` that was current before the matching `push_reactive`. |
 | `pop_scope` | Go back to the owner that was current before the matching `push_scope`. |
 | `pop_ui` | Restore the UI that was current before the matching `push_ui`. |
+| `popup` | Open a popup and build its content. |
+| `popup_node` | The container node of an open popup, or null. |
 | `present` | Draw the UI's display list into the window. |
 | `primary_held` | Whether the platform's main shortcut modifier is held. |
 | `push_clip` | Restrict drawing to `rect` (intersected with the clip already in force) until `pop_clip`. |
@@ -217,20 +341,27 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `push_scope` | Make `target` the owner of what is created next, until `pop_scope`. |
 | `push_ui` | Make `ui` the current UI for the code that follows: its reactive graph receives new signals and its tree new widgets. |
 | `redo_edit` | Redo the last undone step. |
+| `refresh_gpu_view` | Draw the pane again with the same texture view: the app rendered into the texture and the new picture should reach the window. |
 | `release` | Release a UI that was allocated with `New`: everything `free` releases, then the block itself. |
 | `render_to_image` | Draw the UI's display list offscreen and read the pixels back. |
 | `reset_draw_list` | Empty the display list for a new frame. |
 | `reset_stats` | Zero the counters in `ui.stats`. |
 | `resize` | Change the logical size of the window a UI draws into. |
 | `resize_target` | Match the target to a new size in pixels (a window resize). |
-| `rgb` | A colour from 0 to 255 channels. |
+| `rgb` | A colour from sRGB bytes, as image files, hex codes and colour pickers give them. |
+| `route_event` | Queue an OS event on the window it came from: the event's `window` picks the window, so two windows never see each other's input. |
 | `row` | A container that lays its children out left to right. |
 | `run_app` | Open a window, run `build` once and run frames until the window closes. |
+| `scan_font_folders` | The font families in `folders` and every folder below them: the `.ttf`, `.otf`, `.ttc` and `.otc` files FreeType can open. |
+| `scan_system_fonts` | The installed font families, from `system_font_folders`. |
 | `scope` | A new scope, owned by the current scope. |
 | `scoped_new` | Zeroed memory for one `T`, freed when the current scope or effect run is disposed or runs again. |
+| `screen_point` | The screen position of a point in a window's content. |
 | `scroll` | A container that clips its children and scrolls them with the wheel when they do not fit. |
+| `scroll_content` | Scrolls a scroll container or a `virtual_list` by `dx` and `dy` points, as the wheel does. |
 | `scroll_to` | Scroll a `virtual_list` just far enough that the row named `key` is in view. |
 | `scroll_to_index` | Scroll a `virtual_list` just far enough that row `index` is in view. |
+| `sdf_atlas_image` | The SDF atlas: one byte per texel, `width` by `height`, row by row. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
 | `select_word_at` | Select the word around `offset`. |
@@ -249,6 +380,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `separator` | A one point rule across the parent's axis. |
 | `set` | Store a new value. |
 | `set_contents` | Replace everything with `text` and put the caret at the start. |
+| `set_default_font` | Make `.SANS` or `.MONO` mean `font`: the text already styled with it changes with the next frame. |
 | `set_label` | Replace the node's label, which names it to tests and a later accessibility export. |
 | `set_marks` | Replace the marks drawn over the text: search results, diagnostics, matching brackets. |
 | `set_scale` | Set the device scale; glyphs rasterized at another scale stay in the cache under their own size. |
@@ -257,12 +389,16 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_text_style` | Replace the node's text style. |
 | `set_theme` | Replace the theme of the UI being built. |
 | `set_value` | Replace the node's value, for the same. |
+| `set_vsync` | Turn waiting for the display on or off for every window of the app (see `set_vsync` for a renderer). |
+| `set_window_scale` | Give a window another pixel scale, as when it moves to a monitor with a different one. |
 | `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
+| `slider` | A horizontal slider on `value`. |
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
+| `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
 | `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
@@ -270,11 +406,23 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `text_offset_x` | Caret position in points at a UTF-8 byte boundary, including the pair adjustment to the next glyph. |
 | `text_width` | The width in points of `string` drawn with `style`, including pair kerning for SANS. |
 | `theme` | The theme of the UI being built. |
+| `theme_from_json` | Read a theme written by `theme_to_json`. |
+| `theme_to_json` | The theme as JSON: each colour as a hex string (8 bits a channel) and each size as a number. |
+| `tooltip` | Give a node a tooltip, shown near the pointer after it rests on the node (or on a child of it without a tooltip of its own). |
 | `ui_time` | The frame's current time in seconds. |
 | `undo_edit` | Undo the last step and put the caret where it belongs. |
+| `update_drag_source` | Change what a drag source carries, for a source whose value changes after it was made (a field that shows the text it carries). |
+| `vertical_separator` | A one point rule down the parent: a divider between toolbar groups. |
 | `virtual_list` | A scrolling list of `count(data)` rows that builds only the rows in view. |
 | `visible_lines` | The visible rows of an editor as (first line, last line, line height), from its last layout. |
 | `widget` | Declare a widget: make its node, as the next child of the open container, and return it. |
+| `window_at` | The window whose content covers a screen position, preferring the one opened last, or `Window_Id.{}` when none does. |
+| `window_count` | How many windows are open. |
+| `window_id` | Which window a UI draws. |
+| `window_ids` | The ids of the open windows, the first window first. |
+| `window_rect` | Where a window's content is on the screen and how big it is, in points. |
+| `window_scale` | The physical pixels per point of a window: 2 on a Retina display, 1 on an ordinary one. |
+| `window_ui` | The UI that draws `window`: queue input on it and run its frames. |
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
 

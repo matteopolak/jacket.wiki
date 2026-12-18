@@ -34,7 +34,6 @@ Bindings to CoreFoundation and the CoreServices file-system events API on macOS.
 | `CGVECTOR_DEFINED` | Vectors. |
 | `kCFCoreFoundationVersionNumber10_1_2` | Note the next three do not follow the usual numbering policy from the base release |
 | `kCFStringEncodingInvalidId` | Platform-independent built-in encodings; always available on all platforms. |
-| `kFSEventStreamCreateDeviceState` | Return fsevents archive info for device only applicable to `FSEventStreamCreateRelativeToDevice` |
 | `kFSEventStreamCreateFlagFileEvents` | Request file-level notifications. |
 | `kFSEventStreamCreateFlagFullHistory` | When requesting historical events it is possible that some events may get skipped due to the way they are stored. |
 | `kFSEventStreamCreateFlagIgnoreSelf` | Don't send events that were triggered by the current process. |
@@ -97,7 +96,7 @@ Bindings to CoreFoundation and the CoreServices file-system events API on macOS.
 | `FSEventStreamStop` | `FSEventStreamStop()` |
 | `FSEventStreamUnscheduleFromRunLoop` | `FSEventStreamUnscheduleFromRunLoop()` |
 
-The docs site also lists 1866 declarations that have no description.
+The docs site also lists 1864 declarations that have no description.
 
 ---
 

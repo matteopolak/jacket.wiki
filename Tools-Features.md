@@ -89,7 +89,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 
 - [`File`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/file.md): files, folders, paths, atomic writes, listings, temp files, memory mapping, locks and disk space.
 - [`Text`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/text.md): strict UTF-8, search, split, trim, replace and number parsing.
-- [`Unicode_Text`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/unicode-text.md): normalization and grapheme, word and sentence boundaries.
+- [`Unicode`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/unicode.md): normalization and grapheme, word and sentence boundaries.
 - [`Text_Buffer`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/text-buffer.md): a piece-table buffer with undo and redo.
 - [`System`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/system.md): environment variables, running programs and capturing their output, host and user name.
 - [`Time`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/time.md): civil time, instants, time zones and calendar-aware spans.

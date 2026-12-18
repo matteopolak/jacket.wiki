@@ -392,6 +392,7 @@ queue := wgpuDeviceGetQueue(device);
 | `webgpu_map_buffer` | Maps `size` bytes of `buffer` at `offset` for reading (`.Read`) or writing (`.Write`) and waits until they are mapped. |
 | `webgpu_pop_error_scope` | Pops the device's innermost error scope and waits for it. |
 | `webgpu_present` | Shows the frame drawn into the surface's current texture and waits until the next one is due. |
+| `webgpu_present_mode` | How to present to `surface`: `.Fifo` waits for the display (vsync, which every surface has); without `vsync` it is `.Mailbox`, which shows the newest frame at the next refresh without tearing, or... |
 | `webgpu_read_texture` | Copies the base level of a 2D texture back to the CPU and returns its bytes, rows packed one after another. |
 | `webgpu_request_adapter` | Requests an adapter (a GPU) and waits for it. |
 | `webgpu_request_device` | Requests a device from an adapter and waits for it. |

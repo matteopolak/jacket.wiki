@@ -51,7 +51,7 @@ Every flag is in the [tools reference](Tools-Command-line-reference).
 
 ### Targets
 
-`jacket build --target android` builds an APK; see [Android](Tools-Android).
+`jacket build --target android` builds an APK; see [Android](Tools-Android). `jacket build --target web` builds a WebAssembly module (32-bit; `--target web64` for Memory64) and the page that runs it; see [Web builds](Tools-WebAssembly#web-builds).
 
 `jacket build|check|run --target NAME` (also `-target NAME`) builds for a named target. `NAME` is a `[target.NAME]` table of `jacket.toml` or a built-in board. An LLVM triple still goes to jaic unchanged.
 
