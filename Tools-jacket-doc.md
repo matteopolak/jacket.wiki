@@ -175,10 +175,10 @@ $ jacket test
 - **Comparing.** Line ends, trailing spaces and blank lines at the end are ignored. Times (`12 ms`, `0.21 s`) match any time. A header keeps only its name, and a build's phase rows and `toolchain` row are not compared, since which of them show depends on how long each took. The diff names the guide's line.
 - **Colours.** The Markdown holds plain text. What the commands printed, escapes and all, is kept beside the guide in `<guide>.console.json`. The site renders its SGR colours (bold, dim, the 16 colours) as `ansi-*` spans under a "Terminal" caption. A block whose capture is missing or stale is an error and renders as plain text. A capture is stale when its text or its colours differ from what the commands print now. Colours never come from guessing.
 - **`cache`.** A ```` ```console cwd=... cache ```` block is run only when its capture is missing or no longer matches its text, so `jacket doc` keeps what it printed once. Use it for output that depends on the machine: timings, installed cross tools, the toolchain cache. To run one again, edit its text or delete its capture.
+- **Versions.** A `jaic X.Y.Z` in a block is compared as the same whatever the number. Pages and images show the version of the `jacket` that builds them, and `jacket doc --check` reports a guide or image that shows another one. `--accept` updates them without running a command, so a release needs no cross tools.
 - **`jacket doc --accept`** writes what the commands printed into the guides and the captures. A block whose text still matches, apart from times, is left alone.
 - **`svg=NAME`.** Also writes the block's capture as `NAME.svg` beside the guide, for pages that can't show the site's colours, such as the README.
   - The commands run as on a UTF-8 terminal (`JAIC_DIAGNOSTICS=unicode`), so the image shows the Unicode glyphs and not the ASCII ones a pipe gets.
-  - A `cache` block whose capture shows a `jaic` version other than the running one is run again, so the image never keeps an old version.
   - The text stays text, and the 16 colours follow the terminal palette.
   - A `prefers-color-scheme` rule switches between a light and a dark palette. Each colour is at least 4.5:1 against its background, checked by a unit test.
   - The image paints its own background, so it reads on a page of either scheme.
