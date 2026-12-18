@@ -425,9 +425,10 @@
 </details>
 
 <details>
-<summary>Text and formats (15)</summary>
+<summary>Text and formats (16)</summary>
 
 - [Extensions/Csv](Stdlib-Extensions-Csv)
+- [Extensions/Font](Stdlib-Extensions-Font)
 - [Extensions/Jai_Format](Stdlib-Extensions-Jai_Format)
 - [Extensions/Json](Stdlib-Extensions-Json)
 - [Extensions/Protobuf](Stdlib-Extensions-Protobuf)

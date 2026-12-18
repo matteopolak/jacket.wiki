@@ -1,0 +1,90 @@
+# Extensions/Font
+
+> **API reference:** [Extensions/Font on the docs site](https://jacket.matteopolak.com/api/Extensions/Font) has every declaration with its signature, examples and source link.
+
+Fonts and text: loading font files, rasterizing glyphs (FreeType) into an atlas, measuring and laying out
+strings, signed distance glyphs that scale, and what a font file says about itself, including whether its
+license lets a program ship it.
+
+A `Text_System` owns the fonts, the glyph caches and the atlases; a renderer uploads an atlas when its
+`version` changes. Sizes are points, and `set_scale` sets how many device pixels a point is. A text system
+with no font file loaded gets synthetic fixed metrics, so layout and tests work with no font at all.
+
+```jai
+#import "Extensions/Font";
+
+text: Text_System;
+defer free(*text);
+add_synthetic_font(*text);
+assert(text_width(*text, "abcde", .{ size = 10 }) == 30); // every character is 0.6 of the size wide
+```
+
+Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
+
+## Import
+
+```jai
+#import "Extensions/Font";
+```
+
+## Types
+
+| Name | Summary |
+| --- | --- |
+| `Atlas` | The glyph atlas: a one-channel texture filled row by row, uploaded by the renderer when `version` changes. |
+| `Embedding_Level` | How far the font's license lets it be embedded in another program, from the `fsType` field of its OS/2 table. |
+| `Font_Catalog` | The fonts found by a scan, by family name. |
+| `Font_Embedding` | The embedding permission of one font. |
+| `Font_Face` | One face of a font file. |
+| `Font_Family` | The installed faces of one family, lightest first, upright before italic. |
+| `Font_Id` | Names a font in a `Text_System`. |
+| `Font_Metrics` | Vertical metrics in points. |
+| `Glyph` | Where a glyph is in the atlas and how to place it. |
+| `Sdf_Glyph` | A glyph as a signed distance field in the SDF atlas. |
+| `Shaped_Glyph` | One visible glyph of a `Shaped_Run`. |
+| `Shaped_Run` | A string laid out once: where each visible glyph goes and how wide the whole is. |
+| `Text_Style` | How text is drawn. |
+| `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
+
+## Constants
+
+| Name | Summary |
+| --- | --- |
+| `SDF_PIXELS` | The size in pixels at which SDF glyphs are made. |
+| `SDF_SPREAD_PIXELS` | The distance in pixels a SDF glyph stores around its outline. |
+
+## Procedures
+
+| Name | Summary |
+| --- | --- |
+| `add_fallback` | Search `font` for glyphs that the requested font lacks, after the fallbacks added before it. |
+| `add_synthetic_font` | Use a fixed-metrics font (no glyphs are drawn) for SANS and MONO. |
+| `embedding_from_flags` | The embedding permission an OS/2 `fsType` value grants. |
+| `font_info` | What a font file says about its face `face_index`, read without adding the font to a text system. |
+| `font_info_data` | `font_info` for a font file already in memory. |
+| `font_metrics` | Ascent, descent and line height of a font at `size` points. |
+| `free` | Release every font and the glyph cache. |
+| `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
+| `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
+| `index_at_x` | The byte offset in `string_to_measure` of the grapheme boundary nearest to horizontal position `x`. |
+| `load_font` | Open the font file at `path` and return its id. |
+| `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
+| `load_system_fonts` | Load the platform's usual fonts: a sans font for `.SANS`, a monospace font for `.MONO`, then a few fallbacks for symbols and CJK. |
+| `may_package` | Whether a game may ship the font file, and when it may not, why. |
+| `pair_kerning` | Pair adjustment in points. |
+| `pick_face` | The face of `family` closest to `weight` and `italic`. |
+| `reset_atlas_if_full` | Forget the cached glyphs and clear the atlases that ran out of room (the coverage atlas and the SDF atlas). |
+| `scan_font_folders` | The font families in `folders` and every folder below them: the `.ttf`, `.otf`, `.ttc` and `.otc` files FreeType can open. |
+| `scan_system_fonts` | The installed font families, from `system_font_folders`. |
+| `sdf_atlas_image` | The SDF atlas: one byte per texel, `width` by `height`, row by row. |
+| `set_default_font` | Make `.SANS` or `.MONO` mean `font`: the text already styled with it changes with the next frame. |
+| `set_scale` | Set the device scale; glyphs rasterized at another scale stay in the cache under their own size. |
+| `shaped_run` | The run for `string` in `style`: from the cache, or shaped now. |
+| `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
+| `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
+| `text_offset_x` | Caret position in points at a UTF-8 byte boundary, including the pair adjustment to the next glyph. |
+| `text_width` | The width in points of `string` drawn with `style`, including pair kerning for SANS. |
+
+---
+
+Generated from [`stdlib/Extensions/Font/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/Font/module.jai) and its doc comments.

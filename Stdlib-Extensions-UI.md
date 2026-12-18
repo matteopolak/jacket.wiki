@@ -80,14 +80,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Edit_Unit` | What a movement or deletion covers. |
 | `Editor_Options` | Options for `text_editor` and `text_field`. |
 | `Effect` | A procedure that runs again when what it read changes. |
-| `Embedding_Level` | How far the font's license lets it be embedded in another program, from the `fsType` field of its OS/2 table. |
 | `Find_Query` | How `find` picks a node: every field that is set must match. |
-| `Font_Catalog` | The fonts found by a scan, by family name. |
-| `Font_Embedding` | The embedding permission of one font. |
-| `Font_Face` | One face of a font file. |
-| `Font_Family` | The installed faces of one family, lightest first, upright before italic. |
-| `Font_Id` | Names a font in a `Text_System`. |
-| `Font_Metrics` | Vertical metrics in points. |
 | `Frame_Stats` | What a frame did, counted since the last `reset_stats`. |
 | `Gpu` | An instance, adapter, device and queue. |
 | `Gpu_Input_Handler` | A procedure called with a pane's input. |
@@ -136,7 +129,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Renderer` | A renderer bound to one window or to an offscreen target. |
 | `Renderer_Stats` | What the renderer did, counted since the last `reset_stats`. |
 | `Scope` | Owns what is created while it is current. |
-| `Sdf_Glyph` | A glyph as a signed distance field in the SDF atlas. |
 | `Selection_Span` | The selected range of a `Text_Edit`, as byte offsets. |
 | `Shadow` | A soft shadow behind a node. |
 | `Slider_Options` | Options for `slider`. |
@@ -146,8 +138,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Text_Edit` | A piece of text being edited. |
 | `Text_Mark` | A range of the text drawn with a background: search results, diagnostics, matching brackets. |
 | `Text_Options` | What a text widget needs beyond its string. |
-| `Text_Style` | How text is drawn. |
-| `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
 | `Theme` | The look of the library's widgets: every colour, size and space they use. |
 | `Theme_Mode` | The built-in palettes for `default_theme`. |
 | `Timer` | A handler waiting to run once `due` passes, made by `after`. |
@@ -167,15 +157,12 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | --- | --- |
 | `MAIN_WINDOW` | The window a UI starts with. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
-| `SDF_PIXELS` | The size in pixels at which SDF glyphs are made. |
-| `SDF_SPREAD_PIXELS` | The distance in pixels a SDF glyph stores around its outline. |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
-| `add_fallback` | Search `font` for glyphs that the requested font lacks, after the fallbacks added before it. |
 | `after` | Run `handler` once the UI's clock has passed `seconds` from now. |
 | `animating` | Whether any animation is still running: the platform loop keeps drawing frames while it is. |
 | `any_needs_frame` | Whether any window has work for `frame`. |
@@ -255,7 +242,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `dropdown` | A drop-down list: shows the chosen string and opens a menu of the choices below it. |
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
 | `effect` | A new effect, owned by the current scope. |
-| `embedding_from_flags` | The embedding permission an OS/2 `fsType` value grants. |
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
 | `find` | The first node matching `query`, in tree order, or null. |
@@ -264,16 +250,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `fit_text` | `text` shortened with a trailing "…" so it fits the room `node` has: its own width, and no further than the right edge of its parent. |
 | `flush` | Run every effect that is stale, shallowest first, until none is. |
 | `focus_node` | Give keyboard focus to `node`. |
-| `font_info` | What a font file says about its face `face_index`, read without adding the font to a text system. |
-| `font_info_data` | `font_info` for a font file already in memory. |
-| `font_metrics` | Ascent, descent and line height of a font at `size` points. |
 | `for_expansion` | Close the container when its `for` body is done. |
 | `frame` | Run one frame: apply queued input, run due timers, run the effects that signals made stale, then lay out and paint what changed. |
 | `frame_all` | Run a frame on every open window, repeating while one window's work made more for another, then release the windows that were closed. |
 | `free` | Dispose everything in `reactive` and release it. |
 | `get` | The signal's value. |
-| `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
-| `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
 | `gpu_input_handler` | A `Gpu_Input_Handler` that calls `proc(data, event)`. |
 | `gpu_resize_handler` | A `Gpu_Resize_Handler` that calls `proc(data, width, height)`. |
 | `gpu_view` | Show a texture view the app renders into, stretched over the pane and drawn opaque. |
@@ -285,7 +266,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `headless` | A UI that is not attached to a window. |
 | `hsv_to_color` | A colour from hue, saturation and value, which are measured on the encoded sRGB values as in every colour picker. |
 | `icon` | A small icon. |
-| `index_at_x` | The byte offset in `string_to_measure` of the grapheme boundary nearest to horizontal position `x`. |
 | `input_appearance` | The look every input shares (text fields, drop-downs and the like): a soft fill a shade deeper than the panel with no visible border, a little lighter under the pointer, and a ring only while the... |
 | `insert_filtered` | Insert `text` in place of the selection, without its line breaks when `single_line`. |
 | `insert_newline` | Insert a line break, repeating the current line's leading blanks. |
@@ -298,10 +278,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `label` | One line of text. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
 | `list_item` | A row of text that is never selected. |
-| `load_font` | Open the font file at `path` and return its id. |
-| `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
-| `load_system_fonts` | Load the platform's usual fonts: a sans font for `.SANS`, a monospace font for `.MONO`, then a few fallbacks for symbols and CJK. |
-| `may_package` | Whether a game may ship the font file, and when it may not, why. |
 | `memo` | A new memo, owned by the current scope. |
 | `menu_bar` | A row of menu titles along the top of a window. |
 | `menu_separator` | A rule between groups of items: `.[ item, menu_separator(), other ]`. |
@@ -318,14 +294,12 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `open_popup_count` | How many popups and menus are open. |
 | `open_window` | Open another window on `ui`, and build its widgets with `build(app)`. |
 | `operator==` | Whether two ids name the same window. |
-| `pair_kerning` | Pair adjustment in points. |
 | `panel` | A column on the theme's surface colour. |
 | `parse_color` | A colour from `#RRGGBB` or `#RRGGBBAA`. |
 | `parse_hex_color` | A colour from `#RRGGBB`, `#RRGGBBAA` or the same without the `#`. |
 | `paste_clipboard` | Replace the selection with the clipboard's text. |
 | `peek` | The signal's value, without making the reader depend on it. |
 | `pending` | Whether any effect is waiting to run. |
-| `pick_face` | The face of `family` closest to `weight` and `italic`. |
 | `pixel_rect` | `rect` with its edges moved to the nearest whole device pixels. |
 | `place_window` | Move and resize a window: its content's rectangle on the screen, in points. |
 | `pop_clip` | End the innermost `push_clip`. |
@@ -352,8 +326,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `route_event` | Queue an OS event on the window it came from: the event's `window` picks the window, so two windows never see each other's input. |
 | `row` | A container that lays its children out left to right. |
 | `run_app` | Open a window, run `build` once and run frames until the window closes. |
-| `scan_font_folders` | The font families in `folders` and every folder below them: the `.ttf`, `.otf`, `.ttc` and `.otc` files FreeType can open. |
-| `scan_system_fonts` | The installed font families, from `system_font_folders`. |
 | `scope` | A new scope, owned by the current scope. |
 | `scoped_new` | Zeroed memory for one `T`, freed when the current scope or effect run is disposed or runs again. |
 | `screen_point` | The screen position of a point in a window's content. |
@@ -361,7 +333,6 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `scroll_content` | Scrolls a scroll container or a `virtual_list` by `dx` and `dy` points, as the wheel does. |
 | `scroll_to` | Scroll a `virtual_list` just far enough that the row named `key` is in view. |
 | `scroll_to_index` | Scroll a `virtual_list` just far enough that row `index` is in view. |
-| `sdf_atlas_image` | The SDF atlas: one byte per texel, `width` by `height`, row by row. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
 | `select_word_at` | Select the word around `offset`. |
@@ -380,10 +351,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `separator` | A one point rule across the parent's axis. |
 | `set` | Store a new value. |
 | `set_contents` | Replace everything with `text` and put the caret at the start. |
-| `set_default_font` | Make `.SANS` or `.MONO` mean `font`: the text already styled with it changes with the next frame. |
 | `set_label` | Replace the node's label, which names it to tests and a later accessibility export. |
 | `set_marks` | Replace the marks drawn over the text: search results, diagnostics, matching brackets. |
-| `set_scale` | Set the device scale; glyphs rasterized at another scale stay in the cache under their own size. |
 | `set_style` | Replace the node's style. |
 | `set_text` | Replace the node's text. |
 | `set_text_style` | Replace the node's text style. |
@@ -391,20 +360,16 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_value` | Replace the node's value, for the same. |
 | `set_vsync` | Turn waiting for the display on or off for every window of the app (see `set_vsync` for a renderer). |
 | `set_window_scale` | Give a window another pixel scale, as when it moves to a monitor with a different one. |
-| `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
 | `slider` | A horizontal slider on `value`. |
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
-| `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
 | `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
 | `text_field` | A single-line text field over `edit`. |
-| `text_offset_x` | Caret position in points at a UTF-8 byte boundary, including the pair adjustment to the next glyph. |
-| `text_width` | The width in points of `string` drawn with `style`, including pair kerning for SANS. |
 | `theme` | The theme of the UI being built. |
 | `theme_from_json` | Read a theme written by `theme_to_json`. |
 | `theme_to_json` | The theme as JSON: each colour as a hex string (8 bits a channel) and each size as a number. |

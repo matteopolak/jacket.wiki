@@ -91,6 +91,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`Text`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/text.md): strict UTF-8, search, split, trim, replace and number parsing.
 - [`Unicode`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/unicode.md): normalization and grapheme, word and sentence boundaries.
 - [`Text_Buffer`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/text-buffer.md): a piece-table buffer with undo and redo.
+- [`Font`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/font.md): font files, FreeType glyphs, measuring, scalable SDF glyphs and embedding permissions.
 - [`System`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/system.md): environment variables, running programs and capturing their output, host and user name.
 - [`Time`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/time.md): civil time, instants, time zones and calendar-aware spans.
 - [`Digest`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/digest.md): MD5, SHA-1, SHA-2, CRC, xxHash, HMAC and HKDF.
