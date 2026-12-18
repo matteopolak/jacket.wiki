@@ -346,6 +346,7 @@ queue := wgpuDeviceGetQueue(device);
 | Name | Summary |
 | --- | --- |
 | `libwgpu` | wgpu-native, from target/native-libs (see docs/extensions/webgpu.md). |
+| `Native_Size` | The C `size_t`, which is as wide as a pointer: the type of the length of a `WGPUStringView` and of the sizes and counts of the C API that are not 64 bits wide on every target. |
 | `WEBGPU_SURFACE_OCCLUDED` | wgpu-native's own wgpuSurfaceGetCurrentTexture status (wgpu.h, not webgpu.h): the window is not visible, so there is no texture this frame. |
 | `WGPU_ARRAY_LAYER_COUNT_UNDEFINED` | Indicates no array layer count is specified. |
 | `WGPU_COPY_STRIDE_UNDEFINED` | Indicates no copy stride is specified. |
