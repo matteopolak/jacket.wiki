@@ -808,7 +808,10 @@ warning[unused_note]: no compile-time code read the note `@Exported`
  6 | } @Exported
    |   ^^^^^^^^^
    |
-   = help: remove it, or make the metaprogram that reads it part of the check
+help: remove it, or make the metaprogram that reads it part of the check
+   |
+ 6 ~ }
+   |
 ```
 
 *Fixed*
@@ -834,6 +837,8 @@ Off by default. A note counts as read when compile-time code of the check loaded
 - notes in a check that did not finish or ran no compile-time code (untrusted).
 
 A note in a file several programs load counts as read when any of them read it.
+
+The editor offers to remove the note. `--fix` leaves it, since whether the note or the metaprogram is wrong is the author's call.
 
 ---
 

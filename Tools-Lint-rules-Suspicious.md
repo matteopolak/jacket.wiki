@@ -1333,7 +1333,11 @@ warning[unused_private_declaration]: `LIMIT` is private to this file and nothing
  9 | LIMIT :: 64;
    | ^^^^^
    |
-   = help: delete it, or put it under `#scope_export` if another file should use it
+help: delete it, or put it under `#scope_export` if another file should use it
+   |
+ 8 - 
+ 9 - LIMIT :: 64;
+   |
    = note: `unused_private_declaration` is `warn` by default
 ```
 
@@ -1348,6 +1352,8 @@ main :: () {
 ```
 
 A procedure, struct, enum, constant or variable declared after `#scope_file` whose name appears nowhere else in its file. Mentions in its own declaration do not count, so a procedure that only calls itself is unused. Mentions in code an `#if` left out do count.
+
+`--fix` deletes the declaration with the comments directly above it and one blank line, except a variable whose initializer calls something, which is left. The editor also offers to export it: `#scope_export` goes before the declaration (in place of a `#scope_file` right above it) and `#scope_file` after it, so no other declaration changes scope. No `#scope_file` is added when the file ends there or another scope directive follows.
 
 ## unused_result
 
@@ -1437,7 +1443,10 @@ warning[unused_suppression]: `unused_variable` allows nothing here
  4 |     // jailint: allow(unused_variable)
    |                       ^^^^^^^^^^^^^^^
    |
-   = help: nothing it covers is reported any more; remove it
+help: nothing it covers is reported any more; remove it
+   |
+ 4 -     // jailint: allow(unused_variable)
+   |
    = note: `unused_suppression` is `warn` by default
 ```
 
@@ -1458,6 +1467,8 @@ main :: () {
 ```
 
 A name in a `// jailint: allow(...)`, `allow-file(...)` or `@jailint_allow(...)` that no finding was silenced by, reported on the name (or on the whole note).
+
+`--fix` takes the name out of a `//` comment's list, or the whole comment when it lists no other name and has no words after the list. It leaves a `@jailint_allow` note.
 
 ---
 

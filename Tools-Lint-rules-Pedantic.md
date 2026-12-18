@@ -1149,7 +1149,13 @@ warning[unreachable_declaration]: `describe` is not used by anything reachable f
  3 | describe :: (n: int) -> string {
    | ^^^^^^^^
    |
-   = help: delete it, or use it from code that runs
+help: delete it, or use it from code that runs
+   |
+ 3 - describe :: (n: int) -> string {
+ 4 -     return "number";
+ 5 - }
+ 6 - 
+   |
 ```
 
 *Fixed*
@@ -1163,6 +1169,8 @@ main :: () {
 ```
 
 Off by default. Judges a program's own top-level declarations by following uses from its roots, the programs `jailint` compiles (entries, tests, benches, build files, examples). A file several programs share is reported only when none uses the name. Quiet when the program did not compile cleanly. A module's exported names are never reported. `#run`, `#if`, notes, `#program_export` and the entry point are roots.
+
+The editor offers to delete the declaration with the comments directly above it. `--fix` leaves it, since what is reachable depends on the roots `jailint` was given.
 
 ## unreadable_literal
 

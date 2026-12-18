@@ -15,7 +15,14 @@ Start it with `jacket lsp` or by running `jailsp`; it talks to the editor over s
 - **Rename.** Renames a declaration and every use of it in your project. It refuses declarations outside the project's files.
 - **Inlay hints.** Inferred types of variables and constants, argument names, `#run` results, closing-brace names for long procedures, and the names and types of loop values.
 - **Semantic highlighting.** Colors that depend on what a name refers to, including format strings in `print` calls.
-- **Code actions.** Quick fixes from the compiler and from lint rules, *Add missing cases* and *Add missing fields* with tab stops, and `source.fixAll.jailint` to apply every safe fix at once.
+- **Code actions.** Quick fixes from the compiler and from lint rules, *Add missing cases* and *Add missing fields* with tab stops, and `source.fixAll.jailint` to apply every safe fix at once. The compiler offers a fix where one edit is clear:
+  - a misspelled name, member, named argument, module or `#load` path, when one name is close;
+  - a missing `#import`, `;` or closing `}`;
+  - `and` or `or` for `&&` or `||`, `=` for `==` in a condition, and `x += 1` for `x++`;
+  - a statement after `push_context` put in braces, `#place a;` as `#overlay(a)`, and the older spellings of `#library`, `.*` and `#type`;
+  - a cast, or a value that does not fit its type.
+
+  Lint rules with a fix include the unused ones: *Delete* or *Export* an unused private declaration, remove an unused variable, parameter, import, note or suppression. A fix that changes what the program means is offered but never preferred.
 - **Code lenses.** *Run test* and *Debug test* above `@test` procedures, and *Run* and *Debug* above a program's `main`.
 - **Formatting.** Whole file, a range, or as you type, through [`jaifmt`](Tools-jaifmt) with the project's `[format]` settings.
 - **Linked editing.** Edits a local variable, parameter or loop name together with its uses.
