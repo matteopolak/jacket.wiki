@@ -50,6 +50,7 @@ Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
 
 | Name | Summary |
 | --- | --- |
+| `SDF_ATLAS_SIZE` | The SDF atlas's width and height in texels, so a renderer can make its texture before any glyph. |
 | `SDF_PIXELS` | The size in pixels at which SDF glyphs are made. |
 | `SDF_SPREAD_PIXELS` | The distance in pixels a SDF glyph stores around its outline. |
 
@@ -74,13 +75,14 @@ Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
 | `pair_kerning` | Pair adjustment in points. |
 | `pick_face` | The face of `family` closest to `weight` and `italic`. |
 | `reset_atlas_if_full` | Forget the cached glyphs and clear the atlases that ran out of room (the coverage atlas and the SDF atlas). |
-| `scan_font_folders` | The font families in `folders` and every folder below them: the `.ttf`, `.otf`, `.ttc` and `.otc` files FreeType can open. |
+| `scan_font_folders` | The font families in `folders` and every folder below them: the faces of the `.ttf`, `.otf`, `.ttc` and `.otc` files that name a family, read from their tables without loading them. |
 | `scan_system_fonts` | The installed font families, from `system_font_folders`. |
 | `sdf_atlas_image` | The SDF atlas: one byte per texel, `width` by `height`, row by row. |
 | `set_default_font` | Make `.SANS` or `.MONO` mean `font`: the text already styled with it changes with the next frame. |
 | `set_scale` | Set the device scale; glyphs rasterized at another scale stay in the cache under their own size. |
 | `shaped_run` | The run for `string` in `style`: from the cache, or shaped now. |
 | `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
+| `system_font_files` | The font files `load_system_fonts` tries, in order, in temporary storage: `JAI_UI_FONT` and `JAI_UI_MONO_FONT` when they are set, then the platform's usual files. |
 | `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
 | `text_offset_x` | Caret position in points at a UTF-8 byte boundary, including the pair adjustment to the next glyph. |
 | `text_width` | The width in points of `string` drawn with `style`, including pair kerning for SANS. |
