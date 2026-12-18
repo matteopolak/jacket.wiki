@@ -26,7 +26,7 @@ Start it with `jacket lsp` or by running `jailsp`; it talks to the editor over s
 - **Code lenses.** *Run test* and *Debug test* above `@test` procedures in any file, beside the code they test or in `tests/`, and *Run* and *Debug* above a program's `main`.
 - **Formatting.** Whole file, a range, or as you type, through [`jaifmt`](Tools-jaifmt) with the project's `[format]` settings.
 - **Linked editing.** Edits a local variable, parameter or loop name together with its uses.
-- **Expansions.** The `jai.showExpansion` command shows what an `#insert`, `#run` or macro produced.
+- **Expansions.** The `jai.showExpansion` command shows what an `#insert`, `#run` or macro produced. A lens above each `#insert` offers `jai.showExpansion` (*Show generated code*) and `jai.showExpansionBeside`, or says the compile has not made the text yet. The text of an `#insert` is the document as generated, at the address the compile-time debugger names it by.
 - **`jacket.toml`.** Completion, hover and checks for the project file ([details](Tools-jacket.toml-in-the-editor)).
 
 Code in an `#if OS == ...` branch that the current target skips is checked by compiling for the other targets.
