@@ -78,6 +78,8 @@ During its background checks the server shows what it is doing, for example `che
 
 VS Code shows this in the status bar item and its tooltip. Editors that show work-done progress, such as Neovim, show it in their own progress area.
 
+Indexing keeps the diagnostics of each program it checks and lets go of the compile once they are made, unless an open file belongs to that program. A project of many programs therefore holds about one program's compile while it is indexed, and a program is compiled again when one of its files is opened.
+
 ## Updates
 
 `jailsp` shows a notice in the editor when a newer release exists ([update notice](Tools-Update-notice)).
