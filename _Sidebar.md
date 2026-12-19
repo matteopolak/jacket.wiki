@@ -347,7 +347,7 @@
 </details>
 
 <details>
-<summary>Platform bindings (35)</summary>
+<summary>Platform bindings (36)</summary>
 
 - [Android](Stdlib-Android)
 - [Android/AAudio](Stdlib-Android-AAudio)
@@ -362,6 +362,7 @@
 - [dxc_compiler](Stdlib-dxc_compiler)
 - [dxgi](Stdlib-dxgi)
 - [freetype](Stdlib-freetype)
+- [harfbuzz](Stdlib-harfbuzz)
 - [iOS](Stdlib-iOS)
 - [Linux](Stdlib-Linux)
 - [macOS](Stdlib-macOS)

@@ -153,6 +153,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [dxc_compiler](Stdlib-dxc_compiler): Bindings to the DirectX Shader Compiler.
 - [dxgi](Stdlib-dxgi): Bindings to DXGI, the Windows graphics infrastructure for adapters, outputs and swap chains.
 - [freetype](Stdlib-freetype): Bindings to FreeType, a font rasterizer.
+- [harfbuzz](Stdlib-harfbuzz): Bindings to HarfBuzz, a text shaper: it turns a run of text in one script, language and direction into the glyphs of a font and where they go.
 - [iOS](Stdlib-iOS): Bindings to CoreFoundation on iOS.
 - [Linux](Stdlib-Linux): Linux-only types and constants that the shared `POSIX` module lacks: the `input_event` and `EV_`, `KEY_` and `BTN_` declarations of `linux/input.h`, the io_uring records such as `io_uring_sqe` and...
 - [macOS](Stdlib-macOS): Bindings to CoreFoundation and the CoreServices file-system events API on macOS.

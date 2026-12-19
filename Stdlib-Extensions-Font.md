@@ -19,7 +19,8 @@ add_synthetic_font(*text);
 assert(text_width(*text, "abcde", .{ size = 10 }) == 30); // every character is 0.6 of the size wide
 ```
 
-Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
+Text in a font file is shaped with HarfBuzz, in the order the bidirectional algorithm shows it, so
+ligatures, marks and right-to-left scripts come out right; see `shaped_run`.
 
 ## Import
 
@@ -43,6 +44,7 @@ Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
 | `Sdf_Glyph` | A glyph as a signed distance field in the SDF atlas. |
 | `Shaped_Glyph` | One visible glyph of a `Shaped_Run`. |
 | `Shaped_Run` | A string laid out once: where each visible glyph goes and how wide the whole is. |
+| `Text_Cluster` | Where the text from byte `start` to byte `end` of a `Shaped_Run` shows: from `x` to `x + width`, in points. |
 | `Text_Style` | How text is drawn. |
 | `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
 
@@ -67,7 +69,7 @@ Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
 | `free` | Release every font and the glyph cache. |
 | `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
-| `index_at_x` | The byte offset in `string_to_measure` of the grapheme boundary nearest to horizontal position `x`. |
+| `index_at_x` | The byte offset in `string_to_measure` of the cluster boundary nearest to horizontal position `x`: a grapheme, or the characters a ligature joins. |
 | `load_font` | Open the font file at `path` and return its id. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
 | `load_system_fonts` | Load the platform's usual fonts: a sans font for `.SANS`, a monospace font for `.MONO`, then a few fallbacks for symbols and CJK. |
@@ -84,7 +86,7 @@ Not here yet: complex-script shaping (HarfBuzz) and right-to-left text.
 | `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
 | `system_font_files` | The font files `load_system_fonts` tries, in order, in temporary storage: `JAI_UI_FONT` and `JAI_UI_MONO_FONT` when they are set, then the platform's usual files. |
 | `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
-| `text_offset_x` | Caret position in points at a UTF-8 byte boundary, including the pair adjustment to the next glyph. |
+| `text_offset_x` | Caret position in points at a UTF-8 byte boundary of the shaped line: before the character at `offset`, which is its right edge in right-to-left text. |
 | `text_width` | The width in points of `string` drawn with `style`, including pair kerning for SANS. |
 
 ---
