@@ -18,7 +18,8 @@ assert(any(spaces) && first_true(spaces) == 6);
 
 A Vector(T, N) is N lanes of T, at most 64 bytes. Every operation works lane by lane, and its
 result is the same on every target: the interpreter, x86-64, arm64 and wasm. Compiled with
-optimization, the operations become the target's vector instructions. Integer arithmetic wraps.
+optimization, the operations become the target's vector instructions, and the interpreter runs each
+one marked `@Lanes` as a single step. Integer arithmetic wraps.
 Comparisons give a Mask, which selects lanes, reduces to a bool, or becomes a bit per lane.
 
 ## Import
