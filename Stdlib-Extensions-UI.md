@@ -290,6 +290,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `move_by` | Move the caret one `unit` left or right. |
 | `move_caret` | Put the caret at `offset` (clamped), selecting from the old anchor when `extend` is set. |
 | `move_vertically` | Move the caret `lines` lines up (negative) or down, keeping its horizontal position. |
+| `move_visually` | Move the caret one place left (`direction` -1) or right (1) as the line shows it, so in right-to-left text left goes forward. |
 | `needs_frame` | Whether `frame` has work to do: queued input, a stale effect, a node waiting to be laid out or painted, or a timer that is due. |
 | `next_wake` | The time of the earliest timer, or 0 when there is none. |
 | `offset_by` | Offset one `unit` to the left (`direction` -1) or right (1) of `from`. |

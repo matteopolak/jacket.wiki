@@ -49,6 +49,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `Shaped_Glyph` | One visible glyph of a `Shaped_Run`. |
 | `Shaped_Run` | A string laid out once: where each visible glyph goes and how wide the whole is. |
 | `Text_Cluster` | Where the text from byte `start` to byte `end` of a `Shaped_Run` shows: from `x` to `x + width`, in points (in ems in an `Sdf_Run`). |
+| `Text_Extent` | One visible stretch of a line, from `x` to `x + width` in points. |
 | `Text_Style` | How text is drawn. |
 | `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
 
@@ -66,6 +67,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | --- | --- |
 | `add_fallback` | Search `font` for glyphs that the requested font lacks, after the fallbacks added before it. |
 | `add_synthetic_font` | Use a fixed-metrics font (no glyphs are drawn) for SANS and MONO. |
+| `caret_step` | Where the caret goes from byte `offset` of a shaped line when it moves one place left (`direction` -1) or right (1) on the screen. |
 | `embedding_from_flags` | The embedding permission an OS/2 `fsType` value grants. |
 | `font_info` | What a font file says about its face `face_index`, read without adding the font to a text system. |
 | `font_info_data` | `font_info` for a font file already in memory. |
@@ -74,13 +76,14 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
 | `get_sdf_glyph_by_index` | The SDF glyph a shaper names: glyph `glyph_index` of `font` (not a code point), rasterized into the SDF atlas on first use. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
-| `index_at_x` | The byte offset in `string_to_measure` of the cluster boundary nearest to horizontal position `x`: a grapheme, or the characters a ligature joins. |
+| `index_at_x` | The byte offset in `string_to_measure` whose caret is nearest to horizontal position `x`: a cluster boundary (a grapheme, or the characters a ligature joins), with the caret where `text_offset_x`... |
 | `load_font` | Open the font file at `path` and return its id. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
 | `load_system_fonts` | Load the platform's usual fonts: a sans font for `.SANS`, a monospace font for `.MONO`, then a few fallbacks for symbols and CJK. |
 | `may_package` | Whether a game may ship the font file, and when it may not, why. |
 | `pair_kerning` | Pair adjustment in points. |
 | `pick_face` | The face of `family` closest to `weight` and `italic`. |
+| `range_extents` | Where bytes `start` to `end` of a shaped line show, appended to `extents` left to right: one stretch in text of one direction, more where the range crosses a change of direction. |
 | `reset_atlas_if_full` | Forget the cached glyphs and clear the atlases that ran out of room (the coverage atlas and the SDF atlas). |
 | `scan_font_folders` | The font families in `folders` and every folder below them: the faces of the `.ttf`, `.otf`, `.ttc` and `.otc` files that name a family, read from their tables without loading them. |
 | `scan_system_fonts` | The installed font families, from `system_font_folders`. |
