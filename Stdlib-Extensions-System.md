@@ -6,6 +6,7 @@ The program's surroundings: its environment variables, other programs it starts,
 
 - `environment_variable`, `has_environment_variable` read the variables the program was started with. This module only
   reads them; setting variables is not part of it.
+- `needs_declared`, `missing_device` tell a program whether the run promised a device (`JACKET_NEEDS`), so that a missing one fails instead of being skipped.
 - `output_directory`, `output_path` find where the repository's tools keep generated data.
 - `run` starts a program, feeds it input, and returns how it ended with its output; every result is released with one
   call, `free_run`. Not on wasm.
@@ -55,6 +56,9 @@ assert(!has_environment_variable("JAI_DOC_SURELY_UNSET_VARIABLE"));
 | `has_environment_variable` | Whether `name` is set at all, which `environment_variable` does not say for a variable set to the empty string. |
 | `host_name` | The machine's name, in temporary storage, or "" when the system will not say. |
 | `instructions_counted` | The instructions counted while the counter ran, since it was opened; 0 for a closed counter. |
+| `missing_device` | What a program that finds a device missing says. |
+| `needs_declared` | Whether a run declares that its machine has the capability `name` (`gpu`, `audio_device`, `display`): the comma-separated list in the variable `JACKET_NEEDS`, spelled as the names of `jacket test... |
+| `needs_listed` | Whether `name` is one of the comma-separated names in `list`, ignoring spaces around each. |
 | `open_instruction_counter` | Opens the counter, paused, for the calling thread. |
 | `open_library` | Opens the shared library at `path`, resolving its symbols at once. |
 | `output_directory` | The directory the repository's tools write generated test and benchmark data to, which tests and benches read it from: `JACKET_OUTPUT_DIR` when that is set and not empty, else the `target` folder of... |
