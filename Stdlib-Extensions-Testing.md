@@ -118,6 +118,7 @@ storage reset first.
 | `run_example` | Runs `body` as a test that prints nothing of its own: a failed check prints its message, and the program exits with status 1. |
 | `run_property` | What a `@property` test runs: `body` on `count` generated inputs. |
 | `run_tests` | Runs `cases` without benchmarks. |
+| `sampled_cut` | Whether a sweep over the prefixes of a `count`-byte input tries the prefix of `length` bytes (0 to `count - 1`). |
 | `set_bytes` | Each iteration handles `count` bytes, so the report shows a rate in bytes per second. |
 | `set_items` | Each iteration handles `count` items (requests, elements), shown as items per second. |
 | `skip` | Ends the test as skipped, from the procedure it is written in. |
