@@ -20,7 +20,8 @@ assert(text_width(*text, "abcde", .{ size = 10 }) == 30); // every character is 
 ```
 
 Text in a font file is shaped with HarfBuzz, in the order the bidirectional algorithm shows it, so
-ligatures, marks and right-to-left scripts come out right; see `shaped_run`.
+ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
+`shaped_sdf_run` for SDF glyphs.
 
 ## Import
 
@@ -40,11 +41,14 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`.
 | `Font_Family` | The installed faces of one family, lightest first, upright before italic. |
 | `Font_Id` | Names a font in a `Text_System`. |
 | `Font_Metrics` | Vertical metrics in points. |
+| `Font_Span` | The font of a string shaped by `shaped_sdf_run` from byte `start` on, up to the next span's start. |
 | `Glyph` | Where a glyph is in the atlas and how to place it. |
 | `Sdf_Glyph` | A glyph as a signed distance field in the SDF atlas. |
+| `Sdf_Placed_Glyph` | One visible glyph of an `Sdf_Run`. |
+| `Sdf_Run` | A string laid out once for SDF glyphs, every length in ems. |
 | `Shaped_Glyph` | One visible glyph of a `Shaped_Run`. |
 | `Shaped_Run` | A string laid out once: where each visible glyph goes and how wide the whole is. |
-| `Text_Cluster` | Where the text from byte `start` to byte `end` of a `Shaped_Run` shows: from `x` to `x + width`, in points. |
+| `Text_Cluster` | Where the text from byte `start` to byte `end` of a `Shaped_Run` shows: from `x` to `x + width`, in points (in ems in an `Sdf_Run`). |
 | `Text_Style` | How text is drawn. |
 | `Text_System` | Everything text needs: fonts, the glyph cache and the atlas. |
 
@@ -68,6 +72,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`.
 | `font_metrics` | Ascent, descent and line height of a font at `size` points. |
 | `free` | Release every font and the glyph cache. |
 | `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
+| `get_sdf_glyph_by_index` | The SDF glyph a shaper names: glyph `glyph_index` of `font` (not a code point), rasterized into the SDF atlas on first use. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
 | `index_at_x` | The byte offset in `string_to_measure` of the cluster boundary nearest to horizontal position `x`: a grapheme, or the characters a ligature joins. |
 | `load_font` | Open the font file at `path` and return its id. |
@@ -83,6 +88,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`.
 | `set_default_font` | Make `.SANS` or `.MONO` mean `font`: the text already styled with it changes with the next frame. |
 | `set_scale` | Set the device scale; glyphs rasterized at another scale stay in the cache under their own size. |
 | `shaped_run` | The run for `string` in `style`: from the cache, or shaped now. |
+| `shaped_sdf_run` | The SDF run for `string_to_shape`: from the cache, or shaped now. |
 | `shaped_width` | Width of `string_to_measure` in points, from the cache of shaped runs: the same number as `text_width`, looked up once per string, font and size instead of per glyph. |
 | `system_font_files` | The font files `load_system_fonts` tries, in order, in temporary storage: `JAI_UI_FONT` and `JAI_UI_MONO_FONT` when they are set, then the platform's usual files. |
 | `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
