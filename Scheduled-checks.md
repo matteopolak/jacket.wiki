@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 12:32 UTC (commit `543a7eca1`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 12:41 UTC (commit `8611c05d1`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,8 +11,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50477907531) | compare shard 4/4, compare shard 1/4, compare shard 3/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| discover upstreams | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | mutants | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
+| discover upstreams | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | float corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50473834876) |  |
 | protobuf conformance | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50474104969) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
@@ -92,17 +92,22 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-18 (partial: GitHub's rate limit ended the code search early): 10 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-19 (partial: GitHub's rate limit ended the code search early): 15 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
-| [danielcastelluccio/sat-solver](https://github.com/danielcastelluccio/sat-solver) | 0 | 2026-12-18 | 5 |
-| [commrade-goad/jai-simple-textedit](https://github.com/commrade-goad/jai-simple-textedit) | 0 | 2026-12-18 | 2 |
+| [sstadick/jaiverse](https://github.com/sstadick/jaiverse) | 0 | 2026-12-19 | 25 |
+| [danielcastelluccio/sat-solver](https://github.com/danielcastelluccio/sat-solver) | 0 | 2026-12-19 | 5 |
+| [DemonKingSwarn/hermes](https://github.com/DemonKingSwarn/hermes) | 0 | 2026-12-19 | 7 |
+| [ragnarlodbrok1992/isometric-fantasy-economic](https://github.com/ragnarlodbrok1992/isometric-fantasy-economic) | 0 | 2026-12-18 | 19 |
+| [nathany/jai-examples](https://github.com/nathany/jai-examples) | 0 | 2026-12-18 | 8 |
+| [cuppajoeman/LANParty](https://github.com/cuppajoeman/LANParty) | 0 | 2026-12-18 | 2 |
+| [commrade-goad/xidle](https://github.com/commrade-goad/xidle) | 0 | 2026-12-18 | 8 |
+| [aceinetx/jai-getrect-experiments](https://github.com/aceinetx/jai-getrect-experiments) | 0 | 2026-12-18 | 1 |
 | [JonathanAckerman/project_spit](https://github.com/JonathanAckerman/project_spit) | 0 | 2026-12-18 | 21 |
 | [JonathanAckerman/project_room](https://github.com/JonathanAckerman/project_room) | 0 | 2026-12-18 | 16 |
 | [JonathanAckerman/project_boomerang](https://github.com/JonathanAckerman/project_boomerang) | 0 | 2026-12-18 | 20 |
-| [ragnarlodbrok1992/isometric-fantasy-economic](https://github.com/ragnarlodbrok1992/isometric-fantasy-economic) | 0 | 2026-12-17 | 19 |
-| [Stuart-Mouse/jai-closure](https://github.com/Stuart-Mouse/jai-closure) | 0 | 2026-12-17 | 2 |
+| [Stuart-Mouse/jai-closure](https://github.com/Stuart-Mouse/jai-closure) | 1 | 2026-12-17 | 2 |
 | [DemonKingSwarn/smoothlife](https://github.com/DemonKingSwarn/smoothlife) | 0 | 2026-12-16 | 1 |
 | [qiekn/advent-of-code](https://github.com/qiekn/advent-of-code) | 0 | 2026-12-15 | 2 |
 | [aceinetx/dinojair](https://github.com/aceinetx/dinojair) | 0 | 2026-12-15 | 1 |
