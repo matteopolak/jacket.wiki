@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 11:06 UTC (commit `768d36361`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 11:33 UTC (commit `768d36361`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -12,11 +12,11 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19
 | fuzzing (weekly) | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) |  |
 | lsp-compare | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50477907531) |  |
 | mutants | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
-| upstream corpus | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50469966919) |  |
 | discover upstreams | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50299687883) |  |
 | float corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50473834876) |  |
 | protobuf conformance | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50474104969) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
+| upstream corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50469966919) |  |
 | websocket interop | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50471619960) |  |
 
 ## Tool pins
@@ -63,7 +63,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 19 | 3 | 2026-12-19 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...aaf3dff30eb6) |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 20 | 3 | 2026-12-19 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...3b203e2e0b9f) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 5 | 210 | 2026-12-19 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...d41837c5329f) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 4 | 3 | 2026-12-19 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...7bc247fa9972) |
 | [farzher/clipman](https://github.com/farzher/clipman) | 0 | unknown | 2026-12-19 | [compare](https://github.com/farzher/clipman/compare/e90cf13da9f7...f2e886079a48) |
