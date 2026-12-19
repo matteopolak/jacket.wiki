@@ -204,7 +204,7 @@ Examples of every flag are in the [book chapter](Learn-Testing#running-tests).
 - A test's output is captured and shown with its failure. `--no-capture` streams it, one test at a time. `--quiet` prints only failures and the summary.
 - Each test gets a fresh `temp_dir`. A failing test's is kept and printed. `--keep-temp` keeps all of them.
 - `--fail-fast` starts no new tests after the first failure.
-- `-os` and `-cpu` are spelled as in jaic. A cross-built test is skipped unless `--runner` can run it (compile-fail tests still run). `--runner` is split on spaces, and the program and its arguments follow. `--target TRIPLE` for another machine, with no runner, fails and names the fix.
+- `-os` and `-cpu` are spelled as in jaic. A cross-built test needs `--runner` to run it (compile-fail tests still run): without one the run fails and says how many tests it could not run. `--runner` is split on spaces, and the program and its arguments follow. `--target TRIPLE` for another machine, with no runner, fails before building and names the fix.
 
 Statuses:
 
