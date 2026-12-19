@@ -58,7 +58,6 @@ assert(!has_environment_variable("JAI_DOC_SURELY_UNSET_VARIABLE"));
 | `instructions_counted` | The instructions counted while the counter ran, since it was opened; 0 for a closed counter. |
 | `missing_device` | What a program that finds a device missing says. |
 | `needs_declared` | Whether a run declares that its machine has the capability `name` (`gpu`, `audio_device`, `display`): the comma-separated list in the variable `JACKET_NEEDS`, spelled as the names of `jacket test... |
-| `needs_listed` | Whether `name` is one of the comma-separated names in `list`, ignoring spaces around each. |
 | `open_instruction_counter` | Opens the counter, paused, for the calling thread. |
 | `open_library` | Opens the shared library at `path`, resolving its symbols at once. |
 | `output_directory` | The directory the repository's tools write generated test and benchmark data to, which tests and benches read it from: `JACKET_OUTPUT_DIR` when that is set and not empty, else the `target` folder of... |
