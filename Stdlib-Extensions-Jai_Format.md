@@ -46,7 +46,7 @@ input, and on any difference `format_source` fails instead of returning text.
 | `apply_setting` | Sets one setting from `key=value`, the value written as in the TOML file (`4`, `true`, `"preserve"`): how a caller that already resolved the settings passes them on. |
 | `count_long_lines` | Lines in `text` longer than `max_width` code points. |
 | `error_text` | One line describing `error`, led by its position as `line:column:` for source text or `line N:` for a config. |
-| `find_config` | The settings for files in `directory`: the `[format]` of the nearest jacket.toml in it or one of its parents (up to and including `stop`; "" goes to the top), else the defaults, with `read` supplying... |
+| `find_config` | The settings for files in `directory`: the `[format]` and `[doc.format]` of the nearest jacket.toml in it or one of its parents (up to and including `stop`; "" goes to the top), with `read` supplying... |
 | `format_range` | Formats only the top-level statements that the byte range `from` to `to` touches, and returns the whole text with everything outside them untouched. |
 | `format_source` | Formats Jai source. |
 | `glob_match` | Whether the glob `pattern` matches the path `text`, with the rules of `is_ignored`. |
