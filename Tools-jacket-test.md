@@ -245,7 +245,7 @@ What a program reads comes from the [dependency store](https://github.com/matteo
 | --- | --- |
 | `hash:K/N` | tests whose name hashes to part K of N (stable across machines) |
 | `count:K/N` | every Nth test |
-| `time:K/N` | with `--partition-times FILE` (a JSON object of seconds per test name), tests dealt slowest first to the part with the least time so far, so the parts take about equal time |
+| `time:K/N` | with `--partition-times FILE` (a JSON object of seconds per test name), tests dealt slowest first to the part with the least time so far, so the parts take about equal time. `--partition-reserve K=SECONDS` (repeatable) counts the other work part K does, such as a CI job's extra steps, as load before the first test is dealt |
 
 A test missing from the times file weighs the median of those listed. The split depends only on the set of names and the times, so each part computes it on its own. CI keeps the table in its cache, not in git: `tools/ci/test_times.py` builds it from `--junit` files of a complete run on main, and each run restores the newest into `tools/ci/test-times.json`. With no saved table every test weighs the same.
 
@@ -270,6 +270,10 @@ A `file` or `module` predicate that rules out a test file also keeps it unbuilt,
 ### Which compiler
 
 Tests and the programs they start get `JAIC`, the path of the `jaic` that `jacket test` is running with. A test that builds code with `jaic` reads it, and fails when it is not set: it does not look for `jaic` on the path.
+
+When the run builds for another target (`-os`, `-cpu` or `-target` after `--`), tests also get `JACKET_TEST_TARGET_ARGS`: those options, one per line, name then value. A test that builds a library or program to load or start from the test passes them to `jaic`, so it is built for the target the test runs on.
+
+With `--runner`, tests get `JACKET_TEST_RUNNER`: the runner's words, one per line. A test that starts its own executable puts them before it, because the host cannot start a program of another target. It is not set for a runner whose words hold `{exe}` or `{args}`.
 
 ### Which standard library
 
@@ -403,6 +407,8 @@ Environment variables:
 | Variable | Use |
 | --- | --- |
 | `JAIC` | set for tests: the `jaic` `jacket test` runs with |
+| `JACKET_TEST_RUNNER` | set for tests run with `--runner`: its words, one per line |
+| `JACKET_TEST_TARGET_ARGS` | set for tests of another target: its `-os`, `-cpu` and `-target` options, one per line |
 | `JAIC_STDLIB` | the standard library to use |
 | `TMPDIR` | the work folder |
 | `JACKET_TEST_DEPS_DIR` | the [dependency store](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/changing/tools/jacket-test.md#dependency-store) |

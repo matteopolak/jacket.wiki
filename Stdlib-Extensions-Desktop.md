@@ -22,6 +22,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `Item_State` | What a menu remembers about one entry after creation. |
 | `Menu_Item` | A flat native menu entry. |
 | `Monitor` | One monitor. |
+| `Mouse_Cursor` | The mouse cursor shapes a window can show over its content. |
 | `Native_Menu` | An owned menu installation, used on the window's thread. macOS allows one installation per application; Windows allows one per window. |
 | `Scale_Event` | A window whose pixel scale changed, for example because it moved to a display with another scale or the desktop's text DPI was edited. |
 
@@ -35,6 +36,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `detach_text_input` | Restores the original native view class/window procedure before destroying the window. |
 | `discard_menus` | Destroys the menus a failed creation made: those inside the menu bar go with it, the others one by one. |
 | `get_monitors` | The monitors that are on, the primary one first. |
+| `get_mouse_cursor` | The shape `set_mouse_cursor` last gave `window`; ARROW for a window it has not been called on. |
 | `get_pixel_scale` | The desktop pixel scale of a window, as a multiple of 96 DPI (2 on a Retina display, 1.25 at 120 DPI). |
 | `get_window_rect` | Where a window's drawing area is on the screen: `x, y, width, height, ok`. |
 | `is_menu_item_checked` | Whether the entry at `action` shows a check mark. |
@@ -44,6 +46,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `poll_native_menu` | Takes the next selected action ID, or zero when empty. |
 | `refresh_enabled` | Runs the predicates, so the entries a menu shows, or a shortcut would run, are enabled as the program says. |
 | `set_menu_item_checked` | Shows or hides the check mark of an entry. |
+| `set_mouse_cursor` | Shows `cursor` over the content of `window` from now on. |
 | `set_text_input_rect` | Enables composition and positions candidate UI at a caret in top-left window points. |
 | `set_window_rect` | Move and resize a window's drawing area, as the window system allows. |
 | `show_checked` | Shows the entry's check mark; a no-op on Linux. |
