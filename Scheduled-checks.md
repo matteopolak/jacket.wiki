@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 10:16 UTC (commit `15bc42c61`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 11:06 UTC (commit `768d36361`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50305091791) | scripting interpreter (LLVM-free WebAssembly), dependency hygiene, Generated bindings are current (macos-arm64), Tools scripts, jaic on Windows arm64 (MSVC, programs) and 12 more |
 | determinism | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50311901727) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3) |
-| differential | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50279728771) | metamorphic (4/4), metamorphic (3/4), metamorphic (1/4), metamorphic (2/4) |
+| differential | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50475646519) | metamorphic (2/4), metamorphic (4/4), metamorphic (1/4), metamorphic (3/4) |
 | fuzzing | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470169813) | fuzz stdlib group 2, fuzz stdlib group 7, fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5 and 7 more |
-| fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
-| lsp-compare | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50284298885) | compare shard 4/4, compare shard 1/4, compare shard 3/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
+| fuzzing (weekly) | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) |  |
+| lsp-compare | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50477907531) |  |
 | mutants | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | upstream corpus | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50469966919) |  |
 | discover upstreams | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50299687883) |  |
@@ -63,6 +63,9 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 19 | 3 | 2026-12-19 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...aaf3dff30eb6) |
+| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 5 | 210 | 2026-12-19 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...d41837c5329f) |
+| [GufNZ/jai](https://github.com/GufNZ/jai) | 4 | 3 | 2026-12-19 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...7bc247fa9972) |
 | [farzher/clipman](https://github.com/farzher/clipman) | 0 | unknown | 2026-12-19 | [compare](https://github.com/farzher/clipman/compare/e90cf13da9f7...f2e886079a48) |
 | [cuppajoeman/jit](https://github.com/cuppajoeman/jit) | 2 | 11 | 2026-12-19 | [compare](https://github.com/cuppajoeman/jit/compare/51549d599c97...6249a2b1403f) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 16 | 28 | 2026-12-19 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...4d8caaa14e32) |
@@ -70,7 +73,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 8 | 56 | 2026-12-19 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...5d274e3f6b30) |
 | [OrangeLightning219/jai-format](https://github.com/OrangeLightning219/jai-format) | 3 | 2 | 2026-12-18 | [compare](https://github.com/OrangeLightning219/jai-format/compare/fadd46813b3d...ef2086415a7f) |
 | [AkifSahn/jaiui](https://github.com/AkifSahn/jaiui) | 1 | 1 | 2026-12-18 | [compare](https://github.com/AkifSahn/jaiui/compare/31cd81327246...212d6657c3dd) |
-| [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 13 | 3 | 2026-12-18 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...720c9680e9ad) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 9 | 10 | 2026-12-18 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/42dcd4b79b7b...40716018d82e) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-18 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...f3f48487e84b) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 11 | 2026-12-18 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...1daf0d433e61) |
@@ -78,8 +80,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [rluba/hyperserve](https://github.com/rluba/hyperserve) | 2 | 1 | 2026-12-18 | [compare](https://github.com/rluba/hyperserve/compare/91ad7651cabd...c1644e2bd5e7) |
 | [apilatosba/jai_stable_index_array](https://github.com/apilatosba/jai_stable_index_array) | 1 | 1 | 2026-12-18 | [compare](https://github.com/apilatosba/jai_stable_index_array/compare/b2599acfa9b7...956f570a95fb) |
 | [rluba/stubborn](https://github.com/rluba/stubborn) | 1 | 1 | 2026-12-18 | [compare](https://github.com/rluba/stubborn/compare/a74d422f6290...a18db9254626) |
-| [GufNZ/jai](https://github.com/GufNZ/jai) | 3 | 3 | 2026-12-17 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...cd923d1c23e6) |
-| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 3 | 171 | 2026-12-17 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...c4757ef65e30) |
 | [4iwen/raytracing](https://github.com/4iwen/raytracing) | 4 | 49 | 2026-12-17 | [compare](https://github.com/4iwen/raytracing/compare/5ae086a16f7f...86d8dc94b628) |
 | [spanzeri/jai-vulkan-bindings-generator](https://github.com/spanzeri/jai-vulkan-bindings-generator) | 1 | 2 | 2026-12-17 | [compare](https://github.com/spanzeri/jai-vulkan-bindings-generator/compare/f66a90517e0a...8b02c336ec5d) |
 | [rluba/uniform](https://github.com/rluba/uniform) | 1 | 1 | 2026-12-17 | [compare](https://github.com/rluba/uniform/compare/9059cd1dd192...ffb1ed6de288) |
