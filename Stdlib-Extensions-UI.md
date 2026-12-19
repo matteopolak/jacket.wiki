@@ -331,6 +331,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `route_event` | Queue an OS event on the window it came from: the event's `window` picks the window, so two windows never see each other's input. |
 | `row` | A container that lays its children out left to right. |
 | `run_app` | Open a window, run `build` once and run frames until the window closes. |
+| `scaled_theme` | A copy of `theme` with every length (text sizes, corner radii, padding, gaps, control and icon sizes) multiplied by `factor`. |
 | `scope` | A new scope, owned by the current scope. |
 | `scoped_new` | Zeroed memory for one `T`, freed when the current scope or effect run is disposed or runs again. |
 | `screen_point` | The screen position of a point in a window's content. |
