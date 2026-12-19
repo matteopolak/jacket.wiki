@@ -65,7 +65,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 
 | Name | Summary |
 | --- | --- |
-| `add_fallback` | Search `font` for glyphs that the requested font lacks, after the fallbacks added before it. |
+| `add_fallback` | Search `font` for glyphs that the requested font lacks, after the default font (`.SANS`) and the fallbacks added before it. |
 | `add_synthetic_font` | Use a fixed-metrics font (no glyphs are drawn) for SANS and MONO. |
 | `caret_step` | Where the caret goes from byte `offset` of a shaped line when it moves one place left (`direction` -1) or right (1) on the screen. |
 | `embedding_from_flags` | The embedding permission an OS/2 `fsType` value grants. |
