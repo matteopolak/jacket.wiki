@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 10:05 UTC (commit `15bc42c61`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 10:11 UTC (commit `15bc42c61`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50305091791) | scripting interpreter (LLVM-free WebAssembly), dependency hygiene, Generated bindings are current (macos-arm64), Tools scripts, jaic on Windows arm64 (MSVC, programs) and 12 more |
 | determinism | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50311901727) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50279728771) | metamorphic (4/4), metamorphic (3/4), metamorphic (1/4), metamorphic (2/4) |
+| fuzzing | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470169813) | fuzz stdlib group 2, fuzz stdlib group 7, fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5 and 7 more |
 | fuzzing (weekly) | failed | [2026-12-12](https://github.com/matteopolak/jacket/actions/runs/49024464181) | fuzz interp (AddressSanitizer), corpus coverage of lsp_workspace, corpus coverage of generated, corpus coverage of metaprogram, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50284298885) | compare shard 4/4, compare shard 1/4, compare shard 3/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| fuzzing | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470169813) |  |
 | mutants | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50474104969) |  |
 | upstream corpus | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50469966919) |  |
