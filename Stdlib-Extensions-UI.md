@@ -158,6 +158,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `MAIN_WINDOW` | The window a UI starts with. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
+| `TOOLTIP_MAX_WIDTH` | The widest a tooltip grows, in points, before its text wraps onto another line. |
 
 ## Procedures
 
@@ -200,6 +201,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `delete_by` | Delete one `unit` before (`direction` -1) or after (1) the caret, or the selection if there is one. |
 | `delete_selection` | Delete the selection. |
 | `divider` | The draggable bar between the two panes of a split. |
+| `dock_central` | Mark the pane that takes the space a window gains or gives up, the scene or game view of an editor. |
 | `dock_close_pane` | Close a pane's tab. |
 | `dock_detach` | Move a pane into a window of its own, with its content's top left at a point on the screen. |
 | `dock_is_open` | Whether a pane with this id is registered and shown in a window. |
