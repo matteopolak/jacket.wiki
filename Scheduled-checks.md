@@ -1,19 +1,19 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 12:41 UTC (commit `8611c05d1`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 13:57 UTC (commit `9de894328`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50305091791) | scripting interpreter (LLVM-free WebAssembly), dependency hygiene, Generated bindings are current (macos-arm64), Tools scripts, jaic on Windows arm64 (MSVC, programs) and 12 more |
-| determinism | failed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50311901727) | determinism (ubuntu-24.04, 2/3), determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50475646519) | metamorphic (2/4), metamorphic (4/4), metamorphic (1/4), metamorphic (3/4) |
 | fuzzing | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470169813) | fuzz stdlib group 2, fuzz stdlib group 7, fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5 and 7 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50477907531) | compare shard 4/4, compare shard 1/4, compare shard 3/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| mutants | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
+| compiler checks | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50489490734) |  |
+| determinism | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50492788804) |  |
 | discover upstreams | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | float corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50473834876) |  |
+| mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50474104969) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
 | upstream corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50469966919) |  |
@@ -63,13 +63,13 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [cuppajoeman/jit](https://github.com/cuppajoeman/jit) | 3 | 8 | 2026-12-19 | [compare](https://github.com/cuppajoeman/jit/compare/51549d599c97...25c8cab3876a) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 17 | 29 | 2026-12-19 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...2e4b35ab8a4d) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 1 | 4 | 2026-12-19 | [compare](https://github.com/NullDonut/tm/compare/1f570c46e462...939fd9dbc815) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 20 | 3 | 2026-12-19 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...3b203e2e0b9f) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 5 | 210 | 2026-12-19 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...d41837c5329f) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 4 | 3 | 2026-12-19 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...7bc247fa9972) |
 | [farzher/clipman](https://github.com/farzher/clipman) | 0 | unknown | 2026-12-19 | [compare](https://github.com/farzher/clipman/compare/e90cf13da9f7...f2e886079a48) |
-| [cuppajoeman/jit](https://github.com/cuppajoeman/jit) | 2 | 11 | 2026-12-19 | [compare](https://github.com/cuppajoeman/jit/compare/51549d599c97...6249a2b1403f) |
 | [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 2 | 15 | 2026-12-19 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...ac104885e2e7) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 8 | 56 | 2026-12-19 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...5d274e3f6b30) |
 | [OrangeLightning219/jai-format](https://github.com/OrangeLightning219/jai-format) | 3 | 2 | 2026-12-18 | [compare](https://github.com/OrangeLightning219/jai-format/compare/fadd46813b3d...ef2086415a7f) |
