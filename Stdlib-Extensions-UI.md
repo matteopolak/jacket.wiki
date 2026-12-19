@@ -363,6 +363,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_text` | Replace the node's text. |
 | `set_text_style` | Replace the node's text style. |
 | `set_theme` | Replace the theme of the UI being built. |
+| `set_title_insets` | Changes the space the title bar reserves, for example when a window enters full screen, and lays the top row out again. |
 | `set_value` | Replace the node's value, for the same. |
 | `set_vsync` | Turn waiting for the display on or off for every window of the app (see `set_vsync` for a renderer). |
 | `set_window_scale` | Give a window another pixel scale, as when it moves to a monitor with a different one. |

@@ -42,6 +42,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `get_monitors` | The monitors that are on, the primary one first. |
 | `get_mouse_cursor` | The shape `set_mouse_cursor` last gave `window`; ARROW for a window it has not been called on. |
 | `get_pixel_scale` | The desktop pixel scale of a window, as a multiple of 96 DPI (2 on a Retina display, 1.25 at 120 DPI). |
+| `get_title_insets` | The space the title bar's controls take now. |
 | `get_window_rect` | Where a window's drawing area is on the screen: `x, y, width, height, ok`. |
 | `is_menu_item_checked` | Whether the entry at `action` shows a check mark. |
 | `menu_command` | WM_COMMAND carries a menu/accelerator ID in LOWORD; controls have a nonzero lParam. |

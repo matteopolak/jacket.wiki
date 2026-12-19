@@ -66,6 +66,7 @@ assert(!has_environment_variable("JAI_DOC_SURELY_UNSET_VARIABLE"));
 | `resolve_output_directory` | The output directory for a `JACKET_OUTPUT_DIR` value of `over`: an absolute one as it is, a relative one below the checkout the standard library is in, and the `target` folder of that checkout for "". |
 | `resume_counting` | Starts or continues counting. |
 | `run` | Runs a program to its end and returns how it ended, with everything it wrote to its standard output and error. |
+| `start_process` | Starts a program without waiting for it, for a caller that reads its output and its end as they come. |
 | `succeeded` | Whether the program ran to its end and exited with code 0. |
 | `user_name` | The name of the user running the program, in temporary storage, or "" when the system will not say. |
 
