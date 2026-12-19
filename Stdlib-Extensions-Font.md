@@ -81,7 +81,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
 | `load_system_fonts` | Load the platform's usual fonts: a sans font for `.SANS`, a monospace font for `.MONO`, then a few fallbacks for symbols and CJK. |
 | `may_package` | Whether a game may ship the font file, and when it may not, why. |
-| `pair_kerning` | Pair adjustment in points. |
+| `pair_kerning` | Pair adjustment in points: how much closer the shaper puts `right` after `left`, so that the width of the pair is the two advances plus this. |
 | `pick_face` | The face of `family` closest to `weight` and `italic`. |
 | `range_extents` | Where bytes `start` to `end` of a shaped line show, appended to `extents` left to right: one stretch in text of one direction, more where the range crosses a change of direction. |
 | `reset_atlas_if_full` | Forget the cached glyphs and clear the atlases that ran out of room (the coverage atlas and the SDF atlas). |
