@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 10:01 UTC (commit `15bc42c61`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 10:05 UTC (commit `15bc42c61`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -12,10 +12,10 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
 | fuzzing | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470169813) |  |
 | mutants | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
+| protobuf conformance | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50474104969) |  |
 | upstream corpus | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50469966919) |  |
 | discover upstreams | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50299687883) |  |
-| float corpus | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50276937315) |  |
-| protobuf conformance | passed | [2026-12-18](https://github.com/matteopolak/jacket/actions/runs/50277387610) |  |
+| float corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50473834876) |  |
 | rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
 | websocket interop | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50471619960) |  |
 
