@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 17:01 UTC (commit `ef5b3b098`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-19 17:05 UTC (commit `ef5b3b098`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50489490734) | the suite with direct (linux-arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64), the suite with direct (macos-arm64), compiler (ubuntu-24.04, cross) and 1 more |
 | determinism | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50492788804) | determinism (ubuntu-24.04, 2/3) |
 | differential | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50475646519) | metamorphic (2/4), metamorphic (4/4), metamorphic (1/4), metamorphic (3/4) |
 | fuzzing | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470169813) | fuzz stdlib group 2, fuzz stdlib group 7, fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5 and 7 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50477907531) | compare shard 4/4, compare shard 1/4, compare shard 3/4, compare shard 2/4 |
 | sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
-| compiler checks | running | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50489490734) |  |
 | discover upstreams | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | float corpus | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50473834876) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
