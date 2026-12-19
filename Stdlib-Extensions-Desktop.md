@@ -25,6 +25,10 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `Mouse_Cursor` | The mouse cursor shapes a window can show over its content. |
 | `Native_Menu` | An owned menu installation, used on the window's thread. macOS allows one installation per application; Windows allows one per window. |
 | `Scale_Event` | A window whose pixel scale changed, for example because it moved to a display with another scale or the desktop's text DPI was edited. |
+| `Title_Insets` | Space a window's own title bar leaves for the system's controls, in points. |
+| `Window_Action` | The things a title bar's buttons ask of the window. |
+| `Window_Hit` | What a point of a window is, for dragging and resizing a window that draws its own title bar. |
+| `Window_Hit_Proc` | Answers what lies at a point of the window, in the units `Input` reports the mouse in with the origin at the top left of the content. |
 
 ## Procedures
 
@@ -45,6 +49,8 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `native_file_dialog` | Linux returns UNSUPPORTED without opening a dialog. |
 | `poll_native_menu` | Takes the next selected action ID, or zero when empty. |
 | `refresh_enabled` | Runs the predicates, so the entries a menu shows, or a shortcut would run, are enabled as the program says. |
+| `resolve_window_hit` | Resolves a point against the window's resize edges first, then against what the program says is there. |
+| `set_integrated_title_bar` | Makes the title bar part of the window's content, and returns the space the system's controls need. |
 | `set_menu_item_checked` | Shows or hides the check mark of an entry. |
 | `set_mouse_cursor` | Shows `cursor` over the content of `window` from now on. |
 | `set_text_input_rect` | Enables composition and positions candidate UI at a caret in top-left window points. |
@@ -54,6 +60,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `update_events` | Pumps Input while enabling this extension's menu shortcuts and IME decoding. |
 | `valid_menu` | Checks IDs, titles, menu paths and shortcut uniqueness without contacting a window server. |
 | `watch_pixel_scale` | Starts reporting scale changes of `window` through `scale_events`. |
+| `window_action` | Does what a title bar button asks of the window. |
 
 ---
 

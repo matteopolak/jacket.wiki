@@ -62,12 +62,10 @@ assert(!has_environment_variable("JAI_DOC_SURELY_UNSET_VARIABLE"));
 | `pause_counting` | Stops counting until `resume_counting`; the count so far is kept. |
 | `process_id` | The number the system gave the running program, which names it among the programs running now. |
 | `random_bytes` | Fills `out` with bytes from the operating system's secure random generator (`getentropy`, or `BCryptGenRandom` on Windows), and returns false when the system could not supply them. |
-| `remove_environment_variable` | Removes the environment variable `name`, so `has_environment_variable` says false. |
 | `replace_process` | Runs the program `args[0]` in place of this one, with `args` as its arguments. |
 | `resolve_output_directory` | The output directory for a `JACKET_OUTPUT_DIR` value of `over`: an absolute one as it is, a relative one below the checkout the standard library is in, and the `target` folder of that checkout for "". |
 | `resume_counting` | Starts or continues counting. |
 | `run` | Runs a program to its end and returns how it ended, with everything it wrote to its standard output and error. |
-| `set_environment_variable` | Sets the environment variable `name` to `value` for this program and for the programs it starts afterwards, replacing an earlier value. |
 | `succeeded` | Whether the program ran to its end and exited with code 0. |
 | `user_name` | The name of the user running the program, in temporary storage, or "" when the system will not say. |
 

@@ -141,6 +141,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Theme` | The look of the library's widgets: every colour, size and space they use. |
 | `Theme_Mode` | The built-in palettes for `default_theme`. |
 | `Timer` | A handler waiting to run once `due` passes, made by `after`. |
+| `Title_Bar` | Who draws a window's title bar. |
 | `Tooltip_State` | The tooltip that is pending or shown. |
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
 | `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
@@ -156,6 +157,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | Name | Summary |
 | --- | --- |
 | `MAIN_WINDOW` | The window a UI starts with. |
+| `MIN_ZOOM` | Smallest and largest zoom `set_zoom` accepts. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 | `TOOLTIP_MAX_WIDTH` | The widest a tooltip grows, in points, before its text wraps onto another line. |
@@ -280,6 +282,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `label` | One line of text. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
 | `list_item` | A row of text that is never selected. |
+| `mark_window_drag` | Marks `node` as part of the window's title bar: where nothing clickable lies, a press drags the window and a double click maximizes it. |
 | `memo` | A new memo, owned by the current scope. |
 | `menu_bar` | A row of menu titles along the top of a window. |
 | `menu_separator` | A rule between groups of items: `.[ item, menu_separator(), other ]`. |
@@ -362,6 +365,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_value` | Replace the node's value, for the same. |
 | `set_vsync` | Turn waiting for the display on or off for every window of the app (see `set_vsync` for a renderer). |
 | `set_window_scale` | Give a window another pixel scale, as when it moves to a monitor with a different one. |
+| `set_zoom` | Zoom every window of a UI: layout, fonts, hit-testing and drawing all grow or shrink together. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
 | `slider` | A horizontal slider on `value`. |
@@ -375,8 +379,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `theme` | The theme of the UI being built. |
 | `theme_from_json` | Read a theme written by `theme_to_json`. |
 | `theme_to_json` | The theme as JSON: each colour as a hex string (8 bits a channel) and each size as a number. |
+| `title_drag_area` | Empty space in the top row that drags the window. |
+| `title_leading_inset` | Space at the start of the top row for the system's close, minimize and zoom buttons (macOS). |
 | `tooltip` | Give a node a tooltip, shown near the pointer after it rests on the node (or on a child of it without a tooltip of its own). |
 | `ui_time` | The frame's current time in seconds. |
+| `ui_zoom` | The zoom of a UI's windows: 1 unless `set_zoom` changed it. |
 | `undo_edit` | Undo the last step and put the caret where it belongs. |
 | `update_drag_source` | Change what a drag source carries, for a source whose value changes after it was made (a field that shows the text it carries). |
 | `vertical_separator` | A one point rule down the parent: a divider between toolbar groups. |
@@ -384,14 +391,18 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `visible_lines` | The visible rows of an editor as (first line, last line, line height), from its last layout. |
 | `widget` | Declare a widget: make its node, as the next child of the open container, and return it. |
 | `window_at` | The window whose content covers a screen position, preferring the one opened last, or `Window_Id.{}` when none does. |
+| `window_controls` | The minimize, maximize and close buttons, for platforms that leave them to the program (Windows). |
 | `window_count` | How many windows are open. |
+| `window_hit_at` | What a point of the window is for the system: the caption, one of the three buttons, or the content. |
 | `window_id` | Which window a UI draws. |
 | `window_ids` | The ids of the open windows, the first window first. |
 | `window_rect` | Where a window's content is on the screen and how big it is, in points. |
-| `window_scale` | The physical pixels per point of a window: 2 on a Retina display, 1 on an ordinary one. |
+| `window_scale` | The physical pixels per point of a window's display: 2 on a Retina display, 1 on an ordinary one. |
 | `window_ui` | The UI that draws `window`: queue input on it and run its frames. |
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
+
+The docs site also lists 1 declaration that has no description.
 
 ---
 
