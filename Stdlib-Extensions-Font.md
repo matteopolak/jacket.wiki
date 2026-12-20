@@ -60,6 +60,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `SDF_ATLAS_SIZE` | The SDF atlas's width and height in texels, so a renderer can make its texture before any glyph. |
 | `SDF_PIXELS` | The size in pixels at which SDF glyphs are made. |
 | `SDF_SPREAD_PIXELS` | The distance in pixels a SDF glyph stores around its outline. |
+| `SUBPIXEL_PHASES` | How many positions across a pixel a glyph is drawn at. |
 
 ## Procedures
 
@@ -76,6 +77,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `get_sdf_glyph` | The signed distance field of the glyph for `code`, rasterized into the SDF atlas on first use. |
 | `get_sdf_glyph_by_index` | The SDF glyph a shaper names: glyph `glyph_index` of `font` (not a code point), rasterized into the SDF atlas on first use. |
 | `glyph_advance` | Horizontal advance of one code point in points (a tab is four spaces). |
+| `glyph_at_phase` | `glyph` drawn `phase / SUBPIXEL_PHASES` of a pixel to the right of the pixel it is placed on, rasterized on first use. |
 | `index_at_x` | The byte offset in `string_to_measure` whose caret is nearest to horizontal position `x`: a cluster boundary (a grapheme, or the characters a ligature joins), with the caret where `text_offset_x`... |
 | `load_font` | Open the font file at `path` and return its id. |
 | `load_font_data` | Open a font from bytes (which the text system keeps and frees). |
