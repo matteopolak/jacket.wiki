@@ -66,6 +66,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Cursor_Kind` | The mouse cursor shapes widgets ask for. |
 | `Disclosure` | The chevron of a tree row. |
 | `Dock` | The docking layout of a UI. |
+| `Dock_Surface` | Which theme colour a docked panel is drawn in, when the dock shows its groups as panels. |
 | `Dock_Zone` | Where a pane goes relative to a group: into its tabs, or beside it. |
 | `Drag_Payload` | What a drag carries: a kind that targets filter on, a number and a pointer for the app's use, and the text shown in the ghost. |
 | `Drag_Source` | A drag source. |
@@ -140,7 +141,9 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
 | `Syntax_Role` | What a piece of code is, for colouring it: each role has a colour in the theme, `syntax_` followed by the role's name. |
+| `Tab_Item` | One tab. |
 | `Tab_Options` | Options for `tab`. |
+| `Tab_Strip_Model` | What `tab_strip` asks of the program. |
 | `Terminal_Options` | Options for `terminal_view`. |
 | `Text_Edit` | A piece of text being edited. |
 | `Text_Mark` | A range of the text drawn with a background: search results, diagnostics, matching brackets. |
@@ -150,6 +153,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Timer` | A handler waiting to run once `due` passes, made by `after`. |
 | `Title_Bar` | Who draws a window's title bar. |
 | `Tooltip_State` | The tooltip that is pending or shown. |
+| `Tree_Item` | One row of a tree. |
+| `Tree_Model` | What `tree_view` asks of the program. |
 | `UI_Hooks` | Platform services the library needs but does not own, set by `run_app`. |
 | `UI_Rect` | An axis-aligned rectangle: `x`, `y` is the top left corner. |
 | `UI_State` | All the state of one UI: its tree, fonts, input and display list. |
@@ -225,11 +230,13 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `dock_load` | Replace the layout with one written by `dock_save`. |
 | `dock_move` | Move a pane next to another pane's group: into its tabs, or splitting it on one side. |
 | `dock_pane` | Add a pane, or change the title and builder of the pane with this id. |
+| `dock_panels` | Draw every group of the dock as a rounded panel on the window: a background of its pane's `dock_surface` colour, the corners of `Theme.panel_radius`, and `Theme.panel_gap` around and between the... |
 | `dock_redock` | Put every pane of a window the dock opened back into the main window, and close the window. |
 | `dock_remove_pane` | Take a pane away for good: its tab closes and its id is forgotten, so a later `dock_pane` with the same id makes a new pane at the end of the main window's first group. |
 | `dock_save` | The layout as JSON: the splits and tab groups of the main window and of each window the dock opened, with the ids of their panes. |
 | `dock_select` | Make a pane the selected tab of its group. |
 | `dock_selected` | Whether a pane is the selected tab of its group. |
+| `dock_surface` | Choose the theme colour of a pane's panel (see `dock_panels`). |
 | `dock_view` | Show the dock in the current window. |
 | `dock_window` | The window a pane is shown in, or no window (`Window_Id.{}`) if it is closed. |
 | `drag_source` | Let a node be dragged, carrying a payload. |
@@ -304,6 +311,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `memo` | A new memo, owned by the current scope. |
 | `menu_bar` | A row of menu titles along the top of a window. |
 | `menu_separator` | A rule between groups of items: `.[ item, menu_separator(), other ]`. |
+| `mix_color` | The colour a fraction `t` of the way from `a` to `b`, mixed the way the eye does (in sRGB, not in the linear values the theme holds). |
 | `mount` | Build the app's widgets: run `build(app)` once, inside the UI's root scope. |
 | `move_by` | Move the caret one `unit` left or right. |
 | `move_caret` | Put the caret at `offset` (clamped), selecting from the old anchor when `extend` is set. |
@@ -318,6 +326,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `open_popup_count` | How many popups and menus are open. |
 | `open_window` | Open another window on `ui`, and build its widgets with `build(app)`. |
 | `operator==` | Whether two ids name the same window. |
+| `optical_shift` | How far a line of text in a text node is moved down from the top of its line box so that the middle of its capital letters sits on the middle of the box, whatever the font's own ascent, descent and... |
 | `palette_match` | Whether the letters of `query` appear in `text` in order, ignoring case and spaces: "sv as" finds "Save As". |
 | `panel` | A column on the theme's surface colour. |
 | `parse_color` | A colour from `#RRGGBB` or `#RRGGBBAA`. |
@@ -401,6 +410,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `syntax_role` | The code role of a semantic token, from the type name and modifiers `jailsp` sends. |
 | `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
+| `tab_strip` | Show the tabs of the open documents in a tab bar. |
 | `terminal_cell_size` | The size in points of one cell of a terminal made by `terminal_view`. |
 | `terminal_changed` | Repaint a terminal after its session was changed from outside the widget (a test feeding the grid). |
 | `terminal_version` | A signal that changes whenever the terminal's screen, selection or scroll position does; read it in a binding to show something that follows the screen, such as its title. |
@@ -413,6 +423,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `title_drag_area` | Empty space in the top row that drags the window. |
 | `title_leading_inset` | Space at the start of the top row for the system's close, minimize and zoom buttons (macOS). |
 | `tooltip` | Give a node a tooltip, shown near the pointer after it rests on the node (or on a child of it without a tooltip of its own). |
+| `tree_view` | Show a tree. |
 | `ui_time` | The frame's current time in seconds. |
 | `ui_zoom` | The zoom of a UI's windows: 1 unless `set_zoom` changed it. |
 | `undo_edit` | Undo the last step and put the caret where it belongs. |
