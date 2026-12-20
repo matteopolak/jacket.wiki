@@ -79,6 +79,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Drop_Info` | Where a drop or a hover happened, for the target to decide what it means. |
 | `Drop_Mark` | How a drop target shows that it would take the payload under the pointer. |
 | `Drop_Target` | A drop target. |
+| `Drop_Zone` | Where in a target a drop lands: the middle, or one of the four edges. |
 | `Dropdown_Options` | Options for `dropdown`. |
 | `Each_Item` | One row of an `each`, as its row procedure sees it. |
 | `Edit_Unit` | What a movement or deletion covers. |
@@ -144,8 +145,10 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Semantic_Modifiers` | The modifiers of a language server's semantic token, in the order of its legend (bit 0 is `declaration`). |
 | `Shadow` | A soft shadow behind a node. |
 | `Slider_Options` | Options for `slider`. |
+| `Split_Node` | One node of a `Split_Tree`: a leaf, or a split of two nodes. |
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
+| `Split_Tree` | The shape of panes: leaves with ids the app picks, and splits that give their first side a share of the room. |
 | `Syntax_Role` | What a piece of code is, for colouring it: each role has a colour in the theme, `syntax_` followed by the role's name. |
 | `Tab_Item` | One tab. |
 | `Tab_Options` | Options for `tab`. |
@@ -187,6 +190,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `SCROLLBAR_MARGIN` | between the thumb and the edge |
 | `SCROLLBAR_THICK` | the thumb under the pointer |
 | `SCROLLBAR_ZONE` | the strip along the edge that takes presses and hover |
+| `SPLIT_MIN_PANE` | The smallest a pane gets when the divider is dragged, in points. |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 | `TOOLTIP_MAX_WIDTH` | The widest a tooltip grows, in points, before its text wraps onto another line. |
 | `ZOOM_STEPS` | The zooms Zoom In and Zoom Out step through, smallest first. |
@@ -285,6 +289,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `drop_refused_under_pointer` | The drop target the pointer is over that would not take the payload: it is of another kind, or its `can_drop` said no. |
 | `drop_target` | Let a node receive drops of one kind of payload. |
 | `drop_target_under_pointer` | The node that would take the drop if the pointer were released now, or null. |
+| `drop_zone` | The zone of the target that a drop or a hover is at. |
+| `drop_zone_in` | The zone of `rect` that a point is in, and the part of `rect` a payload dropped there takes. |
 | `dropdown` | A drop-down list: shows the chosen string and opens a menu of the choices below it. |
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
 | `editor_theme` | The theme of the editors built on this library: the built-in theme for `mode`, scaled by `EDITOR_THEME_SCALE`. |
@@ -447,6 +453,16 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `small_size` | The size of secondary text: a point under body text. |
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
+| `split_count` | How many leaves the tree has. |
+| `split_has` | Whether a leaf with this id is in the tree. |
+| `split_leaf` | Split a leaf in two: the leaf keeps one side and the new leaf takes the other, half the room each. |
+| `split_leaves` | The ids of the leaves from left to right and top to bottom. |
+| `split_remove` | Take a leaf out. |
+| `split_share` | The share of its parent split that a leaf's side takes, 0 to 1; 1 for the only leaf, 0 for an id the tree does not have. |
+| `split_tree` | A tree of one leaf. |
+| `split_tree_load` | Replace the tree with one written by `split_tree_save`. |
+| `split_tree_save` | The tree as JSON. |
+| `split_view` | Show a tree: its leaves side by side and stacked as it says, with a divider between the sides that drags. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
 | `stepped_zoom` | The step after `zoom`: the nearest one above it (`bigger`) or below it. |
 | `syntax_color` | The colour a theme gives a code role. |
