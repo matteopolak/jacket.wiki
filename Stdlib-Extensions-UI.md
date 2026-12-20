@@ -63,6 +63,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Color` | The library's colour: `Color` from `Extensions/Color`, linear light with straight (not premultiplied) alpha. |
 | `Color_Picker_Options` | Options for `color_picker` and `color_picker_popup`. |
 | `Cursor_Kind` | The mouse cursor shapes widgets ask for. |
+| `Disclosure` | The chevron of a tree row. |
 | `Dock` | The docking layout of a UI. |
 | `Dock_Zone` | Where a pane goes relative to a group: into its tabs, or beside it. |
 | `Drag_Payload` | What a drag carries: a kind that targets filter on, a number and a pointer for the app's use, and the text shown in the ghost. |
@@ -119,6 +120,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Overlay_Keys` | A key handler of an overlay. |
 | `Overlay_Kind` | What an overlay is for. |
 | `Paint_Proc` | A procedure that records a node's drawing. |
+| `Palette_Command` | One line of a command palette. |
+| `Palette_Options` | Options for `command_palette`. |
 | `Popup` | A handle to an open popup. |
 | `Popup_Options` | Options for `popup`. |
 | `Popup_Placement` | Where a popup goes relative to its anchor rectangle. |
@@ -189,6 +192,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `color_picker_popup` | Opens the picker in a popup below `anchor` (a swatch's `rect`). |
 | `color_to_hsv` | The hue, saturation and value of a colour, each 0 to 1, measured on its encoded sRGB values. |
 | `column` | A container that lays its children out top to bottom. |
+| `command_palette` | Open a command palette over the window, with its field focused. |
 | `contains` | Whether the point lies inside `rect`. |
 | `contents` | The whole text, as a copy in temporary storage. |
 | `context_menu` | Open a menu with its top left at the pointer, which is how a right click shows one. |
@@ -248,6 +252,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `effect` | A new effect, owned by the current scope. |
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
+| `file_icon` | The icon for a file or folder by its name: source code is braces, images a texture, audio a waveform, fonts a glyph, shaders a shader, other text and data a page, anything else a blank page. |
 | `find` | The first node matching `query`, in tree order, or null. |
 | `find_label` | The first node with this label. |
 | `find_role` | The nth node with this role. |
@@ -270,6 +275,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `headless` | A UI that is not attached to a window. |
 | `hsv_to_color` | A colour from hue, saturation and value, which are measured on the encoded sRGB values as in every colour picker. |
 | `icon` | A small icon. |
+| `icon_tint` | The colour the editors give an icon of a kind of file or thing: folders gold, scripts violet, images orange. |
 | `input_appearance` | The look every input shares (text fields, drop-downs and the like): a soft fill a shade deeper than the panel with no visible border, a little lighter under the pointer, and a ring only while the... |
 | `insert_filtered` | Insert `text` in place of the selection, without its line breaks when `single_line`. |
 | `insert_newline` | Insert a line break, repeating the current line's leading blanks. |
@@ -300,6 +306,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `open_popup_count` | How many popups and menus are open. |
 | `open_window` | Open another window on `ui`, and build its widgets with `build(app)`. |
 | `operator==` | Whether two ids name the same window. |
+| `palette_match` | Whether the letters of `query` appear in `text` in order, ignoring case and spaces: "sv as" finds "Save As". |
 | `panel` | A column on the theme's surface colour. |
 | `parse_color` | A colour from `#RRGGBB` or `#RRGGBBAA`. |
 | `parse_hex_color` | A colour from `#RRGGBB`, `#RRGGBBAA` or the same without the `#`. |
@@ -358,6 +365,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `separator` | A one point rule across the parent's axis. |
 | `set` | Store a new value. |
 | `set_contents` | Replace everything with `text` and put the caret at the start. |
+| `set_disclosure` | Shows another chevron on a row made with `List_Item_Options.disclosure`, such as when its folder opens. |
+| `set_item_icon` | Shows another icon (and colour; alpha 0 is the muted text colour) on a row made with `List_Item_Options.icon`, such as an open folder. |
 | `set_label` | Replace the node's label, which names it to tests and a later accessibility export. |
 | `set_marks` | Replace the marks drawn over the text: search results, diagnostics, matching brackets. |
 | `set_style` | Replace the node's style. |
@@ -405,7 +414,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
 
-The docs site also lists 1 declaration that has no description.
+The docs site also lists 7 declarations that have no description.
 
 ---
 
