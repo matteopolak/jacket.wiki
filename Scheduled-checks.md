@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 11:29 UTC (commit `b2651f212`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 12:18 UTC (commit `26603f666`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -10,8 +10,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20
 | fuzzing | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50608110215) | fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 30 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
+| sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | lsp-compare | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50615472560) |  |
-| sanitizers | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) |  |
 | discover upstreams | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | float corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611462823) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
@@ -59,17 +59,18 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-678 followed repositories (49 more held at a consumer's submodule commit): 28 moved, 27 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+678 followed repositories (49 more held at a consumer's submodule commit): 29 moved, 28 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [bSalmon842/loam](https://github.com/bSalmon842/loam) | 1 | 6 | 2026-12-20 | [compare](https://github.com/bSalmon842/loam/compare/5c0b75627513...9283d4537f39) |
+| [creikey/fastcord](https://github.com/creikey/fastcord) | 18 | 38 | 2026-12-20 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...7ae035e0cfec) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 4 | 15 | 2026-12-20 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...e8b6f8a29025) |
 | [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 1 | 1 | 2026-12-20 | [compare](https://github.com/Grouflon/yae-jai/compare/618085bdee62...ccc601d190a3) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 9 | 62 | 2026-12-20 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...1131767d427a) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 2 | 4 | 2026-12-19 | [compare](https://github.com/NullDonut/tm/compare/1f570c46e462...2745c3a602f1) |
 | [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 3 | 15 | 2026-12-19 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...4bedc30fda7f) |
 | [cuppajoeman/jit](https://github.com/cuppajoeman/jit) | 3 | 8 | 2026-12-19 | [compare](https://github.com/cuppajoeman/jit/compare/51549d599c97...25c8cab3876a) |
-| [creikey/fastcord](https://github.com/creikey/fastcord) | 17 | 29 | 2026-12-19 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...2e4b35ab8a4d) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 20 | 3 | 2026-12-19 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...3b203e2e0b9f) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 5 | 210 | 2026-12-19 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...d41837c5329f) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 4 | 3 | 2026-12-19 | [compare](https://github.com/GufNZ/jai/compare/24d46a206fc7...7bc247fa9972) |
