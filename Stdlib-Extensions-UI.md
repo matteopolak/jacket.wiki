@@ -193,6 +193,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `cancel_drag` | Stop a drag without dropping. |
 | `caption_size` | The size of captions and keycaps: two points under body text. |
 | `caret_of` | The caret's byte offset. |
+| `caret_popup` | A popup anchored at the caret of `edit`: hover text, a completion list. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
 | `checkbox` | A check box with an optional caption, over a boolean signal. |
 | `clear_errors` | Forget the reported errors. |
