@@ -174,6 +174,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `BUNDLED_DATA_THEMES` | The bundled themes made from upstream palettes, with the theme file of each. |
 | `DEFAULT_THEME_ID` | The id of the theme the editors start with. |
 | `EDITOR_THEME_SCALE` | The size the editors scale the built-in theme by: body text is 14.3 points at zoom 1. |
+| `IDLE_CHECK_SECONDS` | Where the system announces the pointer, an idle program still looks up this often, for what has no event (a monitor change). |
 | `MAIN_WINDOW` | The window a UI starts with. |
 | `MIN_ZOOM` | Smallest and largest zoom `set_zoom` accepts. |
 | `POINTER_NEAR_SECONDS` | The pointer is read, not announced, so an idle program looks at it this often while it is over a window or a button is held, and this often otherwise to notice it coming back. |
@@ -218,6 +219,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `color_to_hsv` | The hue, saturation and value of a colour, each 0 to 1, measured on its encoded sRGB values. |
 | `column` | A container that lays its children out top to bottom. |
 | `command_palette` | Open a command palette over the window, with its field focused. |
+| `container_bar_at` | The scroll container, from `node` outward, whose bar is under the point, and which of its bars it is (0 vertical). |
+| `container_bar_rects` | The container's two bars, from where it is scrolled. |
 | `contains` | Whether the point lies inside `rect`. |
 | `contents` | The whole text, as a copy in temporary storage. |
 | `context_menu` | Open a menu with its top left at the pointer, which is how a right click shows one. |
@@ -249,6 +252,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `dock_surface` | Choose the theme colour of a pane's panel (see `dock_panels`). |
 | `dock_view` | Show the dock in the current window. |
 | `dock_window` | The window a pane is shown in, or no window (`Window_Id.{}`) if it is closed. |
+| `drag_scrollbar` | The pointer moved with a thumb held. |
 | `drag_source` | Let a node be dragged, carrying a payload. |
 | `dragging` | The payload being dragged, or null when no drag is under way. |
 | `draw_arc` | Stroke part of a circle, with round ends. |
@@ -303,6 +307,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `has_selection` | Whether any text is selected. |
 | `has_selection_of` | Whether anything is selected, as a tracked read. |
 | `headless` | A UI that is not attached to a window. |
+| `hover_scrollbars` | The pointer moved with no button held: the bar under it shows firmly, the one it left fades. |
 | `hsv_to_color` | A colour from hue, saturation and value, which are measured on the encoded sRGB values as in every colour picker. |
 | `icon` | A small icon. |
 | `icon_tint` | The colour the editors give an icon of a kind of file or thing: folders gold, scripts violet, images orange. |
@@ -319,6 +324,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `label` | One line of text. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
 | `list_item` | A row of text that is never selected. |
+| `make_scrollbars` | Give a scroll container its scrollbar state. |
 | `mark_window_drag` | Marks `node` as part of the window's title bar: where nothing clickable lies, a press drags the window and a double click maximizes it. |
 | `memo` | A new memo, owned by the current scope. |
 | `menu_bar` | A row of menu titles along the top of a window. |
@@ -348,6 +354,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `pending` | Whether any effect is waiting to run. |
 | `pixel_rect` | `rect` with its edges moved to the nearest whole device pixels. |
 | `place_window` | Move and resize a window: its content's rectangle on the screen, in points. |
+| `pointer_wait` | How long a window lets an idle program sleep for the pointer's sake: not at all where the system announces the pointer, else the time to the next look at it. |
 | `pop_clip` | End the innermost `push_clip`. |
 | `pop_reactive` | Restore the `Reactive` that was current before the matching `push_reactive`. |
 | `pop_scope` | Go back to the owner that was current before the matching `push_scope`. |
@@ -355,6 +362,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `popup` | Open a popup and build its content. |
 | `popup_node` | The container node of an open popup, or null. |
 | `present` | Draw the UI's display list into the window. |
+| `press_scrollbar` | A left press on a bar: takes the thumb, or pages the view towards the press. |
 | `primary_held` | Whether the platform's main shortcut modifier is held. |
 | `push_clip` | Restrict drawing to `rect` (intersected with the clip already in force) until `pop_clip`. |
 | `push_reactive` | Make `reactive` the one that `signal` and the rest use, until `pop_reactive`. |
@@ -363,6 +371,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `redo_edit` | Redo the last undone step. |
 | `refresh_gpu_view` | Draw the pane again with the same texture view: the app rendered into the texture and the new picture should reach the window. |
 | `release` | Release a UI that was allocated with `New`: everything `free` releases, then the block itself. |
+| `release_scrollbar` | The left button went up: lets go of a held thumb. |
 | `render_to_image` | Draw the UI's display list offscreen and read the pixels back. |
 | `reset_draw_list` | Empty the display list for a new frame. |
 | `reset_stats` | Zero the counters in `ui.stats`. |
@@ -383,10 +392,14 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `scrollbar_color` | The colour of a thumb: the text colour, faint, and firmer under the pointer. |
 | `scrollbar_done` | The time the bar has fully faded, for a widget to keep drawing until then. |
 | `scrollbar_offset` | The offset that puts the thumb's grabbed point under `pointer` (the x or y of the mouse), for a bar over `content` points of which `view` show. |
+| `scrollbar_pair_drag` | Moves a held thumb to the pointer at (`x`, `y`). |
+| `scrollbar_pair_fading` | Whether a bar still needs drawing again as it fades, at `now`. |
+| `scrollbar_pair_rects` | The two scrollbars of a view over `area`, the vertical one first. |
 | `scrollbar_part` | What a point at (`x`, `y`) is on. |
 | `scrollbar_press` | A press at (`x`, `y`): the thumb is taken, the strip beside it moves `offset` by one `page` towards the press. |
 | `scrollbar_rects` | The scrollbar of a view that shows `area.h` (or `area.w`) of `content` points, scrolled by `offset`. |
 | `scrollbar_strength` | How visible a bar is at `now`: 1 while it is held, under the pointer or recently used, then fading to 0. |
+| `scrollbar_track_color` | The colour behind a thumb while the pointer is on its bar. |
 | `scrollbar_wake` | Keep the bar visible for the hold time from `now`. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
@@ -449,9 +462,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `ui_zoom` | The zoom of a UI's windows: 1 unless `set_zoom` changed it. |
 | `undo_edit` | Undo the last step and put the caret where it belongs. |
 | `update_drag_source` | Change what a drag source carries, for a source whose value changes after it was made (a field that shows the text it carries). |
+| `update_scrollbars` | Draw each showing or fading bar again, a few times a second, and let go of the ones that have faded. |
 | `vertical_separator` | A one point rule down the parent: a divider between toolbar groups. |
 | `virtual_list` | A scrolling list of `count(data)` rows that builds only the rows in view. |
 | `visible_lines` | The visible rows of an editor as (first line, last line, line height), from its last layout. |
+| `wake_scrollbar` | Show the container's bar for the hold time and draw it again as it fades. |
 | `widget` | Declare a widget: make its node, as the next child of the open container, and return it. |
 | `window_at` | The window whose content covers a screen position, preferring the one opened last, or `Window_Id.{}` when none does. |
 | `window_controls` | The minimize, maximize and close buttons, for platforms that leave them to the program (Windows). |
@@ -465,7 +480,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
 
-The docs site also lists 12 declarations that have no description.
+The docs site also lists 13 declarations that have no description.
 
 ---
 

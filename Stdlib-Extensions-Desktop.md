@@ -62,6 +62,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `valid_menu` | Checks IDs, titles, menu paths and shortcut uniqueness without contacting a window server. |
 | `wait_for_events` | Waits until the system has an event for the program or `seconds` have passed, whichever comes first, so a program with nothing to draw sleeps instead of asking again and again. |
 | `watch_pixel_scale` | Starts reporting scale changes of `window` through `scale_events`. |
+| `watch_pointer` | Makes pointer movement into, over and out of `window` wake `wait_for_events`, so a program need not look at the pointer again and again. |
 | `window_action` | Does what a title bar button asks of the window. |
 
 ---
