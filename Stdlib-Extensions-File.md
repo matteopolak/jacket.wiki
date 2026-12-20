@@ -133,6 +133,7 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `sync` | Asks the device to keep every byte written so far (`fsync`, or `FlushFileBuffers` on Windows). |
 | `sync_directory` | Makes the names in the folder `path` durable: call it after creating, renaming or removing a file you must not lose. |
 | `temp_root` | The folder for temporary files: `TMPDIR` when it is set and not empty, else `TEMP`, else the platform default (`/tmp`, or `C:/Windows/Temp` on Windows). |
+| `trash` | Moves `path` to the user's trash, where the user can still get it back. |
 | `truncate` | Sets the length of the file to `length`. |
 | `try_lock` | Takes the lock `lock` describes if nothing conflicts, and says whether it did: `false` with no failure means another stream or program holds one, and the stream has no lock. |
 | `unlock` | Gives up the lock of `stream` so others can take it. |
@@ -145,6 +146,8 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `write_builder` | Writes the content of `builder` to `path` as `write_all` does, and resets the builder. |
 | `write_string` | Writes all of `text`. |
 | `write_text` | As `write_all`, for text. |
+
+The docs site also lists 1 declaration that has no description.
 
 ---
 

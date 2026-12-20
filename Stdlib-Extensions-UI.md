@@ -159,6 +159,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 
 | Name | Summary |
 | --- | --- |
+| `EDITOR_THEME_SCALE` | The size the editors scale the built-in theme by: body text is 14.3 points at zoom 1. |
 | `MAIN_WINDOW` | The window a UI starts with. |
 | `MIN_ZOOM` | Smallest and largest zoom `set_zoom` accepts. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
@@ -177,6 +178,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `bind` | Run `proc(data, node)` as an effect: it runs now and again whenever a signal or memo it read changes. |
 | `button` | A push button. |
 | `cancel_drag` | Stop a drag without dropping. |
+| `caption_size` | The size of captions and keycaps: two points under body text. |
 | `caret_of` | The caret's byte offset. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
 | `checkbox` | A check box with an optional caption, over a boolean signal. |
@@ -249,6 +251,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `drop_target_under_pointer` | The node that would take the drop if the pointer were released now, or null. |
 | `dropdown` | A drop-down list: shows the chosen string and opens a menu of the choices below it. |
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
+| `editor_theme` | The theme of the editors built on this library: the built-in theme for `mode`, scaled by `EDITOR_THEME_SCALE`. |
 | `effect` | A new effect, owned by the current scope. |
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
@@ -381,6 +384,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
 | `slider` | A horizontal slider on `value`. |
+| `small_size` | The size of secondary text: a point under body text. |
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
