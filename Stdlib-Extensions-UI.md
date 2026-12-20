@@ -205,6 +205,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `caret_of` | The caret's byte offset. |
 | `caret_popup` | A popup anchored at the caret of `edit`: hover text, a completion list. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
+| `changing` | The text of `edit`, about to be changed through it. |
 | `checkbox` | A check box with an optional caption, over a boolean signal. |
 | `clear_errors` | Forget the reported errors. |
 | `click` | Move the pointer to the centre of `node` and click it. |
@@ -433,6 +434,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_vsync` | Turn waiting for the display on or off for every window of the app (see `set_vsync` for a renderer). |
 | `set_window_scale` | Give a window another pixel scale, as when it moves to a monitor with a different one. |
 | `set_zoom` | Zoom every window of a UI: layout, fonts, hit-testing and drawing all grow or shrink together. |
+| `share_text` | Show the text of `owner` in `view` too. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
 | `slider` | A horizontal slider on `value`. |
@@ -449,6 +451,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `terminal_changed` | Repaint a terminal after its session was changed from outside the widget (a test feeding the grid). |
 | `terminal_version` | A signal that changes whenever the terminal's screen, selection or scroll position does; read it in a binding to show something that follows the screen, such as its title. |
 | `terminal_view` | Show a terminal session. |
+| `text_buffer` | The text a view shows: its own, or the one it shares. |
+| `text_changed` | A change to the shared text: keep this view's caret and selection on the same text, and tell its widget. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
 | `text_field` | A single-line text field over `edit`. |
 | `text_offset_at` | The byte offset of the text under a point of a `text_editor`, and whether the point is over text: inside the widget, right of the line numbers and not past the end of its line. |

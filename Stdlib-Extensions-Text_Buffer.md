@@ -31,6 +31,7 @@ assert(line_text(*buffer, 0) == "hello, there");
 
 | Name | Summary |
 | --- | --- |
+| `Change_Proc` | A procedure told that `removed` bytes at `offset` were replaced by `inserted` bytes. |
 | `Edit` | One recorded change: `removed` was replaced by `inserted` at `offset`. |
 | `History` | A buffer's undo and redo stacks. |
 | `Piece` | A run of bytes in one of the buffer's two backing arrays. |
@@ -59,6 +60,7 @@ assert(line_text(*buffer, 0) == "hello, there");
 | `line_of_offset` | The line that holds `offset`, or the last line for an offset at the end. |
 | `line_start` | The offset of the first byte of `line`. |
 | `line_text` | The text of `line` without its line break. |
+| `moved_offset` | Where `position` is after `removed` bytes at `offset` were replaced by `inserted` bytes. |
 | `next_word` | The offset where the word right of `index` ends. |
 | `previous_code_point` | The start of the code point that ends at `index`, the inverse of the steps `decode_at` takes forward: a byte that is not part of a well-formed sequence ending at `index` is a code point of its own. |
 | `previous_word` | The offset where the word left of `index` starts. |
@@ -66,9 +68,13 @@ assert(line_text(*buffer, 0) == "hello, there");
 | `replace` | Replaces `count` bytes at `offset` with `text`, as one undo step. |
 | `seal_undo` | Stops the next typed character from merging into the previous undo step. |
 | `set_text` | Replaces the whole text with a copy of `text` and forgets the undo history. |
+| `stop_watching` | Stop calling the watcher that was given `data`. |
 | `text_range` | The bytes from `start` up to `end`. |
 | `undo` | Undoes the last step. |
+| `watch_changes` | Have `changed` called, with `data`, after every change to the text. |
 | `word_class` | The class of a code point for word movement. |
+
+The docs site also lists 2 declarations that have no description.
 
 ---
 
