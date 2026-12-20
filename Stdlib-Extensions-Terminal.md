@@ -38,6 +38,7 @@ assert(begins_with(text, "hi"));
 | `Attr` | How a cell is drawn: its colours as 0xRRGGBB and the text styles the escape sequences switch on. |
 | `Cell` | One character position on the screen. |
 | `Child` | A child process and its PTY. |
+| `Cursor_Shape` | The shape programs ask for with `CSI Ps SP q`; a new grid has a block. |
 | `Grid` | The screen a parser fills: `rows` lines of `cols` cells, the cursor, the scrollback and the modes the program has set. |
 | `Session` | One terminal: the screen grid, the child on its pseudoterminal, input waiting to be sent, and what a view needs to remember (the selection and how far it is scrolled back). |
 | `Windows_Handles` | What a Windows child holds. |

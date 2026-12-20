@@ -340,6 +340,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `list_item` | A row of text that is never selected. |
 | `lowered_extension` | The extension of `name` in lower case, written into `buffer`. |
 | `make_scrollbars` | Give a scroll container its scrollbar state. |
+| `make_tab_bar` | A tab bar on the window rather than on the editor surface: with `floating`, nothing is painted behind the tabs, so a panel below them shows with its own edge. |
 | `mark_window_drag` | Marks `node` as part of the window's title bar: where nothing clickable lies, a press drags the window and a double click maximizes it. |
 | `memo` | A new memo, owned by the current scope. |
 | `menu_bar` | A row of menu titles along the top of a window. |
@@ -392,6 +393,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `reset_stats` | Zero the counters in `ui.stats`. |
 | `resize` | Change the logical size of the window a UI draws into. |
 | `resize_target` | Match the target to a new size in pixels (a window resize). |
+| `restart_blink` | Show the cursor solid and start its blink over: the user typed or the shell drew. |
 | `rgb` | A colour from sRGB bytes, as image files, hex codes and colour pickers give them. |
 | `route_event` | Queue an OS event on the window it came from: the event's `window` picks the window, so two windows never see each other's input. |
 | `row` | A container that lays its children out left to right. |
@@ -473,6 +475,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
 | `tab_strip` | Show the tabs of the open documents in a tab bar. |
+| `terminal_blink` | With focus and a blinking cursor, tick once per blink period so the cursor is painted in the right phase. |
 | `terminal_cell_size` | The size in points of one cell of a terminal made by `terminal_view`. |
 | `terminal_changed` | Repaint a terminal after its session was changed from outside the widget (a test feeding the grid). |
 | `terminal_version` | A signal that changes whenever the terminal's screen, selection or scroll position does; read it in a binding to show something that follows the screen, such as its title. |
