@@ -16,7 +16,6 @@ The recipes share one shape. The build program turns its own output off, takes t
 `apply_build_profile` carries the profile into the program, and the two fields after it say where the executable goes.
 
 ```jai
-// output/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -36,18 +35,18 @@ The recipes share one shape. The build program turns its own output off, takes t
 
 ```console
 $ jacket run
-> output  aarch64-apple-darwin . jaic 0.47.0
-  build.jai                 26 ms   38%  build script
-    compile                 10 ms   15%
-    run                     16 ms   23%
-  Program                   44 ms   62%
-    parse                  2.0 ms    3%
-    type check             6.3 ms    9%
-    compile-time code      5.6 ms    8%
-    codegen                 12 ms   17%  cranelift 0.134.4 . 10 threads
-    link                    18 ms   26%  ld 27106.1 (Apple)
+❯ output  aarch64-apple-darwin · jaic 0.47.0
+  build.jai                 22 ms   39%  build script
+    compile                8.5 ms   15%
+    run                     14 ms   24%
+  Program                   35 ms   61%
+    parse                  0.6 ms    1%
+    type check             5.8 ms   10%
+    compile-time code      5.3 ms    9%
+    codegen                5.1 ms    9%  cranelift 0.134.4 · 10 threads
+    link                    18 ms   32%  ld 27106.1 (Apple)
   output                 bin/hello
-+ built debug [unoptimized] in 0.07 s
+✓ built debug [unoptimized] in 0.06 s
   running    bin/hello
 hello
 ```
@@ -83,7 +82,6 @@ The same test works in a build program, where `OS` is the system the build runs 
 `set_icon_by_filename` writes an `.ico` file into the finished executable.
 
 ```jai
-// windows-icon/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -114,7 +112,6 @@ The `#if` keeps the import and the call out of builds on other systems, where th
 `MacOS_Bundler` writes the `.app` folder and `Info.plist`, then signs it and packs it.
 
 ```jai
-// macos-bundle/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 #import "MacOS_Bundler";
@@ -150,7 +147,6 @@ The bundle is `bin/Hello.app`. `create_app_bundle` also takes an icon and a reso
 `copy_next_to_output` copies a file or a whole folder into the output folder, creating the folders on the way.
 
 ```jai
-// assets/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -177,7 +173,6 @@ A missing source is reported as an error of the build.
 `add_linker_arguments` appends to the arguments the linker is given, each as written.
 
 ```jai
-// native-library/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -199,7 +194,6 @@ A missing source is reported as an error of the build.
 The program declares what it calls from the library, and the link resolves it:
 
 ```jai
-// native-library/main.jai
 #import "Basic";
 
 // Resolved by the `-lz` the build adds.
@@ -217,7 +211,6 @@ A library that ships with the program can instead be named in the source with `#
 `strip_symbols` leaves the debug information and the symbol table out of the linked program.
 
 ```jai
-// strip/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -241,7 +234,6 @@ To strip every release build without a build program, set `strip = true` in `[pr
 `add_build_string` gives a workspace source text, which the compiler checks like a file. The program names what it expects with `#placeholder`.
 
 ```jai
-// generated/main.jai
 #import "Basic";
 
 // Both come from build.jai.
@@ -257,7 +249,6 @@ main :: () {
 The build program makes the workspace itself, so it can add the string before the build starts:
 
 ```jai
-// generated/build.jai
 #import "Basic";
 #import "Compiler";
 #import "Extensions/Build_Profile";
@@ -287,18 +278,18 @@ The build program makes the workspace itself, so it can add the string before th
 
 ```console
 $ jacket run
-> generated  aarch64-apple-darwin . jaic 0.47.0
-  build.jai                 25 ms   40%  build script
-    compile                9.7 ms   16%
-    run                     15 ms   24%
-  hello                     37 ms   60%
-    parse                  1.1 ms    2%
-    type check             6.5 ms   11%
-    compile-time code      5.8 ms    9%
-    codegen                5.5 ms    9%  cranelift 0.134.4 . 10 threads
-    link                    18 ms   29%  ld 27106.1 (Apple)
+❯ generated  aarch64-apple-darwin · jaic 0.47.0
+  build.jai                 22 ms   39%  build script
+    compile                8.7 ms   15%
+    run                     14 ms   24%
+  hello                     35 ms   61%
+    parse                  0.5 ms    1%
+    type check             5.8 ms   10%
+    compile-time code      5.3 ms    9%
+    codegen                4.8 ms    8%  cranelift 0.134.4 · 10 threads
+    link                    18 ms   32%  ld 27106.1 (Apple)
   output                 target/out/host/debug/hello
-+ built debug [unoptimized] in 0.06 s
+✓ built debug [unoptimized] in 0.06 s
   running    target/out/host/debug/hello
 hello from build.jai
 squares: [1, 4, 9, 16, 25, 36]
@@ -311,7 +302,6 @@ squares: [1, 4, 9, 16, 25, 36]
 Words after a lone `-` go to the build program, which reads them from `compile_time_command_line`.
 
 ```jai
-// arguments/build.jai
 #import "Basic";
 #import "Compiler";
 #import "Extensions/Build_Profile";
@@ -338,18 +328,18 @@ Words after a lone `-` go to the build program, which reads them from `compile_t
 
 ```console
 $ jacket run - goodbye
-> arguments  aarch64-apple-darwin . jaic 0.47.0
-  build.jai                 24 ms   40%  build script
-    compile                9.5 ms   16%
-    run                     15 ms   25%
-  hello                     36 ms   60%
+❯ arguments  aarch64-apple-darwin · jaic 0.47.0
+  build.jai                 22 ms   39%  build script
+    compile                8.6 ms   15%
+    run                     14 ms   24%
+  hello                     35 ms   61%
     parse                  0.7 ms    1%
-    type check             6.0 ms   10%
-    compile-time code      5.9 ms   10%
-    codegen                5.0 ms    8%  cranelift 0.134.4 . 10 threads
-    link                    18 ms   30%  ld 27106.1 (Apple)
+    type check             6.1 ms   11%
+    compile-time code      5.2 ms    9%
+    codegen                5.0 ms    9%  cranelift 0.134.4 · 10 threads
+    link                    18 ms   32%  ld 27106.1 (Apple)
   output                 target/out/host/debug/hello
-+ built debug [unoptimized] in 0.06 s
+✓ built debug [unoptimized] in 0.06 s
   running    target/out/host/debug/hello
 goodbye
 ```
@@ -361,7 +351,6 @@ Arguments after `--` go to the program instead.
 `os_target` and `cpu_target` say what the program is for, and the build program itself still runs on the host.
 
 ```jai
-// cross/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -384,19 +373,19 @@ Arguments after `--` go to the program instead.
 
 ```console
 $ jacket build
-> cross  aarch64-apple-darwin . jaic 0.47.0
+❯ cross  aarch64-apple-darwin · jaic 0.47.0
   sysroot                ~/Library/Caches/jacket/toolchains/aarch64-unknown-linux-gnu/sysroot (jacket toolchain)
-  build.jai                 29 ms   19%  build script
-    compile                 10 ms    7%
-    run                     18 ms   12%
-  Program                  124 ms   81%
-    parse                  1.1 ms    1%
-    type check             6.6 ms    4%
-    compile-time code      6.6 ms    4%
-    codegen                4.5 ms    3%  cranelift 0.134.4 . 10 threads
-    link                   105 ms   69%  lld 23.1.7 via cc 21.0.0
+  build.jai                 25 ms    9%  build script
+    compile                7.8 ms    3%
+    run                     18 ms    7%
+  Program                  246 ms   91%
+    parse                  1.3 ms   <1%
+    type check             6.0 ms    2%
+    compile-time code      5.2 ms    2%
+    codegen                4.1 ms    2%  cranelift 0.134.4 · 10 threads
+    link                   229 ms   85%  lld 23.1.7 via cc 21.0.0
   output                 bin/hello
-+ built debug [unoptimized] in 0.15 s
+✓ built debug [unoptimized] in 0.27 s
 ```
 
 The program can't run here, so use `jacket build`. Linking for another system needs that system's linker and C library; [Toolchains](Learn-Other-targets#toolchains) says how Jacket finds them. For targets with a name, such as `wasm32-wasi` and the boards, `jacket build --target NAME` sets everything at once ([Other targets](Learn-Other-targets)).
@@ -406,7 +395,6 @@ The program can't run here, so use `jacket build`. Linking for another system ne
 Call `build_program` once for each program. The options are a value, so change the name between the calls.
 
 ```jai
-// several/build.jai
 #import "Compiler";
 #import "Extensions/Build_Profile";
 
@@ -428,28 +416,28 @@ Call `build_program` once for each program. The options are a value, so change t
 
 ```console
 $ jacket build
-> several  aarch64-apple-darwin . jaic 0.47.0
-  build.jai                 27 ms   28%  build script
-    compile                9.7 ms   10%
-    run                     18 ms   18%
-  server                    37 ms   38%
-    parse                  0.8 ms    1%
-    type check             5.8 ms    6%
-    compile-time code      6.0 ms    6%
-    codegen                5.8 ms    6%  cranelift 0.134.4 . 10 threads
-    link                    19 ms   19%  ld 27106.1 (Apple)
-  client                    33 ms   34%
-    parse                  1.1 ms    1%
-    type check             2.3 ms    2%
-    compile-time code      6.1 ms    6%
-    codegen                4.8 ms    5%  cranelift 0.134.4 . 10 threads
-      lower                1.8 ms    2%
-      emit                 2.8 ms    3%
+❯ several  aarch64-apple-darwin · jaic 0.47.0
+  build.jai                 24 ms   27%  build script
+    compile                7.7 ms    9%
+    run                     16 ms   19%
+  server                    34 ms   39%
+    parse                  0.6 ms    1%
+    type check             5.7 ms    6%
+    compile-time code      5.2 ms    6%
+    codegen                4.9 ms    6%  cranelift 0.134.4 · 10 threads
+    link                    18 ms   20%  ld 27106.1 (Apple)
+  client                    30 ms   34%
+    parse                  0.7 ms    1%
+    type check             2.2 ms    2%
+    compile-time code      5.8 ms    7%
+    codegen                4.3 ms    5%  cranelift 0.134.4 · 10 threads
+      lower                1.3 ms    2%
+      emit                 2.9 ms    3%
       unit                 0.1 ms   <1%
-    link                    18 ms   19%  ld 27106.1 (Apple)
+    link                    17 ms   19%  ld 27106.1 (Apple)
   output                 bin/server
   output                 bin/client
-+ built debug [unoptimized] in 0.10 s
+✓ built debug [unoptimized] in 0.09 s
 ```
 
 `jacket run` runs the program built last, here `bin/client`.
@@ -459,7 +447,6 @@ $ jacket build
 A build program can run `jacket test` and stop the build when it fails. `compiler_report` ends the build with a message.
 
 ```jai
-// tests/build.jai
 #import "Basic";
 #import "Compiler";
 #import "Process";
@@ -486,19 +473,19 @@ A build program can run `jacket test` and stop the build when it fails. `compile
 
 ```console
 $ jacket build
-> tests  aarch64-apple-darwin . jaic 0.47.0
-  build.jai                7.07 s   99%  build script
-    compile                9.8 ms   <1%
-    run                     19 ms   <1%
-    programs run           7.05 s   99%  jacket (7.05 s)
-  Program                   37 ms    1%
+❯ tests  aarch64-apple-darwin · jaic 0.47.0
+  build.jai                6.45 s   99%  build script
+    compile                9.2 ms   <1%
+    run                     17 ms   <1%
+    programs run           6.42 s   99%  jacket (6.42 s)
+  Program                   36 ms    1%
     parse                  0.8 ms   <1%
-    type check             6.3 ms   <1%
-    compile-time code      6.0 ms   <1%
-    codegen                5.4 ms   <1%  cranelift 0.134.4 . 10 threads
+    type check             6.0 ms   <1%
+    compile-time code      5.4 ms   <1%
+    codegen                5.1 ms   <1%  cranelift 0.134.4 · 10 threads
     link                    19 ms   <1%  ld 27106.1 (Apple)
   output                 target/out/host/debug/hello
-+ built debug [unoptimized] in 7.11 s
+✓ built debug [unoptimized] in 6.49 s
 ```
 
 The tests are in `tests/add.jai`, which loads `main.jai` ([Testing](Learn-Testing)).

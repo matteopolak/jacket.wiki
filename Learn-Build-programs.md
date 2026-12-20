@@ -9,7 +9,6 @@ A [build profile](Learn-Build-profiles) covers what most projects need from a bu
 Words after a lone `-` on the command line go to the build program instead of the compiler. It reads them from `compile_time_command_line` in its own build options. The build turns a `trace` argument into a constant, and records every argument in a string. `main.jai` declares both as placeholders and uses them:
 
 ```jai
-// calc/main.jai
 SHOW_TOKENS :: false;
 
 // TRACE and BUILT_WITH come from build.jai.
@@ -18,7 +17,6 @@ SHOW_TOKENS :: false;
 ```
 
 ```jai
-// calc/main.jai
 main :: () {
     print("calc built with: %\n", BUILT_WITH);
 
@@ -36,7 +34,6 @@ A placeholder can also be an argument of an `#import`, so a build setting can re
 The build program adds the constants as source text, the way it adds `FUNCTIONS`. It also sends the executable to `bin/` and prints a line when the compiler has written it. Here is the start of `build.jai`, with the new lines in it:
 
 ```jai
-// calc/build.jai
 build :: () {
     set_build_options_dc(.{ do_output = false });
 
@@ -58,7 +55,6 @@ build :: () {
 The message loop from [Metaprograms](Learn-Metaprograms) stays, with one more test in its `.PHASE` case:
 
 ```jai
-// calc/build.jai
                 if phase.phase == .TYPECHECKED_ALL_WE_CAN && !written {
                     written = true;
                     add_build_string(function_table(builtins), w);
@@ -67,25 +63,28 @@ The message loop from [Metaprograms](Learn-Metaprograms) stays, with one more te
                 if phase.phase == .POST_WRITE_EXECUTABLE print("build.jai: wrote %\n", phase.executable_name);
 ```
 
-Build it with an argument:
+Build it with an argument. The first try fails, because the build program uses `join` without importing it:
 
 ```console
 $ jacket run - trace
-> calc  aarch64-apple-darwin . jaic 0.47.0
-  front end                7.1 ms  100%
-x failed in front end after 0.20 s  1 error
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                8.1 ms  100%
+× failed in front end after 0.21 s  1 error
 
-build.jai:19:75: error[unknown-identifier]: unknown identifier `join`
-        add_build_string(tprint("TRACE :: %;\nBUILT_WITH :: \"%\";\n", trace, join(..arguments, " ",, temp)), w);
-                                                                              ^^^^
-help: `join` is declared in the `String` module: add `#import "String";` to this file
-help: other modules that declare `join`: `Extensions/Text`, `Extensions/File`
+error[unknown-identifier]: unknown identifier `join`
+   ╭─[build.jai:19:75]
+18 │     add_build_file("main.jai", w);
+19 │     add_build_string(tprint("TRACE :: %;\nBUILT_WITH :: \"%\";\n", trace, join(..arguments, " ",, temp)), w);
+   ·                                                                           ━━━━ not found in this scope
+20 │
+   ╰─
+   = help: `join` is declared in the `String` module: add `#import "String";` to this file
+   = help: other modules that declare `join`: `Extensions/Text`, `Extensions/File`
 ```
 
 A build program is compiled like any other program, so its mistakes are reported the same way. `join` lives in the `String` module. Add the import under the other two:
 
 ```jai
-// calc/build.jai
 #import "Basic";
 #import "Compiler";
 #import "String";
@@ -93,19 +92,19 @@ A build program is compiled like any other program, so its mistakes are reported
 
 ```console
 $ jacket run - trace fast
-> calc  aarch64-apple-darwin . jaic 0.47.0
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
 build.jai: wrote bin/calc
-  build.jai                 23 ms   37%  build script
-    compile                7.0 ms   11%
-    run                     16 ms   26%
-  calc                      40 ms   63%
-    parse                  1.0 ms    2%
-    type check             9.4 ms   15%
-    compile-time code      5.5 ms    9%
-    codegen                5.5 ms    9%  cranelift 0.134.4 . 10 threads
-    link                    18 ms   29%  ld 27106.1 (Apple)
+  build.jai                 25 ms   37%  build script
+    compile                8.7 ms   13%
+    run                     16 ms   24%
+  calc                      43 ms   63%
+    parse                  1.1 ms    2%
+    type check              10 ms   15%
+    compile-time code      5.9 ms    9%
+    codegen                6.2 ms    9%  cranelift 0.134.4 · 10 threads
+    link                    20 ms   29%  ld 27106.1 (Apple)
   output                 bin/calc
-+ built debug [unoptimized] in 0.06 s
+✓ built debug [unoptimized] in 0.07 s
   running    bin/calc
 calc built with: trace fast
   2 MULTIPLY 12 -> 24
@@ -120,23 +119,23 @@ calc built with: trace fast
 
 ```console
 $ jacket run --release - trace
-> calc  aarch64-apple-darwin . jaic 0.47.0
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
 build.jai: wrote bin/calc
-  build.jai                 23 ms   37%  build script
-    compile                6.8 ms   11%
-    run                     16 ms   26%
-  calc                      38 ms   63%
-    parse                  0.5 ms    1%
-    type check             8.9 ms   15%
-    compile-time code      5.4 ms    9%
-    codegen                5.8 ms   10%  cranelift 0.134.4 . 10 threads
-    link                    18 ms   29%  ld 27106.1 (Apple)
+  build.jai                 28 ms   39%  build script
+    compile                9.7 ms   13%
+    run                     18 ms   25%
+  calc                      44 ms   61%
+    parse                  1.1 ms    1%
+    type check              11 ms   15%
+    compile-time code      6.0 ms    8%
+    codegen                7.0 ms   10%  cranelift 0.134.4 · 10 threads
+    link                    19 ms   26%  ld 27106.1 (Apple)
   output                 bin/calc
-+ built debug [unoptimized] in 0.06 s  1 warning
+✓ built debug [unoptimized] in 0.07 s  1 warning
 
 warning[unapplied-build-profile]: build profile `release` reached no workspace that wrote output
-note: the workspaces that wrote output had their options set by a metaprogram that did not call `apply_build_profile`, so they built with its settings
 help: call `apply_build_profile(*options)` from `Extensions/Build_Profile` on the options of the workspace that builds the program, before `set_build_options`
+note: the workspaces that wrote output had their options set by a metaprogram that did not call `apply_build_profile`, so they built with its settings
 
   running    bin/calc
 calc built with: trace
@@ -149,7 +148,6 @@ The program ran, but it was built with the build program's own options: unoptimi
 `Extensions/Build_Profile` holds the settings the command line chose. `apply_build_profile` writes them into a `Build_Options`, and fields set after it win, so the program's own name and `bin/` folder stay. The module also replaces the message loop: `wait_for_build` waits for the workspace to finish and hands each message to a procedure in a `Build_Hooks`, with a `data` pointer the procedures share. The build program becomes:
 
 ```jai
-// calc/build.jai
 #import "Basic";
 #import "Compiler";
 #import "String";
@@ -217,20 +215,20 @@ on_phase :: (message: *Message_Phase, data: *void) {
 
 ```console
 $ jacket run --release - trace
-> calc  aarch64-apple-darwin . jaic 0.47.0
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
 build.jai: wrote bin/calc
-  build.jai                 35 ms   11%  build script
-    compile                8.4 ms    3%
-    run                     26 ms    8%
-  calc                     279 ms   89%
-    parse                  0.8 ms   <1%
-    type check             9.5 ms    3%
-    compile-time code      5.1 ms    2%
-    codegen                207 ms   66%  llvm 23.1.7 . 10 threads
-    link                    19 ms    6%  ld 27106.1 (Apple)
-    debug info              38 ms   12%
+  build.jai                 35 ms   14%  build script
+    compile                 11 ms    5%
+    run                     24 ms   10%
+  calc                     210 ms   86%
+    parse                  1.1 ms   <1%
+    type check              10 ms    4%
+    compile-time code      5.5 ms    2%
+    codegen                148 ms   60%  llvm 23.1.7 · 10 threads
+    link                    18 ms    7%  ld 27106.1 (Apple)
+    debug info              28 ms   11%
   output                 bin/calc
-+ built optimized in 0.32 s
+✓ built optimized in 0.25 s
   running    bin/calc
 calc built with: trace
   2 MULTIPLY 12 -> 24

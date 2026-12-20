@@ -35,7 +35,6 @@ calc/
 `#load` adds a file to the module that loads it. Its declarations are visible everywhere in the module, as if they had been written in the first file, and a path in `#load` is relative to the file that wrote it. `module.jai` loads the other three and holds what programs use:
 
 ```jai
-// calc/modules/Calc/module.jai
 // Evaluates arithmetic with variables and functions: `calculate("2 * (width + 1)", variables)`.
 #module_parameters(SHOW_TOKENS := false);
 
@@ -88,7 +87,6 @@ find :: (table: [] Named($T), name: string) -> value: T, found: bool {
 The program is now short:
 
 ```jai
-// calc/main.jai
 #import "Basic";
 #import "Calc";
 
@@ -108,13 +106,13 @@ main :: () {
 
 ```console
 $ jacket run main.jai
-> calc  aarch64-apple-darwin . jaic 0.47.0
-  front end                 13 ms   33%
-  prepare output           1.6 ms    4%
-  codegen                  6.1 ms   16%  cranelift 0.134.4 . 10 threads
-  link                      18 ms   47%  ld 27106.1 (Apple)
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                 15 ms   36%
+  prepare output           1.7 ms    4%
+  codegen                  6.6 ms   16%  cranelift 0.134.4 · 10 threads
+  link                      18 ms   43%  ld 27106.1 (Apple)
   output                 target/out/host/debug/main
-+ built debug [unoptimized] in 0.04 s
+✓ built debug [unoptimized] in 0.04 s
   running    target/out/host/debug/main
 max(width, height) - min(width, height) = 7
 abs(3 - width) * 2 = 18
@@ -128,7 +126,6 @@ sqrt(4):
 A program that imports `Calc` needs `calculate`, `Variable` and the types they mention, not the tokenizer or the parser. Everything is exported unless a scope directive says otherwise. `module.jai` puts `#scope_module` before `find`, and each of the other three files starts with it:
 
 ```jai
-// calc/modules/Calc/tokenize.jai
 #scope_module
 
 Token_Kind :: enum {
@@ -146,7 +143,6 @@ Token_Kind :: enum {
 So the tokenizer is visible to the module's own files and to no importer. Try calling it from outside:
 
 ```jai
-// calc/private.jai
 #import "Basic";
 #import "Calc";
 
@@ -158,13 +154,17 @@ main :: () {
 
 ```console
 $ jacket run private.jai
-> calc  aarch64-apple-darwin . jaic 0.47.0
-  front end                 13 ms  100%
-x failed in front end after 0.20 s  1 error
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                 15 ms  100%
+× failed in front end after 0.22 s  1 error
 
-private.jai:5:15: error[unknown-identifier]: unknown identifier `tokenize`
-        tokens := tokenize("1 + 2");
-                  ^^^^^^^^
+error[unknown-identifier]: unknown identifier `tokenize`
+   ╭─[private.jai:5:15]
+ 4 │ main :: () {
+ 5 │     tokens := tokenize("1 + 2");
+   ·               ━━━━━━━━ not found in this scope
+ 6 │     print("%\n", tokens);
+   ╰─
 ```
 
 That leaves the module free to rename or rewrite its parser without breaking a program that uses it. There are three scopes. `#scope_export` is the default and visible to importers. `#scope_module` is visible to every file of the module but not to importers, which is the right place for helpers shared between a module's files. `#scope_file` is visible to one file. A scope directive applies to the declarations after it in the same file, until the next one. The [scoping reference](Language-Scopes-and-identifiers) has the details.
@@ -174,7 +174,6 @@ That leaves the module free to rename or rewrite its parser without breaking a p
 A module can take parameters, set at the import. `#module_parameters` declares them with defaults, and code in the module reads them as constants, often with `#if`. `Calc` has one, `SHOW_TOKENS`, and `calculate` prints its tokens when it is set. Without it the printing is not compiled at all:
 
 ```jai
-// calc/tokens.jai
 #import "Basic";
 #import "Calc"(SHOW_TOKENS = true);
 
@@ -186,13 +185,13 @@ main :: () {
 
 ```console
 $ jacket run tokens.jai
-> calc  aarch64-apple-darwin . jaic 0.47.0
-  front end                 13 ms   34%
-  prepare output           1.6 ms    4%
-  codegen                  5.8 ms   15%  cranelift 0.134.4 . 10 threads
-  link                      18 ms   46%  ld 27106.1 (Apple)
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                 15 ms   36%
+  prepare output           1.7 ms    4%
+  codegen                  7.8 ms   18%  cranelift 0.134.4 · 10 threads
+  link                      18 ms   42%  ld 27106.1 (Apple)
   output                 target/out/host/debug/tokens
-+ built debug [unoptimized] in 0.04 s
+✓ built debug [unoptimized] in 0.05 s
   running    target/out/host/debug/tokens
 NUMBER `2`
 OPERATOR `*`

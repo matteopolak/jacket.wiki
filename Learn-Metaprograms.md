@@ -37,7 +37,6 @@ A metaprogram that calls `compiler_begin_intercept` gets a message for each step
 The builtins are marked with a `@builtin` note, and the table that lists them is gone from `main.jai`. In its place is a `#placeholder`, a declaration that the metaprogram defines while compiling:
 
 ```jai
-// calc/main.jai
 // build.jai writes this table: every procedure marked @builtin, named without its `builtin_`.
 #placeholder FUNCTIONS;
 ```
@@ -45,7 +44,6 @@ The builtins are marked with a `@builtin` note, and the table that lists them is
 At the end of the file, each builtin carries the note:
 
 ```jai
-// calc/main.jai
 builtin_max :: (args: [] int) -> int {
     best := args[0];
     for args if it > best best = it;
@@ -66,7 +64,6 @@ builtin_abs :: (args: [] int) -> int {
 The rest of `main.jai` is the program from [Type info and generated code](Learn-Type-info-and-generated-code), with `FUNCTION_NAMES` and its `#insert` removed. The metaprogram collects the marked procedures from each `TYPECHECKED` message. When the compiler reports `TYPECHECKED_ALL_WE_CAN`, everything that doesn't depend on `FUNCTIONS` is checked, so the list is complete, and the metaprogram adds the table as source text. The same loop checks that every marked procedure's name starts with `builtin_`, which the table's names are cut from, and `compiler_report` stops the build at a procedure that breaks the rule:
 
 ```jai
-// calc/build.jai
 #import "Basic";
 #import "Compiler";
 
@@ -143,18 +140,18 @@ The project's `jacket.toml` sets `build.jai` as its entry, so `jacket run` build
 
 ```console
 $ jacket run
-> calc  aarch64-apple-darwin . jaic 0.47.0
-  build.jai                 20 ms   34%  build script
-    compile                8.1 ms   14%
-    run                     12 ms   20%
-  calc                      39 ms   66%
-    parse                  0.7 ms    1%
-    type check             8.8 ms   15%
-    compile-time code      5.2 ms    9%
-    codegen                6.2 ms   11%  cranelift 0.134.4 . 10 threads
-    link                    18 ms   30%  ld 27106.1 (Apple)
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  build.jai                 21 ms   34%  build script
+    compile                9.1 ms   15%
+    run                     12 ms   19%
+  calc                      41 ms   66%
+    parse                  1.0 ms    2%
+    type check             9.3 ms   15%
+    compile-time code      5.7 ms    9%
+    codegen                6.7 ms   11%  cranelift 0.134.4 · 10 threads
+    link                    18 ms   29%  ld 27106.1 (Apple)
   output                 calc
-+ built debug [unoptimized] in 0.06 s
+✓ built debug [unoptimized] in 0.06 s
   running    calc
 max(width, height) - min(width, height) = 7
 abs(3 - width) * 2 = 18
@@ -186,7 +183,6 @@ Binary_Node
 Add a procedure with `@builtin` and the calculator can call it, with no other change. The `#assert`s still run the calculator while compiling: they use `FUNCTIONS`, so the compiler checks them after the metaprogram has added it. A builtin that breaks the rule is reported where it is declared:
 
 ```jai
-// calc/main.jai
 double :: (args: [] int) -> int {
     return args[0] * 2;
 } @builtin
@@ -194,21 +190,29 @@ double :: (args: [] int) -> int {
 
 ```console
 $ jacket run
-> calc  aarch64-apple-darwin . jaic 0.47.0
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
   build.jai                 17 ms  100%  build script
-    compile                9.2 ms   55%
-    run                    7.6 ms   45%
-x failed in front end after 0.03 s  1 error
+    compile                8.9 ms   54%
+    run                    7.7 ms   46%
+× failed in front end after 0.03 s  1 error
 
-main.jai:422:1: error[metaprogram-report]: `double` is marked @builtin, so its name must start with `builtin_`
-    double :: (args: [] int) -> int {
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-build.jai:30:29: note: reported by the metaprogram here
-                                compiler_report(tprint("`%` is marked @builtin, so its name must start with `%`", header.name, PREFIX), make_location(header));
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-build.jai:70:1: note: while running compile-time code started here
-    #run build();
-    ^^^^^^^^^^^^
+error[metaprogram-report]: `double` is marked @builtin, so its name must start with `builtin_`
+    ╭─[main.jai:422:1]
+421 │
+422 │ double :: (args: [] int) -> int {
+    · ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+423 │     return args[0] * 2;
+    ╰─
+    ╭─[build.jai:30:29]
+ 29 │                         if !has_prefix {
+ 30 │ …        compiler_report(tprint("`%` is marked @builtin, so its name must start with `%`", header.name, PREFIX), make_location(header));
+    ·          ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── reported by the metaprogram here
+ 31 │                         }
+    ┆
+ 69 │
+ 70 │ #run build();
+    · ──────────── while running compile-time code started here
+    ╰─
 ```
 
 The message points at `double` in `main.jai`, with a note at the `compiler_report` that made it. The same loop can check any rule a project cares about, such as "every exported procedure has a doc comment".

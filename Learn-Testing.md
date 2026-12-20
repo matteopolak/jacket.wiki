@@ -7,7 +7,6 @@
 Here is the library again, as [Projects](Learn-Projects) left it:
 
 ```jai
-// slugs/module.jai
 #import "Basic";
 
 // Turns a title into a URL slug: lowercase words joined by `-`.
@@ -41,7 +40,6 @@ slugify :: (title: string) -> string {
 Put tests in `tests/`:
 
 ```jai
-// slugs/tests/slugify.jai
 #import "Basic";
 #import "Extensions/Testing";
 #import "slugs";
@@ -68,12 +66,12 @@ keeps_digits :: () {
 
 ```console
 $ jacket test
-> slugs  test . 4 tests . 1 threads
-  + lowercases_and_joins         228 ms
-  + drops_punctuation            2.4 ms
-  + keeps_digits                 1.2 ms
-  + doc: slugs.slugify#1         371 ms
-+ 4 passed in 0.97 s
+❯ slugs  test · 4 tests · 1 threads
+  ✓ lowercases_and_joins         60 ms
+  ✓ drops_punctuation            1.4 ms
+  ✓ keeps_digits                 1.2 ms
+  ✓ doc: slugs.slugify#1         123 ms
+✓ 4 passed in 0.19 s
 ```
 
 The fourth test is the example in the doc comment; see [Doc tests](#doc-tests).
@@ -82,9 +80,9 @@ Each test runs with a tracking allocator, so a test that allocates and doesn't f
 
 ```console
 $ jacket test --exact lowercases_and_joins
-> slugs  test . 1 test . 1 threads
-  x lowercases_and_joins         59 ms
-x 0 passed . 1 failed in 0.06 s
+❯ slugs  test · 1 test · 1 threads
+  × lowercases_and_joins         64 ms
+× 0 passed · 1 failed in 0.07 s
 
 lowercases_and_joins  tests/leaks.jai:5 (FAIL)
   module.jai:27:
@@ -117,9 +115,9 @@ A failure reports the line and what differed:
 
 ```console
 $ jacket test --exact breaks_on_purpose
-> slugs  test . 1 test . 1 threads
-  x breaks_on_purpose            68 ms
-x 0 passed . 1 failed in 0.07 s
+❯ slugs  test · 1 test · 1 threads
+  × breaks_on_purpose            78 ms
+× 0 passed · 1 failed in 0.08 s
 
 breaks_on_purpose  tests/more.jai:5 (FAIL)
   tests/more.jai:8:
@@ -143,9 +141,9 @@ require_that(users, each(not_null()));
 
 ```console
 $ jacket test --exact bad_matcher
-> slugs  test . 1 test . 1 threads
-  x bad_matcher                  66 ms
-x 0 passed . 1 failed in 0.07 s
+❯ slugs  test · 1 test · 1 threads
+  × bad_matcher                  68 ms
+× 0 passed · 1 failed in 0.13 s
 
 bad_matcher  tests/fails.jai:5 (FAIL)
   tests/fails.jai:8:
@@ -209,9 +207,9 @@ Run one case with `jacket test --exact 'slugifies/A--B,a-b'`. A failure inside a
 
 ```console
 $ jacket test --exact bad_case
-> slugs  test . 1 test . 1 threads
-  x bad_case                     59 ms
-x 0 passed . 1 failed in 0.06 s
+❯ slugs  test · 1 test · 1 threads
+  × bad_case                     65 ms
+× 0 passed · 1 failed in 0.07 s
 
 bad_case  tests/fails.jai:13 (FAIL)
   tests/fails.jai:14 (in bad_case/1):
@@ -240,9 +238,9 @@ A failing input is shrunk to a small one, and the report gives the seed:
 
 ```console
 $ jacket test --exact bad_property --seed 873921072
-> slugs  test . 1 test . 1 threads
-  x bad_property                 62 ms
-x 0 passed . 1 failed in 0.06 s
+❯ slugs  test · 1 test · 1 threads
+  × bad_property                 69 ms
+× 0 passed · 1 failed in 0.07 s
 
 bad_property  tests/fails.jai:17 (FAIL)
   tests/fails.jai:17:
@@ -325,7 +323,6 @@ Where `jacket test` looks is set by `[test] paths` in `jacket.toml`, else the ne
 A program that prints, or exits with a status, can be tested without any checks. Put a `.jai` file with a `main` in `tests/` and write the expected output at the end of the file, in comment lines. `//= stdout` opens the expected standard output, and each `//|` line after it is one line of it:
 
 ```jai
-// slugs/tests/hello.jai
 #import "Basic";
 #import "slugs";
 
@@ -342,7 +339,6 @@ main :: () {
 The program is built and run alone. It passes when its exit status is 0 and its standard output equals the `//= stdout` section. `//= stderr` checks standard error the same way, and a stream with no section is not compared. `//= exit 3` is the status, for a program that must fail:
 
 ```jai
-// slugs/tests/exits.jai
 #import "Basic";
 
 main :: () {
@@ -359,9 +355,9 @@ A golden test whose program now prints something else fails with the difference.
 
 ```console
 $ jacket test --exact stale
-> slugs  test . 1 test . 1 threads
-  x stale                        324 ms
-x 0 passed . 1 failed in 0.32 s
+❯ slugs  test · 1 test · 1 threads
+  × stale                        117 ms
+× 0 passed · 1 failed in 0.12 s
 
 stale  tests/stale.jai:1 (FAIL)
   standard output differs from the expected output in stale.jai:
@@ -387,7 +383,6 @@ jacket test --accept stale
 A file in `tests/compile_fail/` must fail to type-check, with exactly the diagnostics in its `//= stderr` section:
 
 ```jai
-// slugs/tests/compile_fail/needs_text.jai
 #import "slugs";
 
 main :: () {
@@ -403,9 +398,9 @@ jacket test --accept needs_text     # writes the //= stderr section of needs_tex
 
 ```console
 $ jacket test --exact compile_fail/needs_text
-> slugs  test . 1 test . 1 threads
-  + compile_fail/needs_text      185 ms
-+ 1 passed in 0.19 s
+❯ slugs  test · 1 test · 1 threads
+  ✓ compile_fail/needs_text      39 ms
+✓ 1 passed in 0.04 s
 $ cat tests/compile_fail/needs_text.jai
 #import "slugs";
 
@@ -442,9 +437,9 @@ The first run fails and writes the proposed file:
 
 ```console
 $ jacket test --exact snapshot_of_slug
-> slugs  test . 1 test . 1 threads
-  x snapshot_of_slug             58 ms
-x 0 passed . 1 failed in 0.06 s
+❯ slugs  test · 1 test · 1 threads
+  × snapshot_of_slug             52 ms
+× 0 passed · 1 failed in 0.05 s
 
 snapshot_of_slug  tests/more.jai:11 (FAIL)
   tests/more.jai:14:
@@ -462,9 +457,9 @@ Every ```` ```jai ```` block in a doc comment is a test. `slugify` above has one
 
 ```console
 $ jacket test --exact 'doc: slugs.slugify#1'
-> slugs  test . 1 test . 10 threads
-  x doc: slugs.slugify#1         368 ms
-x 0 passed . 1 failed in 0.37 s
+❯ slugs  test · 1 test · 10 threads
+  × doc: slugs.slugify#1         152 ms
+× 0 passed · 1 failed in 0.15 s
 
 doc: slugs.slugify#1  module.jai:5 (FAIL)
   module.jai:6:
@@ -477,9 +472,9 @@ Add `#import "Extensions/Testing";` to the block to use `expect_equal` and get a
 
 ```console
 $ jacket test --exact 'doc: slugs.slugify#1'
-> slugs  test . 1 test . 10 threads
-  x doc: slugs.slugify#1         368 ms
-x 0 passed . 1 failed in 0.37 s
+❯ slugs  test · 1 test · 10 threads
+  × doc: slugs.slugify#1         206 ms
+× 0 passed · 1 failed in 0.21 s
 
 doc: slugs.slugify#1  module.jai:5 (FAIL)
   module.jai:7:
