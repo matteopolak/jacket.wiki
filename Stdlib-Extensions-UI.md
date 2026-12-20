@@ -187,6 +187,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `SCROLLBAR_ZONE` | the strip along the edge that takes presses and hover |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 | `TOOLTIP_MAX_WIDTH` | The widest a tooltip grows, in points, before its text wraps onto another line. |
+| `ZOOM_STEPS` | The zooms Zoom In and Zoom Out step through, smallest first. |
 
 ## Procedures
 
@@ -443,6 +444,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
+| `stepped_zoom` | The step after `zoom`: the nearest one above it (`bigger`) or below it. |
 | `syntax_color` | The colour a theme gives a code role. |
 | `syntax_role` | The code role of a semantic token, from the type name and modifiers `jailsp` sends. |
 | `tab` | A tab that is never active and never dirty. |
@@ -486,6 +488,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `window_ui` | The UI that draws `window`: queue input on it and run its frames. |
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
+| `zoom_after_key` | The zoom a key press asks for, if it is a zoom shortcut: the primary key (Cmd on macOS, Ctrl elsewhere) with `+` or `=` to zoom in, `-` to zoom out, `0` for the normal size. |
 
 The docs site also lists 13 declarations that have no description.
 
