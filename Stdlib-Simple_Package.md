@@ -58,6 +58,7 @@ a truncated or malformed file.
 | `init` | Clears `package` and sets it up to take entries. |
 | `init_from_file` | Reads the whole file into memory and reads a package from it, as `init_from_memory` does. |
 | `init_from_memory` | Reads a package from `data`, which must stay valid while `package` is used: entry names and data point into it. |
+| `load_table_of_contents_only` | Opens the package file `filename` and reads only its header and table of contents. |
 | `write` | Writes the package to `filename`. |
 
 ---
