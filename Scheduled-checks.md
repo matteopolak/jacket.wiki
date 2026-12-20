@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 11:19 UTC (commit `b2651f212`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 11:29 UTC (commit `b2651f212`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -9,8 +9,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20
 | differential | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613225604) | metamorphic (2/4), metamorphic (3/4), metamorphic (1/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50608110215) | fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 30 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
+| rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | lsp-compare | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50615472560) |  |
-| rust coverage | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) |  |
 | sanitizers | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) |  |
 | discover upstreams | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | float corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611462823) |  |
