@@ -1,21 +1,21 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 10:23 UTC (commit `5dfb62db2`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 11:19 UTC (commit `b2651f212`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50489490734) | the suite with direct (linux-arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64), the suite with direct (macos-arm64), compiler (ubuntu-24.04, cross) and 1 more |
 | determinism | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50492788804) | determinism (ubuntu-24.04, 2/3) |
-| differential | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50475646519) | metamorphic (2/4), metamorphic (4/4), metamorphic (1/4), metamorphic (3/4) |
+| differential | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613225604) | metamorphic (2/4), metamorphic (3/4), metamorphic (1/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50608110215) | fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 30 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
-| lsp-compare | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50477907531) | compare shard 4/4, compare shard 1/4, compare shard 3/4, compare shard 2/4 |
-| sanitizers | failed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49153607131) | address (ubuntu-24.04), miri |
+| lsp-compare | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50615472560) |  |
+| rust coverage | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) |  |
+| sanitizers | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) |  |
 | discover upstreams | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50486998766) |  |
 | float corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611462823) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611727581) |  |
-| rust coverage | passed | [2026-12-13](https://github.com/matteopolak/jacket/actions/runs/49154663070) |  |
 | upstream corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50607610694) |  |
 | websocket interop | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50609098073) |  |
 
@@ -59,10 +59,12 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-678 followed repositories (49 more held at a consumer's submodule commit): 27 moved, 26 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+678 followed repositories (49 more held at a consumer's submodule commit): 28 moved, 27 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 4 | 15 | 2026-12-20 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...e8b6f8a29025) |
+| [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 1 | 1 | 2026-12-20 | [compare](https://github.com/Grouflon/yae-jai/compare/618085bdee62...ccc601d190a3) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 9 | 62 | 2026-12-20 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...1131767d427a) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 2 | 4 | 2026-12-19 | [compare](https://github.com/NullDonut/tm/compare/1f570c46e462...2745c3a602f1) |
 | [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 3 | 15 | 2026-12-19 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...4bedc30fda7f) |
@@ -76,7 +78,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [AkifSahn/jaiui](https://github.com/AkifSahn/jaiui) | 1 | 1 | 2026-12-18 | [compare](https://github.com/AkifSahn/jaiui/compare/31cd81327246...212d6657c3dd) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 9 | 10 | 2026-12-18 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/42dcd4b79b7b...40716018d82e) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-18 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...f3f48487e84b) |
-| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 11 | 2026-12-18 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...1daf0d433e61) |
 | [NullDonut/img_proc](https://github.com/NullDonut/img_proc) | 4 | 3 | 2026-12-18 | [compare](https://github.com/NullDonut/img_proc/compare/4efc771bd689...314ac53ab54f) |
 | [rluba/hyperserve](https://github.com/rluba/hyperserve) | 2 | 1 | 2026-12-18 | [compare](https://github.com/rluba/hyperserve/compare/91ad7651cabd...c1644e2bd5e7) |
 | [apilatosba/jai_stable_index_array](https://github.com/apilatosba/jai_stable_index_array) | 1 | 1 | 2026-12-18 | [compare](https://github.com/apilatosba/jai_stable_index_array/compare/b2599acfa9b7...956f570a95fb) |
