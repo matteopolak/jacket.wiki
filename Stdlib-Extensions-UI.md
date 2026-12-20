@@ -149,6 +149,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
 | `Split_Tree` | The shape of panes: leaves with ids the app picks, and splits that give their first side a share of the room. |
+| `Suggest_Docs` | What builds the side panel for an item: `proc(data, id, width)` declares the widgets, as a popup's build procedure does, in a column `width` points wide. |
+| `Suggest_Item` | One suggestion. |
+| `Suggest_Kind` | What a suggestion is. |
+| `Suggest_Options` | Options for `suggest_list`. |
+| `Suggest_Pick` | What a suggestion callback runs: `proc(data, id)` with the id of an item. |
 | `Syntax_Role` | What a piece of code is, for colouring it: each role has a colour in the theme, `syntax_` followed by the role's name. |
 | `Tab_Item` | One tab. |
 | `Tab_Options` | Options for `tab`. |
@@ -295,6 +300,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
 | `editor_theme` | The theme of the editors built on this library: the built-in theme for `mode`, scaled by `EDITOR_THEME_SCALE`. |
 | `effect` | A new effect, owned by the current scope. |
+| `ellipsize` | `text` shortened with a trailing "…" so it is at most `room` points wide in `style`. |
 | `empty_note` | One plain line for a pane that has nothing to offer, such as "No messages". |
 | `empty_state` | The title and rows of a pane with nothing in it, centred in the space it is given. |
 | `end_container` | Close the innermost open container. |
@@ -362,6 +368,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `operator==` | Whether two ids name the same window. |
 | `optical_shift` | How far a line of text in a text node is moved down from the top of its line box so that the middle of its letters, halfway between the top of a capital and the top of a lowercase "x", sits on the... |
 | `palette_match` | Whether the letters of `query` appear in `text` in order, ignoring case and spaces: "sv as" finds "Save As". |
+| `palette_matches` | Which bytes of `text` the letters of `query` match: the next letter of the query, skipping spaces, is matched by the next letter of the text that equals it, ignoring case. |
 | `panel` | A column on the theme's surface colour. |
 | `parse_color` | A colour from `#RRGGBB` or `#RRGGBBAA`. |
 | `parse_hex_color` | A colour from `#RRGGBB`, `#RRGGBBAA` or the same without the `#`. |
@@ -470,6 +477,18 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `split_view` | Show a tree: its leaves side by side and stacked as it says, with a divider between the sides that drags. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
 | `stepped_zoom` | The step after `zoom`: the nearest one above it (`bigger`) or below it. |
+| `suggest_color` | The colour of the icon for a kind of suggestion, from the current theme's code colours: procedures in the function colour, types in the type colour, fields in the property colour, constants, keywords... |
+| `suggest_docs` | A `Suggest_Docs` that calls `proc(data, id, width)`. |
+| `suggest_icon` | The icon for a kind of suggestion: a cube for procedures, brackets for variables, a framed box for structs, a bulleted list for enums, a key for keywords and so on. |
+| `suggest_list` | Open a suggestion list against `anchor`, below it or above when there is no room under it. |
+| `suggest_move` | Move the highlight by `rows`: negative goes up. |
+| `suggest_pick` | A `Suggest_Pick` that calls `proc(data, id)`. |
+| `suggest_query` | Narrow the list to the items `query` matches: its letters in order in the item's `filter_text`, or the label, ignoring case. |
+| `suggest_refresh_docs` | Build the side panel again: its content changed, as when a server answered with the item's documentation. |
+| `suggest_replace` | Replace the items, as when a server sends a fuller list for what was typed. |
+| `suggest_selected` | The id of the highlighted item, or -1 when nothing is listed or the list is closed. |
+| `suggest_shown` | How many rows match the typed word now. |
+| `suggest_toggle_docs` | Show the side panel if it is hidden and hide it if it shows. |
 | `syntax_color` | The colour a theme gives a code role. |
 | `syntax_role` | The code role of a semantic token, from the type name and modifiers `jailsp` sends. |
 | `tab` | A tab that is never active and never dirty. |
