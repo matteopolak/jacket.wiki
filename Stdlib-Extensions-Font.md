@@ -42,6 +42,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `Font_Id` | Names a font in a `Text_System`. |
 | `Font_Metrics` | Vertical metrics in points. |
 | `Font_Span` | The font of a string shaped by `shaped_sdf_run` from byte `start` on, up to the next span's start. |
+| `Font_Weight` | How heavy a font draws. |
 | `Glyph` | Where a glyph is in the atlas and how to place it. |
 | `Sdf_Glyph` | A glyph as a signed distance field in the SDF atlas. |
 | `Sdf_Placed_Glyph` | One visible glyph of an `Sdf_Run`. |
@@ -99,6 +100,7 @@ ligatures, marks and right-to-left scripts come out right; see `shaped_run`, and
 | `system_font_folders` | The folders where the platform keeps installed fonts, in temporary storage. |
 | `text_offset_x` | Caret position in points at a UTF-8 byte boundary of the shaped line: before the character at `offset`, which is its right edge in right-to-left text. |
 | `text_width` | The width in points of `string` drawn with `style`, including pair kerning for SANS. |
+| `weighted` | The font `font` in `weight`: `.SANS` and `.MONO` become their heavier faces, and a font from `load_font` stays itself. |
 
 ---
 

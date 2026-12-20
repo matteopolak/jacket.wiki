@@ -209,7 +209,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `bundled_themes` | The bundled themes, in the order a menu lists them: the built-in ones, then the others. |
 | `button` | A push button. |
 | `cancel_drag` | Stop a drag without dropping. |
-| `caption_size` | The size of captions and keycaps: two points under body text. |
+| `caption_size` | The size of captions, keycaps and other small print: the theme's `caption_size`. |
 | `caret_of` | The caret's byte offset. |
 | `caret_popup` | A popup anchored at the caret of `edit`: hover text, a completion list. |
 | `caret_position` | Where the caret is, as a zero-based line and a byte column within it. |
@@ -300,6 +300,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
 | `file_icon` | The icon for a file or folder by its name: source code is braces, images a texture, audio a waveform, fonts a glyph, shaders a shader, other text and data a page, anything else a blank page. |
+| `file_tint` | The colour of the icon for a file or folder by its name: `icon_tint` of its icon, with the data and markup formats told apart (JSON, Markdown, configuration and web files each have their own), and a... |
 | `find` | The first node matching `query`, in tree order, or null. |
 | `find_label` | The first node with this label. |
 | `find_role` | The nth node with this role. |
@@ -337,6 +338,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `label` | One line of text. |
 | `layout_dump` | The tree as indented text: role, label or text, and the rectangle of each node. |
 | `list_item` | A row of text that is never selected. |
+| `lowered_extension` | The extension of `name` in lower case, written into `buffer`. |
 | `make_scrollbars` | Give a scroll container its scrollbar state. |
 | `mark_window_drag` | Marks `node` as part of the window's title bar: where nothing clickable lies, a press drags the window and a double click maximizes it. |
 | `memo` | A new memo, owned by the current scope. |
@@ -447,6 +449,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `set_window_scale` | Give a window another pixel scale, as when it moves to a monitor with a different one. |
 | `set_zoom` | Zoom every window of a UI: layout, fonts, hit-testing and drawing all grow or shrink together. |
 | `share_text` | Show the text of `owner` in `view` too. |
+| `shortcut_chip` | A keyboard shortcut as a small keycap: caption-sized secondary text on a faint plate. |
 | `show` | Build `when_true` while `condition(data)` is true and `when_false` while it is false. |
 | `signal` | A new signal holding `value`, owned by the current scope. |
 | `slider` | A horizontal slider on `value`. |
@@ -485,6 +488,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `theme_to_json` | The theme as JSON: each colour as a hex string (8 bits a channel) and each size as a number. |
 | `title_drag_area` | Empty space in the top row that drags the window. |
 | `title_leading_inset` | Space at the start of the top row for the system's close, minimize and zoom buttons (macOS). |
+| `title_size` | The size of titles: the theme's `title_size`. |
 | `tooltip` | Give a node a tooltip, shown near the pointer after it rests on the node (or on a child of it without a tooltip of its own). |
 | `tree_view` | Show a tree. |
 | `ui_time` | The frame's current time in seconds. |
