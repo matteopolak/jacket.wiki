@@ -381,7 +381,7 @@ is on.
 | `ACameraDevice_close` | Close the connection and free this `ACameraDevice` synchronously. |
 | `ACameraDevice_createCaptureRequest` | Create a `ACaptureRequest` for capturing images, initialized with template for a target use case. |
 | `ACameraDevice_createCaptureRequest_withPhysicalIds` | Create a logical multi-camera `ACaptureRequest` for capturing images, initialized with template for a target use case, with the ability to specify physical camera... |
-| `ACameraDevice_createCaptureSession` | application, it will be set to be the smallest supported size less than 1080p, by the camera device. |
+| `ACameraDevice_createCaptureSession` | rounded to the nearest supported size less than 1080p, by the camera device. |
 | `ACameraDevice_createCaptureSessionWithSessionParameters` | Create a new camera capture session similar to `ACameraDevice_createCaptureSession`. |
 | `ACameraDevice_getId` | Return the camera id associated with this camera device. |
 | `ACameraDevice_isSessionConfigurationSupported` | Check whether a particular `ACaptureSessionOutputContainer` is supported by the camera device. |
