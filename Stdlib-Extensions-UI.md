@@ -57,6 +57,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | Name | Summary |
 | --- | --- |
 | `App_Options` | Options for `run_app`. |
+| `Bundled_Theme` | One of the bundled themes. |
 | `Button_Options` | Options for `button`. |
 | `Button_Variant` | How a button looks. |
 | `Close_Handler` | What to do when the user closes a window with its OS frame. |
@@ -162,6 +163,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 
 | Name | Summary |
 | --- | --- |
+| `BUNDLED_DATA_THEMES` | The bundled themes made from upstream palettes, with the theme file of each. |
+| `DEFAULT_THEME_ID` | The id of the theme the editors start with. |
 | `EDITOR_THEME_SCALE` | The size the editors scale the built-in theme by: body text is 14.3 points at zoom 1. |
 | `MAIN_WINDOW` | The window a UI starts with. |
 | `MIN_ZOOM` | Smallest and largest zoom `set_zoom` accepts. |
@@ -179,6 +182,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `app_focused` | Whether one of the app's windows has keyboard focus. |
 | `begin_container` | Open a container as the current parent; `end_container` closes it. |
 | `bind` | Run `proc(data, node)` as an effect: it runs now and again whenever a signal or memo it read changes. |
+| `bundled_theme` | The bundled theme `id`: its colours, with the sizes and spacing of `base`. |
+| `bundled_themes` | The bundled themes, in the order a menu lists them: the built-in ones, then the others. |
 | `button` | A push button. |
 | `cancel_drag` | Stop a drag without dropping. |
 | `caption_size` | The size of captions and keycaps: two points under body text. |
