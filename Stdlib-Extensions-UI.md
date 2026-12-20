@@ -299,7 +299,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `empty_state` | The title and rows of a pane with nothing in it, centred in the space it is given. |
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
-| `file_icon` | The icon for a file or folder by its name: source code is braces, images a texture, audio a waveform, fonts a glyph, shaders a shader, other text and data a page, anything else a blank page. |
+| `file_icon` | The icon for a file or folder by its name: Jai source is the Jai logo, other source code braces, images a texture, audio a waveform, fonts a glyph, shaders a shader, other text and data a page... |
 | `file_tint` | The colour of the icon for a file or folder by its name: `icon_tint` of its icon, with the data and markup formats told apart (JSON, Markdown, configuration and web files each have their own), and a... |
 | `find` | The first node matching `query`, in tree order, or null. |
 | `find_label` | The first node with this label. |
