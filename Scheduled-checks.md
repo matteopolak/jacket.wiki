@@ -1,10 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 13:28 UTC (commit `ebdd2ae5b`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 14:22 UTC (commit `ebdd2ae5b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| determinism | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50492788804) | determinism (ubuntu-24.04, 2/3) |
+| determinism | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50632022244) | determinism (ubuntu-24.04, 2/3) |
 | differential | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50627785686) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50608110215) | fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 30 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
@@ -63,13 +63,14 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 4 | 2026-12-20 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...ab0bdb6b5536) |
+| [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 4 | 16 | 2026-12-20 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...4e60538d16cf) |
 | [bSalmon842/loam](https://github.com/bSalmon842/loam) | 1 | 6 | 2026-12-20 | [compare](https://github.com/bSalmon842/loam/compare/5c0b75627513...9283d4537f39) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 18 | 38 | 2026-12-20 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...7ae035e0cfec) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 4 | 15 | 2026-12-20 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...e8b6f8a29025) |
 | [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 1 | 1 | 2026-12-20 | [compare](https://github.com/Grouflon/yae-jai/compare/618085bdee62...ccc601d190a3) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 9 | 62 | 2026-12-20 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...1131767d427a) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 2 | 4 | 2026-12-19 | [compare](https://github.com/NullDonut/tm/compare/1f570c46e462...2745c3a602f1) |
-| [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 3 | 15 | 2026-12-19 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...4bedc30fda7f) |
 | [cuppajoeman/jit](https://github.com/cuppajoeman/jit) | 3 | 8 | 2026-12-19 | [compare](https://github.com/cuppajoeman/jit/compare/51549d599c97...25c8cab3876a) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 20 | 3 | 2026-12-19 | [compare](https://github.com/mimhufford/AdventOfCode/compare/1b2b45b004b9...3b203e2e0b9f) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 5 | 210 | 2026-12-19 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/f21a1425b73d...d41837c5329f) |
@@ -78,7 +79,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [OrangeLightning219/jai-format](https://github.com/OrangeLightning219/jai-format) | 3 | 2 | 2026-12-18 | [compare](https://github.com/OrangeLightning219/jai-format/compare/fadd46813b3d...ef2086415a7f) |
 | [AkifSahn/jaiui](https://github.com/AkifSahn/jaiui) | 1 | 1 | 2026-12-18 | [compare](https://github.com/AkifSahn/jaiui/compare/31cd81327246...212d6657c3dd) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 9 | 10 | 2026-12-18 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/42dcd4b79b7b...40716018d82e) |
-| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-18 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...f3f48487e84b) |
 | [NullDonut/img_proc](https://github.com/NullDonut/img_proc) | 4 | 3 | 2026-12-18 | [compare](https://github.com/NullDonut/img_proc/compare/4efc771bd689...314ac53ab54f) |
 | [rluba/hyperserve](https://github.com/rluba/hyperserve) | 2 | 1 | 2026-12-18 | [compare](https://github.com/rluba/hyperserve/compare/91ad7651cabd...c1644e2bd5e7) |
 | [apilatosba/jai_stable_index_array](https://github.com/apilatosba/jai_stable_index_array) | 1 | 1 | 2026-12-18 | [compare](https://github.com/apilatosba/jai_stable_index_array/compare/b2599acfa9b7...956f570a95fb) |
