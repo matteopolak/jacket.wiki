@@ -147,8 +147,6 @@ assert(stem(path) == "notes" && extension(path) == "txt");
 | `write_string` | Writes all of `text`. |
 | `write_text` | As `write_all`, for text. |
 
-The docs site also lists 1 declaration that has no description.
-
 ---
 
 Generated from [`stdlib/Extensions/File/module.jai`](https://github.com/matteopolak/jacket/blob/main/stdlib/Extensions/File/module.jai) and its doc comments.

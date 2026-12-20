@@ -514,7 +514,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
 | `zoom_after_key` | The zoom a key press asks for, if it is a zoom shortcut: the primary key (Cmd on macOS, Ctrl elsewhere) with `+` or `=` to zoom in, `-` to zoom out, `0` for the normal size. |
 
-The docs site also lists 13 declarations that have no description.
+The docs site also lists 12 declarations that have no description.
 
 ---
 

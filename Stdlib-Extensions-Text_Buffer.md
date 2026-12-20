@@ -36,6 +36,7 @@ assert(line_text(*buffer, 0) == "hello, there");
 | `History` | A buffer's undo and redo stacks. |
 | `Piece` | A run of bytes in one of the buffer's two backing arrays. |
 | `Text_Buffer` | The text being edited. |
+| `Watcher` | One registered change callback and the `data` it is called with; see `watch_changes`. |
 | `Word_Class` | What a code point counts as when moving by words. |
 
 ## Procedures
@@ -73,8 +74,6 @@ assert(line_text(*buffer, 0) == "hello, there");
 | `undo` | Undoes the last step. |
 | `watch_changes` | Have `changed` called, with `data`, after every change to the text. |
 | `word_class` | The class of a code point for word movement. |
-
-The docs site also lists 2 declarations that have no description.
 
 ---
 
