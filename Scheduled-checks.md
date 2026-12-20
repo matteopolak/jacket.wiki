@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 12:31 UTC (commit `26603f666`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 12:48 UTC (commit `ebdd2ae5b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20
 | lsp-compare | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50615472560) | compare shard 2/4, compare shard 1/4, compare shard 4/4, compare shard 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| discover upstreams | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50625369141) |  |
+| discover upstreams | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50625369141) |  |
 | float corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611462823) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611727581) |  |
@@ -94,22 +94,22 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-19 (partial: GitHub's rate limit ended the code search early): 15 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-20 (partial: GitHub's rate limit ended the code search early): 15 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
-| [sstadick/jaiverse](https://github.com/sstadick/jaiverse) | 0 | 2026-12-19 | 25 |
+| [sstadick/jaiverse](https://github.com/sstadick/jaiverse) | 0 | 2026-12-20 | 25 |
+| [ragnarlodbrok1992/isometric-fantasy-economic](https://github.com/ragnarlodbrok1992/isometric-fantasy-economic) | 0 | 2026-12-19 | 19 |
 | [danielcastelluccio/sat-solver](https://github.com/danielcastelluccio/sat-solver) | 0 | 2026-12-19 | 5 |
+| [aceinetx/jai-getrect-experiments](https://github.com/aceinetx/jai-getrect-experiments) | 0 | 2026-12-19 | 1 |
 | [DemonKingSwarn/hermes](https://github.com/DemonKingSwarn/hermes) | 0 | 2026-12-19 | 7 |
-| [ragnarlodbrok1992/isometric-fantasy-economic](https://github.com/ragnarlodbrok1992/isometric-fantasy-economic) | 0 | 2026-12-18 | 19 |
 | [nathany/jai-examples](https://github.com/nathany/jai-examples) | 0 | 2026-12-18 | 8 |
 | [cuppajoeman/LANParty](https://github.com/cuppajoeman/LANParty) | 0 | 2026-12-18 | 2 |
 | [commrade-goad/xidle](https://github.com/commrade-goad/xidle) | 0 | 2026-12-18 | 8 |
-| [aceinetx/jai-getrect-experiments](https://github.com/aceinetx/jai-getrect-experiments) | 0 | 2026-12-18 | 1 |
 | [JonathanAckerman/project_spit](https://github.com/JonathanAckerman/project_spit) | 0 | 2026-12-18 | 21 |
 | [JonathanAckerman/project_room](https://github.com/JonathanAckerman/project_room) | 0 | 2026-12-18 | 16 |
 | [JonathanAckerman/project_boomerang](https://github.com/JonathanAckerman/project_boomerang) | 0 | 2026-12-18 | 20 |
-| [Stuart-Mouse/jai-closure](https://github.com/Stuart-Mouse/jai-closure) | 1 | 2026-12-17 | 2 |
+| [Stuart-Mouse/jai-closure](https://github.com/Stuart-Mouse/jai-closure) | 2 | 2026-12-17 | 2 |
 | [DemonKingSwarn/smoothlife](https://github.com/DemonKingSwarn/smoothlife) | 0 | 2026-12-16 | 1 |
 | [qiekn/advent-of-code](https://github.com/qiekn/advent-of-code) | 0 | 2026-12-15 | 2 |
 | [aceinetx/dinojair](https://github.com/aceinetx/dinojair) | 0 | 2026-12-15 | 1 |
