@@ -347,7 +347,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `open_popup_count` | How many popups and menus are open. |
 | `open_window` | Open another window on `ui`, and build its widgets with `build(app)`. |
 | `operator==` | Whether two ids name the same window. |
-| `optical_shift` | How far a line of text in a text node is moved down from the top of its line box so that the middle of its capital letters sits on the middle of the box, whatever the font's own ascent, descent and... |
+| `optical_shift` | How far a line of text in a text node is moved down from the top of its line box so that the middle of its letters, halfway between the top of a capital and the top of a lowercase "x", sits on the... |
 | `palette_match` | Whether the letters of `query` appear in `text` in order, ignoring case and spaces: "sv as" finds "Save As". |
 | `panel` | A column on the theme's surface colour. |
 | `parse_color` | A colour from `#RRGGBB` or `#RRGGBBAA`. |
