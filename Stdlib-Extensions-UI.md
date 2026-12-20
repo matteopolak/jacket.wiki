@@ -134,6 +134,9 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Renderer` | A renderer bound to one window or to an offscreen target. |
 | `Renderer_Stats` | What the renderer did, counted since the last `reset_stats`. |
 | `Scope` | Owns what is created while it is current. |
+| `Scrollbar` | The state of one scrollbar of a widget. |
+| `Scrollbar_Part` | Where a press on a scrollbar landed. |
+| `Scrollbar_Rects` | The strip of a scrollbar and its thumb, in window points. |
 | `Selection_Span` | The selected range of a `Text_Edit`, as byte offsets. |
 | `Semantic_Modifiers` | The modifiers of a language server's semantic token, in the order of its legend (bit 0 is `declaration`). |
 | `Shadow` | A soft shadow behind a node. |
@@ -175,6 +178,11 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `MIN_ZOOM` | Smallest and largest zoom `set_zoom` accepts. |
 | `POINTER_NEAR_SECONDS` | The pointer is read, not announced, so an idle program looks at it this often while it is over a window or a button is held, and this often otherwise to notice it coming back. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
+| `SCROLLBAR_END` | between the thumb's range and the track's ends |
+| `SCROLLBAR_HOLD_SECONDS` | how long the bar stays after the view moved or the pointer left |
+| `SCROLLBAR_MARGIN` | between the thumb and the edge |
+| `SCROLLBAR_THICK` | the thumb under the pointer |
+| `SCROLLBAR_ZONE` | the strip along the edge that takes presses and hover |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 | `TOOLTIP_MAX_WIDTH` | The widest a tooltip grows, in points, before its text wraps onto another line. |
 
@@ -258,6 +266,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `draw_polyline` | Draw connected lines through `points`, each `width` points thick, with round joints. |
 | `draw_rect` | Fill `rect` with `color`; `radius` rounds the corners and `border` draws an outline inside. |
 | `draw_rect_gradient` | Fill `rect` with a gradient from `from` to `to`. |
+| `draw_scrollbar` | Draws the thumb and, behind it while the pointer is on the bar, its track. |
 | `draw_shadow` | Draw a soft shadow of a rounded rectangle: it fades from the rectangle's edge outwards over `blur` points. |
 | `draw_text` | Draw one line of `text` with its top left at (`x`, `y`) and return its width in points. |
 | `draw_text_baseline` | Draw one line of `text` with its baseline at `baseline`, returning its width in points. |
@@ -371,6 +380,14 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `scroll_content` | Scrolls a scroll container or a `virtual_list` by `dx` and `dy` points, as the wheel does. |
 | `scroll_to` | Scroll a `virtual_list` just far enough that the row named `key` is in view. |
 | `scroll_to_index` | Scroll a `virtual_list` just far enough that row `index` is in view. |
+| `scrollbar_color` | The colour of a thumb: the text colour, faint, and firmer under the pointer. |
+| `scrollbar_done` | The time the bar has fully faded, for a widget to keep drawing until then. |
+| `scrollbar_offset` | The offset that puts the thumb's grabbed point under `pointer` (the x or y of the mouse), for a bar over `content` points of which `view` show. |
+| `scrollbar_part` | What a point at (`x`, `y`) is on. |
+| `scrollbar_press` | A press at (`x`, `y`): the thumb is taken, the strip beside it moves `offset` by one `page` towards the press. |
+| `scrollbar_rects` | The scrollbar of a view that shows `area.h` (or `area.w`) of `content` points, scrolled by `offset`. |
+| `scrollbar_strength` | How visible a bar is at `now`: 1 while it is held, under the pointer or recently used, then fading to 0. |
+| `scrollbar_wake` | Keep the bar visible for the hold time from `now`. |
 | `select_all` | Select all the text. |
 | `select_line_at` | Select the whole line containing `offset`, including its line break. |
 | `select_word_at` | Select the word around `offset`. |
@@ -448,7 +465,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
 
-The docs site also lists 9 declarations that have no description.
+The docs site also lists 12 declarations that have no description.
 
 ---
 
