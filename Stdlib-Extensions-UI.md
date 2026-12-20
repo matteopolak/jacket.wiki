@@ -84,6 +84,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Edit_Unit` | What a movement or deletion covers. |
 | `Editor_Options` | Options for `text_editor` and `text_field`. |
 | `Effect` | A procedure that runs again when what it read changes. |
+| `Empty_Action` | One row of an empty state. |
+| `Empty_State_Options` | Options for `empty_state`. |
 | `Find_Query` | How `find` picks a node: every field that is set must match. |
 | `Frame_Stats` | What a frame did, counted since the last `reset_stats`. |
 | `Gpu` | An instance, adapter, device and queue. |
@@ -287,6 +289,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `each` | Build one row for each index `0..count(data) - 1`, identified by `key(data, index)`. |
 | `editor_theme` | The theme of the editors built on this library: the built-in theme for `mode`, scaled by `EDITOR_THEME_SCALE`. |
 | `effect` | A new effect, owned by the current scope. |
+| `empty_note` | One plain line for a pane that has nothing to offer, such as "No messages". |
+| `empty_state` | The title and rows of a pane with nothing in it, centred in the space it is given. |
 | `end_container` | Close the innermost open container. |
 | `errors` | The errors reported since the last `clear_errors`. |
 | `file_icon` | The icon for a file or folder by its name: source code is braces, images a texture, audio a waveform, fonts a glyph, shaders a shader, other text and data a page, anything else a blank page. |
