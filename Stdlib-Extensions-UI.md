@@ -173,6 +173,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `EDITOR_THEME_SCALE` | The size the editors scale the built-in theme by: body text is 14.3 points at zoom 1. |
 | `MAIN_WINDOW` | The window a UI starts with. |
 | `MIN_ZOOM` | Smallest and largest zoom `set_zoom` accepts. |
+| `POINTER_NEAR_SECONDS` | The pointer is read, not announced, so an idle program looks at it this often while it is over a window or a button is held, and this often otherwise to notice it coming back. |
 | `PUSH_DEPTH` | How many times one `Reactive` or UI can be pushed while it is already pushed. |
 | `TOOLTIP_DELAY_SECONDS` | Seconds the pointer rests on a node before its tooltip appears. |
 | `TOOLTIP_MAX_WIDTH` | The widest a tooltip grows, in points, before its text wraps onto another line. |
@@ -296,6 +297,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `hsv_to_color` | A colour from hue, saturation and value, which are measured on the encoded sRGB values as in every colour picker. |
 | `icon` | A small icon. |
 | `icon_tint` | The colour the editors give an icon of a kind of file or thing: folders gold, scripts violet, images orange. |
+| `idle_wait_seconds` | How long an idle program may sleep: until the earliest timer of any window, or the next look at the pointer. |
 | `input_appearance` | The look every input shares (text fields, drop-downs and the like): a soft fill a shade deeper than the panel with no visible border, a little lighter under the pointer, and a ring only while the... |
 | `insert_filtered` | Insert `text` in place of the selection, without its line breaks when `single_line`. |
 | `insert_newline` | Insert a line break, repeating the current line's leading blanks. |
@@ -446,7 +448,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `with_alpha` | `color` with its alpha replaced. |
 | `write_screenshot` | Draw the UI's last frame offscreen and write it to `path` as a PNG. |
 
-The docs site also lists 7 declarations that have no description.
+The docs site also lists 9 declarations that have no description.
 
 ---
 

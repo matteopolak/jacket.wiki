@@ -60,6 +60,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `translate_accelerator` | Called before TranslateMessage; consumed accelerators must not also become keyboard/text input. |
 | `update_events` | Pumps Input while enabling this extension's menu shortcuts and IME decoding. |
 | `valid_menu` | Checks IDs, titles, menu paths and shortcut uniqueness without contacting a window server. |
+| `wait_for_events` | Waits until the system has an event for the program or `seconds` have passed, whichever comes first, so a program with nothing to draw sleeps instead of asking again and again. |
 | `watch_pixel_scale` | Starts reporting scale changes of `window` through `scale_events`. |
 | `window_action` | Does what a title bar button asks of the window. |
 
