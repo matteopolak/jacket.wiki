@@ -453,8 +453,8 @@
 - [Extensions/Args](Stdlib-Extensions-Args)
 - [Extensions/Assets](Stdlib-Extensions-Assets)
 - [Extensions/File](Stdlib-Extensions-File)
-- [Extensions/Pty](Stdlib-Extensions-Pty)
 - [Extensions/System](Stdlib-Extensions-System)
+- [Extensions/Terminal](Stdlib-Extensions-Terminal)
 
 </details>
 

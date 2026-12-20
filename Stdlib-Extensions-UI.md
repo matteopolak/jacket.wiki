@@ -138,6 +138,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
 | `Tab_Options` | Options for `tab`. |
+| `Terminal_Options` | Options for `terminal_view`. |
 | `Text_Edit` | A piece of text being edited. |
 | `Text_Mark` | A range of the text drawn with a background: search results, diagnostics, matching brackets. |
 | `Text_Options` | What a text widget needs beyond its string. |
@@ -391,6 +392,10 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
 | `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
+| `terminal_cell_size` | The size in points of one cell of a terminal made by `terminal_view`. |
+| `terminal_changed` | Repaint a terminal after its session was changed from outside the widget (a test feeding the grid). |
+| `terminal_version` | A signal that changes whenever the terminal's screen, selection or scroll position does; read it in a binding to show something that follows the screen, such as its title. |
+| `terminal_view` | Show a terminal session. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
 | `text_field` | A single-line text field over `edit`. |
 | `theme` | The theme of the UI being built. |

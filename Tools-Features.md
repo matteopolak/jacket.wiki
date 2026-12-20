@@ -121,7 +121,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`WebSocket`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/websocket.md) and [`Grpc`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/grpc.md).
 - [`Postgres`](https://github.com/matteopolak/jacket/blob/main/docs/postgres/README.md): a client with [typed queries](https://github.com/matteopolak/jacket/blob/main/docs/postgres/typed-queries.md) checked at compile time, an [ORM](https://github.com/matteopolak/jacket/blob/main/docs/postgres/orm.md), [schema generation](https://github.com/matteopolak/jacket/blob/main/docs/postgres/schema.md), [migrations](https://github.com/matteopolak/jacket/blob/main/docs/postgres/migrations.md) and a [managed throwaway server](https://github.com/matteopolak/jacket/blob/main/docs/postgres/managed.md).
 - [`Web`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/web.md): static sites from compile-time templates, which builds the `jacket doc` theme.
-- [`Pty`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/pty.md): pseudoterminal sessions on macOS and Linux.
+- [`Terminal`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/terminal.md): a windowless terminal emulator (VT parser, screen grid, shell on a pseudoterminal) on macOS, Linux and Windows.
 
 ### Graphics, games and audio
 
