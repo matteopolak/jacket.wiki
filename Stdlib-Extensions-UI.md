@@ -133,10 +133,12 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Renderer_Stats` | What the renderer did, counted since the last `reset_stats`. |
 | `Scope` | Owns what is created while it is current. |
 | `Selection_Span` | The selected range of a `Text_Edit`, as byte offsets. |
+| `Semantic_Modifiers` | The modifiers of a language server's semantic token, in the order of its legend (bit 0 is `declaration`). |
 | `Shadow` | A soft shadow behind a node. |
 | `Slider_Options` | Options for `slider`. |
 | `Split_Options` | Options for `split`. |
 | `Split_Pane` | An open split, returned by `split` so `for` can lay out its two panes. |
+| `Syntax_Role` | What a piece of code is, for colouring it: each role has a colour in the theme, `syntax_` followed by the role's name. |
 | `Tab_Options` | Options for `tab`. |
 | `Terminal_Options` | Options for `terminal_view`. |
 | `Text_Edit` | A piece of text being edited. |
@@ -390,6 +392,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `spacer` | Empty space that takes `grow` shares of what is left over. |
 | `split` | Two panes with a draggable divider. |
 | `stack` | A container whose children overlap, each filling it (or placed by `align`). |
+| `syntax_color` | The colour a theme gives a code role. |
+| `syntax_role` | The code role of a semantic token, from the type name and modifiers `jailsp` sends. |
 | `tab` | A tab that is never active and never dirty. |
 | `tab_bar` | A row of tabs. |
 | `terminal_cell_size` | The size in points of one cell of a terminal made by `terminal_view`. |
