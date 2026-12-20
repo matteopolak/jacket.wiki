@@ -1,17 +1,17 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 15:45 UTC (commit `ebdd2ae5b`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 16:38 UTC (commit `ebdd2ae5b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50627936896) | replay fuzz regressions, Linux clipboard (X11), shellcheck, stdlib runtime tests (windows-x64, 1/4), stdlib runtime tests (windows-arm64, 2/2) and 19 more |
+| determinism | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50645748587) | determinism (macos-15, 1/3) |
 | differential | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50627785686) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50608110215) | fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 30 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50615472560) | compare shard 2/4, compare shard 1/4, compare shard 4/4, compare shard 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| determinism | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50645748587) |  |
 | discover upstreams | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50625369141) |  |
 | float corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611462823) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
@@ -59,7 +59,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-678 followed repositories (49 more held at a consumer's submodule commit): 30 moved, 29 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+678 followed repositories (49 more held at a consumer's submodule commit): 30 moved, 29 with changed pinned files, 1 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
@@ -92,6 +92,8 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [Sam-Hedges/Advent-of-Code-2026](https://github.com/Sam-Hedges/Advent-of-Code-2026) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Sam-Hedges/Advent-of-Code-2026/compare/4a852d995ce9...d77db86f7e82) |
 | [loochio/wheel](https://github.com/loochio/wheel) | 4 | 8 | 2026-12-17 | [compare](https://github.com/loochio/wheel/compare/581f29a81ee1...84dae1d1b821) |
 | [Stuart-Mouse/jai-code-format](https://github.com/Stuart-Mouse/jai-code-format) | 1 | 1 | 2026-12-17 | [compare](https://github.com/Stuart-Mouse/jai-code-format/compare/a88408dfdd09...eeeecb26eea6) |
+
+Deleted or private: aznadi64/kiln.
 
 ## New repositories
 
