@@ -212,6 +212,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `dock_central` | Mark the pane that takes the space a window gains or gives up, the scene or game view of an editor. |
 | `dock_close_pane` | Close a pane's tab. |
 | `dock_detach` | Move a pane into a window of its own, with its content's top left at a point on the screen. |
+| `dock_hide_header` | Show a pane with no tab header when it is alone in its group, the way an editor area shows only its own document tabs. |
 | `dock_is_open` | Whether a pane with this id is registered and shown in a window. |
 | `dock_load` | Replace the layout with one written by `dock_save`. |
 | `dock_move` | Move a pane next to another pane's group: into its tabs, or splitting it on one side. |
