@@ -451,6 +451,8 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `terminal_view` | Show a terminal session. |
 | `text_editor` | A multi-line text editor over `edit`: line numbers, selection, scrolling, undo and the clipboard. |
 | `text_field` | A single-line text field over `edit`. |
+| `text_offset_at` | The byte offset of the text under a point of a `text_editor`, and whether the point is over text: inside the widget, right of the line numbers and not past the end of its line. |
+| `text_range_rect` | Where bytes `start` to `end` of one line of a `text_editor` are drawn, in window points; the rectangle of a word for a popup to hang from. |
 | `theme` | The theme of the UI being built. |
 | `theme_from_json` | Read a theme written by `theme_to_json`. |
 | `theme_to_json` | The theme as JSON: each colour as a hex string (8 bits a channel) and each size as a number. |
