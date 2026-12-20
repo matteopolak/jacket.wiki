@@ -384,6 +384,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `send_mouse_up` | Queue a button release at the position of the last queued move. |
 | `send_scroll` | Queue wheel or trackpad scrolling; positive `dy` scrolls the content up (towards its end). |
 | `send_text` | Queue typed text, one event per code point. |
+| `send_wheel` | Queue turns of a notched mouse wheel. |
 | `separator` | A one point rule across the parent's axis. |
 | `set` | Store a new value. |
 | `set_contents` | Replace everything with `text` and put the caret at the start. |
