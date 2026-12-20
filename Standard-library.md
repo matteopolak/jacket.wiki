@@ -143,6 +143,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Android](Stdlib-Android): Bindings to the Android NDK: the native activity and its event loop, assets, input, native windows and the system log, plus the media and camera APIs when `INCLUDE_MEDIA_BINDINGS` or...
 - [Android/AAudio](Stdlib-Android-AAudio): Bindings to AAudio, the Android NDK's native audio API.
 - [Android/EGL](Stdlib-Android-EGL): Bindings to EGL on Android, with helpers that set up an OpenGL ES 2 context on a native window.
+- [Android/GLES](Stdlib-Android-GLES): Bindings to OpenGL ES 2.0 on Android: the entry points of the NDK's `GLES2/gl2.h` and the extensions of `gl2ext.h`.
 - [Android/Toolchain](Stdlib-Android-Toolchain): Builds and signs Android apps and installs them on a device.
 - [d3d11](Stdlib-d3d11): Bindings to Direct3D 11.
 - [d3d11_shader](Stdlib-d3d11_shader): Bindings to `d3d11shader.h`, the shader reflection types that `d3d11` and `d3d_compiler` share.

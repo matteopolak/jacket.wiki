@@ -347,11 +347,12 @@
 </details>
 
 <details>
-<summary>Platform bindings (36)</summary>
+<summary>Platform bindings (37)</summary>
 
 - [Android](Stdlib-Android)
 - [Android/AAudio](Stdlib-Android-AAudio)
 - [Android/EGL](Stdlib-Android-EGL)
+- [Android/GLES](Stdlib-Android-GLES)
 - [Android/Toolchain](Stdlib-Android-Toolchain)
 - [d3d11](Stdlib-d3d11)
 - [d3d11_shader](Stdlib-d3d11_shader)

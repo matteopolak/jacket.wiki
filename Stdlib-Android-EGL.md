@@ -28,7 +28,7 @@ Bindings to EGL on Android, with helpers that set up an OpenGL ES 2 context on a
 | --- | --- |
 | `egl_create_context` | Choose a real ES2 window configuration; report the actual native sample count. |
 
-The docs site also lists 871 declarations that have no description.
+The docs site also lists 869 declarations that have no description.
 
 ---
 
