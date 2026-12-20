@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 16:38 UTC (commit `ebdd2ae5b`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 17:20 UTC (commit `ebdd2ae5b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | postgresql-17 | `17.11` | `17.12` |
 | postgresql-18 | `18.6` | `18.7` |
 | websockets | `15.0.1` | `17.4` |
-| simdjson | `f46c7b0df` | `d2d9efd20` |
+| simdjson | `f46c7b0df` | `3413d4039` |
 
 ## Corpus updates
 
@@ -63,11 +63,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 5 | 19 | 2026-12-20 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...685faaf557b1) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 2 | 3 | 2026-12-20 | [compare](https://github.com/segcore/jai-protobuf/compare/8c48ea930424...7ccdeebc05e0) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 5 | 16 | 2026-12-20 | [compare](https://github.com/Grouflon/pluebrint/compare/a23c34b9b6ad...614330deebcb) |
 | [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 2 | 4 | 2026-12-20 | [compare](https://github.com/Grouflon/yae-jai/compare/618085bdee62...f744d10cfc3a) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 4 | 2026-12-20 | [compare](https://github.com/colinbellino/sokol-jai/compare/5d1f445f84f8...ab0bdb6b5536) |
-| [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 4 | 16 | 2026-12-20 | [compare](https://github.com/jai-toolbox/tbx/compare/dfce46bc5bac...4e60538d16cf) |
 | [bSalmon842/loam](https://github.com/bSalmon842/loam) | 1 | 6 | 2026-12-20 | [compare](https://github.com/bSalmon842/loam/compare/5c0b75627513...9283d4537f39) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 18 | 38 | 2026-12-20 | [compare](https://github.com/creikey/fastcord/compare/b595afec57fe...7ae035e0cfec) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 9 | 62 | 2026-12-20 | [compare](https://github.com/TraceMyers/Ack/compare/5f73e091966e...1131767d427a) |
