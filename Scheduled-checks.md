@@ -1,17 +1,17 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 12:48 UTC (commit `ebdd2ae5b`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-20 13:28 UTC (commit `ebdd2ae5b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50489490734) | the suite with direct (linux-arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64), the suite with direct (macos-arm64), compiler (ubuntu-24.04, cross) and 1 more |
 | determinism | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50492788804) | determinism (ubuntu-24.04, 2/3) |
-| differential | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613225604) | metamorphic (2/4), metamorphic (3/4), metamorphic (1/4), metamorphic (4/4) |
+| differential | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50627785686) | metamorphic (1/4), metamorphic (3/4), metamorphic (2/4), metamorphic (4/4) |
 | fuzzing | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50608110215) | fuzz stdlib group 6, fuzz stdlib group 1, fuzz stdlib group 5, fuzz stdlib group 7, fuzz stdlib group 3 and 30 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50615472560) | compare shard 2/4, compare shard 1/4, compare shard 4/4, compare shard 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
+| compiler checks | running | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50627936896) |  |
 | discover upstreams | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50625369141) |  |
 | float corpus | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50611462823) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
