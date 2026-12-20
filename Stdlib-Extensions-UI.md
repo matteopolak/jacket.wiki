@@ -77,6 +77,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `Drop_Check` | A procedure that says whether a target would take a payload of the kind it accepts, such as a slot that wants one component type. |
 | `Drop_Handler` | A procedure that is told about a drag over or onto a target. |
 | `Drop_Info` | Where a drop or a hover happened, for the target to decide what it means. |
+| `Drop_Mark` | How a drop target shows that it would take the payload under the pointer. |
 | `Drop_Target` | A drop target. |
 | `Dropdown_Options` | Options for `dropdown`. |
 | `Each_Item` | One row of an `each`, as its row procedure sees it. |
