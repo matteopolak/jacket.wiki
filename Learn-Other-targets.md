@@ -342,7 +342,7 @@ A path that doesn't exist is an error, never a reason to look elsewhere.
 - [Extensions/Embedded](https://github.com/matteopolak/jacket/blob/main/docs/extensions/embedded.md): the runtime, memory maps, `volatile_load` and `volatile_store`, interrupts, flash images (`.bin`, `.hex`, `.uf2`) and how to add your own board.
 - [Embedded and freestanding targets](Tools-Embedded): how linking works with no OS, and every setting.
 - [WebAssembly](Tools-WebAssembly): imports, exports and running in a browser.
-- [Targets](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/targets.md): the exact layout and calling convention of each target.
+- Targets: the exact layout and calling convention of each target.
 - [Tests on a board](Tools-jacket-test#tests-on-a-board).
 - [Toolchain discovery](Tools-Toolchain-discovery): the full lookup order, how the downloads are pinned, and how to change it.
 - [Tools](Tools-Command-line-reference#compiling): the `jacket toolchain` flags.

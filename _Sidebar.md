@@ -26,165 +26,165 @@
 - [Build recipes](Learn-Build-recipes)
 - [Other targets](Learn-Other-targets)
 
-### [Spec](Spec)
+### [Specification](Specification)
 
 <details>
 <summary>Indexes</summary>
 
-- [Keyword index](Spec-Keyword-index)
-- [Directive index](Spec-Directive-index)
-- [Operator index](Spec-Operator-index)
-- [Symbol index](Spec-Symbol-index)
+- [Keyword index](Specification-Keyword-index)
+- [Directive index](Specification-Directive-index)
+- [Operator index](Specification-Operator-index)
+- [Symbol index](Specification-Symbol-index)
 
 </details>
 
 <details>
 <summary>Basic concepts</summary>
 
-- [Lexical structure](Spec-Lexical-structure)
-- [Variable declarations](Spec-Variable-declarations)
-- [Constants](Spec-Constants)
-- [Initialization](Spec-Initialization)
-- [Scopes and identifiers](Spec-Scopes-and-identifiers)
-- [Scope export and visibility](Spec-Scope-export-and-visibility)
-- [using](Spec-using)
-- [Errors and diagnostics](Spec-Errors-and-diagnostics)
+- [Lexical structure](Specification-Lexical-structure)
+- [Variable declarations](Specification-Variable-declarations)
+- [Constants](Specification-Constants)
+- [Initialization](Specification-Initialization)
+- [Scopes and identifiers](Specification-Scopes-and-identifiers)
+- [Scope export and visibility](Specification-Scope-export-and-visibility)
+- [using](Specification-using)
+- [Errors and diagnostics](Specification-Errors-and-diagnostics)
 
 </details>
 
 <details>
 <summary>Types</summary>
 
-- [Types](Spec-Types)
-- [Pointers](Spec-Pointers)
-- [Arrays and slices](Spec-Arrays-and-slices)
-- [Strings](Spec-Strings)
-- [Enums](Spec-Enums)
-- [Unions and tagged unions](Spec-Unions-and-tagged-unions)
-- [Casts and conversions](Spec-Casts-and-conversions)
-- [Type inference](Spec-Type-inference)
-- [Type information and reflection](Spec-Type-information-and-reflection)
+- [Types](Specification-Types)
+- [Pointers](Specification-Pointers)
+- [Arrays and slices](Specification-Arrays-and-slices)
+- [Strings](Specification-Strings)
+- [Enums](Specification-Enums)
+- [Unions and tagged unions](Specification-Unions-and-tagged-unions)
+- [Casts and conversions](Specification-Casts-and-conversions)
+- [Type inference](Specification-Type-inference)
+- [Type information and reflection](Specification-Type-information-and-reflection)
 
 </details>
 
 <details>
 <summary>Structs</summary>
 
-- [Structs](Spec-Structs)
-- [Struct members and access](Spec-Struct-members-and-access)
-- [Struct literals and initialization](Spec-Struct-literals-and-initialization)
-- [Struct layout and data layout](Spec-Struct-layout-and-data-layout)
-- [Constructors and destructors](Spec-Constructors-and-destructors)
+- [Structs](Specification-Structs)
+- [Struct members and access](Specification-Struct-members-and-access)
+- [Struct literals and initialization](Specification-Struct-literals-and-initialization)
+- [Struct layout and data layout](Specification-Struct-layout-and-data-layout)
+- [Constructors and destructors](Specification-Constructors-and-destructors)
 
 </details>
 
 <details>
 <summary>Expressions and operators</summary>
 
-- [Operators and expressions](Spec-Operators-and-expressions)
-- [Comparison and assignment](Spec-Comparison-and-assignment)
-- [Bitwise operators and shifts](Spec-Bitwise-operators-and-shifts)
-- [Operator overloading](Spec-Operator-overloading)
-- [or_else and or_return](Spec-or_else-and-or_return)
+- [Operators and expressions](Specification-Operators-and-expressions)
+- [Comparison and assignment](Specification-Comparison-and-assignment)
+- [Bitwise operators and shifts](Specification-Bitwise-operators-and-shifts)
+- [Operator overloading](Specification-Operator-overloading)
+- [or_else and or_return](Specification-or_else-and-or_return)
 
 </details>
 
 <details>
 <summary>Statements and control flow</summary>
 
-- [Control flow](Spec-Control-flow)
-- [for loops and for_expansion](Spec-for-loops-and-for_expansion)
-- [for_expansion and iterator macros](Spec-for_expansion-and-iterator-macros)
-- [defer](Spec-defer)
+- [Control flow](Specification-Control-flow)
+- [for loops and for_expansion](Specification-for-loops-and-for_expansion)
+- [for_expansion and iterator macros](Specification-for_expansion-and-iterator-macros)
+- [defer](Specification-defer)
 
 </details>
 
 <details>
 <summary>Procedures</summary>
 
-- [Procedures](Spec-Procedures)
-- [Procedure declarations and bodies](Spec-Procedure-declarations-and-bodies)
-- [Procedure calls](Spec-Procedure-calls)
-- [Procedure types and values](Spec-Procedure-types-and-values)
-- [Parameters and arguments](Spec-Parameters-and-arguments)
-- [Default, named and optional arguments](Spec-Default-named-and-optional-arguments)
-- [Variadic arguments](Spec-Variadic-arguments)
-- [Return values](Spec-Return-values)
-- [Lambdas and nested procedures](Spec-Lambdas-and-nested-procedures)
-- [Inlining](Spec-Inlining)
-- [Procedure overloading](Spec-Procedure-overloading)
-- [The program entry point](Spec-The-program-entry-point)
+- [Procedures](Specification-Procedures)
+- [Procedure declarations and bodies](Specification-Procedure-declarations-and-bodies)
+- [Procedure calls](Specification-Procedure-calls)
+- [Procedure types and values](Specification-Procedure-types-and-values)
+- [Parameters and arguments](Specification-Parameters-and-arguments)
+- [Default, named and optional arguments](Specification-Default-named-and-optional-arguments)
+- [Variadic arguments](Specification-Variadic-arguments)
+- [Return values](Specification-Return-values)
+- [Lambdas and nested procedures](Specification-Lambdas-and-nested-procedures)
+- [Inlining](Specification-Inlining)
+- [Procedure overloading](Specification-Procedure-overloading)
+- [The program entry point](Specification-The-program-entry-point)
 
 </details>
 
 <details>
 <summary>Context and memory</summary>
 
-- [The context](Spec-The-context)
-- [Allocators and temporary storage](Spec-Allocators-and-temporary-storage)
+- [The context](Specification-The-context)
+- [Allocators and temporary storage](Specification-Allocators-and-temporary-storage)
 
 </details>
 
 <details>
 <summary>Polymorphism</summary>
 
-- [Polymorphic procedures](Spec-Polymorphic-procedures)
-- [Polymorphic types and variables](Spec-Polymorphic-types-and-variables)
-- [Polymorphic parameters](Spec-Polymorphic-parameters)
-- [Polymorphic functions](Spec-Polymorphic-functions)
-- [Polymorphic structs](Spec-Polymorphic-structs)
-- [How polymorphic calls are matched](Spec-How-polymorphic-calls-are-matched)
-- [#modify](Spec-modify)
-- [Baking arguments](Spec-Baking-arguments)
+- [Polymorphic procedures](Specification-Polymorphic-procedures)
+- [Polymorphic types and variables](Specification-Polymorphic-types-and-variables)
+- [Polymorphic parameters](Specification-Polymorphic-parameters)
+- [Polymorphic functions](Specification-Polymorphic-functions)
+- [Polymorphic structs](Specification-Polymorphic-structs)
+- [How polymorphic calls are matched](Specification-How-polymorphic-calls-are-matched)
+- [#modify](Specification-modify)
+- [Baking arguments](Specification-Baking-arguments)
 
 </details>
 
 <details>
 <summary>Macros and code</summary>
 
-- [Macros](Spec-Macros)
-- [Macro declarations, parameters and calls](Spec-Macro-declarations-parameters-and-calls)
-- [Macro expansion and scope](Spec-Macro-expansion-and-scope)
-- [Scope values and #scope_* directives](Spec-Scope-values-and-scope_-directives)
-- [Backticks](Spec-Backticks)
-- [Code values and #code](Spec-Code-values-and-code)
-- [Syntax trees and code nodes](Spec-Syntax-trees-and-code-nodes)
+- [Macros](Specification-Macros)
+- [Macro declarations, parameters and calls](Specification-Macro-declarations-parameters-and-calls)
+- [Macro expansion and scope](Specification-Macro-expansion-and-scope)
+- [Scope values and #scope_* directives](Specification-Scope-values-and-scope_-directives)
+- [Backticks](Specification-Backticks)
+- [Code values and #code](Specification-Code-values-and-code)
+- [Syntax trees and code nodes](Specification-Syntax-trees-and-code-nodes)
 
 </details>
 
 <details>
 <summary>Compile-time execution and metaprogramming</summary>
 
-- [Compile-time execution](Spec-Compile-time-execution)
-- [Compile-time procedures](Spec-Compile-time-procedures)
-- [Directives and notes](Spec-Directives-and-notes)
-- [#run](Spec-run)
-- [#insert and body text](Spec-insert-and-body-text)
-- [Static if](Spec-Static-if)
-- [The metaprogram](Spec-The-metaprogram)
-- [Compilation model and the default metaprogram](Spec-Compilation-model-and-the-default-metaprogram)
-- [The Compiler module interface](Spec-The-Compiler-module-interface)
-- [Plugins and test runners](Spec-Plugins-and-test-runners)
-- [The compiler message loop](Spec-The-compiler-message-loop)
-- [Workspaces](Spec-Workspaces)
+- [Compile-time execution](Specification-Compile-time-execution)
+- [Compile-time procedures](Specification-Compile-time-procedures)
+- [Directives and notes](Specification-Directives-and-notes)
+- [#run](Specification-run)
+- [#insert and body text](Specification-insert-and-body-text)
+- [Static if](Specification-Static-if)
+- [The metaprogram](Specification-The-metaprogram)
+- [Compilation model and the default metaprogram](Specification-Compilation-model-and-the-default-metaprogram)
+- [The Compiler module interface](Specification-The-Compiler-module-interface)
+- [Plugins and test runners](Specification-Plugins-and-test-runners)
+- [The compiler message loop](Specification-The-compiler-message-loop)
+- [Workspaces](Specification-Workspaces)
 
 </details>
 
 <details>
 <summary>Modules and building</summary>
 
-- [Imports, loads and file scopes](Spec-Imports-loads-and-file-scopes)
-- [The build system](Spec-The-build-system)
-- [Targets and platforms](Spec-Targets-and-platforms)
-- [Linking and libraries](Spec-Linking-and-libraries)
+- [Imports, loads and file scopes](Specification-Imports-loads-and-file-scopes)
+- [The build system](Specification-The-build-system)
+- [Targets and platforms](Specification-Targets-and-platforms)
+- [Linking and libraries](Specification-Linking-and-libraries)
 
 </details>
 
 <details>
 <summary>Foreign code and low-level</summary>
 
-- [Foreign procedures and C calls](Spec-Foreign-procedures-and-C-calls)
-- [Intrinsics, atomics and assembly](Spec-Intrinsics-atomics-and-assembly)
+- [Foreign procedures and C calls](Specification-Foreign-procedures-and-C-calls)
+- [Intrinsics, atomics and assembly](Specification-Intrinsics-atomics-and-assembly)
 
 </details>
 

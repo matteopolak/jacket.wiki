@@ -14,7 +14,7 @@ The Jacket tools read environment variables for a few jobs: pointing at a standa
 - Where output goes: [output folder](Tools-Output-folder).
 - Which compiler, standard library and native libraries are used: [prerequisites](Tools-Prerequisites).
 
-The code that declares and reads the variables is described in [the environment registry](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/environment-registry.md).
+The code that declares and reads the variables is described in the environment registry.
 
 ---
 

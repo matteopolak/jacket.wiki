@@ -197,7 +197,7 @@ Your library's own dependencies are shared: `jacket dep` keeps one copy of each 
 
 - [Dependencies reference](Tools-Dependencies): every field and command, version schemes, the publish-time cache and shared dependencies.
 - [Tools](Tools-Command-line-reference#dependencies): the `jacket dep` flags.
-- [Module search order](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/project.md#module-search-order): which folders `#import` looks in.
+- Module search order: which folders `#import` looks in.
 
 ---
 

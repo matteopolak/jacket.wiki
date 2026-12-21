@@ -32,7 +32,7 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 | `REPLACEMENT_INTERFACE` | `Memory_Debugger_Interface` | The memory debugger's implementation, to replace it with your own. |
 | `VISUALIZE_MEMORY_DEBUGGER` | `true` | Lets the memory debugger draw its live view. It tries to connect to a separate viewer on Linux, macOS and Windows every half second; no viewer running is not an error, and tracking works either way. |
 | `TEMP_ALLOCATOR_OVERWRITE_MEMORY` | `false` | Overwrites temporary storage when it is reset, to expose stale pointers. |
-| `TEMP_ALLOCATOR_POISON_FREED_MEMORY` | `false` | Fills temporary storage with a recognizable byte when it is freed. It does what `TEMP_ALLOCATOR_OVERWRITE_MEMORY` does. |
+| `TEMP_ALLOCATOR_POISON_FREED_MEMORY` | `false` | Fills temporary storage with a recognizable byte (`0xda`) when it is freed. It has the same effect as `TEMP_ALLOCATOR_OVERWRITE_MEMORY`: either one turns the fill on. |
 
 ## Types
 

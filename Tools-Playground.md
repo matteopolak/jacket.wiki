@@ -22,7 +22,7 @@ The Format button runs [`jaifmt`](Tools-jaifmt), and the editor gets diagnostics
 
 ## Hosting the engine yourself
 
-The bundle, its JavaScript API and its release packaging are described in [the browser bundle](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/browser-bundle.md).
+The bundle, its JavaScript API and its release packaging are described in the browser bundle.
 
 ---
 

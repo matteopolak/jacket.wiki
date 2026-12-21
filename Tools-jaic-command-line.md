@@ -18,12 +18,12 @@ Options go before or after the file. `jaic -help` lists every option, and the [c
 Every option is in the [reference](Tools-Command-line-reference#compiling). These behaviours are not in the table:
 
 - `-check` and `-interp` can't be combined. With either one, build-only options (`-exe`, `-o`, `-sanitize`, ...) are accepted and ignored, so one command line can build, check or interpret.
-- `-deps` and `-deps_file` list the source files a compile read. CI uses `-deps` to pick jobs ([CI job selection](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/ci-job-selection.md)). `jacket test` records the lists its own compiles read with `-deps_file` ([jacket test](Tools-jacket-test#dependency-store)). `-deps_file` writes the file whole or not at all, so a failed compile writes none.
+- `-deps` and `-deps_file` list the source files a compile read. CI uses `-deps` to pick jobs (CI job selection). `jacket test` records the lists its own compiles read with `-deps_file` ([jacket test](Tools-jacket-test#dependency-store)). `-deps_file` writes the file whole or not at all, so a failed compile writes none.
 - `-emit_references <file>` (with `-check`) lists the standard library declarations the program's own files use, from what the compile resolved: one JSON line per use with `module`, `name` (`Owner.member` for a field or enum value), `kind`, `declared` (`file` relative to the library, `line`) and `used` (`file`, `line`, `column`). An overloaded call names the overload it chose, and an operator (binary, unary or index) names the overload it ran. A direct call of a procedure also has `passed`, the parameters it gave an argument for; the rest took their defaults. Like `-deps_file`, the file is written whole or not at all. Example: `{"module":"Basic","name":"print","kind":"procedure","declared":{"file":"Basic/module.jai","line":120},"used":{"file":"/src/main.jai","line":4,"column":5}}`.
-- `-profile`, `-profile_ops` and `-coverage` (with `-interp`) count what the interpreter runs ([coverage](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/coverage.md)).
+- `-profile`, `-profile_ops` and `-coverage` (with `-interp`) count what the interpreter runs (coverage).
 - `-dev_*` flags study the compiler itself and may change at any time.
 - A build flavor (`-od`, `-o`, `-very_debug`) overrides a build metaprogram's optimization level. Don't combine it with `-O0` to `-O3`.
-- Cranelift writes unoptimized builds and hands LLVM what it cannot build. `-backend llvm` uses LLVM for unoptimized builds too ([Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/native/cranelift-backend.md)). `-backend tpde` has TPDE compile jaic's IR to an unoptimized x86-64 Linux build and fails on anything it cannot write ([TPDE backend](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/native/tpde-backend.md)). `-backend direct` uses jaic's own code generator, written here: about half the compiler instructions of Cranelift for an unoptimized build, baseline CPU only (`-cpu` and target features are refused), and like TPDE it fails, naming the construct, on what it cannot write ([direct backend](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/native/direct-backend.md)).
+- Cranelift writes unoptimized builds and hands LLVM what it cannot build. `-backend llvm` uses LLVM for unoptimized builds too (Cranelift backend). `-backend tpde` has TPDE compile jaic's IR to an unoptimized x86-64 Linux build and fails on anything it cannot write (TPDE backend). `-backend direct` uses jaic's own code generator, written here: about half the compiler instructions of Cranelift for an unoptimized build, baseline CPU only (`-cpu` and target features are refused), and like TPDE it fails, naming the construct, on what it cannot write (direct backend).
 
 ### Where the executable goes
 
@@ -130,7 +130,7 @@ With `-interp`, a program that runs to the end exits with its own status. See [d
 
 ## Environment variables and completions
 
-Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Spec-Workspaces), [build options](Spec-The-build-system) and the [diagnostics](Tools-Diagnostics) renderer.
+Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Specification-Workspaces), [build options](Specification-The-build-system) and the [diagnostics](Tools-Diagnostics) renderer.
 
 ---
 

@@ -131,11 +131,11 @@ Generated text should be a last resort: error messages point into it, and an edi
 
 ## Keeping type info small
 
-Type info that a program reads is stored in the executable. Only the records the program needs are kept, and a struct can opt out of more ([Reflection and type info](Spec-Type-information-and-reflection)). While compiling, a metaprogram sees every declaration as it is type-checked, and can generate code for all structs with a given note instead of one at a time ([Metaprograms](Learn-Metaprograms)).
+Type info that a program reads is stored in the executable. Only the records the program needs are kept, and a struct can opt out of more ([Reflection and type info](Specification-Type-information-and-reflection)). While compiling, a metaprogram sees every declaration as it is type-checked, and can generate code for all structs with a given note instead of one at a time ([Metaprograms](Learn-Metaprograms)).
 
 The calculator is complete as a program; what remains is how it is built. `FUNCTION_NAMES` from [Running code while compiling](Learn-Running-code-while-compiling) is still a list kept by hand, and nothing checks that a builtin follows the calculator's conventions. The next chapter builds it with a metaprogram that finds the builtins itself.
 
-The [reflection reference](Spec-Type-information-and-reflection) lists every `Type_Info` variant and its fields.
+The [reflection reference](Specification-Type-information-and-reflection) lists every `Type_Info` variant and its fields.
 
 ---
 

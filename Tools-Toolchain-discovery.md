@@ -82,7 +82,7 @@ gc-sections = true
 
 `jaic-toolchain` depends on `jaic` (for `Target`). `jaic-native` links with it, `jaic` (the binary) takes the interpreter's library folders from it, `jacket` lists and fills the cache with it, and `test-support` finds tools with it. Downloads use `curl`; `.deb` files are read by a small `ar` parser, then unpacked with `tar`.
 
-Related: [embedded and freestanding targets](Tools-Embedded), [linking](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/native/native-linking.md), [targets](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/targets.md).
+Related: [embedded and freestanding targets](Tools-Embedded), linking, targets.
 
 ---
 

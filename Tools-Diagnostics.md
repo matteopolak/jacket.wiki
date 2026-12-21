@@ -74,7 +74,7 @@ Runtime check failures in compiled programs print the same text as the interpret
 
 ## Writing diagnostics
 
-The style guide and the structure behind these messages are in [compiler diagnostics](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/compiler/diagnostics.md).
+The style guide and the structure behind these messages are in compiler diagnostics.
 
 ---
 

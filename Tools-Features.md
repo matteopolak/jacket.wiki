@@ -4,23 +4,23 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 
 ## The language
 
-- [All of core Jai](https://github.com/matteopolak/jacket/blob/main/docs/language/index.md): types, procedures, structs, enums, unions, arrays, strings, pointers and casts, with the public source of each rule cited.
-- [Polymorphism](Spec-Polymorphic-procedures): `$T` parameters, polymorphic structs, [baking arguments](Spec-Baking-arguments) and [`#modify`](Spec-modify) to constrain or rewrite a procedure's types.
-- [Macros](Spec-Macros) and [`#code`](Spec-Code-values-and-code): code that runs in its caller's scope, with [`for_expansion`](Spec-for_expansion-and-iterator-macros) for custom loops.
-- [The context](Spec-The-context) and [allocators](Spec-Allocators-and-temporary-storage): an implicit per-thread value that carries the allocator, the logger and temporary storage.
-- [`defer`](Spec-defer), [`using`](Spec-using), [`or_else` and `or_return`](Spec-or_else-and-or_return), [operator overloading](Spec-Operator-overloading) and [varargs](Spec-Variadic-arguments).
-- [`Any` and type info](Spec-Type-information-and-reflection): inspect any type at run time or compile time.
-- [Foreign code](Spec-Foreign-procedures-and-C-calls): call C libraries, export procedures and link statically or dynamically.
-- [SIMD, intrinsics and `#asm`](Spec-Intrinsics-atomics-and-assembly): `#asm` covers SSE through AVX2, FMA, AES, SHA, F16C, GFNI and common AVX-512, and runs the same on every CPU, in the interpreter and in the browser.
+- [All of core Jai](https://github.com/matteopolak/jacket/tree/main/docs/spec): types, procedures, structs, enums, unions, arrays, strings, pointers and casts, with the public source of each rule cited.
+- [Polymorphism](Specification-Polymorphic-procedures): `$T` parameters, polymorphic structs, [baking arguments](Specification-Baking-arguments) and [`#modify`](Specification-modify) to constrain or rewrite a procedure's types.
+- [Macros](Specification-Macros) and [`#code`](Specification-Code-values-and-code): code that runs in its caller's scope, with [`for_expansion`](Specification-for_expansion-and-iterator-macros) for custom loops.
+- [The context](Specification-The-context) and [allocators](Specification-Allocators-and-temporary-storage): an implicit per-thread value that carries the allocator, the logger and temporary storage.
+- [`defer`](Specification-defer), [`using`](Specification-using), [`or_else` and `or_return`](Specification-or_else-and-or_return), [operator overloading](Specification-Operator-overloading) and [varargs](Specification-Variadic-arguments).
+- [`Any` and type info](Specification-Type-information-and-reflection): inspect any type at run time or compile time.
+- [Foreign code](Specification-Foreign-procedures-and-C-calls): call C libraries, export procedures and link statically or dynamically.
+- [SIMD, intrinsics and `#asm`](Specification-Intrinsics-atomics-and-assembly): `#asm` covers SSE through AVX2, FMA, AES, SHA, F16C, GFNI and common AVX-512, and runs the same on every CPU, in the interpreter and in the browser.
 - [Runtime checks](Tools-Diagnostics) for overflow, array bounds, narrowing casts and missed `#complete` cases. A failure prints a call stack and the line.
 - [Untyped float constants](https://github.com/matteopolak/jacket/blob/main/docs/extensions/float-locals.md) and [distinct types built from integers](https://github.com/matteopolak/jacket/blob/main/docs/extensions/distinct-from.md).
 
 ## Compile-time programming
 
-- [`#run`](Spec-run), [`#insert`](Spec-insert-and-body-text) and [`#if`](Spec-Static-if): compute values, generate code and branch on constants while compiling.
-- [The compiler interface](Spec-The-Compiler-module-interface): [metaprograms](Spec-The-metaprogram) with [workspaces](Spec-Workspaces), compiler [messages](Spec-The-compiler-message-loop), [syntax trees](Spec-Syntax-trees-and-code-nodes) and [plugins](Spec-Plugins-and-test-runners).
-- [Build programs](Spec-The-build-system): a `build.jai` sets the output, the optimization level and which files make up the program. [Build recipes](Learn-Build-recipes) show the common jobs.
-- [Compile-time execution](Spec-Compile-time-execution) can call C libraries, and C can call back into Jai, even from its own threads.
+- [`#run`](Specification-run), [`#insert`](Specification-insert-and-body-text) and [`#if`](Specification-Static-if): compute values, generate code and branch on constants while compiling.
+- [The compiler interface](Specification-The-Compiler-module-interface): [metaprograms](Specification-The-metaprogram) with [workspaces](Specification-Workspaces), compiler [messages](Specification-The-compiler-message-loop), [syntax trees](Specification-Syntax-trees-and-code-nodes) and [plugins](Specification-Plugins-and-test-runners).
+- [Build programs](Specification-The-build-system): a `build.jai` sets the output, the optimization level and which files make up the program. [Build recipes](Learn-Build-recipes) show the common jobs.
+- [Compile-time execution](Specification-Compile-time-execution) can call C libraries, and C can call back into Jai, even from its own threads.
 - [Compile-time limits](https://github.com/matteopolak/jacket/blob/main/docs/tools/compile-time-limits.md): a step budget and a deadline stop a runaway `#run`, and `-profile_runs` finds the slow one.
 - [Services](https://github.com/matteopolak/jacket/blob/main/docs/extensions/service.md): long-lived helper programs that compile-time code can ask questions.
 
