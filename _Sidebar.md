@@ -480,12 +480,13 @@
 </details>
 
 <details>
-<summary>Graphics and windows (8)</summary>
+<summary>Graphics and windows (9)</summary>
 
 - [Extensions/Android_App](Stdlib-Extensions-Android_App)
 - [Extensions/Desktop](Stdlib-Extensions-Desktop)
 - [Extensions/Gltf](Stdlib-Extensions-Gltf)
 - [Extensions/Image](Stdlib-Extensions-Image)
+- [Extensions/iOS_App](Stdlib-Extensions-iOS_App)
 - [Extensions/Raylib](Stdlib-Extensions-Raylib)
 - [Extensions/SDL3](Stdlib-Extensions-SDL3)
 - [Extensions/UI](Stdlib-Extensions-UI)
