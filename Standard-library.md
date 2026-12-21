@@ -97,6 +97,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 ## Standard library: Audio and video
 
 - [Adpcm](Stdlib-Adpcm): Decodes IMA (DVI) ADPCM audio to 16-bit PCM.
+- [pl_mpeg](Stdlib-pl_mpeg): Bindings to pl_mpeg, an MPEG-1 video and MP2 audio decoder with an MPEG-PS demuxer.
 - [Sound_Player](Stdlib-Sound_Player): Plays sounds: it mixes streams of WAV (PCM or ADPCM) and Ogg Vorbis audio and sends the result to the system's audio output.
 - [stb_vorbis](Stdlib-stb_vorbis): Bindings to stb_vorbis, an Ogg Vorbis decoder.
 - [Wav_File](Stdlib-Wav_File): Reads the format and sample data of a WAV file held in memory: [get_wav_header](jaidoc:Wav_File/get_wav_header) accepts PCM and IMA ADPCM and returns `success = false` for anything else.

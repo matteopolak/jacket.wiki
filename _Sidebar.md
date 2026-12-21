@@ -291,9 +291,10 @@
 </details>
 
 <details>
-<summary>Audio and video (4)</summary>
+<summary>Audio and video (5)</summary>
 
 - [Adpcm](Stdlib-Adpcm)
+- [pl_mpeg](Stdlib-pl_mpeg)
 - [Sound_Player](Stdlib-Sound_Player)
 - [stb_vorbis](Stdlib-stb_vorbis)
 - [Wav_File](Stdlib-Wav_File)
