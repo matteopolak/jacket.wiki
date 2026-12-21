@@ -209,6 +209,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `any_needs_frame` | Whether any window has work for `frame`. |
 | `app_focused` | Whether one of the app's windows has keyboard focus. |
 | `begin_container` | Open a container as the current parent; `end_container` closes it. |
+| `begin_panel` | Start a rounded panel like a docked one: the colour of `surface`, `Theme.panel_radius` corners and the thin outline on all four sides, drawn above what the panel holds. |
 | `bind` | Run `proc(data, node)` as an effect: it runs now and again whenever a signal or memo it read changes. |
 | `bundled_theme` | The bundled theme `id`: its colours, with the sizes and spacing of `base`. |
 | `bundled_themes` | The bundled themes, in the order a menu lists them: the built-in ones, then the others. |
@@ -304,6 +305,7 @@ Tests build the same procedures without a window or a GPU (`headless`, `mount`, 
 | `empty_note` | One plain line for a pane that has nothing to offer, such as "No messages". |
 | `empty_state` | The title and rows of a pane with nothing in it, centred in the space it is given. |
 | `end_container` | Close the innermost open container. |
+| `end_panel` | End the panel `begin_panel` started. |
 | `errors` | The errors reported since the last `clear_errors`. |
 | `file_icon` | The icon for a file or folder by its name: Jai source is the Jai logo, other source code braces, images a texture, audio a waveform, fonts a glyph, shaders a shader, other text and data a page... |
 | `file_tint` | The colour of the icon for a file or folder by its name: `icon_tint` of its icon, with the data and markup formats told apart (JSON, Markdown, configuration and web files each have their own), and a... |
