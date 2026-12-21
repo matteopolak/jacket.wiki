@@ -190,22 +190,23 @@ finish with `SDL_Quit`.
 | `AUDIO_F32` | 32-bit floating point samples |
 | `AUDIO_F32LSB` | 32-bit floating point samples |
 | `AUDIO_F32MSB` | As above, but big-endian byte order |
-| `AUDIO_F32SYS` | 32-bit floating point samples |
+| `AUDIO_F32SYS` | As above, but big-endian byte order |
 | `AUDIO_S16` | Signed 16-bit samples |
 | `AUDIO_S16LSB` | Signed 16-bit samples |
 | `AUDIO_S16MSB` | As above, but big-endian byte order |
-| `AUDIO_S16SYS` | Signed 16-bit samples |
+| `AUDIO_S16SYS` | As above, but big-endian byte order |
 | `AUDIO_S32` | 32-bit integer samples |
 | `AUDIO_S32LSB` | 32-bit integer samples |
 | `AUDIO_S32MSB` | As above, but big-endian byte order |
-| `AUDIO_S32SYS` | 32-bit integer samples |
+| `AUDIO_S32SYS` | As above, but big-endian byte order |
 | `AUDIO_S8` | Signed 8-bit samples |
 | `AUDIO_U16` | Unsigned 16-bit samples |
 | `AUDIO_U16LSB` | Unsigned 16-bit samples |
 | `AUDIO_U16MSB` | As above, but big-endian byte order |
-| `AUDIO_U16SYS` | Unsigned 16-bit samples |
+| `AUDIO_U16SYS` | As above, but big-endian byte order |
 | `AUDIO_U8` | Unsigned 8-bit samples |
 | `HAVE_DLOPEN` | C library functions |
+| `M_PI` | pi |
 | `RW_SEEK_CUR` | Seek relative to current read point |
 | `RW_SEEK_END` | Seek relative to the end of data |
 | `RW_SEEK_SET` | Seek from the beginning of data |
@@ -218,6 +219,7 @@ finish with `SDL_Quit`.
 | `SDL_DONTFREE` | Surface is referenced internally |
 | `SDL_FILESYSTEM_COCOA` | enable filesystem support |
 | `SDL_FLOATWORDORDER` | By default, assume that floats words follow the memory system mode. |
+| `SDL_FLT_EPSILON` | 0x0.000002p0 |
 | `SDL_HAPTIC_AUTOCENTER` | Device can set autocenter. |
 | `SDL_HAPTIC_CARTESIAN` | Uses cartesian coordinates for the direction. |
 | `SDL_HAPTIC_CONSTANT` | Constant effect supported. |
@@ -948,6 +950,8 @@ finish with `SDL_Quit`.
 | `SDL_JoystickSetVirtualButton` | Set values on an opened, virtual-joystick's button. |
 | `SDL_JoystickSetVirtualHat` | Set values on an opened, virtual-joystick's hat. |
 | `SDL_JoystickUpdate` | Update the current state of the open joysticks. |
+| `SDL_LinuxSetThreadPriority` | Sets the UNIX nice value for a thread. |
+| `SDL_LinuxSetThreadPriorityAndPolicy` | Sets the priority (not nice level) and scheduling policy for a thread. |
 | `SDL_LoadBMP` | Load a surface from a file. |
 | `SDL_LoadBMP_RW` | Load a BMP image from a seekable SDL data stream. |
 | `SDL_LoadDollarTemplates` | Load Dollar Gesture templates from a file. |
@@ -1002,6 +1006,7 @@ finish with `SDL_Quit`.
 | `SDL_OpenAudio` | This function is a legacy means of opening the audio device. |
 | `SDL_OpenAudioDevice` | Open a specific audio device. |
 | `SDL_OpenURL` | Open a URL/URI in the browser or other appropriate external application. |
+| `SDL_OutOfMemory` | Private error reporting function - used internally. |
 | `SDL_PauseAudio` | This function is a legacy means of pausing the audio device. |
 | `SDL_PauseAudioDevice` | Use this function to pause and unpause audio playback on a specified device. |
 | `SDL_PeepEvents` | Check the event queue for messages and optionally return them. |
@@ -1213,7 +1218,7 @@ finish with `SDL_Quit`.
 | `SDL_WriteLE64` | Use this function to write 64 bits in native format to a `SDL_RWops` as little-endian data. |
 | `SDL_WriteU8` | Use this function to write a byte to an `SDL_RWops`. |
 
-The docs site also lists 1346 declarations that have no description.
+The docs site also lists 1356 declarations that have no description.
 
 ---
 

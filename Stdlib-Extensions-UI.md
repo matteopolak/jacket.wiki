@@ -4,6 +4,9 @@
 
 A native user interface library for jaic programs.
 
+On Android the app's window comes from `Extensions/Android_App`; `run_app`, native menus and the clipboard are desktop
+only, and a window the UI would open itself cannot be made.
+
 Windows, rendering and text are our own: the window comes from `Window_Creation`, drawing from
 `Extensions/WebGPU` (Metal, Vulkan or D3D12 natively, the page's WebGPU in the playground) and
 text from FreeType into a glyph atlas. Widgets are built once. What changes over time lives in
@@ -11,7 +14,7 @@ signals (`signal`, `memo`), and each text, style or paint that reads one is
 redone alone when it changes. A frame with nothing changed does nothing. Containers are `for`
 blocks.
 
-```jai,no_run
+```jai,no_run,skip_on(android)
 #import "Basic";
 #import "Extensions/UI";
 

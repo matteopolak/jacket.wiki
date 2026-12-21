@@ -24,10 +24,11 @@ Bindings to the Objective-C runtime and Foundation types such as `NSString`, `NS
 | Name | Summary |
 | --- | --- |
 | `create_objc_class_member_stub` | Returns a field declaration that reserves the bytes a native class adds beyond its superclass. |
+| `objc_allocateClassPair` | The runtime's own entry points take a C string, which a wrapper here that takes a Jai string would hide. |
 | `objc_func_encode` | Returns the method type encoding of `ty`: the return type followed by each argument type. |
 | `type_check_objc_method_type` | Aborts unless `ty` can implement an Objective-C method. |
 
-The docs site also lists 115 declarations that have no description.
+The docs site also lists 118 declarations that have no description.
 
 ---
 

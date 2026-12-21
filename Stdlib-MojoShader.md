@@ -4,8 +4,9 @@
 
 Bindings to MojoShader, a library that translates Direct3D shaders for other graphics APIs.
 
-`MOJOSHADER_parse` converts compiled shader bytecode and `MOJOSHADER_compile` compiles HLSL source, both
-for an output profile named by a string.
+`MOJOSHADER_parse` converts compiled shader bytecode for an output profile named by a string, and
+`MOJOSHADER_compileEffect` reads a compiled effect file. The library has no HLSL compiler, shader assembler or
+preprocessor: compile shaders to bytecode first.
 
 ## Import
 
@@ -17,37 +18,12 @@ for an output profile named by a string.
 
 | Name | Summary |
 | --- | --- |
-| `MOJOSHADER_astBlockStatement` | something enclosed in "{}" braces. |
-| `MOJOSHADER_astData` | Structure used to return data from parsing of a shader into an AST... |
-| `MOJOSHADER_astDataTypeStructMember` | This is just part of DataTypeStruct, never appears outside of it. |
-| `MOJOSHADER_astDataTypeType` | High-level datatypes for AST nodes. |
-| `MOJOSHADER_astExpressionIdentifier` | Identifier indexes aren't available until semantic analysis phase completes. |
-| `MOJOSHADER_astGeneric` | You can cast any AST node pointer to this. |
-| `MOJOSHADER_astNode` | this is way cleaner than all the nasty typecasting. |
-| `MOJOSHADER_astNodeType` | Structures that make up the parse tree... |
 | `MOJOSHADER_attribute` | These are the attributes to be set for a shader. "Attributes" are what Direct3D calls "Vertex Declarations Usages" ... |
 | `MOJOSHADER_attributeType` | Data types for vertex attribute streams. |
-| `MOJOSHADER_compileData` | Structure used to return data from parsing of a shader... |
 | `MOJOSHADER_constant` | These are the constants defined in a shader. |
 | `MOJOSHADER_glGetProcAddress` | Signature for function lookup callbacks. |
-| `MOJOSHADER_includeClose` | This callback allows an app to clean up the results of a previous includeOpen callback. |
-| `MOJOSHADER_includeOpen` | This callback allows an app to handle #include statements for the preprocessor. |
-| `MOJOSHADER_includeType` | Used with the `MOJOSHADER_includeOpen` callback. |
-| `MOJOSHADER_irBinOpType` | These are used for `MOJOSHADER_irBinOp` |
-| `MOJOSHADER_irDiscard` | You can cast any IR node pointer to this. |
-| `MOJOSHADER_irExpression` | Wrap the whole category in a union for type "safety." |
-| `MOJOSHADER_irExprInfo` | `MOJOSHADER_irExpression` types... |
-| `MOJOSHADER_irExprList` | `MOJOSHADER_irMisc` types. |
-| `MOJOSHADER_irGeneric` | You can cast any IR node pointer to this. |
-| `MOJOSHADER_irMisc` | Wrap the whole category in a union for type "safety." |
-| `MOJOSHADER_irMove` | `MOJOSHADER_irStatement` types. |
-| `MOJOSHADER_irNode` | This is a catchall for all your needs. :) |
-| `MOJOSHADER_irNodeType` | Intermediate Representation interface... !!! |
-| `MOJOSHADER_irStatement` | Wrap the whole category in a union for type "safety." |
 | `MOJOSHADER_malloc` | These allocators work just like the C runtime's `malloc()` and `free()` (in fact, they probably use `malloc()` and `free()` internally if you don't specify your own allocator, but don't rely on that... |
 | `MOJOSHADER_parseData` | Structure used to return data from parsing of a shader... |
-| `MOJOSHADER_preprocessData` | Structure used to return data from preprocessing of a shader... |
-| `MOJOSHADER_preprocessorDefine` | Structure used to pass predefined macros. |
 | `MOJOSHADER_preshaderOpcode` | !!! |
 | `MOJOSHADER_sampler` | These are the samplers to be set for a shader. ... |
 | `MOJOSHADER_samplerMap` | This struct is used if you have to force a sampler to a specific type. |
@@ -79,15 +55,12 @@ for an output profile named by a string.
 | `MOJOSHADER_PROFILE_NV3` | Profile string for OpenGL ARB 1.0 shaders with Nvidia 3.0 extensions: `GL_NV_vertex_program3` and `GL_NV_fragment_program2` |
 | `MOJOSHADER_PROFILE_NV4` | Profile string for OpenGL ARB 1.0 shaders with Nvidia 4.0 extensions: `GL_NV_gpu_program4` |
 | `MOJOSHADER_PROFILE_SPIRV` | Profile string for SPIR-V binary output |
-| `MOJOSHADER_SRC_PROFILE_HLSL_VS_1_1` | Source profile strings for HLSL: Direct3D High Level Shading Language. |
 
 ## Procedures
 
 | Name | Summary |
 | --- | --- |
-| `MOJOSHADER_assemble` | This function is optional. |
 | `MOJOSHADER_changeset` | For determining the revision control changeset of MojoShader you are using: |
-| `MOJOSHADER_compile` | This function is optional. |
 | `MOJOSHADER_d3d11BindShaders` | This binds individual shaders together, to be linked into a single working program once `MOJOSHADER_d3d11ProgramReady` is called. |
 | `MOJOSHADER_d3d11CompileShader` | Compile a buffer of Direct3D 9 shader bytecode into a Direct3D 11 shader. |
 | `MOJOSHADER_d3d11CompileVertexShader` | Using the given input layout, compiles the vertex shader with input parameters that will be compatible with the incoming vertex data. |
@@ -102,10 +75,7 @@ for an output profile named by a string.
 | `MOJOSHADER_d3d11ProgramReady` | Inform MojoShader that it should commit any pending state and prepare the final shader program object, linking the input/output parameter data to be compatible with the more-strict Shader Model 4... |
 | `MOJOSHADER_d3d11ShaderAddRef` | Increments a shader's internal refcount. |
 | `MOJOSHADER_d3d11UnmapUniformBufferMemory` | Tells the context that you are done with the memory mapped by `MOJOSHADER_d3d11MapUniformBufferMemory`. |
-| `MOJOSHADER_freeAstData` | Call this to dispose of AST parsing results when you are done with them. |
-| `MOJOSHADER_freeCompileData` | Call this to dispose of compile results when you are done with them. |
 | `MOJOSHADER_freeParseData` | Call this to dispose of parsing results when you are done with them. |
-| `MOJOSHADER_freePreprocessData` | Call this to dispose of preprocessing results when you are done with them. |
 | `MOJOSHADER_freePreshader` | You almost certainly don't need this function, unless you absolutely know why you need it without hesitation. |
 | `MOJOSHADER_glAvailableProfiles` | Get a list of available profiles. |
 | `MOJOSHADER_glBestProfile` | Determine the best profile to use for the current system. |
@@ -146,9 +116,7 @@ for an output profile named by a string.
 | `MOJOSHADER_linkSPIRVShaders` | You almost certainly don't need this function, unless you absolutely know why you need it without hesitation. |
 | `MOJOSHADER_maxShaderModel` | Determine the highest supported Shader Model for a profile. |
 | `MOJOSHADER_parse` | Parse a compiled Direct3D shader's bytecode. |
-| `MOJOSHADER_parseAst` | You almost certainly don't need this function, unless you absolutely know why you need it without hesitation. |
 | `MOJOSHADER_parsePreshader` | You almost certainly don't need this function, unless you absolutely know why you need it without hesitation. |
-| `MOJOSHADER_preprocess` | This function is optional. |
 | `MOJOSHADER_sdlBindProgram` | This binds the program to the active context, and does nothing particularly special until you start working with uniform buffers or shader modules. |
 | `MOJOSHADER_sdlBindShaders` | This "binds" individual shaders, which effectively means the context will store these shaders for later retrieval. |
 | `MOJOSHADER_sdlCompileShader` | Compile a buffer of Direct3D shader bytecode into an `SDL_gpu` shader module. |
@@ -171,7 +139,7 @@ for an output profile named by a string.
 | `MOJOSHADER_sdlUpdateUniformBuffers` | Pushes the uniform buffer updates for the currently bound program. |
 | `MOJOSHADER_version` | For determining the version of MojoShader you are using: |
 
-The docs site also lists 112 declarations that have no description.
+The docs site also lists 27 declarations that have no description.
 
 ---
 
