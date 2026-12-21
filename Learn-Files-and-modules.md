@@ -167,7 +167,7 @@ error[unknown-identifier]: unknown identifier `tokenize`
    ╰─
 ```
 
-That leaves the module free to rename or rewrite its parser without breaking a program that uses it. There are three scopes. `#scope_export` is the default and visible to importers. `#scope_module` is visible to every file of the module but not to importers, which is the right place for helpers shared between a module's files. `#scope_file` is visible to one file. A scope directive applies to the declarations after it in the same file, until the next one. The [scoping reference](Language-Scopes-and-identifiers) has the details.
+That leaves the module free to rename or rewrite its parser without breaking a program that uses it. There are three scopes. `#scope_export` is the default and visible to importers. `#scope_module` is visible to every file of the module but not to importers, which is the right place for helpers shared between a module's files. `#scope_file` is visible to one file. A scope directive applies to the declarations after it in the same file, until the next one. The [scoping reference](Spec-Scopes-and-identifiers) has the details.
 
 ## Module parameters
 
@@ -204,7 +204,7 @@ END ``
 = 10
 ```
 
-Each set of values makes a separate copy of the module, so one program can import `Calc` twice with different settings. The copies do not share their types: a `Variable` of one is not a `Variable` of the other. `G :: #import "Calc"(SHOW_TOKENS = true);` keeps a copy behind a name, and `using,only(calculate) C :: #import "Calc";` brings only `calculate` into the file unprefixed. [Modules and imports](Language-Imports-loads-and-file-scopes) lists every form of `#import`, and [module parameters](Language-Imports-loads-and-file-scopes) covers how they are matched.
+Each set of values makes a separate copy of the module, so one program can import `Calc` twice with different settings. The copies do not share their types: a `Variable` of one is not a `Variable` of the other. `G :: #import "Calc"(SHOW_TOKENS = true);` keeps a copy behind a name, and `using,only(calculate) C :: #import "Calc";` brings only `calculate` into the file unprefixed. [Modules and imports](Spec-Imports-loads-and-file-scopes) lists every form of `#import`, and [module parameters](Spec-Imports-loads-and-file-scopes) covers how they are matched.
 
 ## Other ways to name a module
 

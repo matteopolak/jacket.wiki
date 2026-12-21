@@ -165,7 +165,7 @@ The early `return` for `4 $ 4` still prints the closing line. A `return` added l
 
 Operators are still applied from left to right, so `1 + 2 * 3` is 9, and parentheses are not read. Both need the expression as a tree, and `next_token` already returns four results that every caller has to unpack. The next chapter adds structs for tokens and nodes.
 
-The [control flow reference](Language-Control-flow) lists every loop and case rule.
+The [control flow reference](Spec-Control-flow) lists every loop and case rule.
 
 ---
 

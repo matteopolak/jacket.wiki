@@ -67,7 +67,7 @@ The natvis shows less than the Python formatters, because natvis expressions can
 
 ## Requirements
 
-LLDB with Python (LLDB 18 or newer; `--recognizer-function` picks out Jai enums), GDB with Python, and natvis support in Visual Studio, WinDbg or cdb. Related: [debug info](Tools-Debug-information), [Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/native/cranelift-backend.md), [reflection](Language-Type-information-and-reflection).
+LLDB with Python (LLDB 18 or newer; `--recognizer-function` picks out Jai enums), GDB with Python, and natvis support in Visual Studio, WinDbg or cdb. Related: [debug info](Tools-Debug-information), [Cranelift backend](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/native/cranelift-backend.md), [reflection](Spec-Type-information-and-reflection).
 
 ## How the formatters read debug information
 

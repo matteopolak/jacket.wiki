@@ -272,7 +272,7 @@ format_error :: (source: string, at: Token, message: string) -> string {
 
 Errors now show where they happened. The program still never gives memory back: every node comes from `New`, every error message from a `String_Builder`, and none of it is freed. One expression leaks a few hundred bytes, and a calculator that evaluates a line at a time for hours leaks without end. The next chapter fixes that without a single `free` in the parser.
 
-More in the reference: [pointers and arrays](Language-Arrays-and-slices), [strings and literals](Language-Strings), and the [String](https://github.com/matteopolak/jacket/tree/main/stdlib/String) and [Basic](https://github.com/matteopolak/jacket/tree/main/stdlib/Basic) modules.
+More in the reference: [pointers and arrays](Spec-Arrays-and-slices), [strings and literals](Spec-Strings), and the [String](https://github.com/matteopolak/jacket/tree/main/stdlib/String) and [Basic](https://github.com/matteopolak/jacket/tree/main/stdlib/Basic) modules.
 
 ---
 

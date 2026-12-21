@@ -130,7 +130,7 @@ With `-interp`, a program that runs to the end exits with its own status. See [d
 
 ## Environment variables and completions
 
-Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Language-Workspaces), [build options](Language-The-build-system) and the [diagnostics](Tools-Diagnostics) renderer.
+Environment variables are in the [reference](Tools-Command-line-reference#environment-variables). Completion scripts are in its [shell completions](Tools-Command-line-reference#shell-completions) section. See also [metaprogram plugins](Spec-Workspaces), [build options](Spec-The-build-system) and the [diagnostics](Tools-Diagnostics) renderer.
 
 ---
 

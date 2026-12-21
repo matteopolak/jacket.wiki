@@ -243,7 +243,7 @@ A `cast(int)` converts on purpose. `#type,isa T` is the looser variant: a value 
 
 The program is now in three parts, tokenizing, parsing and evaluating, and the answers are right. Errors do not say where they happened: `2 * (3 +` is reported as "not an expression" with no location. `peek_token` tokenizes every token twice, and every node comes from `New` and is never freed. The next chapter keeps the tokens in an array, points into the source instead of copying it, and builds error messages that show the place.
 
-The references have every detail: [structs](Language-Structs), [using](Language-using), [enums](Language-Enums) and [unions](Language-Unions-and-tagged-unions).
+The references have every detail: [structs](Spec-Structs), [using](Spec-using), [enums](Spec-Enums) and [unions](Spec-Unions-and-tagged-unions).
 
 ---
 

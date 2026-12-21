@@ -276,7 +276,7 @@ The target must be a single procedure, not an overloaded name, or a polymorphic 
 
 Every function is written twice: once as a procedure, `builtin_max`, and once as a row of `FUNCTIONS`. Forgetting the row leaves a function that is never found. And the behaviour is checked only by reading what `main` prints. The next chapter has the compiler check both, by running the calculator while it compiles.
 
-The [polymorphism reference](Language-Polymorphic-procedures) covers the details: how arguments are matched, `$T/.[A, B]` lists of allowed types, and what a `#modify` block may change.
+The [polymorphism reference](Spec-Polymorphic-procedures) covers the details: how arguments are matched, `$T/.[A, B]` lists of allowed types, and what a `#modify` block may change.
 
 ---
 
