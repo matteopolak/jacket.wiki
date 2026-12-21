@@ -16,12 +16,12 @@ Every operator and the section that defines it.
 
 | Operator | Summary | Defined in |
 | --- | --- | --- |
-| [`==`](Specification-Comparison-and-assignment#form) | `=` is valid only as a statement and cannot be nested inside an expression. | [Comparison and assignment: Form](Specification-Comparison-and-assignment#form) |
-| [`!=`](Specification-Comparison-and-assignment#equality) | Comparing values of different types produces a type mismatch error, except that number types may be compared with each other. | [Comparison and assignment: Equality](Specification-Comparison-and-assignment#equality) |
-| [`<`](Specification-Comparison-and-assignment#comparison-operators) | A comparison such as `>=` produces a `boolean` result. | [Comparison and assignment: Comparison operators](Specification-Comparison-and-assignment#comparison-operators) |
-| [`>`](Specification-Comparison-and-assignment#comparison-operators) | A comparison such as `>=` produces a `boolean` result. | [Comparison and assignment: Comparison operators](Specification-Comparison-and-assignment#comparison-operators) |
-| [`<=`](Specification-Comparison-and-assignment#comparison-operators) | A comparison such as `>=` produces a `boolean` result. | [Comparison and assignment: Comparison operators](Specification-Comparison-and-assignment#comparison-operators) |
-| [`>=`](Specification-Comparison-and-assignment#comparison-operators) | A comparison such as `>=` produces a `boolean` result. | [Comparison and assignment: Comparison operators](Specification-Comparison-and-assignment#comparison-operators) |
+| [`==`](Specification-Comparison-and-assignment#results-and-equality) | Comparison operators produce a boolean result. | [Comparison and assignment: Results and equality](Specification-Comparison-and-assignment#results-and-equality) |
+| [`!=`](Specification-Comparison-and-assignment#results-and-equality) | Comparison operators produce a boolean result. | [Comparison and assignment: Results and equality](Specification-Comparison-and-assignment#results-and-equality) |
+| [`<`](Specification-Comparison-and-assignment#ordering) | The `<` operator gives true when its left operand is below its right operand, and `>` gives true when the left operand is above the right. | [Comparison and assignment: Ordering](Specification-Comparison-and-assignment#ordering) |
+| [`>`](Specification-Comparison-and-assignment#ordering) | The `<` operator gives true when its left operand is below its right operand, and `>` gives true when the left operand is above the right. | [Comparison and assignment: Ordering](Specification-Comparison-and-assignment#ordering) |
+| [`<=`](Specification-Comparison-and-assignment#ordering) | The `<` operator gives true when its left operand is below its right operand, and `>` gives true when the left operand is above the right. | [Comparison and assignment: Ordering](Specification-Comparison-and-assignment#ordering) |
+| [`>=`](Specification-Comparison-and-assignment#ordering) | The `<` operator gives true when its left operand is below its right operand, and `>` gives true when the left operand is above the right. | [Comparison and assignment: Ordering](Specification-Comparison-and-assignment#ordering) |
 
 ## Logical
 
@@ -30,7 +30,7 @@ Every operator and the section that defines it.
 | [`&&`](Specification-Operators-and-expressions#precedence-and-associativity) | Almost all operators are left-associative, and no operator is right-associative. | [Operators and expressions: Precedence and associativity](Specification-Operators-and-expressions#precedence-and-associativity) |
 | [`||`](Specification-Operators-and-expressions#precedence-and-associativity) | Almost all operators are left-associative, and no operator is right-associative. | [Operators and expressions: Precedence and associativity](Specification-Operators-and-expressions#precedence-and-associativity) |
 | [`!`](Specification-Operators-and-expressions#logical-operators) | Boolean operators use short-circuit evaluation. | [Operators and expressions: Logical operators](Specification-Operators-and-expressions#logical-operators) |
-| [`!!`](Specification-Casts-and-conversions#casts-to-bool) | Applied to the literals 1 and 0, `xx` produces a `bool`. | [Casts and conversions: Casts to bool](Specification-Casts-and-conversions#casts-to-bool) |
+| [`!!`](Specification-Casts-and-conversions#boolean-conversions) | Applying `!!` to an integer yields a `bool`: nonzero inputs produce true, and zero produces false. | [Casts and conversions: Boolean conversions](Specification-Casts-and-conversions#boolean-conversions) |
 
 ## Bitwise
 
@@ -50,17 +50,23 @@ Every operator and the section that defines it.
 | Operator | Summary | Defined in |
 | --- | --- | --- |
 | [`=`](Specification-Variable-declarations#declaration-forms) | Each declaration ties an identifier to a value. | [Variable declarations: Declaration forms](Specification-Variable-declarations#declaration-forms) |
-| [`+=`](Specification-Comparison-and-assignment#compound-assignment) | Compound assignment operators combine the current value of the variable on their left with the right operand and store the result back in that variable. | [Comparison and assignment: Compound assignment](Specification-Comparison-and-assignment#compound-assignment) |
-| [`-=`](Specification-for_expansion-and-iterator-macros#loop-controls) | Code in a `for_expansion` that contains no loop and does not map the loop controls can cause an infinite loop. | [for_expansion and iterator macros: Loop controls](Specification-for_expansion-and-iterator-macros#loop-controls) |
-| [`*=`](Specification-Comparison-and-assignment#compound-assignment) | Compound assignment operators combine the current value of the variable on their left with the right operand and store the result back in that variable. | [Comparison and assignment: Compound assignment](Specification-Comparison-and-assignment#compound-assignment) |
+| [`+=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`-=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`*=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`/=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`%=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`&=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`|=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`^=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
+| [`<<=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
 | [`>>=`](Specification-Bitwise-operators-and-shifts#shift-operators) | In infix position the left shift operator is spelled `<<`, and `>>` is the right shift. | [Bitwise operators and shifts: Shift operators](Specification-Bitwise-operators-and-shifts#shift-operators) |
-| [`||=`](Specification-Operators-and-expressions#logical-operators) | Boolean operators use short-circuit evaluation. | [Operators and expressions: Logical operators](Specification-Operators-and-expressions#logical-operators) |
+| [`||=`](Specification-Comparison-and-assignment#compound-assignment-operators) | Each compound assignment operator is the compound form of a binary operator. | [Comparison and assignment: Compound assignment operators](Specification-Comparison-and-assignment#compound-assignment-operators) |
 
 ## Pointers, members and subscripts
 
 | Operator | Summary | Defined in |
 | --- | --- | --- |
-| [`.*`](Specification-for-loops-and-for_expansion#iterating-by-pointer) | Writing `*` before the element name binds a pointer to each element, and the element is changed by dereferencing that pointer. | [for loops and for_expansion: Iterating by pointer](Specification-for-loops-and-for_expansion#iterating-by-pointer) |
+| [`.*`](Specification-Pointers#dereference) | A pointer is dereferenced by prefixing it with the `*` operator, and an explicit pointer dereference is a unary operator. | [Pointers: Dereference](Specification-Pointers#dereference) |
 | [`.`](Specification-Operators-and-expressions#member-access-and-subscripts) | The `.` operator is binary and has precedence 10, and it accesses struct members. | [Operators and expressions: Member access and subscripts](Specification-Operators-and-expressions#member-access-and-subscripts) |
 | [`[]`](Specification-Arrays-and-slices#subscripting) | Square brackets subscript an array, and the result of a subscript has the element type of the array. | [Arrays and slices: Subscripting](Specification-Arrays-and-slices#subscripting) |
 | [`[..]`](Specification-Arrays-and-slices#dynamically-sized-and-unsized-arrays) | Writing `[..]` before an element type produces a dynamically sized array, and writing `[]` produces an array type whose size is unknown. | [Arrays and slices: Dynamically sized and unsized arrays](Specification-Arrays-and-slices#dynamically-sized-and-unsized-arrays) |

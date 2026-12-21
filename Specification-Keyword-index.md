@@ -7,7 +7,7 @@ Every keyword of the language and the section that defines it.
 | [`assert`](Specification-Control-flow#assert) | `assert` is declared by the `Basic` module as a macro (`#expand`), so it can take an optional message and format arguments, and it records the caller's location. | [Control flow: assert](Specification-Control-flow#assert) |
 | [`break`](Specification-Control-flow#break-and-continue) | A `break` is valid only within a loop. | [Control flow: break and continue](Specification-Control-flow#break-and-continue) |
 | [`case`](Specification-Control-flow#switch) | A `case` clause consists of the keyword `case` and a value. | [Control flow: switch](Specification-Control-flow#switch) |
-| [`cast`](Specification-Casts-and-conversions#cast-syntax) | An expression is cast with the form `cast(DestinationType, expression)`. | [Casts and conversions: Cast syntax](Specification-Casts-and-conversions#cast-syntax) |
+| [`cast`](Specification-Casts-and-conversions#explicit-casts) | Casting uses dedicated syntax rather than a call to an intrinsic procedure. | [Casts and conversions: Explicit casts](Specification-Casts-and-conversions#explicit-casts) |
 | [`code_of`](Specification-Code-values-and-code#compile-time-access) | After parsing and typechecking, the compiler makes code visible to the user, who may inspect or alter it during compilation. | [Code values and #code: Compile-time access](Specification-Code-values-and-code#compile-time-access) |
 | [`context`](Specification-The-context#the-context-keyword) | `context` is a keyword that denotes the global data record and cannot be used as an ordinary identifier. | [The context: The context keyword](Specification-The-context#the-context-keyword) |
 | [`continue`](Specification-Control-flow#break-and-continue) | A `break` is valid only within a loop. | [Control flow: break and continue](Specification-Control-flow#break-and-continue) |
@@ -28,7 +28,7 @@ Every keyword of the language and the section that defines it.
 | [`it_index`](Specification-for_expansion-and-iterator-macros#named-iteration-variables) | A for expansion renames declarations named `it` or `it_index` so that they correspond to the loop variables. | [for_expansion and iterator macros: Named iteration variables](Specification-for_expansion-and-iterator-macros#named-iteration-variables) |
 | [`new`](Specification-Allocators-and-temporary-storage) | Allocators, `new`, `alloc`, heap and temporary storage. | [Allocators and temporary storage](Specification-Allocators-and-temporary-storage) |
 | [`no_inline`](Specification-Inlining#suppressing-inlining) | In a declaration, `no_inline` appears after `::` and before the parameter list, and the procedure it declares is not inlined. | [Inlining: Suppressing inlining](Specification-Inlining#suppressing-inlining) |
-| [`null`](Specification-Pointers#null) | A struct declared without a value gives each of its pointer members the value null. | [Pointers: Null](Specification-Pointers#null) |
+| [`null`](Specification-Pointers#null) | Assigning `null` to a pointer clears the value it stored. | [Pointers: Null](Specification-Pointers#null) |
 | [`operator`](Specification-Operator-overloading#declaring-an-overload) | An overload begins with `operator`, followed by the operator itself (`operator +`, `operator []`, `operator +=`); the rest is written like a procedure: a parameter list and a result type. | [Operator overloading: Declaring an overload](Specification-Operator-overloading#declaring-an-overload) |
 | [`or_else`](Specification-or_else-and-or_return#or_else) | The `or_else` behaviour is implemented as a macro in user code. | [or_else and or_return: or_else](Specification-or_else-and-or_return#or_else) |
 | [`or_return`](Specification-or_else-and-or_return#or_return) | `or_return` is a metaprogram that wraps procedure calls and processes the values they return. | [or_else and or_return: or_return](Specification-or_else-and-or_return#or_return) |
@@ -44,7 +44,7 @@ Every keyword of the language and the section that defines it.
 | [`union`](Specification-Unions-and-tagged-unions#declaration) | A union is declared with the keyword `union` where a struct declaration would use `struct`. | [Unions and tagged unions: Declaration](Specification-Unions-and-tagged-unions#declaration) |
 | [`using`](Specification-using#statements) | Inside a procedure body, `using` can begin a statement. | [using: Statements](Specification-using#statements) |
 | [`while`](Specification-Control-flow#while-loops) | A `while` condition may be a declaration, and the loop continues as long as the initializer yields a value, including integer results instead of booleans. | [Control flow: while loops](Specification-Control-flow#while-loops) |
-| [`xx`](Specification-Casts-and-conversions#auto-casts) | The auto cast is written `xx expression`, and the compiler infers its destination type. | [Casts and conversions: Auto casts](Specification-Casts-and-conversions#auto-casts) |
+| [`xx`](Specification-Casts-and-conversions#auto-casts) | The form `xx expression` is an auto cast, and the destination type is deduced by the compiler. | [Casts and conversions: Auto casts](Specification-Casts-and-conversions#auto-casts) |
 
 ---
 

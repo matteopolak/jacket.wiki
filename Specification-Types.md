@@ -86,7 +86,7 @@ Handle :: #type, distinct u32;
 a: Handle = 5;
 ```
 
-Values that are not literals never convert implicitly to `Handle`, so [`cast`](Specification-Casts-and-conversions#cast-syntax) must be used. Applying `cast` to a string literal yields a value of the named distinct type. Built-in arithmetic operators accept a distinct integer together with integer literals, without a cast.<sup>[\[53\]](#ref-53)</sup><sup>[\[54\]](#ref-54)</sup>
+Values that are not literals never convert implicitly to `Handle`, so [`cast`](Specification-Casts-and-conversions#explicit-casts) must be used. Applying `cast` to a string literal yields a value of the named distinct type. Built-in arithmetic operators accept a distinct integer together with integer literals, without a cast.<sup>[\[53\]](#ref-53)</sup><sup>[\[54\]](#ref-54)</sup>
 
 ## isa types
 
