@@ -1,11 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 15:56 UTC (commit `587599d6b`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 17:54 UTC (commit `062f00f9b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50627936896) | replay fuzz regressions, Linux clipboard (X11), shellcheck, stdlib runtime tests (windows-x64, 1/4), stdlib runtime tests (windows-arm64, 2/2) and 19 more |
-| determinism | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50645748587) | determinism (macos-15, 1/3) |
+| determinism | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50852339515) | determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50799728350) | metamorphic (1/4), metamorphic (4/4), metamorphic (3/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50783455265) | fuzz dap, fuzz lsp_typing, fuzz lsp_incremental, fuzz stdlib group 4, fuzz stdlib group 3 and 6 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
@@ -14,6 +13,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50782952459) | corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 1/4) and 3 more |
 | websocket interop | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50787412449) | autobahn |
+| compiler checks | running | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50845131492) |  |
 | discover upstreams | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50836306608) |  |
 | float corpus | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50793906012) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
@@ -29,7 +29,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 | Source | Pinned | Latest |
 | --- | --- | --- |
-| freetype | `696b5265e` | `414618eae` |
+| freetype | `696b5265e` | `d23519ac7` |
 | win32metadata | `v71.0.52-preview` | `v71.0.60-preview` |
 
 ## Test data
@@ -39,7 +39,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | llhttp | `2c4ac104b` | `063632a48` |
-| simdjson | `cc7c81040` | `559eea413` |
+| simdjson | `cc7c81040` | `c405e0511` |
 
 ## Corpus updates
 
