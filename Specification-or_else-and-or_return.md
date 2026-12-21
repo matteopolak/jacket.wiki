@@ -56,6 +56,7 @@ A procedure that returns `void` cannot contain `or_return`, and doing so is a co
 ## See also
 
 - [Operators and expressions](Specification-Operators-and-expressions)
+- [Operator precedence](Specification-Operator-precedence)
 - [Comparison and assignment](Specification-Comparison-and-assignment)
 - [Bitwise operators and shifts](Specification-Bitwise-operators-and-shifts)
 - [Operator overloading](Specification-Operator-overloading)

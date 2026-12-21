@@ -4,6 +4,10 @@ Punctuation and other symbols that are not operators, and the section that defin
 
 | Symbol | Summary | Defined in |
 | --- | --- | --- |
+| [`[`](Specification-Directives-and-notes#syntax) | A note is written as `@` followed by text, which is parsed as a string. | [Directives and notes: Syntax](Specification-Directives-and-notes#syntax) |
+| [`]`](Specification-Directives-and-notes#syntax) | A note is written as `@` followed by text, which is parsed as a string. | [Directives and notes: Syntax](Specification-Directives-and-notes#syntax) |
+| [`*~`](Specification-Pointers#declaration-and-storage) | A relative pointer holds a signed integer that measures the distance from its own storage location to its target, so the target can lie before or after the pointer. | [Pointers: Declaration and storage](Specification-Pointers#declaration-and-storage) |
+| [`%%`](Specification-Strings#format-strings-and-interpolation) | Format strings mark each value position with a bare `%`, and the C `%s` convention is not used. | [Strings: Format strings and interpolation](Specification-Strings#format-strings-and-interpolation) |
 | [`$`](Specification-Polymorphic-types-and-variables#polymorph-variables) | A name prefixed by `$` introduces a polymorph variable, and the `$` marker is accepted only inside a procedure's argument list. | [Polymorphic types and variables: Polymorph variables](Specification-Polymorphic-types-and-variables#polymorph-variables) |
 | [`$$`](Specification-Polymorphic-parameters#compile-time-parameters) | A `$` before a parameter name makes that parameter compile-time: the procedure bakes it in at compile time, and inside the body its value is a constant within the compile-time scope. | [Polymorphic parameters: Compile-time parameters](Specification-Polymorphic-parameters#compile-time-parameters) |
 | [`::`](Specification-Constants#declaration-syntax) | A declaration written with `::` defines a named constant, and it stays constant when its value refers to other declarations. | [Constants: Declaration syntax](Specification-Constants#declaration-syntax) |
