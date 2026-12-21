@@ -27,10 +27,10 @@ assert(tprint("%", numbers) == "[1, 4, 9]");
 
 | Parameter | Default | Meaning |
 | --- | --- | --- |
-| `MEMORY_DEBUGGER` | `false` | Tracks every allocation, so leaks can be reported. |
+| `MEMORY_DEBUGGER` | `false` | Tracks every allocation, so leaks can be reported. It also runs during compile-time execution, where it never connects to a viewer. Zero-byte ranges are not recorded. `Pool` and `Flat_Pool` are tracked like any other allocator: their reset and `fini` end every range they handed out, and a pool shows in leak reports as its blocks. |
 | `ENABLE_ASSERT` | `true` | Compiles `assert` out when `false`. |
 | `REPLACEMENT_INTERFACE` | `Memory_Debugger_Interface` | The memory debugger's implementation, to replace it with your own. |
-| `VISUALIZE_MEMORY_DEBUGGER` | `true` | Lets the memory debugger draw its live view. |
+| `VISUALIZE_MEMORY_DEBUGGER` | `true` | Lets the memory debugger draw its live view. It tries to connect to a separate viewer on Linux, macOS and Windows every half second; no viewer running is not an error, and tracking works either way. |
 | `TEMP_ALLOCATOR_OVERWRITE_MEMORY` | `false` | Overwrites temporary storage when it is reset, to expose stale pointers. |
 | `TEMP_ALLOCATOR_POISON_FREED_MEMORY` | `false` | Fills temporary storage with a recognizable byte when it is freed. It does what `TEMP_ALLOCATOR_OVERWRITE_MEMORY` does. |
 
