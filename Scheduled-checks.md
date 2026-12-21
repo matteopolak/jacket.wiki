@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 11:54 UTC (commit `158c06177`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 12:03 UTC (commit `158c06177`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -14,10 +14,10 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50782952459) | corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 1/4) and 3 more |
 | websocket interop | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50787412449) | autobahn |
-| protobuf conformance | running | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50794436090) |  |
 | discover upstreams | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50625369141) |  |
 | float corpus | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50793906012) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
+| protobuf conformance | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50794436090) |  |
 
 ## Tool pins
 
@@ -43,10 +43,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-694 followed repositories (50 more held at a consumer's submodule commit): 7 moved, 6 with changed pinned files, 2 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+694 followed repositories (50 more held at a consumer's submodule commit): 8 moved, 7 with changed pinned files, 2 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 9 | 2026-12-21 | [compare](https://github.com/Grouflon/pluebrint/compare/614330deebcb...ce16f50486d1) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-21 | [compare](https://github.com/colinbellino/sokol-jai/compare/ab0bdb6b5536...67546f9a44b5) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 1 | 9 | 2026-12-21 | [compare](https://github.com/NullDonut/tm/compare/2745c3a602f1...99a4369df528) |
 | [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 1 | 2 | 2026-12-21 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/d899f762e009...100ad1de4760) |
