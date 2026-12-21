@@ -74,9 +74,6 @@ assert(error.kind == .NONE && decoded.width == 2 && decoded.pixels[0] == 255);
 | `flip_horizontal` | Mirrors the image left to right, in place. |
 | `flip_vertical` | Mirrors the image top to bottom, in place. |
 | `free` | Frees the pixels and empties the image. |
-| `gif_clear` | Makes the w by h rectangle at `left`, `top` transparent, as far as it lies on the canvas. |
-| `gif_extension` | One extension block at `at` (after its 0x21): a graphic control block sets the delay, disposal and transparent index of the next image, a NETSCAPE2.0 block the loop count, and any other is skipped. |
-| `gif_paint` | Draws the image `indexes` (w by h, rows in the file's order) onto `canvas` with `table`'s colours. |
 | `has_alpha` | Whether the format has an alpha channel. |
 | `make_image` | A zeroed image of the given size, or an empty one when the size or format is invalid. |
 | `premultiply_alpha` | Multiplies the colour channels by alpha, in place. |

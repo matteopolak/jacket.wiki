@@ -52,7 +52,7 @@ are bounded by `Unicode_Options`; error messages are static.
 
 | Name | Summary |
 | --- | --- |
-| `bidi_class` | The bidirectional class of `cp` from the UCD. |
+| `bidi_class` | The bidirectional class of `cp` from the UCD; `.L` for a value past U+10FFFF. |
 | `bidi_levels` | Resolves the embedding levels of `text` (rules P1 to I2), splitting it into paragraphs at paragraph separators. |
 | `bidi_runs` | Appends the runs of the line from byte `start` to byte `end` to `runs`, in the order they show from left to right (rules L1 and L2). |
 | `code_point_width` | The number of terminal columns code point `cp` takes: 0, 1 or 2. |
