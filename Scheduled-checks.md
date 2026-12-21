@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 17:54 UTC (commit `062f00f9b`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 21:05 UTC (commit `e56ee1fdd`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | freetype | `696b5265e` | `d23519ac7` |
+| imgui | `4ae4a14e1` | `0774d9816` |
 | win32metadata | `v71.0.52-preview` | `v71.0.60-preview` |
 
 ## Test data
@@ -47,12 +48,12 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 2 | 4 | 2026-12-21 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/40716018d82e...5e123042bab9) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 9 | 2026-12-21 | [compare](https://github.com/Grouflon/pluebrint/compare/614330deebcb...ce16f50486d1) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 2 | 2026-12-21 | [compare](https://github.com/colinbellino/sokol-jai/compare/ab0bdb6b5536...67546f9a44b5) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 1 | 9 | 2026-12-21 | [compare](https://github.com/NullDonut/tm/compare/2745c3a602f1...99a4369df528) |
 | [Stuart-Mouse/jai-utils](https://github.com/Stuart-Mouse/jai-utils) | 1 | 2 | 2026-12-21 | [compare](https://github.com/Stuart-Mouse/jai-utils/compare/d899f762e009...100ad1de4760) |
 | [max3a3/WGPU-jai-examples](https://github.com/max3a3/WGPU-jai-examples) | 1 | 110 | 2026-12-21 | [compare](https://github.com/max3a3/WGPU-jai-examples/compare/baac7821b7e7...0a76639dd393) |
-| [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 1 | 4 | 2026-12-21 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/40716018d82e...b6c603b8d4ee) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 1 | 8 | 2026-12-20 | [compare](https://github.com/creikey/fastcord/compare/7ae035e0cfec...d5df55902222) |
 
 Deleted or private: aznadi64/kiln, cuppajoeman/jit.
