@@ -175,7 +175,7 @@ main :: () {
 | `read` | Waits for data and reads what is there, up to `buffer.count` bytes. 0 is the end: the peer sent close_notify. |
 | `reader_of` | The stream as an `Io.Reader`, for code written against readers (`Io.read_all`, the Http client). |
 | `server_name` | The name a client asked for in its SNI extension, on a stream from `tls_accept` ("" if it sent none). |
-| `system_verify` | Asks Security.framework whether `chain` (DER, the server's certificate first) is a valid chain for `server_name`. "" if it is, else why not. |
+| `system_verify` | Asks CryptoAPI whether `chain` (DER, the server's certificate first) is a valid chain for `server_name`. "" if it is, else why not. |
 | `tls_accept` | Runs the server handshake. |
 | `tls_config_detach` | Takes the setup out of a config and leaves the config freed (as after `tls_config_free`), so the setup can outlive the config while streams made from it are still open on other threads. |
 | `tls_config_free` | Releases what `tls_config_init` built. |
@@ -189,8 +189,6 @@ main :: () {
 | `write` | Sends all of `bytes`. |
 | `write_some` | Waits until the library has accepted at least one byte of `bytes` and sends it, together with the records of as many more bytes as fit in `BATCH_BYTES`; returns how many it took. |
 | `writer_of` | The stream as an `Io.Writer`, for code written against writers. |
-
-The docs site also lists 14 declarations that have no description.
 
 ---
 

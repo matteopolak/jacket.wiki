@@ -13,6 +13,13 @@ AppKit windows, panels and cursors on macOS, as classes to call through `Objecti
 #import "Objective_C/AppKit";
 ```
 
+## Procedures
+
+| Name | Summary |
+| --- | --- |
+| `NSApplicationLoad` | `NSApplicationLoad` should be called when loading a Cocoa bundle in a Carbon app in order to initialize `NSApplication` and other Cocoa objects. |
+| `NSApplicationMain` | An Application's startup function. |
+
 The docs site also lists 77 declarations that have no description.
 
 ---

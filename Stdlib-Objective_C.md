@@ -13,6 +13,12 @@ Bindings to the Objective-C runtime and Foundation types such as `NSString`, `NS
 #import "Objective_C";
 ```
 
+## Types
+
+| Name | Summary |
+| --- | --- |
+| `NSObject` | The root of the classes below: an `objc_object`, so a pointer to any class passes as an `id`. |
+
 ## Procedures
 
 | Name | Summary |
@@ -21,7 +27,7 @@ Bindings to the Objective-C runtime and Foundation types such as `NSString`, `NS
 | `objc_func_encode` | Returns the method type encoding of `ty`: the return type followed by each argument type. |
 | `type_check_objc_method_type` | Aborts unless `ty` can implement an Objective-C method. |
 
-The docs site also lists 284 declarations that have no description.
+The docs site also lists 115 declarations that have no description.
 
 ---
 

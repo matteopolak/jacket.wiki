@@ -62,6 +62,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `ifconf` | Structure used in SIOCGIFCONF request. |
 | `IFF` | Standard interface flags. |
 | `ifmap` | Device mapping structure. |
+| `ifreq` | Interface request structure used for socket ioctl's. |
 | `ip6_mtuinfo` | IPv6 MTU information. |
 | `ip_mreqn` | IPv4 multicast request with interface index. |
 | `IPPORT` | Standard well-known ports. |
@@ -308,6 +309,9 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `inet_aton` | Convert Internet host address from numbers-and-dots notation in CP into binary data and store the result in the structure INP. |
 | `inet_lnaof` | Return the local host address part of the Internet address in IN_sockets. |
 | `inet_makeaddr` | Make Internet host address in network byte order by combining the network number NET with the local address HOST. |
+| `inet_net_ntop` | Convert network number for interface type AF in buffer starting at CP to presentation format. |
+| `inet_net_pton` | Convert network number for interface type AF from presentation in buffer starting at CP to network format and store result int buffer starting at BUF of size LEN. |
+| `inet_neta` | Format a network number NET into presentation format and place result in buffer starting at BUF with length of LEN bytes. |
 | `inet_netof` | Return network number part of the Internet address IN_sockets. |
 | `inet_network` | Extract the network number in network byte order from the address in numbers-and-dots natation starting at CP. |
 | `inet_nsap_addr` | Convert ASCII representation in hexadecimal form of the Internet address to binary form and place result in buffer of length LEN starting at BUF. |
@@ -349,7 +353,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `socketpair` | Create two new sockets, of type TYPE in domain DOMAIN and using protocol PROTOCOL, which are connected to each other, and put file descriptors for them in FDS[0] and FDS[1]. |
 | `to_string` | Formats an IPv4 endpoint as `address:port`, such as `127.0.0.1:8080`. |
 
-The docs site also lists 1669 declarations that have no description.
+The docs site also lists 1665 declarations that have no description.
 
 ---
 
