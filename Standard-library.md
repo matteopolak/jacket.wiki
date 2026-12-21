@@ -196,7 +196,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Extensions: Memory and allocators
 
-- [Extensions/Allocators](Stdlib-Extensions-Allocators): Allocators for memory you size yourself: per-frame arenas, a stack, a constant-time general allocator, and mimalloc.
+- [Extensions/Allocators](Stdlib-Extensions-Allocators): Allocators for memory you size yourself: per-frame arenas, a stack, a constant-time general allocator, pools for game objects, an offset allocator for GPU buffers, and mimalloc.
 
 ## Extensions: Data structures and sorting
 
