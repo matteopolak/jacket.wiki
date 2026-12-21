@@ -1,6 +1,6 @@
 # Formatting
 
-Every change `jaifmt` (and `jacket fmt`) makes, with the code before and after. The formatter moves line breaks, indentation and spaces, and never changes what a program means: output whose tokens differ from the input is refused. Lines are never re-wrapped. [jaifmt](Tools-jaifmt) says how to run it and where settings live.
+Every change `jaifmt` (and `jacket fmt`) makes, with the code before and after. The formatter moves line breaks, indentation and spaces, and never changes what a program means: output whose tokens differ from the input is refused. Lines are never re-wrapped; a trailing comma decides how a list is laid out. [jaifmt](Tools-jaifmt) says how to run it and where settings live.
 
 What every run does is on this page. The settings change the details; they go in the `[format]` table of the nearest `jacket.toml`:
 
@@ -40,7 +40,7 @@ main :: () {
 
 ## Bodies on their own lines
 
-A non-empty `{ }` body is split onto its own lines. Literals (`.{ }`, `.[ ]`) stay as written.
+A non-empty `{ }` body is split onto its own lines. Literals (`.{ }`, `.[ ]`) follow [their trailing comma](#lists).
 
 *Before*
 
@@ -105,6 +105,65 @@ main :: () {
     x := add(1, 2) * 3;
     name: string = "jai";
     b := cast,no_check(u8) x;
+}
+```
+
+## Lists
+
+The comma after the last item of a list, in call arguments, parameter and return lists, and `.{ }`, `.[ ]` and `{ }` literals, picks its layout. With the comma, every item is on its own line and the closing bracket is on a line of its own. The items of an array literal that has no named items stay on the lines they were written on.
+
+*Before*
+
+```jai
+main :: () {
+    add(1, 2,
+        3,);
+    origin := Point.{ x = 0, y = 0, };
+    identity := float.[1, 0,
+        0, 1,];
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    add(
+        1,
+        2,
+        3,
+    );
+    origin := Point.{
+        x = 0,
+        y = 0,
+    };
+    identity := float.[
+        1, 0,
+        0, 1,
+    ];
+}
+```
+
+Without the comma, a list written over several lines is joined onto one line when the result is within [max-width](#max-width). A list that doesn't fit, holds a comment or a `{ }` body, or has a line break inside an item keeps its line breaks. Each list follows its own comma.
+
+*Before*
+
+```jai
+main :: () {
+    add(1, 2,
+        3);
+    add(first_argument_that_is_long,
+        second_argument_that_is_long, third_argument_that_is_long, fourth_argument_that_is_long);
+}
+```
+
+*After*
+
+```jai
+main :: () {
+    add(1, 2, 3);
+    add(first_argument_that_is_long,
+        second_argument_that_is_long, third_argument_that_is_long, fourth_argument_that_is_long);
 }
 ```
 
@@ -587,7 +646,7 @@ blank-line-after-declarations = false
 
 ### max-width
 
-The line length `jaifmt --verbose` reports lines over. Default 100. Lines are never re-wrapped, so it changes no output.
+The widest line a list may be joined onto (see [Lists](#lists)), and the length `jaifmt --verbose` reports lines over. Default 100. Lines are never re-wrapped.
 
 ### ignore
 
