@@ -62,6 +62,7 @@ UIKit; `Metal` has the layer's and the device's methods.
 | `metal_layer` | The `CAMetalLayer` that fills the screen, or null before UIKit has launched the app. |
 | `pop_autorelease_pool` | Ends the pool `push_autorelease_pool` started, freeing what was handed back while it was the newest. |
 | `push_autorelease_pool` | Starts an autorelease pool on this thread and returns it. |
+| `UIApplicationMain` | If nil is specified for principalClassName, the value for NSPrincipalClass from the Info.plist is used. |
 
 ---
 
