@@ -140,9 +140,7 @@ main :: () {
 
 | Name | Summary |
 | --- | --- |
-| `Cert_Chain_Para` | CERT_CHAIN_PARA up to `pftCacheResync`, the part every Windows version since Vista reads. |
 | `Certificate_Names` | Slices into the DER the names were read from: they are valid as long as it is. |
-| `Https_Policy_Data` | HTTPSPolicyCallbackData |
 | `Tls_Config` | Zero-initialised, a config is a client that verifies servers against the system's roots. |
 | `Tls_Error` | The sentence for people ("the certificate has expired") is kept inside the error in `detail_bytes`; read it with `detail(*error)` or print the whole error with `error_text`. |
 | `Tls_Error_Kind` | What went wrong, in one value for everything the module does: a bad certificate in a config, a handshake that failed, a peer that is not who it says it is, a connection that broke. |
@@ -187,11 +185,12 @@ main :: () {
 | `tls_detached_free` | Frees a setup that `tls_config_detach` returned. |
 | `version` | "TLSv1.3" or "TLSv1.2". |
 | `wait_readable` | Waits until `read` would not have to wait for the network: decrypted bytes are waiting, or something has arrived (which may still be only part of a record). |
+| `windows_verify_message` | Why CryptoAPI refused a chain, in words, from the error code its SSL policy check reports. |
 | `write` | Sends all of `bytes`. |
 | `write_some` | Waits until the library has accepted at least one byte of `bytes` and sends it, together with the records of as many more bytes as fit in `BATCH_BYTES`; returns how many it took. |
 | `writer_of` | The stream as an `Io.Writer`, for code written against writers. |
 
-The docs site also lists 35 declarations that have no description.
+The docs site also lists 14 declarations that have no description.
 
 ---
 
