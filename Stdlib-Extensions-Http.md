@@ -117,6 +117,7 @@ assert(parser.head.target == "/users?id=7");
 | `Test_Case` | One test for `run_tests`: a name to print and a procedure to run. |
 | `Test_Options` | How `test_client` reaches the app: in memory (the default) or over a loopback socket, whether redirects are followed, and the timeout of a request. |
 | `Test_Proc` | A test procedure. |
+| `Transfer_Coding` | A transfer coding (RFC 9112 7) named in a Transfer-Encoding header. |
 | `Transport` | How a client reaches a server. |
 | `Upgrade_Handler` | Runs after a successful HTTP/1.1 switch. |
 | `Url` | The parts of an `http://host:port/path?query` (or `https://`) URL. |
