@@ -28,6 +28,8 @@ queue := wgpuDeviceGetQueue(device);
 
 | Name | Summary |
 | --- | --- |
+| `Frame_Queue` | The frames a program has submitted that the GPU has not finished. |
+| `Surface_Step` | What to do about a window's surface once the window has `width` by `height` pixels and the surface is configured for `configured_width` by `configured_height` (zero when it is not). |
 | `WGPUAdapter` | Opaque, non-dispatchable handles to WebGPU objects. |
 | `WGPUAdapterInfo` | Default values can be set using `WGPU_ADAPTER_INFO_INIT` as initializer. |
 | `WGPUAdapterType` | Enums. |
@@ -389,6 +391,10 @@ queue := wgpuDeviceGetQueue(device);
 | `webgpu_create_surface` | Makes a surface for a `Window_Creation` window. |
 | `webgpu_dispatch_record` | Calls the callback of one finished request the host queued, with the arguments it recorded. |
 | `webgpu_format_is_srgb` | Whether the GPU sRGB-encodes writes to `format`. |
+| `webgpu_frame_submitted` | Counts a frame as in flight until the GPU finishes the commands submitted so far to `queue`. |
+| `webgpu_frames_drain` | Waits until the GPU has finished every frame counted by `webgpu_frame_submitted`. |
+| `webgpu_frames_have_room` | Whether another frame may be submitted: fewer than `limit` are in flight. |
+| `webgpu_frames_update` | Lets the callbacks of frames the GPU has finished run. |
 | `webgpu_map_buffer` | Maps `size` bytes of `buffer` at `offset` for reading (`.Read`) or writing (`.Write`) and waits until they are mapped. |
 | `webgpu_pop_error_scope` | Pops the device's innermost error scope and waits for it. |
 | `webgpu_present` | Shows the frame drawn into the surface's current texture and waits until the next one is due. |
@@ -397,6 +403,7 @@ queue := wgpuDeviceGetQueue(device);
 | `webgpu_request_adapter` | Requests an adapter (a GPU) and waits for it. |
 | `webgpu_request_device` | Requests a device from an adapter and waits for it. |
 | `webgpu_surface_format` | The format to configure `surface` with: one it supports that is not sRGB, unless `srgb` is set, so colours mean the same everywhere. |
+| `webgpu_surface_step` | Decides when to configure a surface for a window's new size. |
 | `webgpu_wait` | Processes events until `done` is set by a callback created with mode `.AllowProcessEvents` or `.AllowSpontaneous`. |
 | `webgpu_window_size` | Native only: the size in pixels of the surface `window` shows. |
 | `wgpuAdapterGetFeatures` | Functions whose first argument has type `WGPUAdapter`. |
