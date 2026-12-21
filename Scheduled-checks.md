@@ -1,9 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 21:05 UTC (commit `e56ee1fdd`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 22:26 UTC (commit `fbd441216`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50845131492) | Documentation site assets, Linux clipboard (X11), stdlib runtime tests (windows-x64, 1/4), stdlib runtime tests (windows-x64, 4/4), shellcheck and 8 more |
 | determinism | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50852339515) | determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50799728350) | metamorphic (1/4), metamorphic (4/4), metamorphic (3/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50783455265) | fuzz dap, fuzz lsp_typing, fuzz lsp_incremental, fuzz stdlib group 4, fuzz stdlib group 3 and 6 more |
@@ -13,7 +14,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50782952459) | corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 1/4) and 3 more |
 | websocket interop | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50787412449) | autobahn |
-| compiler checks | running | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50845131492) |  |
 | discover upstreams | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50836306608) |  |
 | float corpus | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50793906012) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
@@ -40,7 +40,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | llhttp | `2c4ac104b` | `063632a48` |
-| simdjson | `cc7c81040` | `c405e0511` |
+| simdjson | `cc7c81040` | `efc8e9771` |
 
 ## Corpus updates
 
