@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 14:45 UTC (commit `c713a241d`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21 15:56 UTC (commit `587599d6b`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-21
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50782952459) | corpus (ubuntu-24.04, shard 1/4), corpus (ubuntu-24.04, shard 2/4), corpus (ubuntu-24.04, shard 4/4), corpus (ubuntu-24.04, shard 3/4), corpus (macos-15, shard 1/4) and 3 more |
 | websocket interop | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50787412449) | autobahn |
-| discover upstreams | passed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50625369141) |  |
+| discover upstreams | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50836306608) |  |
 | float corpus | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50793906012) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50794436090) |  |
@@ -34,7 +34,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 ## Test data
 
-These test data sources have a newer upstream ([how to move one](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/test-data.md#keeping-pins-current)):
+These test data sources have a newer upstream ([how to move one](https://github.com/matteopolak/jacket/blob/main/tools/toolkit/test_data.py)):
 
 | Source | Pinned | Latest |
 | --- | --- | --- |
@@ -59,22 +59,8 @@ Deleted or private: aznadi64/kiln, cuppajoeman/jit.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-20 (partial: GitHub's rate limit ended the code search early): 15 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-21 (partial: GitHub's rate limit ended the code search early): 1 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
-| [sstadick/jaiverse](https://github.com/sstadick/jaiverse) | 0 | 2026-12-20 | 25 |
-| [ragnarlodbrok1992/isometric-fantasy-economic](https://github.com/ragnarlodbrok1992/isometric-fantasy-economic) | 0 | 2026-12-19 | 19 |
-| [danielcastelluccio/sat-solver](https://github.com/danielcastelluccio/sat-solver) | 0 | 2026-12-19 | 5 |
-| [aceinetx/jai-getrect-experiments](https://github.com/aceinetx/jai-getrect-experiments) | 0 | 2026-12-19 | 1 |
-| [DemonKingSwarn/hermes](https://github.com/DemonKingSwarn/hermes) | 0 | 2026-12-19 | 7 |
-| [nathany/jai-examples](https://github.com/nathany/jai-examples) | 0 | 2026-12-18 | 8 |
-| [cuppajoeman/LANParty](https://github.com/cuppajoeman/LANParty) | 0 | 2026-12-18 | 2 |
-| [commrade-goad/xidle](https://github.com/commrade-goad/xidle) | 0 | 2026-12-18 | 8 |
-| [JonathanAckerman/project_spit](https://github.com/JonathanAckerman/project_spit) | 0 | 2026-12-18 | 21 |
-| [JonathanAckerman/project_room](https://github.com/JonathanAckerman/project_room) | 0 | 2026-12-18 | 16 |
-| [JonathanAckerman/project_boomerang](https://github.com/JonathanAckerman/project_boomerang) | 0 | 2026-12-18 | 20 |
-| [Stuart-Mouse/jai-closure](https://github.com/Stuart-Mouse/jai-closure) | 2 | 2026-12-17 | 2 |
-| [DemonKingSwarn/smoothlife](https://github.com/DemonKingSwarn/smoothlife) | 0 | 2026-12-16 | 1 |
-| [qiekn/advent-of-code](https://github.com/qiekn/advent-of-code) | 0 | 2026-12-15 | 2 |
-| [aceinetx/dinojair](https://github.com/aceinetx/dinojair) | 0 | 2026-12-15 | 1 |
+| [yasinkaraaslan/sdk.jai](https://github.com/yasinkaraaslan/sdk.jai) | 0 | 2026-12-21 | 3 |
