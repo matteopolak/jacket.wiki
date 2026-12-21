@@ -6,6 +6,7 @@ An opt-in hash map that probes sixteen slots at a time.
 
 ```jai
 Map :: #import "Extensions/Hash_Map";
+using,only(for_expansion) Map;
 
 ages: Map.Map(string, int);
 defer Map.free(*ages);
