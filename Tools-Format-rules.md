@@ -144,7 +144,7 @@ main :: () {
 }
 ```
 
-Without the comma, a list written over several lines is joined onto one line when the result is within [max-width](#max-width). A list that doesn't fit, holds a comment or a `{ }` body, or has a line break inside an item keeps its line breaks. Each list follows its own comma.
+Without the comma, a list written over several lines is joined onto one line when the result is within [max-width](#max-width). A list that doesn't fit, holds a comment or a `{ }` body, or has a line break inside an item or a directive just before a comma keeps its line breaks. Each list follows its own comma.
 
 *Before*
 
@@ -164,6 +164,33 @@ main :: () {
     add(1, 2, 3);
     add(first_argument_that_is_long,
         second_argument_that_is_long, third_argument_that_is_long, fourth_argument_that_is_long);
+}
+```
+
+A comma after a return type separates the list's items, unless the text up to the next `,` or closing bracket reaches a `{`, which makes it another return value. See [Lists](Tools-jaifmt#lists) for the whole rule.
+
+*Before*
+
+```jai
+apply :: (cb: (int) -> int,
+    x: int) {}
+main :: () {
+    run(.{ parse = (s: string) -> int, bool { return 0, true; }, name = "a", });
+}
+```
+
+*After*
+
+```jai
+apply :: (cb: (int) -> int, x: int) {}
+
+main :: () {
+    run(.{
+        parse = (s: string) -> int, bool {
+            return 0, true;
+        },
+        name = "a",
+    });
 }
 ```
 
