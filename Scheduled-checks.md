@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 14:24 UTC (commit `fcd605266`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 14:29 UTC (commit `4537baa05`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51032891268) | corpus (macos-15, shard 4/4) |
 | websocket interop | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037255037) | autobahn |
-| discover upstreams | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
+| discover upstreams | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
 | float corpus | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51047369095) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51048005905) |  |
@@ -56,8 +56,4 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-21 (partial: GitHub's rate limit ended the code search early): 1 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
-
-| Repository | Stars | Last push | .jai files |
-| --- | --- | --- | --- |
-| [yasinkaraaslan/sdk.jai](https://github.com/yasinkaraaslan/sdk.jai) | 0 | 2026-12-21 | 3 |
+Found by the `discover upstreams` run of 2026-12-22 (partial: GitHub's rate limit ended the code search early): 0 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
