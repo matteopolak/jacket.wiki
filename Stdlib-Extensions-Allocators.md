@@ -3,7 +3,7 @@
 > **API reference:** [Extensions/Allocators on the docs site](https://jacket.matteopolak.com/api/Extensions/Allocators) has every declaration with its signature, examples and source link.
 
 Allocators for memory you size yourself: per-frame arenas, a stack, a constant-time general allocator, pools for game
-objects, an offset allocator for GPU buffers, and mimalloc.
+objects, an offset allocator for GPU buffers, mimalloc and rpmalloc 2.0.
 
 - `Frame_Arena` and `Double_Frame_Arena` hand out a fixed block by bumping a cursor, and `reset` rewinds it, so data
   that lives for one frame of a loop costs a pointer move. A double arena keeps the previous frame's data valid for the
@@ -19,8 +19,15 @@ objects, an offset allocator for GPU buffers, and mimalloc.
   is a separate table, so the range itself can be memory the CPU can not address.
 - `mimalloc_allocator` is the mimalloc C library as a `context.allocator` (macOS and Linux only), and `make_heap`
   creates a private heap that one `free` releases.
+- `rpmalloc2_allocator` is the rpmalloc 2.0 C library as a `context.allocator` on Linux, macOS and Windows, and an
+  `Rpmalloc2_Heap` is a private heap that one `free` releases. It is not the `rpmalloc` module, which binds the older,
+  patched 1.4 behind `Default_Allocator`; a program can use both.
 
-All but mimalloc have a fixed capacity: when it is used up, allocation returns null (a null handle, or false, for the
+Keep `Default_Allocator`, what `context.allocator` starts as, unless a measurement of your program says otherwise. Of
+the two libraries here, choose rpmalloc 2.0 when you need Windows or the current rpmalloc, and mimalloc when its
+options and `collect` matter or address space is limited, since rpmalloc 2.0 reserves it 256 MiB at a time.
+
+All but mimalloc and rpmalloc 2.0 have a fixed capacity: when it is used up, allocation returns null (a null handle, or false, for the
 pool of handles and the offset allocator). None locks, except a `Tlsf` made with `thread_safe`: use one allocator per
 thread. Each is set up with `init` (memory from a backing allocator) or `init_in_memory` (memory you own), reads back
 its use with `statistics`, and, where it hands out memory, is given to `context.allocator` with `as_allocator`.
@@ -116,6 +123,8 @@ free(*vertices, mesh);
 | `Offset_Range` | A live allocation, as `allocate` returns it. |
 | `Offset_Statistics` | What an offset allocator holds right now. |
 | `Pool_Statistics` | What a pool holds right now. |
+| `Rpmalloc2_Heap` | A private heap: `free` releases every block allocated from it at once. |
+| `Rpmalloc2_Statistics` | What the library counts for the whole process. |
 | `Slot_Pool` | The state behind an `Object_Pool`. |
 | `Stack_Allocator` | The state of a stack allocator. |
 | `Stack_Mark` | A point in the stack to `rewind` to. |
@@ -131,6 +140,7 @@ free(*vertices, mesh);
 | `BLOCK_ALIGNMENT` | The alignment of every block, and the granularity of block sizes. |
 | `MAX_POOLS` | The most pools one `Tlsf` can manage. |
 | `mimalloc_allocator` | Allocates from the calling thread's own heap and may be used from every thread. |
+| `rpmalloc2_allocator` | rpmalloc 2.0 as a `context.allocator`: each thread allocates from its own heap without locking and may free any block. |
 
 ## Procedures
 
@@ -166,6 +176,10 @@ free(*vertices, mesh);
 | `reset` | Starts a new frame: every allocation becomes free and its memory is reused from the start. |
 | `resize` | Changes a block's size, keeping its contents up to the smaller size. |
 | `rewind` | Frees every block allocated after `point`, whether or not it was released. |
+| `rpmalloc2_allocate_aligned` | Allocates `size` bytes aligned to `alignment`, a power of two below 256 KiB, from `heap` or from the calling thread's own heap. |
+| `rpmalloc2_proc` | The `Allocator_Proc` of rpmalloc 2.0, behind `rpmalloc2_allocator` and `as_allocator` of a `Rpmalloc2_Heap`. |
+| `rpmalloc2_statistics` | Reads the process-wide counters. |
+| `rpmalloc2_usable_size` | The number of bytes a block from this allocator or one of its heaps can hold, at least what was requested. |
 | `slot_pool_proc` | The `Allocator_Proc` of a pool's slots. |
 | `stack_allocator_proc` | The `Allocator_Proc` of a `Stack_Allocator`. |
 | `statistics` | The arena's capacity, use and frame count. |
