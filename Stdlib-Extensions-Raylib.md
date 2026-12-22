@@ -2,7 +2,7 @@
 
 > **API reference:** [Extensions/Raylib on the docs site](https://jacket.matteopolak.com/api/Extensions/Raylib) has every declaration with its signature, examples and source link.
 
-Bindings to raylib 6.2, a small library for windows, 2D and 3D drawing, input and audio, on macOS, Linux
+Bindings to raylib, a small library for windows, 2D and 3D drawing, input and audio, on macOS, Linux
 and Windows (x64 and arm64). The names are raylib's C names; raylib's own documentation and its
 cheatsheet describe each procedure. raylib's copyright and zlib license are in `LICENSE.txt`;
 `docs/extensions/raylib.md` covers regenerating `declarations.jai`.

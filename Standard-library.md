@@ -249,8 +249,8 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Extensions/Gltf](Stdlib-Extensions-Gltf): Loads, validates and writes glTF 2.0 assets (JSON text or binary GLB) within explicit limits.
 - [Extensions/Image](Stdlib-Extensions-Image): Decodes, encodes and transforms raster images (PNG, JPEG, QOI, BMP and PNM) in plain Jai, on every target including wasm.
 - [Extensions/iOS_App](Stdlib-Extensions-iOS_App): What an iPhone or iPad app written in Jai needs from UIKit: the program's entry point, a window with a Metal layer in it, and the unified log.
-- [Extensions/Raylib](Stdlib-Extensions-Raylib): Bindings to raylib 6.2, a small library for windows, 2D and 3D drawing, input and audio, on macOS, Linux and Windows (x64 and arm64).
-- [Extensions/SDL3](Stdlib-Extensions-SDL3): Bindings to SDL3 3.4.18 for windows, input, audio and the GPU API, on macOS, Linux and Windows (x64 and arm64).
+- [Extensions/Raylib](Stdlib-Extensions-Raylib): Bindings to raylib, a small library for windows, 2D and 3D drawing, input and audio, on macOS, Linux and Windows (x64 and arm64).
+- [Extensions/SDL3](Stdlib-Extensions-SDL3): Bindings to SDL3 for windows, input, audio and the GPU API, on macOS, Linux and Windows (x64 and arm64).
 - [Extensions/UI](Stdlib-Extensions-UI): A native user interface library for jaic programs.
 - [Extensions/WebGPU](Stdlib-Extensions-WebGPU): WebGPU through the standard C API (`webgpu.h`).
 
