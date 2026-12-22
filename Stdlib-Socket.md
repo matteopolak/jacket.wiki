@@ -80,6 +80,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `tcp_repair_window` | For use with `TCP_REPAIR_WINDOW`. |
 | `tcp_zerocopy_receive` | For use with `TCP_ZEROCOPY_RECEIVE`. |
 | `tcphdr` | TCP header. |
+| `WSAMSG` | **Fix:** WSAMSG originally lived in mswsock.h, newer SDKs moved it into a new ws2def.h. for now we keep it here. |
 
 ## Constants
 
@@ -130,6 +131,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `GAI_WAIT` | Lookup mode. |
 | `INADDR_ALLSNOOPERS_GROUP` | 224.0.0.106 |
 | `INVALID_SOCKET` | The value that stands for no socket. |
+| `IP_OPTIONS` | options at `IPPROTO_IP` level |
 | `IP_ORIGDSTADDR` | TProxy original addresses |
 | `IP_PMTUDISC` | obsolete name? |
 | `IP_PMTUDISC_DO` | Always DF. |
@@ -142,6 +144,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `IP_ROUTER_ALERT` | bool |
 | `IPV6_ADDR_PREFERENCES` | RFC5014. |
 | `IPV6_ADDRFORM` | Options for use with `getsockopt` and `setsockopt` at the IPv6 level. |
+| `IPV6_HOPOPTS` | options at [IPPROTO_IPV6] level |
 | `IPV6_MINHOPCOUNT` | RFC5082. |
 | `IPV6_PMTUDISC_DO` | Always DF. |
 | `IPV6_PMTUDISC_DONT` | `IPV6_MTU_DISCOVER` values. |
@@ -208,6 +211,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `TCP_COOKIE_TRANSACTIONS` | TCP Cookie Transactions |
 | `TCP_CORK` | Control sending of partial frames |
 | `TCP_DEFER_ACCEPT` | Wake up listener only when data arrive |
+| `TCP_EXPEDITED_1122` | `TCP_NODELAY` is in winsock.h and winsock2.h |
 | `TCP_FASTOPEN_CONNECT` | Attempt FastOpen with connect. |
 | `TCP_FASTOPEN_KEY` | Set the key for Fast Open (cookie). |
 | `TCP_FASTOPEN_NO_COOKIE` | Enable TFO without a TFO cookie. |
@@ -354,7 +358,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `socketpair` | Create two new sockets, of type TYPE in domain DOMAIN and using protocol PROTOCOL, which are connected to each other, and put file descriptors for them in FDS[0] and FDS[1]. |
 | `to_string` | Formats an IPv4 endpoint as `address:port`, such as `127.0.0.1:8080`. |
 
-The docs site also lists 1664 declarations that have no description.
+The docs site also lists 1660 declarations that have no description.
 
 ---
 
