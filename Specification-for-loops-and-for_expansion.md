@@ -18,7 +18,7 @@ The right-hand side of a numeric range is evaluated a single time, ahead of the 
 
 ## Loop variables
 
-The loop variable is constant, so its value cannot change inside the loop body. An inner loop's variable hides a same-named variable of an enclosing loop, as ordinary inner declarations do. An enclosing loop's iterator remains accessible inside a nested loop unless a name shadows it.<sup>[\[12\]](#ref-12)</sup><sup>[\[13\]](#ref-13)</sup><sup>[\[14\]](#ref-14)</sup>
+The loop variable can be assigned: a range loop's variable is its counter, so the next pass continues from the new value, as a loop that steps past an item it has already read relies on. An inner loop's variable hides a same-named variable of an enclosing loop, as ordinary inner declarations do. An enclosing loop's iterator remains accessible inside a nested loop unless a name shadows it.<sup>[\[12\]](#ref-12)</sup><sup>[\[13\]](#ref-13)</sup><sup>[\[14\]](#ref-14)</sup>
 
 ## Collections
 
@@ -94,7 +94,7 @@ The header takes no arbitrary clauses of the kind a C `for` header has, and it h
 9. <a id="ref-9"></a>[Sidney Coleman Tuesdays (UNOFFICIAL Jonathan Blow stream archive, 2021), at 0:10:29](https://www.youtube.com/watch?v=uxOpCSx9t6A&t=629s)
 10. <a id="ref-10"></a>[Rescuing Sidney Coleman from Purgatory (3) (UNOFFICIAL Jonathan Blow stream archive, 2021), at 4:14:41](https://www.youtube.com/watch?v=2jKN7SZDR6U&t=15281s)
 11. <a id="ref-11"></a>[Making GAINS. (UNOFFICIAL Jonathan Blow stream archive, 2021), at 0:54:13](https://www.youtube.com/watch?v=xAadhTR8P7g&t=3253s)
-12. <a id="ref-12"></a>[Compiler Pro Gramming (UNOFFICIAL Jonathan Blow stream archive, 2019), at 3:18:35](https://www.youtube.com/watch?v=o2CilboGtXs&t=11915s)
+12. <a id="ref-12"></a>[rluba/jai-csv, module.jai:142](https://github.com/rluba/jai-csv/blob/df76cdc354c8c216c866ad52999877011876dad2/module.jai#L142)
 13. <a id="ref-13"></a>[Compiler Pro Gramming (UNOFFICIAL Jonathan Blow stream archive, 2019), at 1:54:40](https://www.youtube.com/watch?v=o2CilboGtXs&t=6880s)
 14. <a id="ref-14"></a>[Q\&A for Iteration and arrays, uninitialized values, enums (Jonathan Blow, 2014), at 0:26:41](https://www.youtube.com/watch?v=K45J_9jns7w&t=1601s)
 15. <a id="ref-15"></a>[Treemap Viewer, part 3 (Jonathan Blow, 2023), at 1:32:29](https://www.youtube.com/watch?v=DN6kY5iH8ys&t=5549s)
