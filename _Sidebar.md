@@ -215,6 +215,7 @@
 - [Targets](Tools-Targets)
 - [Windows](Tools-Windows)
 - [Android](Tools-Android)
+- [Steam Deck](Tools-Steam-Deck)
 - [WebAssembly](Tools-WebAssembly)
 - [Embedded](Tools-Embedded)
 - [Toolchain discovery](Tools-Toolchain-discovery)

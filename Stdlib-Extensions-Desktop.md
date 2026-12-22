@@ -39,6 +39,7 @@ Native menus, file dialogs and opt-in text services for desktop windows.
 | `destroy_native_menu` | Releases a menu; a no-op on Linux. |
 | `detach_text_input` | Restores the original native view class/window procedure before destroying the window. |
 | `discard_menus` | Destroys the menus a failed creation made: those inside the menu bar go with it, the others one by one. |
+| `fit_window_size` | The size to open a window at when the program would like `width` by `height`. |
 | `get_monitors` | The monitors that are on, the primary one first. |
 | `get_mouse_cursor` | The shape `set_mouse_cursor` last gave `window`; ARROW for a window it has not been called on. |
 | `get_pixel_scale` | The desktop pixel scale of a window, as a multiple of 96 DPI (2 on a Retina display, 1.25 at 120 DPI). |

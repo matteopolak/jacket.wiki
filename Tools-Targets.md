@@ -7,6 +7,7 @@
 | Target | Pages |
 | --- | --- |
 | macOS, Linux and Windows on x86-64 and arm64 | [Windows](Tools-Windows), [toolchain discovery](Tools-Toolchain-discovery) |
+| Steam Deck | [Steam Deck](Tools-Steam-Deck) |
 | Android on arm64 and x86-64 | [Android](Tools-Android) |
 | iPhone, iPad and the iOS simulator | [iOS](https://github.com/matteopolak/jacket/blob/main/docs/targets/ios.md) |
 | WebAssembly (WASI, wasm64 and wasm32) | [WebAssembly](Tools-WebAssembly) |

@@ -26,6 +26,7 @@
 - [Targets](Tools-Targets): `jaic` builds for the machine it runs on by default.
 - [Windows](Tools-Windows): `jaic` writes Windows executables, DLLs and static libraries for x86-64 and arm64: natively on a Windows host with the Microsoft toolchain, or cross-compiled from macOS and Linux with MinGW-w64.
 - [Android](Tools-Android): `jaic` builds for Android on arm64 (`aarch64-linux-android`) and x86-64 (`x86_64-linux-android`).
+- [Steam Deck](Tools-Steam-Deck): The Steam Deck is an x86-64 Linux machine, so `jacket build` for Linux is the build.
 - [WebAssembly](Tools-WebAssembly): `jaic` compiles a program to a WebAssembly module: LLVM generates wasm64 (Memory64) or wasm32 code and `wasm-ld` links it.
 - [Embedded](Tools-Embedded): A freestanding target has no operating system: `Operating_System_Tag.NONE`, a triple such as `aarch64-none-elf`, no libc, no threads and no system entry point.
 - [Toolchain discovery](Tools-Toolchain-discovery): Cross and bare-metal builds need tools beyond `jaic`: a linker for the target, the target's C library (a sysroot) for hosted targets, and the compiler builtins for freestanding ones.
