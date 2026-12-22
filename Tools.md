@@ -14,7 +14,7 @@
 - [jacket bench](Tools-jacket-bench): `jacket bench` runs the procedures that have a `@bench` note.
 - [jacket doc](Tools-jacket-doc): `jacket doc` writes the API reference for a Jai library as a static website.
 - [jacket migrate](Tools-jacket-migrate): `jacket migrate` rewrites code written for an older Jai so it compiles with the current language.
-- [Dependencies](Tools-Dependencies): `jacket dep` manages the modules your project uses as git submodules under `modules/`.
+- [Dependencies](Tools-Dependencies): `jacket dep` manages the modules your project uses as git submodules under `modules/`, and the [C libraries jacket builds](#libraries-jacket-builds).
 - [Build profiles](Tools-Build-profiles): A build profile is a named set of compiler settings.
 - [Build profiles in a metaprogram](Tools-Build-profiles-in-a-metaprogram): `#import "Extensions/Build_Profile"` holds the build's settings (the profile that `jacket build --release` chose, or jaic's own flags) and the procedures build programs need: applying the settings...
 - [Output folder](Tools-Output-folder): Every jacket command that writes files for a project writes them into one folder.

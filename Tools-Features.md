@@ -78,7 +78,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 
 - The public modules: Basic, String, Hash_Table, File, Thread, Process, Math, Random, Sort, Compiler, Simp, GetRect, Sound_Player, Iprof, Print_Color, Socket and more, in the [API reference](https://jacket.matteopolak.com).
 - [Bindings_Generator](https://github.com/matteopolak/jacket/blob/main/docs/tools/bindings-comments.md): bindings for C, C++ and Objective-C from real headers, with header comments kept as docs.
-- [Bundled native libraries](https://github.com/matteopolak/jacket/blob/main/docs/tools/native-libraries.md): stb, lz4, FreeType, HarfBuzz, Dear ImGui, mbedTLS, SDL3, mimalloc and others ship with releases.
+- [Bundled native libraries](https://github.com/matteopolak/jacket/blob/main/docs/tools/native-libraries.md): stb, lz4, FreeType, HarfBuzz, Dear ImGui, mbedTLS, mimalloc and others ship with releases.
 - Memory debugger: leak reports and live-allocation views, enabled by the `MEMORY_DEBUGGER` parameter of `Basic`.
 
 ## Extensions
@@ -128,7 +128,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 
 - [`UI`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/ui.md): native windows with a retained widget tree updated by signals ([how it works](https://github.com/matteopolak/jacket/blob/main/docs/extensions/ui-reactive.md)), and [`Desktop`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/desktop.md) menus, file dialogs and IME.
 - [`WebGPU`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/webgpu.md): the `webgpu.h` API natively and in the browser.
-- [`SDL3`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/sdl3.md) and [`Raylib`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/raylib.md).
+- [SDL3](https://github.com/matteopolak/jacket/blob/main/docs/extensions/sdl3.md) and [raylib](https://github.com/matteopolak/jacket/blob/main/docs/extensions/raylib.md), any version, built by `jacket dep`.
 - [`Image`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/image.md): decode and encode common formats, resize, crop and rotate.
 - [`Linear`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/linear.md), [`Geometry`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/geometry.md) and [`Spatial`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/spatial.md): vector math, shape queries and spatial indexes.
 - [`Color`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/color.md), [`Ease`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/ease.md), [`Noise`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/noise.md) and [`Pack`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/pack.md): color spaces, easing and springs, procedural noise, and packed GPU formats.
