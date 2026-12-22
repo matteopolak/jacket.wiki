@@ -25,7 +25,7 @@ Io_Uring.cqe_seen(*ring, cqe);
 
 Three layers, each usable alone:
   - bindings.jai: the kernel's constants, enums and structs, GENERATED from linux/io_uring.h by
-    tools/generators/gen_io_uring.py with the kernel's names and layout (the `io_uring_sqe`, `io_uring_cqe`
+    tools/bindings/generator/generate.py with the kernel's names and layout (the `io_uring_sqe`, `io_uring_cqe`
     and `io_uring_params` of C), and `#assert`s that jaic lays each one out like C does.
   - syscalls.jai: io_uring_setup, io_uring_enter and io_uring_register, which return what the
     kernel returns: a result of 0 or more, or a negative errno.
@@ -50,68 +50,96 @@ refuse the calls, and `kernel.io_uring_disabled` can switch it off. ring_init th
 
 | Name | Summary |
 | --- | --- |
-| `__kernel_timespec` | The kernel's `struct __kernel_timespec`, from linux/time_types.h. |
-| `io_cqring_offsets` | The kernel's `struct io_cqring_offsets`. |
-| `io_sqring_offsets` | The kernel's `struct io_sqring_offsets`. |
-| `io_timespec` | The kernel's `struct io_timespec`. |
-| `io_uring_attr_pi` | The kernel's `struct io_uring_attr_pi`. |
-| `io_uring_buf` | The kernel's `struct io_uring_buf`. |
-| `io_uring_buf_reg` | The kernel's `struct io_uring_buf_reg`. |
-| `io_uring_buf_ring` | The kernel's `struct io_uring_buf_ring`. |
-| `io_uring_buf_status` | The kernel's `struct io_uring_buf_status`. |
-| `io_uring_clock_register` | The kernel's `struct io_uring_clock_register`. |
-| `io_uring_clone_buffers` | The kernel's `struct io_uring_clone_buffers`. |
-| `io_uring_cqe` | The kernel's `struct io_uring_cqe`. |
+| `io_sqring_offsets` | Filled with the offset for mmap(2) |
+| `io_uring_attr_pi` | PI attribute information |
+| `io_uring_buf_reg` | argument for IORING_(UN)`REGISTER_PBUF_RING` |
+| `io_uring_buf_status` | argument for `IORING_REGISTER_PBUF_STATUS` |
+| `io_uring_cqe` | IO completion data structure (Completion Queue Entry) |
 | `io_uring_cqe32` | A 32-byte completion, as a ring created with IORING_SETUP_CQE32 delivers. |
-| `io_uring_file_index_range` | The kernel's `struct io_uring_file_index_range`. |
-| `io_uring_files_update` | The kernel's `struct io_uring_files_update`. |
-| `io_uring_getevents_arg` | The kernel's `struct io_uring_getevents_arg`. |
-| `io_uring_mem_region_reg` | The kernel's `struct io_uring_mem_region_reg`. |
-| `io_uring_msg_ring_flags` | The kernel's `enum io_uring_msg_ring_flags`. |
-| `io_uring_napi` | The kernel's `struct io_uring_napi`. |
-| `io_uring_napi_op` | The kernel's `enum io_uring_napi_op`. |
-| `io_uring_napi_tracking_strategy` | The kernel's `enum io_uring_napi_tracking_strategy`. |
-| `io_uring_op` | The kernel's `enum io_uring_op`. |
-| `io_uring_params` | The kernel's `struct io_uring_params`. |
-| `io_uring_probe` | The kernel's `struct io_uring_probe`. |
-| `io_uring_probe_op` | The kernel's `struct io_uring_probe_op`. |
-| `io_uring_recvmsg_out` | The kernel's `struct io_uring_recvmsg_out`. |
-| `io_uring_reg_wait` | The kernel's `struct io_uring_reg_wait`. |
-| `io_uring_region_desc` | The kernel's `struct io_uring_region_desc`. |
-| `io_uring_register_op` | The kernel's `enum io_uring_register_op`. |
-| `io_uring_register_pbuf_ring_flags` | The kernel's `enum io_uring_register_pbuf_ring_flags`. |
-| `io_uring_register_restriction_op` | The kernel's `enum io_uring_register_restriction_op`. |
-| `io_uring_restriction` | The kernel's `struct io_uring_restriction`. |
-| `io_uring_rsrc_register` | The kernel's `struct io_uring_rsrc_register`. |
-| `io_uring_rsrc_update` | The kernel's `struct io_uring_rsrc_update`. |
-| `io_uring_rsrc_update2` | The kernel's `struct io_uring_rsrc_update2`. |
-| `io_uring_socket_op` | The kernel's `enum io_uring_socket_op`. |
-| `io_uring_sqe` | The kernel's `struct io_uring_sqe`. |
+| `io_uring_file_index_range` | Argument for `IORING_REGISTER_FILE_ALLOC_RANGE` The range is specified as [off, off + len) |
+| `io_uring_files_update` | deprecated, see struct `io_uring_rsrc_update` |
+| `io_uring_getevents_arg` | Argument for `io_uring_enter`(2) with `IORING_GETEVENTS` \| `IORING_ENTER_EXT_ARG` |
+| `io_uring_msg_ring_flags` | `IORING_OP_MSG_RING` command types, stored in sqe->addr |
+| `io_uring_napi` | argument for IORING_(UN)`REGISTER_NAPI` |
+| `io_uring_params` | Passed in for `io_uring_setup`(2). |
+| `io_uring_reg_wait` | Argument for `io_uring_enter`(2) with `IORING_GETEVENTS` \| `IORING_ENTER_EXT_ARG_REG` set, where the actual argument is an index into a previously... |
+| `io_uring_register_op` | `io_uring_register`(2) opcodes and arguments |
+| `io_uring_register_pbuf_ring_flags` | Flags for `IORING_REGISTER_PBUF_RING`. |
+| `io_uring_register_restriction_op` | `io_uring_restriction`->opcode values |
+| `io_uring_socket_op` | Argument for `IORING_OP_URING_CMD` when file is a socket |
+| `io_uring_sqe` | IO submission data structure (Submission Queue Entry) |
 | `io_uring_sqe128` | A 128-byte submission entry, as a ring created with IORING_SETUP_SQE128 hands out. |
-| `io_uring_sqe_flags_bit` | The kernel's `enum io_uring_sqe_flags_bit`. |
-| `io_uring_sync_cancel_reg` | The kernel's `struct io_uring_sync_cancel_reg`. |
-| `io_uring_task_restriction` | The kernel's `struct io_uring_task_restriction`. |
-| `io_uring_zcrx_area_flags` | The kernel's `enum io_uring_zcrx_area_flags`. |
-| `io_uring_zcrx_area_reg` | The kernel's `struct io_uring_zcrx_area_reg`. |
-| `io_uring_zcrx_cqe` | The kernel's `struct io_uring_zcrx_cqe`. |
-| `io_uring_zcrx_ifq_reg` | The kernel's `struct io_uring_zcrx_ifq_reg`. |
-| `io_uring_zcrx_offsets` | The kernel's `struct io_uring_zcrx_offsets`. |
-| `io_uring_zcrx_rqe` | The kernel's `struct io_uring_zcrx_rqe`. |
-| `io_wq_type` | The kernel's `enum io_wq_type`. |
+| `io_uring_sync_cancel_reg` | Argument for `IORING_REGISTER_SYNC_CANCEL` |
+| `io_uring_zcrx_ifq_reg` | Argument for `IORING_REGISTER_ZCRX_IFQ` |
+| `io_uring_zcrx_rqe` | Zero copy receive refill queue entry |
+| `io_wq_type` | io-wq worker categories |
 | `Probe` | Which opcodes the running kernel supports. |
 | `Ring` | One io_uring instance: its file descriptor and the two queues mapped from the kernel. |
-| `zcrx_ctrl` | The kernel's `struct zcrx_ctrl`. |
-| `zcrx_ctrl_export` | The kernel's `struct zcrx_ctrl_export`. |
-| `zcrx_ctrl_flush_rq` | The kernel's `struct zcrx_ctrl_flush_rq`. |
-| `zcrx_ctrl_op` | The kernel's `enum zcrx_ctrl_op`. |
-| `zcrx_features` | The kernel's `enum zcrx_features`. |
-| `zcrx_reg_flags` | The kernel's `enum zcrx_reg_flags`. |
 
 ## Constants
 
 | Name | Summary |
 | --- | --- |
 | `ERR_PERM` | errno values this module returns or tests for. |
+| `IORING_ACCEPT_MULTISHOT` | accept flags stored in sqe->ioprio |
+| `IORING_ASYNC_CANCEL_ALL` | `ASYNC_CANCEL` flags. |
+| `IORING_CQ_EVENTFD_DISABLED` | disable eventfd notifications |
+| `IORING_CQE_F_BUFFER` | cqe->flags |
+| `IORING_CQE_F_TSTAMP_HW` | The cqe->flags flag signifying whether it's a hardware timestamp |
+| `IORING_ENTER_GETEVENTS` | `io_uring_enter`(2) flags |
+| `IORING_FEAT_SINGLE_MMAP` | `io_uring_params`->features flags |
+| `IORING_FILE_INDEX_ALLOC` | If sqe->`file_index` is set to this for opcodes that instantiate a new direct descriptor (like openat/openat2/accept), then `io_uring` will allocate an available direct descriptor instead of having... |
+| `IORING_FIXED_FD_NO_CLOEXEC` | `IORING_OP_FIXED_FD_INSTALL` flags (sqe->`install_fd_flags`) |
+| `IORING_FSYNC_DATASYNC` | sqe->`fsync_flags` |
+| `IORING_MEM_REGION_REG_WAIT_ARG` | expose the region as registered wait arguments |
+| `IORING_MEM_REGION_TYPE_USER` | initialise with user provided memory pointed by `user_addr` |
+| `IORING_MSG_RING_CQE_SKIP` | `IORING_OP_MSG_RING` flags (sqe->`msg_ring_flags`) |
+| `IORING_MSG_RING_FLAGS_PASS` | Pass through the flags from sqe->`file_index` to cqe->flags |
+| `IORING_NOP_INJECT_RESULT` | `IORING_OP_NOP` flags (sqe->`nop_flags`) |
+| `IORING_NOTIF_USAGE_ZC_COPIED` | cqe.res for `IORING_CQE_F_NOTIF` if `IORING_SEND_ZC_REPORT_USAGE` was requested |
+| `IORING_OFF_SQ_RING` | Magic offsets for the application to mmap the data it needs |
+| `IORING_POLL_ADD_MULTI` | `POLL_ADD` flags. |
+| `IORING_RECVSEND_POLL_FIRST` | send/sendmsg and recv/recvmsg flags (sqe->ioprio) |
+| `IORING_REGISTER_FILES_SKIP` | Skip updating fd indexes set to this value in the fd table |
+| `IORING_RSRC_REGISTER_SPARSE` | Register a fully sparse file space, rather than pass in an array of all -1 file descriptors. |
+| `IORING_RW_ATTR_FLAG_PI` | sqe->`attr_type_mask` flags |
+| `IORING_SETUP_ATTACH_WQ` | attach to existing wq |
+| `IORING_SETUP_CLAMP` | clamp SQ/CQ ring sizes |
+| `IORING_SETUP_COOP_TASKRUN` | Cooperative task running. |
+| `IORING_SETUP_CQE32` | CQEs are 32 byte |
+| `IORING_SETUP_CQE_MIXED` | Allow both 16b and 32b CQEs. |
+| `IORING_SETUP_CQSIZE` | app defines CQ size |
+| `IORING_SETUP_DEFER_TASKRUN` | Defer running task work to get events. |
+| `IORING_SETUP_HYBRID_IOPOLL` | Use hybrid poll in iopoll process |
+| `IORING_SETUP_IOPOLL` | `io_context` is polled |
+| `IORING_SETUP_NO_MMAP` | Application provides the memory for the rings |
+| `IORING_SETUP_NO_SQARRAY` | Removes indirection through the SQ index array. |
+| `IORING_SETUP_R_DISABLED` | start with ring disabled |
+| `IORING_SETUP_REGISTERED_FD_ONLY` | Register the ring fd in itself for use with `IORING_REGISTER_USE_REGISTERED_RING`; return a registered fd index rather than an fd. |
+| `IORING_SETUP_SINGLE_ISSUER` | Only one task is allowed to submit requests |
+| `IORING_SETUP_SQ_AFF` | `sq_thread_cpu` is valid |
+| `IORING_SETUP_SQ_REWIND` | When set, `io_uring` ignores SQ head and tail and fetches SQEs to submit starting from index 0 instead from the index stored in the head pointer. |
+| `IORING_SETUP_SQE128` | SQEs are 128 byte |
+| `IORING_SETUP_SQE_MIXED` | Allow both 64b and 128b SQEs. |
+| `IORING_SETUP_SQPOLL` | SQ poll thread |
+| `IORING_SETUP_SUBMIT_ALL` | continue submit on error |
+| `IORING_SETUP_TASKRUN_FLAG` | If `COOP_TASKRUN` is set, get notified if task work is available for running and a kernel transition would be needed to run it. |
+| `IORING_SQ_CQ_OVERFLOW` | CQ ring is overflown |
+| `IORING_SQ_NEED_WAKEUP` | needs `io_uring_enter` wakeup |
+| `IORING_SQ_TASKRUN` | task should enter the kernel |
+| `IORING_TIMEOUT_ABS` | sqe->`timeout_flags` |
+| `IORING_TIMESTAMP_HW_SHIFT` | `SOCKET_URING_OP_TX_TIMESTAMP` definitions |
+| `IORING_TIMESTAMP_TYPE_SHIFT` | The cqe->flags bit from which the timestamp type is stored |
+| `IORING_URING_CMD_FIXED` | sqe->`uring_cmd_flags` top 8bits aren't available for userspace `IORING_URING_CMD_FIXED` use registered buffer; pass this flag along with setting sqe->`buf_index`. |
+| `IORING_ZCRX_AREA_SHIFT` | The bit from which area id is encoded into offsets |
+| `IOSQE_ASYNC` | always go async |
+| `IOSQE_BUFFER_SELECT` | select buffer from sqe->`buf_group` |
+| `IOSQE_CQE_SKIP_SUCCESS` | don't post CQE if request succeeded |
+| `IOSQE_FIXED_FILE` | sqe->flags |
+| `IOSQE_IO_DRAIN` | issue after inflight IO |
+| `IOSQE_IO_HARDLINK` | like LINK, but stronger |
+| `IOSQE_IO_LINK` | links next sqe |
+| `SPLICE_F_FD_IN_FIXED` | the last bit of `__u32` |
 | `SYS_io_uring_setup` | The three io_uring system calls. |
 
 ## Procedures
@@ -142,7 +170,7 @@ refuse the calls, and `kernel.io_uring_disabled` can switch it off. ring_init th
 | `wait_cqe` | Waits until a completion is ready and returns it in `cqe` (see peek_cqe). |
 | `wait_cqe_timeout` | wait_cqe with a limit: returns -ETIME when no completion arrived within `nanoseconds`. |
 
-The docs site also lists 139 declarations that have no description.
+The docs site also lists 111 declarations that have no description.
 
 ---
 
