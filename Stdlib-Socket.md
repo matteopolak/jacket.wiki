@@ -144,7 +144,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `IP_ROUTER_ALERT` | bool |
 | `IPV6_ADDR_PREFERENCES` | RFC5014. |
 | `IPV6_ADDRFORM` | Options for use with `getsockopt` and `setsockopt` at the IPv6 level. |
-| `IPV6_HOPOPTS` | options at [IPPROTO_IPV6] level |
+| `IPV6_HOPOPTS` | options at `IPPROTO_IPV6` level |
 | `IPV6_MINHOPCOUNT` | RFC5082. |
 | `IPV6_PMTUDISC_DO` | Always DF. |
 | `IPV6_PMTUDISC_DONT` | `IPV6_MTU_DISCOVER` values. |
