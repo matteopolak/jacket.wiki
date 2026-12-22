@@ -15,7 +15,7 @@ The target triple and NDK folders a build for Android hands to clang: the proced
 
 | Name | Summary |
 | --- | --- |
-| `ANDROID_SDK_LEVEL` | Is the Android API level the module targets by default; the value of the `SDK_LEVEL` module parameter. |
+| `ANDROID_SDK_LEVEL` | Is the Android API level the module targets by default; the value of the `SDK_LEVEL` program parameter. |
 
 ## Procedures
 

@@ -10,8 +10,9 @@ Builds and signs Android apps and installs them on a device.
 - Devices: `adb`, `adb_install` and `adb_push` run `adb` from the SDK.
 
 
-Module parameters: `SDK_LEVEL` (default 34) is the default target API level and `ENABLE_ARM_LSE` (default
-true) lets the compiler assume the ARM LSE atomics.
+Program parameters, one setting for the whole program (`#import "Android/Toolchain"()(SDK_LEVEL = 33)`):
+`SDK_LEVEL` (default 34) is the default target API level and `ENABLE_ARM_LSE` (default true) lets the compiler
+assume the ARM LSE atomics.
 
 Tools are found through `ANDROID_HOME` and its older names, `JAVA_HOME` and the NDK variables, and are run as
 child processes. Strings and arrays that a procedure returns are owned by the caller unless its docs say
@@ -42,7 +43,7 @@ they point into temporary storage. Most malformed-input failures log an error an
 
 | Name | Summary |
 | --- | --- |
-| `ANDROID_SDK_LEVEL` | Is the Android API level the module targets by default; the value of the `SDK_LEVEL` module parameter. |
+| `ANDROID_SDK_LEVEL` | Is the Android API level the module targets by default; the value of the `SDK_LEVEL` program parameter. |
 
 ## Procedures
 
