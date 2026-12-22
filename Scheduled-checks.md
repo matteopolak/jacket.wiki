@@ -1,9 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 16:01 UTC (commit `414219db4`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 18:25 UTC (commit `cf8e44d37`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51085163144) | docs and tooling checks, the suite with direct (macos-arm64), windowed examples under real input (macOS arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64) and 10 more |
 | differential | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51053671365) | metamorphic (4/4), metamorphic (1/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51033292368) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 7, fuzz stdlib group 3, fuzz lsp and 2 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
@@ -12,7 +13,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51032891268) | corpus (macos-15, shard 4/4) |
 | websocket interop | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037255037) | autobahn |
-| compiler checks | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51085163144) |  |
 | determinism | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51091343027) |  |
 | discover upstreams | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
 | float corpus | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51047369095) |  |
@@ -43,17 +43,18 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 8 moved, 7 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 9 moved, 8 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [ostef/OhMyGUI](https://github.com/ostef/OhMyGUI) | 48 | 55 | 2026-12-22 | [compare](https://github.com/ostef/OhMyGUI/compare/fc4bed604cb1...a0c27b830c25) |
+| [weirdcodingdude/auto-youtube-downloader-thingy](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy) | 3 | 9 | 2026-12-22 | [compare](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy/compare/c98153da3189...7a396a6b5809) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 1 | 3 | 2026-12-22 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...282f2e5ab0ad) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 4 | 2026-12-22 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...f1e5b9578b5d) |
 | [shiMusa/Jai-Tools](https://github.com/shiMusa/Jai-Tools) | 4 | 21 | 2026-12-22 | [compare](https://github.com/shiMusa/Jai-Tools/compare/f1a3807d65db...b5d71f12aace) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 3 | 18 | 2026-12-22 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...d5dfebb718d4) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 1 | 1 | 2026-12-22 | [compare](https://github.com/mimhufford/AdventOfCode/compare/3b203e2e0b9f...573f51198e0e) |
 | [qiekn/jai-software-rasterizer](https://github.com/qiekn/jai-software-rasterizer) | 1 | 28 | 2026-12-22 | [compare](https://github.com/qiekn/jai-software-rasterizer/compare/df69b7797836...6fa81401b9c7) |
-| [weirdcodingdude/auto-youtube-downloader-thingy](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy) | 2 | 8 | 2026-12-22 | [compare](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy/compare/c98153da3189...3fe4045ce9c6) |
 
 ## New repositories
 
