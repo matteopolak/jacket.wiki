@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 11:41 UTC (commit `f4eb1799f`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 11:50 UTC (commit `62e9f86d7`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -14,10 +14,10 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51032891268) | corpus (macos-15, shard 4/4) |
 | websocket interop | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037255037) | autobahn |
-| float corpus | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51047369095) |  |
-| protobuf conformance | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51048005905) |  |
 | discover upstreams | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50836306608) |  |
+| float corpus | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51047369095) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
+| protobuf conformance | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51048005905) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
 
 ## Tool pins
