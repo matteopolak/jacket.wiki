@@ -1,17 +1,17 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 11:00 UTC (commit `6aba1d12e`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 11:19 UTC (commit `6aba1d12e`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50845131492) | Documentation site assets, Linux clipboard (X11), stdlib runtime tests (windows-x64, 1/4), stdlib runtime tests (windows-x64, 4/4), shellcheck and 8 more |
 | determinism | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50852339515) | determinism (ubuntu-24.04, 3/3) |
 | differential | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50799728350) | metamorphic (1/4), metamorphic (4/4), metamorphic (3/4), metamorphic (2/4) |
+| fuzzing | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51033292368) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 7, fuzz stdlib group 3, fuzz lsp and 2 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50805770131) | compare shard 4/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| fuzzing | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51033292368) |  |
 | upstream corpus | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51032891268) |  |
 | websocket interop | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037255037) |  |
 | discover upstreams | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50836306608) |  |
