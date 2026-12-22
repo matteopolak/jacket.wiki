@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 11:21 UTC (commit `6aba1d12e`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22 11:41 UTC (commit `f4eb1799f`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -13,11 +13,11 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-22
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51032891268) | corpus (macos-15, shard 4/4) |
-| websocket interop | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037255037) |  |
+| websocket interop | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037255037) | autobahn |
+| float corpus | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51047369095) |  |
+| protobuf conformance | running | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51048005905) |  |
 | discover upstreams | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50836306608) |  |
-| float corpus | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50793906012) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
-| protobuf conformance | passed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50794436090) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
 
 ## Tool pins
@@ -43,10 +43,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 3 moved, 2 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 4 moved, 3 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [qiekn/jai-software-rasterizer](https://github.com/qiekn/jai-software-rasterizer) | 1 | 28 | 2026-12-22 | [compare](https://github.com/qiekn/jai-software-rasterizer/compare/df69b7797836...6fa81401b9c7) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 2 | 16 | 2026-12-22 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...5eacd870d789) |
 | [weirdcodingdude/auto-youtube-downloader-thingy](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy) | 2 | 8 | 2026-12-22 | [compare](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy/compare/c98153da3189...3fe4045ce9c6) |
 
