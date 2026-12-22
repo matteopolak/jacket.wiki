@@ -1,60 +1,57 @@
 > Edit and run the programs of this chapter on [the docs site](https://jacket.matteopolak.com/learn/build-profiles).
 
-Every program in this book has been built the same way: quickly, unoptimized, with checks that stop a bad array index or a null pointer at the line that caused it. That is what you want while writing code. A program you ship wants the opposite: optimized, with the checks gone. A build profile is a named set of those choices, and `jacket` turns it into compiler flags.
+So far the calculator has always been built the quick way, without optimization and with checks that stop a bad array index or a null pointer at the line responsible. That's what you want while writing it, and much less what you want to hand to somebody. A build profile is a named set of these choices.
 
-## Debug builds
+## Debug and release
 
-Here is a loop that writes one element too many:
+A debug build checks every index. This loop has one step too many for the array, since `0..3` includes 3:
 
 ```jai
 #import "Basic";
 
 main :: () {
-    counts: [5] int;
-    for i: 0..5 counts[i] = i * i;
-    print("%\n", counts);
+    history: [3] float64;
+    for i: 0..3 history[i] = 1.5;
+    print("%\n", history);
 }
 ```
 
-`0..5` includes 5, and `counts` has room for indices 0 to 4. A debug build checks every index, so the program stops at the bad write with its line, instead of writing past the array into whatever memory comes next. Change the range to `0..4` and it prints the squares.
+The program stops at the fourth write and says where. A release build has that check removed and writes into whatever memory comes after the array, so the usual advice applies: develop and test with the checks on, and ship without them.
 
-## Debug and release
-
-`jacket run` builds with the `debug` profile. `--release` picks `release`. The status line says which one you got:
+`jacket run` and `jacket build` use the `debug` profile, and `--release` selects `release`. The last line of the status output tells you which you got:
 
 ```console
 $ jacket run
-❯ primes  aarch64-apple-darwin · jaic 0.47.0
-  front end                 12 ms   33%
-  prepare output           1.5 ms    4%
-  codegen                  4.9 ms   13%  cranelift 0.134.4 · 10 threads
-  link                      18 ms   50%  ld 27106.1 (Apple)
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                 21 ms   17%
+  prepare output           3.0 ms    2%
+  codegen                   66 ms   53%  cranelift 0.134.4 · 10 threads
+  link                      34 ms   28%  ld 27106.1 (Apple)
   output                 target/out/host/debug/main
-✓ built debug [unoptimized] in 0.04 s
+✓ built debug [unoptimized] in 0.13 s
   running    target/out/host/debug/main
-2262 primes below 20000
+16
 ```
 
 ```console
 $ jacket run --release
-❯ primes  aarch64-apple-darwin · jaic 0.47.0
-  front end                 13 ms   10%
-  prepare output           0.5 ms   <1%
-  codegen                   96 ms   75%  llvm 23.1.7 · 10 threads
-  link                      19 ms   15%  ld 27106.1 (Apple)
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                 34 ms   13%
+  compile-time code        0.6 ms   <1%
+  prepare output           0.8 ms   <1%
+  codegen                  195 ms   75%  llvm 23.1.7 · 10 threads
+  link                      31 ms   12%  ld 27106.1 (Apple)
   output                 target/out/host/release/main
-✓ built optimized in 0.13 s
+✓ built optimized in 0.27 s
   running    target/out/host/release/main
-2262 primes below 20000
+16
 ```
 
-The release build took longer to compile and runs faster. It also has no bounds checks, so the bug from the last section would go unnoticed in it. Test with debug builds and ship release ones. `jacket test` uses `debug` and `jacket bench` uses a `bench` profile, which is `release` without debug information.
-
-Each profile builds into its own folder under `target/out/`, so switching between them never rebuilds the other.
+The release build spends longer compiling, mostly in code generation, where it switches to LLVM. Tests use `debug` unless you say otherwise, and `jacket bench` has a profile of its own, `release` without debug information. Each profile writes to a separate folder under `target/out/`, so going back and forth between them doesn't throw work away.
 
 ## Changing a profile
 
-A `[profile.<name>]` table in `jacket.toml` changes a built-in profile or defines a new one. This project turns off debug information in release builds and adds a `fast` profile on top:
+A `[profile.<name>]` table in `jacket.toml` adjusts a built-in profile or defines a new one. This project leaves debug information out of release builds, and adds a `fast` profile that starts from `release` and optimizes harder:
 
 ```toml
 [profile.release]
@@ -65,7 +62,7 @@ inherits = "release"
 opt-level = 3
 ```
 
-`--print-profile` shows what a profile resolves to and where each setting came from, and builds nothing:
+With a few layers of this it can be hard to tell what you'll end up with, so `--print-profile` resolves a profile and shows where each value came from, without building anything:
 
 ```console
 $ jacket build --profile fast --print-profile
@@ -79,7 +76,7 @@ jaic-flags = []         # built-in release
 # jaic flags: -build_settings 'profile = "fast", opt-level = 3, runtime-checks = false, debug-info = false, backend = "auto", jaic-flags = []'
 ```
 
-A misspelled name is an error that suggests the nearest one:
+A name that doesn't exist is an error with a suggestion:
 
 ```console
 $ jacket build --profile fsat
@@ -87,31 +84,31 @@ error: no profile `fsat`
 help: did you mean `fast`?
 ```
 
-The [build profiles reference](Tools-Build-profiles) lists every key, including `backend` and `jaic-flags`, and the `[test.profile.*]` tables that change a profile for tests only.
+Flags after `--` go to the compiler and win over the profile, which is handy for a one-off such as `jacket build --release -- -O3`. The [reference](Tools-Build-profiles#keys) lists every key.
 
 ## The output folder
 
-Builds write into `target/`: programs to `target/out/<platform>/<profile>/` and intermediate files to `target/cache/`. `jacket clean` removes them. With `--dry-run` it shows what it would remove:
+Everything a build writes goes into `target/`, with programs under `target/out/` and intermediate files under `target/cache/`. `jacket clean` empties it, and can tell you first what it would remove:
 
 ```console
 $ jacket build --release
-❯ primes  aarch64-apple-darwin · jaic 0.47.0
-  front end                 13 ms   10%
-  prepare output           0.5 ms   <1%
-  codegen                   96 ms   75%  llvm 23.1.7 · 10 threads
-  link                      19 ms   15%  ld 27106.1 (Apple)
+❯ calc  aarch64-apple-darwin · jaic 0.47.0
+  front end                 26 ms   12%
+  prepare output           0.8 ms   <1%
+  codegen                  161 ms   74%  llvm 23.1.7 · 10 threads
+  link                      29 ms   13%  ld 27106.1 (Apple)
   output                 target/out/host/release/main
-✓ built optimized in 0.13 s
+✓ built optimized in 0.22 s
 $ jacket clean --dry-run
 ❯ clean  dry run
-  out        111.0 KiB  1 entry
+  out        164.5 KiB  1 entry
   cache/build 0 B        1 entry
-✓ would remove 111.0 KiB from target
+✓ would remove 164.5 KiB from target
 ```
 
-`[output] max-size` caps the cache, so an old checkout doesn't fill the disk. [The output folder](Tools-Output-folder) has the details.
+The folder has a size limit, 5 GiB unless `[output] max-size` says otherwise, past which the least recently used builds are deleted. [The output folder](Tools-Output-folder) describes the layout.
 
-A profile chooses compiler flags. A program that needs more control over its own build, such as a different executable name or a file copied next to it, writes a build program, the subject of [Build programs](Learn-Build-programs). [Build recipes](Learn-Build-recipes) shows the common ones.
+A profile can only choose compiler settings. To change the executable's name, or copy a file next to it, a project needs a [build program](Learn-Build-programs), which receives the profile's settings and can do what it likes with them.
 
 ---
 

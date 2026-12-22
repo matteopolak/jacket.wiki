@@ -29,19 +29,18 @@ Most chapters are made of small programs you can edit and run on the page. The o
 
 ## Working with Jacket
 
-15. [Projects](Learn-Projects): `jacket.toml`, the entry file and import path, `jacket fmt`, `jacket lint` and the editor.
-16. [Dependencies](Learn-Dependencies): `jacket dep add`, `update` and `sync`, versions, release age, and shared copies.
-17. [Testing](Learn-Testing): `@test` procedures, checks, golden files, snapshots and doc tests.
+15. [Projects](Learn-Projects): `jacket.toml`, a library and a program that imports it, `jacket fmt`, `jacket lint` and the editor.
+16. [Dependencies](Learn-Dependencies): `jacket dep`, versions, the wait before taking a new release, and publishing a library.
+17. [Testing](Learn-Testing): `@test` procedures, leak checks, golden files, snapshots and doc tests.
 18. [Benchmarking](Learn-Benchmarking): `@bench` procedures, comparing runs and baselines.
 19. [Documenting a library](Learn-Documenting-a-library): doc comments, examples that run, and a docs site.
 20. [Memory safety and the linter](Learn-Memory-safety-and-the-linter): what `jacket lint` finds about freed, reset and moved memory.
 21. [Build profiles and the output folder](Learn-Build-profiles): `--release`, `[profile.*]`, `target/out` and `jacket clean`.
-
 22. [Build recipes](Learn-Build-recipes): one short `build.jai` for each common job, from a macOS app bundle to running the tests before a build.
 
 ## Other machines
 
-23. [Other targets](Learn-Other-targets): WebAssembly, boards, other Linux CPUs, and the toolchains cross builds use.
+23. [Other targets](Learn-Other-targets): WebAssembly, 32-bit Linux, boards with no operating system, and the toolchains cross builds use.
 
 ---
 

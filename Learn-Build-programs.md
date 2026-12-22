@@ -153,7 +153,16 @@ State :: struct {
 ```
 
 ```jai
-    wait_for_build(state.w, .{ data = *state, typechecked = collect_builtins, phase = on_phase });
+    wait_for_build(state.w, .{ data = *state, import = keep_calc_import, typechecked = collect_builtins, phase = on_phase });
+```
+
+Each hook is one case of the loop's switch turned into a procedure. The one for imports keeps the message we'll need later:
+
+```jai
+keep_calc_import :: (message: *Message_Import, data: *void) {
+    state := cast(*State) data;
+    if message.module_name == "Calc" state.calc_import = message;
+}
 ```
 
 ```jai
@@ -166,7 +175,7 @@ on_phase :: (message: *Message_Phase, data: *void) {
     }
 ```
 
-There's no hook for imports, so `release.jai` takes messages itself until the one for `Calc` has arrived, and leaves the rest to `wait_for_build`. With the profile applied, the warning is gone and the program is built by the LLVM backend with optimizations:
+With the profile applied, the warning is gone and the program is built by the LLVM backend with optimizations:
 
 ```console
 $ jacket run release.jai --release - trace
