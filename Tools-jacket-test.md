@@ -104,7 +104,7 @@ Notes go after the body. A golden or compile-fail file, or every test of a unit 
 | `@allow_leaks` | the tracking allocator reports no leaks |
 | `@args("a", "b $TEMP/x")` | golden: program arguments. `$TEMP` is a fresh folder, `$DIR` the test file's folder, `${NAME}` an environment variable (must be set, so a missing input is never a silent pass) |
 | `@warns("text")` | golden: the compiler must warn with this text |
-| `@check_only` | golden: only type-check |
+| `@check_only` | golden: only type-check, so another target needs no runner for it |
 | `@compile_fail` | file header only: the file is a compile-fail test |
 
 `--needs` and the `JACKET_NEEDS` variable, a comma-separated list, name the capabilities the machine has; a run has both together, and `[test] needs` applies when neither is given. Every program the run starts gets the list in `JACKET_NEEDS`, so a program can ask `needs_declared("gpu")` (`Extensions/System`) and fail, not skip, when a device the run promised is missing.
@@ -181,7 +181,7 @@ jacket gets the comments from `jaic -doc_comments DIR`, passing the `-import_dir
 
 ### Checking examples for another OS
 
-`--check-only --os <os>` type-checks every unit test, golden test and example for that target from any machine. It does not build, link or run anything. `--cpu` picks the CPU.
+`--check-only --os <os>` type-checks every unit test, golden test and example for that target from any machine. It does not build, link or run anything. `--cpu` picks the CPU. A module that asserts its OS has its unit tests found and checked for the target, so `--os macos` on Linux checks the tests of a macOS-only module. Unit tests of another target are found by type-checking them, so a `@cases` test is one test there, without its cases.
 
 ```sh
 jacket test --check-only --os windows
@@ -499,7 +499,7 @@ Entries (dependency lists and listings) not used for 30 days are deleted when th
 
 ### Listing cache
 
-Listing a root compiles it in the interpreter. The result does not depend on the target OS or the part of a split. `--list` and `--check-only` keep what the Discovery plugin found in the store, as a `.listing` file named like the root's dependency entry. A second `--check-only --os <os>` (or another `--partition`) over unchanged sources then finds the tests without compiling.
+Listing a root compiles it in the interpreter, or only type-checks it for a `--check-only` run of another target. The result does not depend on the part of a split. `--list` and `--check-only` keep what the Discovery plugin found in the store, as a `.listing` file named like the root's dependency entry. A second `--check-only --os <os>` (or another `--partition`) over unchanged sources then finds the tests without compiling.
 
 The entry holds the tests and cases and a SHA-256 of every source file the compile read. It is used only while the dependency entry exists and every one of those files hashes the same.
 

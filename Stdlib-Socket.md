@@ -197,6 +197,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `SOL_ATM` | ATM layer (cell level). |
 | `SOL_RAW` | Socket level values. |
 | `SOL_TCP` | TCP level |
+| `SOL_UDP` | sockopt level for UDP |
 | `TCP_CC_INFO` | Get Congestion Control (optional) info. |
 | `TCP_CM_INQ` | Notify bytes available to read as a cmsg on read. |
 | `TCP_CONGESTION` | Congestion control algorithm. |
@@ -353,7 +354,7 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `socketpair` | Create two new sockets, of type TYPE in domain DOMAIN and using protocol PROTOCOL, which are connected to each other, and put file descriptors for them in FDS[0] and FDS[1]. |
 | `to_string` | Formats an IPv4 endpoint as `address:port`, such as `127.0.0.1:8080`. |
 
-The docs site also lists 1665 declarations that have no description.
+The docs site also lists 1664 declarations that have no description.
 
 ---
 
