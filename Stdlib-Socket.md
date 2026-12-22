@@ -194,7 +194,6 @@ assert(got == 4 && string.{ got, buffer.data } == "ping");
 | `SO_NOFCS` | Instruct lower device to use last 4-bytes of skb data as FCS |
 | `SO_SECURITY_AUTHENTICATION` | Security levels - as per NRL IPv6 - don't actually do anything |
 | `SOCKET_ERROR` | The value a socket call returns when it fails. |
-| `SOCKET_UNSUPPORTED` | The error every call that cannot exist on WASI reports. |
 | `SOCKET_WOULDBLOCK` | The error `get_last_socket_error()` gives when a non-blocking call has nothing to do yet. |
 | `SOL_AAL` | ATM Adaption Layer (packet level). |
 | `SOL_ATM` | ATM layer (cell level). |
