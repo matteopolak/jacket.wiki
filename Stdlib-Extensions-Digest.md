@@ -7,7 +7,7 @@ Digests, checksums and fast hashes, in one shape.
 `digest(.SHA256, data)` gives a result of exactly the right size; `begin`, `update` and `finish` do the same in
 pieces; `to_hex` and `from_hex` turn results into text and back. MD5, SHA-1 and SHA-2 are written in Jai, so they run
 on every target, the interpreter and wasm included, and their code has no data-dependent branch or lookup. CRC-32,
-CRC-32C, Adler-32, FNV-1a and xxHash are here as well, and `checksum` gives them as plain integers.
+CRC-32C, CRC-64/WE, Adler-32, FNV-1a and xxHash are here as well, and `checksum` gives them as plain integers.
 
 Three things to know. MD5 and SHA-1 are broken: use them for formats and protocols that ask for them, not for
 security. No digest is for storing passwords (use a slow, salted password hash). And a digest is not a message
@@ -40,7 +40,7 @@ assert(checksum(.CRC32, "123456789") == 0xCBF43926);
 | `adler32` | The Adler-32 of `data`, as `checksum(.ADLER32, data, value)` gives it, without the code of a hasher. |
 | `begin` | A running computation for `A`, empty so far. |
 | `block_size` | The input block size of `algorithm` in bytes, as HMAC needs it; `0` for the algorithms that read their input a byte at a time. |
-| `checksum` | A checksum or fast hash as one integer, for the algorithms of 32 or 64 bits (`CRC32`, `CRC32C`, `ADLER32`, `XXH32`, `XXH64`, `FNV1A_32`, `FNV1A_64`). |
+| `checksum` | A checksum or fast hash as one integer, for the algorithms of 32 or 64 bits (`CRC32`, `CRC32C`, `CRC64`, `ADLER32`, `XXH32`, `XXH64`, `FNV1A_32`, `FNV1A_64`). |
 | `combine` | Mixes two hashes into one, for a key with several parts. |
 | `copy` | A snapshot of a running computation, to hash a shared prefix once and continue two ways. |
 | `crc32` | The CRC-32 of `data`, as `checksum(.CRC32, data, value)` gives it, without the code that a hasher of any algorithm carries: a program that only takes CRCs checks far less. |
@@ -68,7 +68,7 @@ assert(checksum(.CRC32, "123456789") == 0xCBF43926);
 | `xxh3` | XXH3, 64 bits, with seed 0: fast on long strings, and the value other programs get from XXH3. |
 | `xxh64` | XXH64 of the key, so a string gives the value other programs get from XXH64 with seed 0. |
 
-The docs site also lists 15 declarations that have no description.
+The docs site also lists 16 declarations that have no description.
 
 ---
 

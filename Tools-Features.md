@@ -96,6 +96,7 @@ New here? [Install Jacket](#installing), then read [the book](Learn).
 - [`Time`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/time.md): civil time, instants, time zones and calendar-aware spans.
 - [`Digest`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/digest.md): MD5, SHA-1, SHA-2, CRC, xxHash, HMAC and HKDF.
 - [`Hash_Map`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/hash-map.md): a fast SwissTable hash map.
+- [`Radix_Sort`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/radix-sort.md): stable linear-time sorting of integers and floats.
 - [`Uuid`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/uuid.md): parse, format and generate v3, v4, v5 and v7.
 - [`Variant`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/variant.md): a tagged union with named cases.
 - [`Assets`](https://github.com/matteopolak/jacket/blob/main/docs/extensions/assets.md): load program files natively or over `fetch` in the playground.

@@ -292,13 +292,12 @@
 </details>
 
 <details>
-<summary>Data structures and sorting (7)</summary>
+<summary>Data structures and sorting (6)</summary>
 
 - [Bit_Array](Stdlib-Bit_Array)
 - [Bucket_Array](Stdlib-Bucket_Array)
 - [Hash_Table](Stdlib-Hash_Table)
 - [IntroSort](Stdlib-IntroSort)
-- [RadixSort](Stdlib-RadixSort)
 - [Sort](Stdlib-Sort)
 - [Xar](Stdlib-Xar)
 
@@ -380,9 +379,8 @@
 </details>
 
 <details>
-<summary>Compression and hashing (6)</summary>
+<summary>Compression and hashing (5)</summary>
 
-- [Crc](Stdlib-Crc)
 - [Hash](Stdlib-Hash)
 - [lz4](Stdlib-lz4)
 - [md5](Stdlib-md5)
@@ -499,9 +497,10 @@
 </details>
 
 <details>
-<summary>Data structures and sorting (1)</summary>
+<summary>Data structures and sorting (2)</summary>
 
 - [Extensions/Hash_Map](Stdlib-Extensions-Hash_Map)
+- [Extensions/Radix_Sort](Stdlib-Extensions-Radix_Sort)
 
 </details>
 

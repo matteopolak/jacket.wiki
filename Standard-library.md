@@ -41,7 +41,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 - [Bucket_Array](Stdlib-Bucket_Array): A collection with stable element addresses, grown a fixed-size bucket at a time.
 - [Hash_Table](Stdlib-Hash_Table): `Table(Key, Value)` maps keys to values.
 - [IntroSort](Stdlib-IntroSort): The comparator sorts that Sort is built from, for callers that want a specific algorithm: `intro_sort` for general use, `insertion_sort` for short or nearly sorted arrays.
-- [RadixSort](Stdlib-RadixSort): Ranks `u32`, `u64` and `float` data by radix sorting, without moving it: `sort` fills a `RadixSort` and `rank` says which input element comes next.
 - [Sort](Stdlib-Sort): In-place sorting of arrays by a comparator or a key, and ready-made comparators.
 - [Xar](Stdlib-Xar): A growable array whose elements never move, so pointers to them stay valid while you add more.
 
@@ -104,7 +103,6 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 
 ## Standard library: Compression and hashing
 
-- [Crc](Stdlib-Crc): A 64-bit CRC checksum: `crc64` for detecting corrupted data.
 - [Hash](Stdlib-Hash): Hash functions for strings, bytes and scalars: `get_hash` for general use, `fnv1a_hash` and `sdbm_hash` for bytes, `djb2_hash` for strings.
 - [lz4](Stdlib-lz4): Bindings to LZ4, a fast block compressor.
 - [md5](Stdlib-md5): MD5 digests as hex strings: `md5` for checksums and legacy formats.
@@ -201,6 +199,7 @@ API documentation for the Jai standard library that ships with Jacket. Every mod
 ## Extensions: Data structures and sorting
 
 - [Extensions/Hash_Map](Stdlib-Extensions-Hash_Map): An opt-in hash map that probes sixteen slots at a time.
+- [Extensions/Radix_Sort](Stdlib-Extensions-Radix_Sort): Sorts numbers by their bytes instead of comparing them (a radix sort): the time grows linearly with the count, and large arrays sort several times faster than with a comparison sort.
 
 ## Extensions: Text and formats
 
