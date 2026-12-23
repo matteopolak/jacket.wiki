@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 11:41 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 11:43 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -11,12 +11,12 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23
 | lsp-compare | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51060092347) | compare shard 1/4, compare shard 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| protobuf conformance | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
 | upstream corpus | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51306642847) |  |
 | determinism | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51091343027) |  |
 | discover upstreams | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
 | float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
+| protobuf conformance | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
 | websocket interop | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51313732159) |  |
 | library recipes | not run yet | | |
