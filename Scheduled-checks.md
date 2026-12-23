@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 12:58 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 14:22 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | library recipes | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51334611983) |  |
 | determinism | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51091343027) |  |
-| discover upstreams | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
+| discover upstreams | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51349702541) |  |
 | float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
@@ -50,20 +50,20 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...adad8f604553) |
+| [creikey/fastcord](https://github.com/creikey/fastcord) | 7 | 27 | 2026-12-23 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...75e387eaa239) |
+| [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 4 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...0947777dea94) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 6 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...bcb819f8946e) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 2 | 11 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...7f14528b9de0) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 4 | 1 | 2026-12-23 | [compare](https://github.com/gabrielmfern/forbear/compare/deb4614db748...246203bd4281) |
 | [rubenbala/uppies](https://github.com/rubenbala/uppies) | 4 | 25 | 2026-12-23 | [compare](https://github.com/rubenbala/uppies/compare/f25e2e31ca0c...0c87d4e25d99) |
-| [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 3 | 6 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...988660b54e5a) |
 | [yanchith/editor](https://github.com/yanchith/editor) | 2 | 1 | 2026-12-23 | [compare](https://github.com/yanchith/editor/compare/49634d73f393...7611829acc8a) |
-| [creikey/fastcord](https://github.com/creikey/fastcord) | 6 | 26 | 2026-12-23 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...73c56028c921) |
 | [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 3 | 11 | 2026-12-22 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...650a1a9d3e4c) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 1 | 14 | 2026-12-22 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/5e123042bab9...1987e50faaaa) |
 | [aceinetx/jai-zig-cc](https://github.com/aceinetx/jai-zig-cc) | 3 | 5 | 2026-12-22 | [compare](https://github.com/aceinetx/jai-zig-cc/compare/8f28f59f4a85...812b17660fc0) |
 | [DavidColson/UI](https://github.com/DavidColson/UI) | 2 | 2 | 2026-12-22 | [compare](https://github.com/DavidColson/UI/compare/b3cb0dd047e0...524ee9a23535) |
 | [ostef/OhMyGUI](https://github.com/ostef/OhMyGUI) | 48 | 55 | 2026-12-22 | [compare](https://github.com/ostef/OhMyGUI/compare/fc4bed604cb1...a0c27b830c25) |
 | [weirdcodingdude/auto-youtube-downloader-thingy](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy) | 3 | 9 | 2026-12-22 | [compare](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy/compare/c98153da3189...7a396a6b5809) |
-| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 1 | 4 | 2026-12-22 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...f1e5b9578b5d) |
 | [shiMusa/Jai-Tools](https://github.com/shiMusa/Jai-Tools) | 4 | 21 | 2026-12-22 | [compare](https://github.com/shiMusa/Jai-Tools/compare/f1a3807d65db...b5d71f12aace) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 3 | 18 | 2026-12-22 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...d5dfebb718d4) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 1 | 1 | 2026-12-22 | [compare](https://github.com/mimhufford/AdventOfCode/compare/3b203e2e0b9f...573f51198e0e) |
@@ -71,4 +71,4 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-22 (partial: GitHub's rate limit ended the code search early): 0 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-23 (partial: GitHub's rate limit ended the code search early): 0 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
