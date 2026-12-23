@@ -1,23 +1,23 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 11:43 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 12:17 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51085163144) | docs and tooling checks, the suite with direct (macos-arm64), windowed examples under real input (macOS arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64) and 10 more |
-| differential | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51053671365) | metamorphic (4/4), metamorphic (1/4), metamorphic (2/4) |
 | fuzzing | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51307545821) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 7, fuzz stdlib group 3, fuzz lsp_incremental |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51060092347) | compare shard 1/4, compare shard 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| upstream corpus | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51306642847) |  |
+| differential | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51325335648) |  |
 | determinism | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51091343027) |  |
 | discover upstreams | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
 | float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
+| upstream corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51306642847) |  |
 | websocket interop | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51313732159) |  |
 | library recipes | not run yet | | |
 
@@ -46,14 +46,15 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 17 moved, 17 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 18 moved, 18 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [rubenbala/uppies](https://github.com/rubenbala/uppies) | 3 | 25 | 2026-12-23 | [compare](https://github.com/rubenbala/uppies/compare/f25e2e31ca0c...828cd180d579) |
+| [NullDonut/tm](https://github.com/NullDonut/tm) | 4 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...3dde28335daf) |
+| [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 4 | 1 | 2026-12-23 | [compare](https://github.com/gabrielmfern/forbear/compare/deb4614db748...246203bd4281) |
+| [rubenbala/uppies](https://github.com/rubenbala/uppies) | 4 | 25 | 2026-12-23 | [compare](https://github.com/rubenbala/uppies/compare/f25e2e31ca0c...0c87d4e25d99) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 1 | 3 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...cab34c4e62ab) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 3 | 6 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...988660b54e5a) |
-| [NullDonut/tm](https://github.com/NullDonut/tm) | 3 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...8bbf965a48be) |
 | [yanchith/editor](https://github.com/yanchith/editor) | 2 | 1 | 2026-12-23 | [compare](https://github.com/yanchith/editor/compare/49634d73f393...7611829acc8a) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 6 | 26 | 2026-12-23 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...73c56028c921) |
 | [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 3 | 11 | 2026-12-22 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...650a1a9d3e4c) |
