@@ -1,22 +1,22 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 11:15 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 11:41 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51085163144) | docs and tooling checks, the suite with direct (macos-arm64), windowed examples under real input (macOS arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64) and 10 more |
 | differential | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51053671365) | metamorphic (4/4), metamorphic (1/4), metamorphic (2/4) |
-| fuzzing | failed | [2026-12-21](https://github.com/matteopolak/jacket/actions/runs/50783455265) | fuzz dap, fuzz lsp_typing, fuzz lsp_incremental, fuzz stdlib group 4, fuzz stdlib group 3 and 6 more |
+| fuzzing | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51307545821) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 7, fuzz stdlib group 3, fuzz lsp_incremental |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51060092347) | compare shard 1/4, compare shard 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
+| protobuf conformance | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
 | upstream corpus | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51306642847) |  |
 | determinism | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51091343027) |  |
 | discover upstreams | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51079267855) |  |
-| float corpus | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51047369095) |  |
+| float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
-| protobuf conformance | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51048005905) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
 | websocket interop | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51313732159) |  |
 | library recipes | not run yet | | |
