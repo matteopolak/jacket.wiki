@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 16:10 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 18:28 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23
 | lsp-compare | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51330397514) | whole projects 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| compiler checks | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
+| compiler checks | cancelled | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
 | determinism | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51362749959) |  |
 | discover upstreams | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51349702541) |  |
 | float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
@@ -32,7 +32,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | freetype | `d23519ac7` | `84255ea20` |
-| imgui | `0774d9816` | `b55697df0` |
+| imgui | `0774d9816` | `34e18a4b8` |
 | linux_io_uring | `v7.0` | `v7.4` |
 | wasi_sysroot | `wasi-sdk-27` | `wasi-sdk-35` |
 
@@ -42,7 +42,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Source | Pinned | Latest |
 | --- | --- | --- |
-| simdjson | `38f17a818` | `f809678d9` |
+| simdjson | `38f17a818` | `6c2bb1286` |
 
 ## Corpus updates
 
@@ -50,8 +50,8 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 3 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...a9672aacf7bd) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 5 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...b3508402c107) |
-| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...adad8f604553) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 7 | 27 | 2026-12-23 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...75e387eaa239) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 6 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...bcb819f8946e) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 2 | 11 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...7f14528b9de0) |
