@@ -1,20 +1,20 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 14:22 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 15:41 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| compiler checks | failed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51085163144) | docs and tooling checks, the suite with direct (macos-arm64), windowed examples under real input (macOS arm64), the suite with direct (windows-x64), the suite with direct (windows-arm64) and 10 more |
 | differential | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51325335648) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51307545821) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 7, fuzz stdlib group 3, fuzz lsp_incremental |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51330397514) | whole projects 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| library recipes | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51334611983) |  |
-| determinism | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51091343027) |  |
+| compiler checks | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
+| determinism | running | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51362749959) |  |
 | discover upstreams | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51349702541) |  |
 | float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
+| library recipes | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51334611983) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
@@ -32,7 +32,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | freetype | `d23519ac7` | `84255ea20` |
-| imgui | `0774d9816` | `db0f2470f` |
+| imgui | `0774d9816` | `b55697df0` |
 | linux_io_uring | `v7.0` | `v7.4` |
 | wasi_sysroot | `wasi-sdk-27` | `wasi-sdk-35` |
 
@@ -50,9 +50,9 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 5 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...b3508402c107) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 2 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...adad8f604553) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 7 | 27 | 2026-12-23 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...75e387eaa239) |
-| [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 4 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...0947777dea94) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 6 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...bcb819f8946e) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 2 | 11 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...7f14528b9de0) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 4 | 1 | 2026-12-23 | [compare](https://github.com/gabrielmfern/forbear/compare/deb4614db748...246203bd4281) |
