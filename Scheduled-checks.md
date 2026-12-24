@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 11:39 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 12:34 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| differential | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51325335648) | metamorphic (1/4) |
+| differential | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51580110205) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51566683922) | fuzz stdlib group 1, fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 2, fuzz lsp_typing and 2 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
-| lsp-compare | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51330397514) | whole projects 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
+| lsp-compare | running | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51584907774) |  |
 | determinism | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51362749959) |  |
 | discover upstreams | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51349702541) |  |
 | float corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51575445764) |  |
@@ -47,10 +47,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 18 moved, 18 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 19 moved, 19 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/apilatosba/vulkan_jai/compare/421d9c63bda7...a0841c9b35fe) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 8 | 33 | 2026-12-24 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...e26a6d751131) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 4 | 26 | 2026-12-24 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...eeea7910793f) |
 | [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 4 | 16 | 2026-12-23 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...9b4d1b43855c) |
