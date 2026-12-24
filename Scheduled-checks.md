@@ -1,16 +1,17 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23 18:58 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 11:00 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | differential | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51325335648) | metamorphic (1/4) |
-| fuzzing | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51307545821) | fuzz stdlib group 2, fuzz stdlib group 1, fuzz stdlib group 7, fuzz stdlib group 3, fuzz lsp_incremental |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51330397514) | whole projects 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
+| fuzzing | running | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51566683922) |  |
+| websocket interop | running | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51569763672) |  |
 | determinism | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51362749959) |  |
 | discover upstreams | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51349702541) |  |
 | float corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51320931895) |  |
@@ -18,8 +19,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-23
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51321324929) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
-| upstream corpus | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51306642847) |  |
-| websocket interop | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51313732159) |  |
+| upstream corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51565988239) |  |
 
 ## Tool pins
 
@@ -42,7 +42,8 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Source | Pinned | Latest |
 | --- | --- | --- |
-| simdjson | `38f17a818` | `6c2bb1286` |
+| json-schema-test-suite | `e2a68a15c` | `c03f61e29` |
+| simdjson | `38f17a818` | `bb62bf88b` |
 
 ## Corpus updates
 
@@ -50,22 +51,22 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [creikey/fastcord](https://github.com/creikey/fastcord) | 8 | 33 | 2026-12-24 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...e26a6d751131) |
+| [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 4 | 26 | 2026-12-24 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...eeea7910793f) |
+| [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 4 | 16 | 2026-12-23 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...9b4d1b43855c) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 3 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...a9672aacf7bd) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 5 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...b3508402c107) |
-| [creikey/fastcord](https://github.com/creikey/fastcord) | 7 | 27 | 2026-12-23 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...75e387eaa239) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 6 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...bcb819f8946e) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 2 | 11 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...7f14528b9de0) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 4 | 1 | 2026-12-23 | [compare](https://github.com/gabrielmfern/forbear/compare/deb4614db748...246203bd4281) |
 | [rubenbala/uppies](https://github.com/rubenbala/uppies) | 4 | 25 | 2026-12-23 | [compare](https://github.com/rubenbala/uppies/compare/f25e2e31ca0c...0c87d4e25d99) |
 | [yanchith/editor](https://github.com/yanchith/editor) | 2 | 1 | 2026-12-23 | [compare](https://github.com/yanchith/editor/compare/49634d73f393...7611829acc8a) |
-| [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 3 | 11 | 2026-12-22 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...650a1a9d3e4c) |
 | [Kyn21kx/Total-Chaos-Remastered](https://github.com/Kyn21kx/Total-Chaos-Remastered) | 1 | 14 | 2026-12-22 | [compare](https://github.com/Kyn21kx/Total-Chaos-Remastered/compare/5e123042bab9...1987e50faaaa) |
 | [aceinetx/jai-zig-cc](https://github.com/aceinetx/jai-zig-cc) | 3 | 5 | 2026-12-22 | [compare](https://github.com/aceinetx/jai-zig-cc/compare/8f28f59f4a85...812b17660fc0) |
 | [DavidColson/UI](https://github.com/DavidColson/UI) | 2 | 2 | 2026-12-22 | [compare](https://github.com/DavidColson/UI/compare/b3cb0dd047e0...524ee9a23535) |
 | [ostef/OhMyGUI](https://github.com/ostef/OhMyGUI) | 48 | 55 | 2026-12-22 | [compare](https://github.com/ostef/OhMyGUI/compare/fc4bed604cb1...a0c27b830c25) |
 | [weirdcodingdude/auto-youtube-downloader-thingy](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy) | 3 | 9 | 2026-12-22 | [compare](https://github.com/weirdcodingdude/auto-youtube-downloader-thingy/compare/c98153da3189...7a396a6b5809) |
 | [shiMusa/Jai-Tools](https://github.com/shiMusa/Jai-Tools) | 4 | 21 | 2026-12-22 | [compare](https://github.com/shiMusa/Jai-Tools/compare/f1a3807d65db...b5d71f12aace) |
-| [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 3 | 18 | 2026-12-22 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...d5dfebb718d4) |
 | [mimhufford/AdventOfCode](https://github.com/mimhufford/AdventOfCode) | 1 | 1 | 2026-12-22 | [compare](https://github.com/mimhufford/AdventOfCode/compare/3b203e2e0b9f...573f51198e0e) |
 | [qiekn/jai-software-rasterizer](https://github.com/qiekn/jai-software-rasterizer) | 1 | 28 | 2026-12-22 | [compare](https://github.com/qiekn/jai-software-rasterizer/compare/df69b7797836...6fa81401b9c7) |
 
