@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 14:18 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 15:52 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -10,8 +10,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24
 | lsp-compare | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51584907774) | whole projects 2/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| compiler checks | cancelled | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
-| determinism | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51362749959) |  |
+| compiler checks | running | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51604838837) |  |
+| determinism | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51609603910) |  |
 | discover upstreams | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51599950239) |  |
 | float corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51575445764) |  |
 | library recipes | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51588013948) |  |
@@ -47,13 +47,15 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 19 moved, 19 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 21 moved, 21 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 5 | 26 | 2026-12-24 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...64e79c073eb5) |
+| [kujukuju/ContiguousJsonJai](https://github.com/kujukuju/ContiguousJsonJai) | 1 | 2 | 2026-12-24 | [compare](https://github.com/kujukuju/ContiguousJsonJai/compare/e99d6f8f4305...36b4d5fb51da) |
+| [kujukuju/KodaJai](https://github.com/kujukuju/KodaJai) | 1 | 7 | 2026-12-24 | [compare](https://github.com/kujukuju/KodaJai/compare/22716f29c888...29818336e910) |
 | [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/apilatosba/vulkan_jai/compare/421d9c63bda7...a0841c9b35fe) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 8 | 33 | 2026-12-24 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...e26a6d751131) |
-| [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 4 | 26 | 2026-12-24 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...eeea7910793f) |
 | [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 4 | 16 | 2026-12-23 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...9b4d1b43855c) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 3 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...a9672aacf7bd) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 5 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...b3508402c107) |
