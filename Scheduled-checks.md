@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 13:42 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 14:18 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51356105484) |  |
 | determinism | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51362749959) |  |
-| discover upstreams | passed | [2026-12-23](https://github.com/matteopolak/jacket/actions/runs/51349702541) |  |
+| discover upstreams | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51599950239) |  |
 | float corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51575445764) |  |
 | library recipes | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51588013948) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
@@ -73,4 +73,10 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-23 (partial: GitHub's rate limit ended the code search early): 0 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-24 (partial: GitHub's rate limit ended the code search early): 3 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+
+| Repository | Stars | Last push | .jai files |
+| --- | --- | --- | --- |
+| [daafu/pxl_sample_game](https://github.com/daafu/pxl_sample_game) | 0 | 2026-12-24 | 8 |
+| [IrvingWash/Puant](https://github.com/IrvingWash/Puant) | 0 | 2026-12-23 | 10 |
+| [tsukinoko-kun/tetris](https://github.com/tsukinoko-kun/tetris) | 0 | 2026-12-08 | 2 |
