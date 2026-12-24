@@ -1,16 +1,16 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 15:52 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 17:43 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51604838837) | scripting interpreter (LLVM-free WebAssembly), Generated bindings are current (macos-arm64), flake (ubuntu-24.04), native tests under ASan and UBSan (ubuntu-24.04, 4/4), flake (macos-15) and 27 more |
 | differential | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51580110205) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51566683922) | fuzz stdlib group 1, fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 2, fuzz lsp_typing and 2 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51584907774) | whole projects 2/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| compiler checks | running | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51604838837) |  |
 | determinism | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51609603910) |  |
 | discover upstreams | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51599950239) |  |
 | float corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51575445764) |  |
@@ -47,13 +47,19 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 21 moved, 21 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 27 moved, 27 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [ShadowCurse/tempest](https://github.com/ShadowCurse/tempest) | 1 | 4 | 2026-12-24 | [compare](https://github.com/ShadowCurse/tempest/compare/60bbbd539c8a...913ac41da3fc) |
+| [SogoCZE/jai_yyjson](https://github.com/SogoCZE/jai_yyjson) | 1 | 1 | 2026-12-24 | [compare](https://github.com/SogoCZE/jai_yyjson/compare/eda53b712823...ef0457d25573) |
+| [loochio/wheel](https://github.com/loochio/wheel) | 1 | 1 | 2026-12-24 | [compare](https://github.com/loochio/wheel/compare/84dae1d1b821...eea25a0a0341) |
+| [kujukuju/BlockAllocatorJai](https://github.com/kujukuju/BlockAllocatorJai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/kujukuju/BlockAllocatorJai/compare/a3c97f2d74fa...ecd38d1cce89) |
+| [kujukuju/JaiBoundingTree](https://github.com/kujukuju/JaiBoundingTree) | 1 | 2 | 2026-12-24 | [compare](https://github.com/kujukuju/JaiBoundingTree/compare/d3235f3749f8...2c5a25f3ab40) |
+| [kujukuju/KodaJai](https://github.com/kujukuju/KodaJai) | 2 | 12 | 2026-12-24 | [compare](https://github.com/kujukuju/KodaJai/compare/22716f29c888...e8152abcd73a) |
+| [kujukuju/KodaPathFinding](https://github.com/kujukuju/KodaPathFinding) | 1 | 3 | 2026-12-24 | [compare](https://github.com/kujukuju/KodaPathFinding/compare/78db68c43bdd...b0029a61a766) |
 | [TraceMyers/Ack](https://github.com/TraceMyers/Ack) | 5 | 26 | 2026-12-24 | [compare](https://github.com/TraceMyers/Ack/compare/1131767d427a...64e79c073eb5) |
 | [kujukuju/ContiguousJsonJai](https://github.com/kujukuju/ContiguousJsonJai) | 1 | 2 | 2026-12-24 | [compare](https://github.com/kujukuju/ContiguousJsonJai/compare/e99d6f8f4305...36b4d5fb51da) |
-| [kujukuju/KodaJai](https://github.com/kujukuju/KodaJai) | 1 | 7 | 2026-12-24 | [compare](https://github.com/kujukuju/KodaJai/compare/22716f29c888...29818336e910) |
 | [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/apilatosba/vulkan_jai/compare/421d9c63bda7...a0841c9b35fe) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 8 | 33 | 2026-12-24 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...e26a6d751131) |
 | [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 4 | 16 | 2026-12-23 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...9b4d1b43855c) |
