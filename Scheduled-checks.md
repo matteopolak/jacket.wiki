@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 12:25 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 12:51 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -8,14 +8,14 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25
 | differential | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51780418485) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772382994) | fuzz stdlib group 2, fuzz stdlib group 7, fuzz stdlib group 3, fuzz stdlib group 1, fuzz lsp_typing |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
+| lsp-compare | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51783189028) | whole projects 3/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772094070) | corpus (macos-15, shard 4/4) |
-| lsp-compare | running | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51783189028) |  |
+| library recipes | running | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51786069100) |  |
 | determinism | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51609603910) |  |
 | discover upstreams | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51599950239) |  |
 | float corpus | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51778261187) |  |
-| library recipes | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51588013948) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51778569911) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
