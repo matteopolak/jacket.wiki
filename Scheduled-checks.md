@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 16:51 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 18:42 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -48,17 +48,19 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 30 moved, 30 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 32 moved, 32 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 3 | 178 | 2026-12-25 | [compare](https://github.com/corruptmemory/jai-wayland-handmade/compare/4593e699b47c...5371817f611e) |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 15 | 2026-12-25 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...4c14e65e3846) |
+| [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 1 | 2 | 2026-12-25 | [compare](https://github.com/Grouflon/yae-jai/compare/f744d10cfc3a...034fb2985296) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 4 | 9 | 2026-12-25 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...437ca945853f) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 16 | 17 | 2026-12-25 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...a2a2a3f2f73f) |
-| [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 2 | 178 | 2026-12-25 | [compare](https://github.com/corruptmemory/jai-wayland-handmade/compare/4593e699b47c...b10e0830429a) |
 | [jai-toolbox/mwe_ui](https://github.com/jai-toolbox/mwe_ui) | 1 | 7 | 2026-12-25 | [compare](https://github.com/jai-toolbox/mwe_ui/compare/310da1f1eac7...5f0d3c84c747) |
 | [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 6 | 16 | 2026-12-24 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...1002b8ba7452) |
 | [nathany/jai-examples](https://github.com/nathany/jai-examples) | 3 | 7 | 2026-12-24 | [compare](https://github.com/nathany/jai-examples/compare/d717e10ff10e...c8651ae676b2) |
-| [ShadowCurse/tempest](https://github.com/ShadowCurse/tempest) | 1 | 4 | 2026-12-24 | [compare](https://github.com/ShadowCurse/tempest/compare/60bbbd539c8a...913ac41da3fc) |
+| [ShadowCurse/tempest](https://github.com/ShadowCurse/tempest) | 2 | 12 | 2026-12-24 | [compare](https://github.com/ShadowCurse/tempest/compare/60bbbd539c8a...0f5906e107c4) |
 | [SogoCZE/jai_yyjson](https://github.com/SogoCZE/jai_yyjson) | 1 | 1 | 2026-12-24 | [compare](https://github.com/SogoCZE/jai_yyjson/compare/eda53b712823...ef0457d25573) |
 | [loochio/wheel](https://github.com/loochio/wheel) | 1 | 1 | 2026-12-24 | [compare](https://github.com/loochio/wheel/compare/84dae1d1b821...eea25a0a0341) |
 | [kujukuju/BlockAllocatorJai](https://github.com/kujukuju/BlockAllocatorJai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/kujukuju/BlockAllocatorJai/compare/a3c97f2d74fa...ecd38d1cce89) |
