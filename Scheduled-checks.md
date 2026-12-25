@@ -1,16 +1,18 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24 18:43 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 11:13 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | compiler checks | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51604838837) | scripting interpreter (LLVM-free WebAssembly), Generated bindings are current (macos-arm64), flake (ubuntu-24.04), native tests under ASan and UBSan (ubuntu-24.04, 4/4), flake (macos-15) and 27 more |
 | differential | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51580110205) | metamorphic (1/4) |
-| fuzzing | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51566683922) | fuzz stdlib group 1, fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 2, fuzz lsp_typing and 2 more |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51584907774) | whole projects 2/4 |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
+| upstream corpus | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772094070) | corpus (macos-15, shard 4/4) |
+| fuzzing | running | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772382994) |  |
+| websocket interop | running | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51774665029) |  |
 | determinism | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51609603910) |  |
 | discover upstreams | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51599950239) |  |
 | float corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51575445764) |  |
@@ -18,8 +20,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-24
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51575736348) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
-| upstream corpus | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51565988239) |  |
-| websocket interop | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51569763672) |  |
 
 ## Tool pins
 
@@ -31,6 +31,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 
 | Source | Pinned | Latest |
 | --- | --- | --- |
+| lz4 | `v1.11.1` | `v1.12.0` |
 | freetype | `d23519ac7` | `84255ea20` |
 | imgui | `0774d9816` | `34e18a4b8` |
 | linux_io_uring | `v7.0` | `v7.4` |
@@ -43,14 +44,19 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | json-schema-test-suite | `e2a68a15c` | `c03f61e29` |
-| simdjson | `38f17a818` | `bb62bf88b` |
+| simdjson | `38f17a818` | `0fd234a58` |
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 27 moved, 27 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 30 moved, 30 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [NullDonut/tm](https://github.com/NullDonut/tm) | 16 | 17 | 2026-12-25 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...a2a2a3f2f73f) |
+| [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 2 | 178 | 2026-12-25 | [compare](https://github.com/corruptmemory/jai-wayland-handmade/compare/4593e699b47c...b10e0830429a) |
+| [jai-toolbox/mwe_ui](https://github.com/jai-toolbox/mwe_ui) | 1 | 7 | 2026-12-25 | [compare](https://github.com/jai-toolbox/mwe_ui/compare/310da1f1eac7...5f0d3c84c747) |
+| [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 6 | 16 | 2026-12-24 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...1002b8ba7452) |
+| [nathany/jai-examples](https://github.com/nathany/jai-examples) | 3 | 7 | 2026-12-24 | [compare](https://github.com/nathany/jai-examples/compare/d717e10ff10e...c8651ae676b2) |
 | [ShadowCurse/tempest](https://github.com/ShadowCurse/tempest) | 1 | 4 | 2026-12-24 | [compare](https://github.com/ShadowCurse/tempest/compare/60bbbd539c8a...913ac41da3fc) |
 | [SogoCZE/jai_yyjson](https://github.com/SogoCZE/jai_yyjson) | 1 | 1 | 2026-12-24 | [compare](https://github.com/SogoCZE/jai_yyjson/compare/eda53b712823...ef0457d25573) |
 | [loochio/wheel](https://github.com/loochio/wheel) | 1 | 1 | 2026-12-24 | [compare](https://github.com/loochio/wheel/compare/84dae1d1b821...eea25a0a0341) |
@@ -62,10 +68,8 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [kujukuju/ContiguousJsonJai](https://github.com/kujukuju/ContiguousJsonJai) | 1 | 2 | 2026-12-24 | [compare](https://github.com/kujukuju/ContiguousJsonJai/compare/e99d6f8f4305...36b4d5fb51da) |
 | [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/apilatosba/vulkan_jai/compare/421d9c63bda7...a0841c9b35fe) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 8 | 33 | 2026-12-24 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...e26a6d751131) |
-| [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 4 | 16 | 2026-12-23 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...9b4d1b43855c) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 3 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...a9672aacf7bd) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 5 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...b3508402c107) |
-| [NullDonut/tm](https://github.com/NullDonut/tm) | 6 | 11 | 2026-12-23 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...bcb819f8946e) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 2 | 11 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...7f14528b9de0) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 4 | 1 | 2026-12-23 | [compare](https://github.com/gabrielmfern/forbear/compare/deb4614db748...246203bd4281) |
 | [rubenbala/uppies](https://github.com/rubenbala/uppies) | 4 | 25 | 2026-12-23 | [compare](https://github.com/rubenbala/uppies/compare/f25e2e31ca0c...0c87d4e25d99) |
