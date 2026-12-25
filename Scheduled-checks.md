@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 13:15 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 14:10 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | upstream corpus | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772094070) | corpus (macos-15, shard 4/4) |
 | determinism | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51609603910) |  |
-| discover upstreams | passed | [2026-12-24](https://github.com/matteopolak/jacket/actions/runs/51599950239) |  |
+| discover upstreams | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51795953869) |  |
 | float corpus | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51778261187) |  |
 | library recipes | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51786069100) |  |
 | mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
@@ -52,6 +52,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 4 | 9 | 2026-12-25 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...437ca945853f) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 16 | 17 | 2026-12-25 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...a2a2a3f2f73f) |
 | [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 2 | 178 | 2026-12-25 | [compare](https://github.com/corruptmemory/jai-wayland-handmade/compare/4593e699b47c...b10e0830429a) |
 | [jai-toolbox/mwe_ui](https://github.com/jai-toolbox/mwe_ui) | 1 | 7 | 2026-12-25 | [compare](https://github.com/jai-toolbox/mwe_ui/compare/310da1f1eac7...5f0d3c84c747) |
@@ -68,7 +69,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [kujukuju/ContiguousJsonJai](https://github.com/kujukuju/ContiguousJsonJai) | 1 | 2 | 2026-12-24 | [compare](https://github.com/kujukuju/ContiguousJsonJai/compare/e99d6f8f4305...36b4d5fb51da) |
 | [apilatosba/vulkan_jai](https://github.com/apilatosba/vulkan_jai) | 1 | 1 | 2026-12-24 | [compare](https://github.com/apilatosba/vulkan_jai/compare/421d9c63bda7...a0841c9b35fe) |
 | [creikey/fastcord](https://github.com/creikey/fastcord) | 8 | 33 | 2026-12-24 | [compare](https://github.com/creikey/fastcord/compare/d5df55902222...e26a6d751131) |
-| [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 3 | 9 | 2026-12-23 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...a9672aacf7bd) |
 | [segcore/jai-protobuf](https://github.com/segcore/jai-protobuf) | 5 | 7 | 2026-12-23 | [compare](https://github.com/segcore/jai-protobuf/compare/7ccdeebc05e0...b3508402c107) |
 | [MariuzM/bench](https://github.com/MariuzM/bench) | 2 | 11 | 2026-12-23 | [compare](https://github.com/MariuzM/bench/compare/9f4eb7f1ae1f...7f14528b9de0) |
 | [gabrielmfern/forbear](https://github.com/gabrielmfern/forbear) | 4 | 1 | 2026-12-23 | [compare](https://github.com/gabrielmfern/forbear/compare/deb4614db748...246203bd4281) |
@@ -85,7 +85,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-24 (partial: GitHub's rate limit ended the code search early): 3 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-25 (partial: GitHub's rate limit ended the code search early): 3 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
