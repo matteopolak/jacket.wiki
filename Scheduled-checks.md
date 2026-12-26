@@ -1,21 +1,21 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 11:11 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 11:59 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
-| differential | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51780418485) | metamorphic (1/4) |
+| differential | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51940079345) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932992098) | fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 1, fuzz stdlib group 2, fuzz lsp_edits |
-| fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
-| lsp-compare | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51783189028) | whole projects 3/4 |
 | mutants | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51933007406) | shard 0/8, shard 3/8, shard 5/8, shard 2/8, shard 6/8 and 3 more |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51798945555) |  |
+| fuzzing (weekly) | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51942853306) |  |
+| library recipes | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51944084145) |  |
+| lsp-compare | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51942597862) |  |
 | determinism | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51803171515) |  |
 | discover upstreams | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51795953869) |  |
 | float corpus | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51937880446) |  |
-| library recipes | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51786069100) |  |
 | protobuf conformance | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51938026467) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
 | upstream corpus | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932621871) |  |
@@ -52,13 +52,13 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 15 | 2026-12-26 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...9955147aacdd) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 2 | 3 | 2026-12-26 | [compare](https://github.com/GufNZ/jai/compare/7bc247fa9972...6abab7a57f73) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 1 | 39 | 2026-12-26 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/d41837c5329f...9de307349fab) |
 | [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 1 | 7 | 2026-12-26 | [compare](https://github.com/jai-toolbox/tbx/compare/9f93e5756d9d...5202fa46a7e3) |
 | [Murky15/codebase](https://github.com/Murky15/codebase) | 4 | 3 | 2026-12-26 | [compare](https://github.com/Murky15/codebase/compare/a7a77d5092fa...9135bc1d6545) |
 | [Jakenv/SnakeJai](https://github.com/Jakenv/SnakeJai) | 5 | 4 | 2026-12-26 | [compare](https://github.com/Jakenv/SnakeJai/compare/ba89bfc15d3e...5429b6898793) |
 | [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 3 | 178 | 2026-12-25 | [compare](https://github.com/corruptmemory/jai-wayland-handmade/compare/4593e699b47c...5371817f611e) |
-| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 15 | 2026-12-25 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...4c14e65e3846) |
 | [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 1 | 2 | 2026-12-25 | [compare](https://github.com/Grouflon/yae-jai/compare/f744d10cfc3a...034fb2985296) |
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 4 | 9 | 2026-12-25 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...437ca945853f) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 16 | 17 | 2026-12-25 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...a2a2a3f2f73f) |
