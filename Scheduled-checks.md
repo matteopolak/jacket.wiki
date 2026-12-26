@@ -1,22 +1,22 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-25 18:42 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 10:21 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | differential | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51780418485) | metamorphic (1/4) |
-| fuzzing | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772382994) | fuzz stdlib group 2, fuzz stdlib group 7, fuzz stdlib group 3, fuzz stdlib group 1, fuzz lsp_typing |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51783189028) | whole projects 3/4 |
+| mutants | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51933007406) | shard 0/8, shard 3/8, shard 5/8, shard 2/8, shard 6/8 and 3 more |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| upstream corpus | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51772094070) | corpus (macos-15, shard 4/4) |
 | compiler checks | cancelled | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51798945555) |  |
+| fuzzing | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932992098) |  |
+| upstream corpus | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932621871) |  |
 | determinism | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51803171515) |  |
 | discover upstreams | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51795953869) |  |
 | float corpus | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51778261187) |  |
 | library recipes | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51786069100) |  |
-| mutants | passed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50470179549) |  |
 | protobuf conformance | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51778569911) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
 | websocket interop | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51774665029) |  |
@@ -32,7 +32,7 @@ These sources of the generated bindings have a newer upstream release ([how to m
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | lz4 | `v1.11.1` | `v1.12.0` |
-| freetype | `d23519ac7` | `84255ea20` |
+| freetype | `d23519ac7` | `7f8530a61` |
 | imgui | `0774d9816` | `34e18a4b8` |
 | linux_io_uring | `v7.0` | `v7.4` |
 | wasi_sysroot | `wasi-sdk-27` | `wasi-sdk-35` |
@@ -44,14 +44,19 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | Source | Pinned | Latest |
 | --- | --- | --- |
 | json-schema-test-suite | `e2a68a15c` | `c03f61e29` |
-| simdjson | `38f17a818` | `0fd234a58` |
+| simdjson | `38f17a818` | `5ef77e88b` |
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 32 moved, 32 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 37 moved, 37 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [GufNZ/jai](https://github.com/GufNZ/jai) | 2 | 3 | 2026-12-26 | [compare](https://github.com/GufNZ/jai/compare/7bc247fa9972...6abab7a57f73) |
+| [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 1 | 39 | 2026-12-26 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/d41837c5329f...9de307349fab) |
+| [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 1 | 7 | 2026-12-26 | [compare](https://github.com/jai-toolbox/tbx/compare/9f93e5756d9d...5202fa46a7e3) |
+| [Murky15/codebase](https://github.com/Murky15/codebase) | 4 | 3 | 2026-12-26 | [compare](https://github.com/Murky15/codebase/compare/a7a77d5092fa...9135bc1d6545) |
+| [Jakenv/SnakeJai](https://github.com/Jakenv/SnakeJai) | 5 | 4 | 2026-12-26 | [compare](https://github.com/Jakenv/SnakeJai/compare/ba89bfc15d3e...5429b6898793) |
 | [corruptmemory/jai-wayland-handmade](https://github.com/corruptmemory/jai-wayland-handmade) | 3 | 178 | 2026-12-25 | [compare](https://github.com/corruptmemory/jai-wayland-handmade/compare/4593e699b47c...5371817f611e) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 1 | 15 | 2026-12-25 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...4c14e65e3846) |
 | [Grouflon/yae-jai](https://github.com/Grouflon/yae-jai) | 1 | 2 | 2026-12-25 | [compare](https://github.com/Grouflon/yae-jai/compare/f744d10cfc3a...034fb2985296) |
