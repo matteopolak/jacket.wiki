@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 13:35 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 15:15 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -12,8 +12,8 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26
 | mutants | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51933007406) | shard 0/8, shard 3/8, shard 5/8, shard 2/8, shard 6/8 and 3 more |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| compiler checks | cancelled | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51798945555) |  |
-| determinism | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51803171515) |  |
+| compiler checks | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51956920664) |  |
+| determinism | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51960203343) |  |
 | discover upstreams | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51953484931) |  |
 | float corpus | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51937880446) |  |
 | protobuf conformance | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51938026467) |  |
@@ -48,10 +48,12 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 38 moved, 38 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 40 moved, 40 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [worstprgr/context-thing](https://github.com/worstprgr/context-thing) | 1 | 1 | 2026-12-26 | [compare](https://github.com/worstprgr/context-thing/compare/d969ed74df20...f17944c2f611) |
+| [rluba/uniform](https://github.com/rluba/uniform) | 1 | 2 | 2026-12-26 | [compare](https://github.com/rluba/uniform/compare/ffb1ed6de288...691a4e8fcd4d) |
 | [drshapeless/vulkan-jai-binding](https://github.com/drshapeless/vulkan-jai-binding) | 5 | 16 | 2026-12-26 | [compare](https://github.com/drshapeless/vulkan-jai-binding/compare/a764ea48d5e1...efb362ad5d91) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 4 | 15 | 2026-12-26 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...e123f90475c9) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 2 | 3 | 2026-12-26 | [compare](https://github.com/GufNZ/jai/compare/7bc247fa9972...6abab7a57f73) |
