@@ -1,6 +1,6 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 12:39 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 13:35 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51798945555) |  |
 | determinism | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51803171515) |  |
-| discover upstreams | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51795953869) |  |
+| discover upstreams | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51953484931) |  |
 | float corpus | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51937880446) |  |
 | protobuf conformance | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51938026467) |  |
 | Steam Deck | passed | [2026-12-22](https://github.com/matteopolak/jacket/actions/runs/51037010373) |  |
@@ -48,10 +48,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## Corpus updates
 
-679 followed repositories (50 more held at a consumer's submodule commit): 37 moved, 37 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
+679 followed repositories (50 more held at a consumer's submodule commit): 38 moved, 38 with changed pinned files, 0 missing ([how to look at and pull them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#keeping-pins-current)).
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [drshapeless/vulkan-jai-binding](https://github.com/drshapeless/vulkan-jai-binding) | 5 | 16 | 2026-12-26 | [compare](https://github.com/drshapeless/vulkan-jai-binding/compare/a764ea48d5e1...efb362ad5d91) |
 | [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 4 | 15 | 2026-12-26 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...e123f90475c9) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 2 | 3 | 2026-12-26 | [compare](https://github.com/GufNZ/jai/compare/7bc247fa9972...6abab7a57f73) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 1 | 39 | 2026-12-26 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/d41837c5329f...9de307349fab) |
@@ -92,10 +93,11 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 ## New repositories
 
-Found by the `discover upstreams` run of 2026-12-25 (partial: GitHub's rate limit ended the code search early): 3 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
+Found by the `discover upstreams` run of 2026-12-26 (partial: GitHub's rate limit ended the code search early): 4 public Jai repositories the corpus does not pin ([how to add them](https://github.com/matteopolak/jacket/blob/main/docs/maintainers/tools/upstream-corpus.md#adding-projects)).
 
 | Repository | Stars | Last push | .jai files |
 | --- | --- | --- | --- |
+| [Katajisto/ilo](https://github.com/Katajisto/ilo) | 0 | 2026-12-26 | 25 |
 | [daafu/pxl_sample_game](https://github.com/daafu/pxl_sample_game) | 0 | 2026-12-24 | 8 |
 | [IrvingWash/Puant](https://github.com/IrvingWash/Puant) | 0 | 2026-12-23 | 10 |
 | [tsukinoko-kun/tetris](https://github.com/tsukinoko-kun/tetris) | 0 | 2026-12-08 | 2 |
