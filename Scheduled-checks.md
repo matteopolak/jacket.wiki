@@ -1,17 +1,17 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 10:37 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 10:53 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | differential | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51780418485) | metamorphic (1/4) |
+| fuzzing | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932992098) | fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 1, fuzz stdlib group 2, fuzz lsp_edits |
 | fuzzing (weekly) | failed | [2026-12-19](https://github.com/matteopolak/jacket/actions/runs/50478242919) | fuzz check (AddressSanitizer), fuzz interp (AddressSanitizer), corpus coverage of interp, corpus coverage of lsp_workspace, corpus coverage of lsp_typing |
 | lsp-compare | failed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51783189028) | whole projects 3/4 |
 | mutants | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51933007406) | shard 0/8, shard 3/8, shard 5/8, shard 2/8, shard 6/8 and 3 more |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51798945555) |  |
-| fuzzing | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932992098) |  |
 | websocket interop | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51935361621) |  |
 | determinism | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51803171515) |  |
 | discover upstreams | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51795953869) |  |
