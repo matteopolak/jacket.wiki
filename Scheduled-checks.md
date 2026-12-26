@@ -1,18 +1,18 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 12:25 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 12:33 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
 | differential | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51940079345) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932992098) | fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 1, fuzz stdlib group 2, fuzz lsp_edits |
+| library recipes | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51944084145) | lz4 (macos-15-intel) |
 | lsp-compare | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51942597862) | whole projects 3/4, whole projects 2/4 |
 | mutants | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51933007406) | shard 0/8, shard 3/8, shard 5/8, shard 2/8, shard 6/8 and 3 more |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
 | compiler checks | cancelled | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51798945555) |  |
 | fuzzing (weekly) | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51942853306) |  |
-| library recipes | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51944084145) |  |
 | determinism | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51803171515) |  |
 | discover upstreams | passed | [2026-12-25](https://github.com/matteopolak/jacket/actions/runs/51795953869) |  |
 | float corpus | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51937880446) |  |
@@ -52,7 +52,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
-| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 3 | 15 | 2026-12-26 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...9955147aacdd) |
+| [Grouflon/pluebrint](https://github.com/Grouflon/pluebrint) | 4 | 15 | 2026-12-26 | [compare](https://github.com/Grouflon/pluebrint/compare/ce16f50486d1...e123f90475c9) |
 | [GufNZ/jai](https://github.com/GufNZ/jai) | 2 | 3 | 2026-12-26 | [compare](https://github.com/GufNZ/jai/compare/7bc247fa9972...6abab7a57f73) |
 | [GufNZ/JaiModules-Jai_Parser](https://github.com/GufNZ/JaiModules-Jai_Parser) | 1 | 39 | 2026-12-26 | [compare](https://github.com/GufNZ/JaiModules-Jai_Parser/compare/d41837c5329f...9de307349fab) |
 | [jai-toolbox/tbx](https://github.com/jai-toolbox/tbx) | 1 | 7 | 2026-12-26 | [compare](https://github.com/jai-toolbox/tbx/compare/9f93e5756d9d...5202fa46a7e3) |
