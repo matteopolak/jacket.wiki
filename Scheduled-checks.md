@@ -1,9 +1,10 @@
 # Scheduled checks
 
-The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 15:15 UTC (commit `8f0bcb8c8`).
+The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26 17:07 UTC (commit `8f0bcb8c8`).
 
 | Workflow | Result | Run | Failed jobs |
 | --- | --- | --- | --- |
+| compiler checks | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51956920664) | Generated bindings are current (macos-arm64), scripting interpreter (LLVM-free WebAssembly), flake (ubuntu-24.04), flake (macos-15), windowed examples under real input (macOS arm64) and 26 more |
 | differential | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51940079345) | metamorphic (1/4) |
 | fuzzing | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51932992098) | fuzz stdlib group 3, fuzz stdlib group 7, fuzz stdlib group 1, fuzz stdlib group 2, fuzz lsp_edits |
 | fuzzing (weekly) | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51942853306) | fuzz interp (AddressSanitizer), fuzz check (AddressSanitizer), corpus coverage of lsp_typing |
@@ -12,7 +13,6 @@ The latest scheduled run of each workflow that runs on a timer, as of 2026-12-26
 | mutants | failed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51933007406) | shard 0/8, shard 3/8, shard 5/8, shard 2/8, shard 6/8 and 3 more |
 | rust coverage | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613692644) | coverage (ubuntu-24.04) |
 | sanitizers | failed | [2026-12-20](https://github.com/matteopolak/jacket/actions/runs/50613086407) | address (ubuntu-24.04), thread (ubuntu-24.04), miri |
-| compiler checks | running | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51956920664) |  |
 | determinism | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51960203343) |  |
 | discover upstreams | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51953484931) |  |
 | float corpus | passed | [2026-12-26](https://github.com/matteopolak/jacket/actions/runs/51937880446) |  |
@@ -52,6 +52,7 @@ These test data sources have a newer upstream ([how to move one](https://github.
 
 | Repository | Commits behind | Changed pinned files | Newest commit | Compare |
 | --- | --- | --- | --- | --- |
+| [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 8 | 20 | 2026-12-26 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...0e77fbc78668) |
 | [worstprgr/context-thing](https://github.com/worstprgr/context-thing) | 1 | 1 | 2026-12-26 | [compare](https://github.com/worstprgr/context-thing/compare/d969ed74df20...f17944c2f611) |
 | [rluba/uniform](https://github.com/rluba/uniform) | 1 | 2 | 2026-12-26 | [compare](https://github.com/rluba/uniform/compare/ffb1ed6de288...691a4e8fcd4d) |
 | [drshapeless/vulkan-jai-binding](https://github.com/drshapeless/vulkan-jai-binding) | 5 | 16 | 2026-12-26 | [compare](https://github.com/drshapeless/vulkan-jai-binding/compare/a764ea48d5e1...efb362ad5d91) |
@@ -66,7 +67,6 @@ These test data sources have a newer upstream ([how to move one](https://github.
 | [colinbellino/sokol-jai](https://github.com/colinbellino/sokol-jai) | 4 | 9 | 2026-12-25 | [compare](https://github.com/colinbellino/sokol-jai/compare/67546f9a44b5...437ca945853f) |
 | [NullDonut/tm](https://github.com/NullDonut/tm) | 16 | 17 | 2026-12-25 | [compare](https://github.com/NullDonut/tm/compare/99a4369df528...a2a2a3f2f73f) |
 | [jai-toolbox/mwe_ui](https://github.com/jai-toolbox/mwe_ui) | 1 | 7 | 2026-12-25 | [compare](https://github.com/jai-toolbox/mwe_ui/compare/310da1f1eac7...5f0d3c84c747) |
-| [das-frama/opushka-game](https://github.com/das-frama/opushka-game) | 6 | 16 | 2026-12-24 | [compare](https://github.com/das-frama/opushka-game/compare/55b69a07c967...1002b8ba7452) |
 | [nathany/jai-examples](https://github.com/nathany/jai-examples) | 3 | 7 | 2026-12-24 | [compare](https://github.com/nathany/jai-examples/compare/d717e10ff10e...c8651ae676b2) |
 | [ShadowCurse/tempest](https://github.com/ShadowCurse/tempest) | 2 | 12 | 2026-12-24 | [compare](https://github.com/ShadowCurse/tempest/compare/60bbbd539c8a...0f5906e107c4) |
 | [SogoCZE/jai_yyjson](https://github.com/SogoCZE/jai_yyjson) | 1 | 1 | 2026-12-24 | [compare](https://github.com/SogoCZE/jai_yyjson/compare/eda53b712823...ef0457d25573) |
